@@ -147,6 +147,16 @@ GUIDES = {
                    "(see Sources).",
         ours="The cause of the negative values (the water reference, a capping bug and two lost fixes), the "
              "correction, its effect on every MOF, and its effect on the GNN that learns from these energies."),
+    "pipeline_code.html": dict(
+        voice="the team, for a reader who wants to see the code behind every number",
+        plain="A CIF is a list of atoms. The program reads each element name, which gives its atomic number and so its "
+              "electrons, finds the bonds and building blocks, cuts the crystal along each face, mends the cut with "
+              "water, asks an energy model what the cut costs, and builds the crystal shape from those costs. This page "
+              "does all of it for ZIF-8, with the code shown at every step.",
+        background="Density functional theory (Hohenberg-Kohn, Kohn-Sham), the CHGNet and MACE machine-learned "
+                   "potentials, PySCF and CP2K, the Wulff construction.",
+        ours="The pipeline (mofwulff.py) and its run on ZIF-8; a Kohn-Sham DFT program written for this page and "
+             "checked against NIST; the electron counts, graphs, relaxations and figures, all computed from the CIF."),
     "advisor.html": dict(
         voice="a materials scientist advising a synthesis chemist",
         plain="For ten MOFs: the shape the structure tends to give, how hard it would be to push it to another "

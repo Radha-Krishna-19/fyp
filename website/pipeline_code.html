@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside the Pipeline: From a CIF to a Shape, With the Code &middot; MOF Graphs and Crystal Morphology</title>
+<meta name="description" content="Every step of the pipeline on ZIF-8, from the CIF to the crystal shape: the code of each step, a live picture of it and the real numbers. How atoms are recognised and electrons counted, and the energy computed three ways: DFT (theory, our own DFT program and PySCF), CHGNet and MACE.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='3' fill='%2324459a'/%3E%3Cpath d='M8 16V8l4 5 4-5v8' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){try{var t=localStorage.getItem("mof-theme");if(!t)t="light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/design.css">
+<link rel="stylesheet" href="assets/study.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <span>Contents</span>
+  </button>
+  <a class="brand" href="index.html">MOF Graphs and Crystal Morphology</a>
+  <div class="header-tools">
+    <button id="theme-btn" class="icon-btn" type="button" aria-label="Toggle colour theme"></button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Contents">
+    <nav class="site-nav" aria-label="All pages">
+      <div class="nav-part">
+        <p class="nav-part-title">Start</p>
+        <ol>
+        <li><a href="index.html"><span class="nav-n">1</span><span class="nav-t">Overview</span></a></li>
+        <li><a href="journey.html"><span class="nav-n">2</span><span class="nav-t">How we got here</span></a></li>
+        <li><a href="methodology.html"><span class="nav-n">3</span><span class="nav-t">Methodology</span></a></li>
+        </ol>
+      </div>
+      <div class="nav-part">
+        <p class="nav-part-title">Part I. Graphs and the spectrum</p>
+        <ol>
+        <li><a href="decomposition.html"><span class="nav-n">4</span><span class="nav-t">Decomposition</span></a></li>
+        <li><a href="network.html"><span class="nav-n">5</span><span class="nav-t">From crystal to network</span></a></li>
+        <li><a href="spectrum.html"><span class="nav-n">6</span><span class="nav-t">The multifractal spectrum</span></a></li>
+        <li><a href="results.html"><span class="nav-n">7</span><span class="nav-t">Results: the band</span></a></li>
+        </ol>
+      </div>
+      <div class="nav-part">
+        <p class="nav-part-title">Part II. Crystal shape</p>
+        <ol>
+        <li><a href="bridge.html"><span class="nav-n">8</span><span class="nav-t">Why crystal shape</span></a></li>
+        <li><a href="learn_shape.html"><span class="nav-n">9</span><span class="nav-t">Learn: crystal shapes</span></a></li>
+        <li><a href="learn_energy.html"><span class="nav-n">10</span><span class="nav-t">Learn: surface energy</span></a></li>
+        <li><a href="morph_math.html"><span class="nav-n">11</span><span class="nav-t">The mathematics</span></a></li>
+        <li><a href="cif_to_shape.html"><span class="nav-n">12</span><span class="nav-t">From a CIF to a shape</span></a></li>
+        <li><a href="morphology.html"><span class="nav-n">13</span><span class="nav-t">Morphology</span></a></li>
+        <li><a href="deform.html"><span class="nav-n">14</span><span class="nav-t">Changing the cell</span></a></li>
+        <li><a href="graph_faces.html"><span class="nav-n">15</span><span class="nav-t">Faces from the graph</span></a></li>
+        <li><a href="surface_energy.html"><span class="nav-n">16</span><span class="nav-t">Surface energy</span></a></li>
+        <li><a href="hybrid.html"><span class="nav-n">17</span><span class="nav-t">Blending BFDH and Wulff</span></a></li>
+        <li><a href="experiment.html"><span class="nav-n">18</span><span class="nav-t">Against experiment</span></a></li>
+        <li><a href="morphology_map.html"><span class="nav-n">19</span><span class="nav-t">The morphology map</span></a></li>
+        <li><a href="ml_energies.html"><span class="nav-n">20</span><span class="nav-t">ML energies and water</span></a></li>
+        <li><a href="pipeline_code.html" aria-current="page"><span class="nav-n">21</span><span class="nav-t">The pipeline, with its code</span></a></li>
+        <li><a href="advisor.html"><span class="nav-n">22</span><span class="nav-t">The shape advisor</span></a></li>
+        </ol>
+      </div>
+      <div class="nav-part">
+        <p class="nav-part-title">Connecting the two parts</p>
+        <ol>
+        <li><a href="relation.html"><span class="nav-n">23</span><span class="nav-t">Spectrum and shape</span></a></li>
+        </ol>
+      </div>
+      <div class="nav-part">
+        <p class="nav-part-title">Reference</p>
+        <ol>
+        <li><a href="lessons.html"><span class="nav-n"></span><span class="nav-t">Mistakes and fixes</span></a></li>
+        <li><a href="code.html"><span class="nav-n"></span><span class="nav-t">Source code</span></a></li>
+        <li><a href="resources.html"><span class="nav-n"></span><span class="nav-t">Resources</span></a></li>
+        <li><a href="references.html"><span class="nav-n"></span><span class="nav-t">References</span></a></li>
+        <li><a href="glossary.html"><span class="nav-n"></span><span class="nav-t">Glossary</span></a></li>
+        <li><a href="team.html"><span class="nav-n"></span><span class="nav-t">Progress</span></a></li>
+        </ol>
+      </div>
+    </nav>
+  </aside>
+  <div class="sidebar-scrim" id="sidebar-scrim" hidden></div>
+
+  <div class="page-col">
+<div class="masthead">
+  <div class="container">
+<div class="place">Part II. Crystal shape. Chapter 21 of 23.</div>
+    <h1>Inside the Pipeline: From a CIF to a Shape, With the Code</h1>
+    <p class="lead">Every step of the pipeline on ZIF-8, from the CIF to the crystal shape: the code of each step, a live picture of it and the real numbers. How atoms are recognised and electrons counted, and the energy computed three ways: DFT (theory, our own DFT program and PySCF), CHGNet and MACE.</p>
+<dl class="bridge reading-guide"><dt>In plain words</dt><dd>A CIF is a list of atoms. The program reads each element name, which gives its atomic number and so its electrons, finds the bonds and building blocks, cuts the crystal along each face, mends the cut with water, asks an energy model what the cut costs, and builds the crystal shape from those costs. This page does all of it for ZIF-8, with the code shown at every step.</dd><dt>Known before us (background)</dt><dd>Density functional theory (Hohenberg-Kohn, Kohn-Sham), the CHGNet and MACE machine-learned potentials, PySCF and CP2K, the Wulff construction.</dd><dt>Our work here (foreground)</dt><dd>The pipeline (mofwulff.py) and its run on ZIF-8; a Kohn-Sham DFT program written for this page and checked against NIST; the electron counts, graphs, relaxations and figures, all computed from the CIF.</dd><dt>Written as</dt><dd>the team, for a reader who wants to see the code behind every number</dd></dl>
+  </div>
+</div>
+
+    <div class="container">
+      <div class="with-toc">
+        <main id="main">
+<style>
+/* pipeline_code: page-only rules. Colours, fonts and components come from the site (tokens, design, study). */
+body{--acc:var(--brand);--mut:var(--text-3);--line:var(--border);--soft:var(--surface-1);--warm:var(--warn);--ink:var(--text);--bg:var(--page)}
+.pc-box{position:relative;min-height:340px;background:var(--surface-1);border:1px solid var(--border);border-radius:6px}
+.pc-box.tall{min-height:440px}.pc-box.short{min-height:240px}
+.pc-box>svg,.pc-box>canvas{position:absolute;inset:0;width:100%;height:100%}
+.pc-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;font-family:var(--sans);font-size:15px}
+.pc-ctl input[type=range]{flex:1;min-width:140px}.pc-ctl select{font:inherit;min-height:38px;padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface-0);color:var(--text)}
+.pc-calc{font-family:var(--mono);font-size:14px;line-height:1.7;background:var(--surface-1);border:1px solid var(--border);border-left:3px solid var(--hl);border-radius:6px;padding:12px 14px;overflow-x:auto;white-space:pre;color:var(--text);margin:12px 0}
+.pc-code{margin:14px 0 22px}.pc-codehead{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.pc-codehead .code-chip{font-family:var(--mono)}.pc-copy{padding:3px 12px;margin-bottom:4px}
+.pc-code pre.code-block{margin:0;max-height:440px;overflow:auto;border-radius:0 6px 6px 6px}.pc-code pre code{white-space:pre}
+.pc-k{color:var(--code-kw)}.pc-s{color:var(--code-str)}.pc-c{color:var(--code-dim);font-style:italic}.pc-d{color:var(--code-num)}
+.pc-src{margin:-6px 0 14px}
+.pc-tag{font-family:var(--sans);font-size:13px;padding:1px 8px;border:1px solid var(--border);border-radius:4px;color:var(--text-3);white-space:nowrap;vertical-align:.15em;font-weight:400}
+.pc-tag.run{color:var(--good);border-color:var(--good)}.pc-tag.team{color:var(--brand);border-color:var(--brand)}.pc-tag.th{color:var(--warn);border-color:var(--warn)}
+mark.pc-hl{background:var(--hl-soft);color:var(--text);padding:0 3px;border-radius:2px;font-weight:650}
+#main .eq{overflow-x:auto}
+.pc-faq details{border-bottom:1px solid var(--border);padding:2px 0}.pc-faq summary{cursor:pointer;font-family:var(--sans);font-weight:700;padding:10px 0;min-height:44px}.pc-faq p{margin:0 0 12px;max-width:var(--measure)}
+</style>
+<h2 class="section-title" id="pc-question" data-toc="The question"><span class="stitle-num">1</span>The Question This Page Answers</h2>
+      <p class="sd">Worked example: <b>ZIF-8</b>, in full. The same steps run on MOF-5, HKUST-1 and UiO-66 in <a href="#pc-more">section 15</a>.</p>
+      <dl class="bridge"><dt>You know</dt><dd>That our pipeline predicts a MOF's crystal shape from surface energies (<a href="ml_energies.html">ML energies and water</a>, <a href="learn_energy.html">Learn: surface energy</a>).</dd><dt>This page</dt><dd class="now">Opens every step: how the program reads the file, recognises the atoms, counts the electrons, gets an energy and turns it into a shape.</dd></dl>
+
+      <dl class="bridge reading-guide"><dt>In plain words</dt><dd>A CIF is a list of atoms with their element names and positions. The element name is looked up in the periodic table, which gives the <b>atomic number Z</b>: the charge of the nucleus and, for a neutral atom, the number of electrons. After that, the three energy methods differ only in what they do with those atoms.</dd></dl>
+      <div class="table-wrap"><table class="data-table"><thead><tr><td>Method</td><td>What it does with each atom</td><td>Electrons</td></tr></thead><tbody>
+        <tr><td class="dt-label">DFT</td><td class="dt-note">Puts a nucleus of charge Z at the atom and solves the quantum mechanics of all electrons together, as one electron cloud ρ(r).</td><td class="dt-note">Counted exactly: the cloud must hold N = ΣZ electrons. For the ZIF-8 cell N = <mark class="pc-hl">1392</mark>; with pseudopotentials, <b>888</b> valence electrons.</td></tr>
+        <tr><td class="dt-label">CHGNet</td><td class="dt-note">Uses Z as a row number in a learned table of 64 numbers per element, then looks at distances and angles to neighbours.</td><td class="dt-note">Not counted. It has learned the energies that about 1.5 million DFT calculations (Materials Project) gave.</td></tr>
+        <tr><td class="dt-label">MACE</td><td class="dt-note">The same idea with a different network: element → learned vector, then neighbour directions combined into many-body features.</td><td class="dt-note">Not counted. Trained on the same kind of DFT data.</td></tr>
+      </tbody></table></div>
+      <figure class="fig"><div class="pc-box tall" id="hero"><canvas></canvas></div><figcaption>The ZIF-8 unit cell exactly as read from its CIF: 276 atoms in a cube of edge 16.991 Å. Drag to turn it, scroll to zoom. Zn violet, N blue, C dark grey, H white.</figcaption></figure>
+      <div class="callout warn" data-kind="A correction worth making">It is not right to say that DFT "does not count electrons". DFT does not follow electrons one at a time, because electrons are quantum particles and only their density is needed. But the <b>total number N is fixed at the start</b>, and the density must contain exactly N electrons. Section 8 shows a working program doing this, and section 9 shows PySCF printing N for a piece of ZIF-8.</div>
+      <p class="sd"><span class="pc-tag run">run here</span> computed for this page from the CIF in this folder &nbsp; <span class="pc-tag team">team run</span> from our GPU screen &nbsp; <span class="pc-tag th">theory</span> equations only.</p>
+
+      <h2 class="section-title" id="pc-cif" data-toc="Read the CIF"><span class="stitle-num">2</span>Step 1: The CIF Becomes Positions in Space</h2>
+      <dl class="bridge reading-guide"><dt>In plain words</dt><dd>The CIF gives a box and says where each atom sits inside it, as fractions of the box edges (0.5 = halfway). Multiplying the fractions by the box edges gives the position in ångström (1 Å = 10<sup>−10</sup> m).</dd></dl>
+
+      <p class="sd">The box (unit cell) has edges <b>a</b>, <b>b</b>, <b>c</b>. Written as the rows of a 3×3 matrix M, the Cartesian position of an atom with fractional coordinates (x, y, z) is</p>
+      <div class="eq"><span class="ex"><b>r</b> = x <b>a</b> + y <b>b</b> + z <b>c</b> &nbsp;=&nbsp; [x y z] · M</span><span class="tag">(1)</span></div>
+      <p class="sd">ZIF-8 is cubic: M is diagonal with 16.991 Å on the diagonal. Choose an atom to see equation (1) done with its own numbers:</p>
+      <div class="pc-ctl"><label for="atomPick">Atom</label><select id="atomPick"></select></div>
+      <div class="pc-calc" id="fracCalc"></div>
+      <p class="sd">Our function <code>standardize()</code> reads the file with pymatgen, removes solvent and disorder, and finds the symmetry with spglib. ZIF-8's file is symmetry P1 as written, because its hydrogen positions are slightly off; without the hydrogens the code finds <b>I-43m</b> (cubic, body-centred), and uses that.</p>
+      <div class="table-wrap"><table class="data-table"><tbody id="cellTab"></tbody></table></div>
+      <div class="pc-code"><div class="pc-codehead"><span class="code-chip">The CIF file, first lines</span><button class="mode-btn pc-copy" data-c="cif" type="button">Copy</button></div><pre class="code-block"><code id="cifText"></code></pre></div>
+
+      <h2 class="section-title" id="pc-atoms" data-toc="Atoms and electrons"><span class="stitle-num">3</span>Step 2: Recognising Atoms and Counting Electrons</h2>
+      <dl class="bridge reading-guide"><dt>In plain words</dt><dd>"Zn" in the file means zinc, atomic number 30: 30 protons, so 30 electrons when neutral. Count every atom, add up their Z, and you have the number of electrons in the cell.</dd></dl>
+
+      <div class="table-wrap"><table class="data-table"><thead><tr><td>Element</td><td>Atoms</td><td>Z</td><td>All electrons</td><td>Valence (CP2K)</td><td>Shells</td></tr></thead><tbody id="elTab"></tbody></table></div>
+      <p class="sd">Worked out: Zn 12 × 30 = 360, N 48 × 7 = 336, C 96 × 6 = 576, H 120 × 1 = 120. Total <mark class="pc-hl">1392 electrons</mark>. A DFT program for a cell this size (CP2K, VASP, Quantum ESPRESSO) does not treat the inner electrons explicitly: they sit close to the nucleus and do not take part in bonding, so a <b>pseudopotential</b> replaces nucleus + inner electrons by one effective core. Zinc keeps 12 of its 30 (3s² 3p⁶ 3d¹⁰ 4s²), C 4, N 5, H 1: <b>888 valence electrons</b>.</p>
+      <figure class="fig"><div class="pc-box short" id="elFig"><svg></svg></div><figcaption>Electrons in one ZIF-8 cell by element. Dark: valence electrons that a pseudopotential DFT keeps. Light: core electrons it folds into the nucleus.</figcaption></figure>
+      <div class="callout" data-kind="Where CHGNet and MACE stop">They use the element only to pick a row of a learned table. They never form the number 1392. Section 10 shows the single line of CHGNet's code that does this.</div>
+
+      <h2 class="section-title" id="pc-bonds" data-toc="Bonds and blocks"><span class="stitle-num">4</span>Step 3: Bonds and Building Blocks</h2>
+      <dl class="bridge reading-guide"><dt>In plain words</dt><dd>Two atoms are bonded if they are closer than a set distance for that pair. Cut every metal–linker bond and the crystal falls apart into pieces: the zinc atoms and the organic linkers. Those pieces are kept whole in every later step.</dd></dl>
+
+      <p class="sd">The rules are fixed and written at the top of <code>mofwulff.py</code>: an organic bond is a pair of non-metals closer than a set length (C–N 1.60 Å, C–C 1.65 Å, C–H 1.20 Å); a metal–ligand bond is a metal and a donor (N, O, S…) closer than 2.55 Å. Because the crystal repeats, each distance is taken to the nearest copy of the other atom among the 27 neighbouring boxes (the minimum image).</p>
+      <p class="sd">ZIF-8 gives <b id="bondCount"></b>. Every zinc has four N neighbours at 1.987 Å, the tetrahedral Zn(N)<sub>4</sub> centre. Cutting the Zn–N bonds leaves <b>12 zinc nodes</b> and <b>24 2-methylimidazolate linkers</b> (C<sub>4</sub>H<sub>5</sub>N<sub>2</sub>).</p>
+      <div class="pc-code"><div class="pc-codehead"><span class="code-chip">the bonding rules</span><button class="mode-btn pc-copy" data-c="rules" type="button">Copy</button></div><pre class="code-block"><code data-code="rules"></code></pre></div>
+      <div class="pc-code"><div class="pc-codehead"><span class="code-chip">building_blocks()</span><button class="mode-btn pc-copy" data-c="building_blocks" type="button">Copy</button></div><pre class="code-block"><code data-code="building_blocks"></code></pre></div>
+      <div class="pc-ctl" role="group" aria-label="Colouring"><button class="mode-btn active" data-bm="el" aria-pressed="true">By element</button><button class="mode-btn" data-bm="blk" aria-pressed="false">By building block</button></div>
+      <figure class="fig"><div class="pc-box tall" id="blkFig"><canvas></canvas></div><figcaption>Bonds inside the cell. In building-block colouring: zinc nodes in the node colour, linkers in the linker colour.</figcaption></figure>
+
+      <h2 class="section-title" id="pc-faces" data-toc="Faces"><span class="stitle-num">5</span>Step 4: Which Faces Can the Crystal Have?</h2>
+      <dl class="bridge reading-guide"><dt>In plain words</dt><dd>A crystal face is a flat layer of the repeating pattern. Each direction has its own layer spacing. Symmetry makes several directions identical, so they are one "family" and must have the same energy.</dd></dl>
+
+      <p class="sd">The code lists the directions with Miller indices |h|, |k|, |l| ≤ 1 and groups those that symmetry makes equal. For a cubic cell the spacing is</p>
+      <div class="eq"><span class="ex">d<sub>hkl</sub> = a / √(h² + k² + l²) &nbsp;&nbsp; e.g. d<sub>110</sub> = 16.991 / √2 = 12.014 Å</span><span class="tag">(2)</span></div>
+      <p class="sd">ZIF-8 is body-centred (an identical copy of the pattern sits at the centre of the box). For {100} and {111} that puts an identical layer exactly halfway between two planes, so the true repeat is half: <code>absence_order()</code> finds n = 2 from the structure factor, and d<sub>eff</sub> = d / n.</p>
+      <div class="table-wrap"><table class="data-table"><thead><tr><td>Family</td><td>Directions</td><td>d (Å)</td><td>n</td><td>d<sub>eff</sub> (Å)</td></tr></thead><tbody id="famTab"></tbody></table></div>
+      <div class="pc-code"><div class="pc-codehead"><span class="code-chip">absence_order()</span><button class="mode-btn pc-copy" data-c="absence_order" type="button">Copy</button></div><pre class="code-block"><code data-code="absence_order"></code></pre></div>
+      <figure class="fig"><div class="pc-box short" id="famFig"><svg></svg></div><figcaption>Layer spacing before (light) and after (dark) the body-centring test. The old geometric rule (BFDH) ranks faces by d<sub>eff</sub>; our method goes on to compute an energy for each.</figcaption></figure>
+
+      <h2 class="section-title" id="pc-slab" data-toc="Slab and water"><span class="stitle-num">6</span>Step 5: Cutting a Slab and Capping It With Water</h2>
+      <dl class="bridge reading-guide"><dt>In plain words</dt><dd>To measure what a face costs, cut a thick sheet of crystal with that face on top and bottom. Cutting breaks some zinc–nitrogen bonds. In water, each broken bond is mended by splitting one water molecule: OH goes on the zinc, H goes on the nitrogen.</dd></dl>
+
+      <p class="sd"><code>block_slabs()</code> stacks whole building blocks into a {110} sheet two repeats thick (<b id="slabT"></b> Å) with 15 Å of empty space above, so the sheet has exactly the composition of bulk ZIF-8: <b id="slabN"></b> atoms and <b id="slabA"></b> Å² of surface on each side. It checks all 4 possible cutting heights; the one shown breaks <b>8 Zn–N bonds</b>, so <code>heal()</code> adds <b>4 waters</b> (4 OH + 4 H) and the slab has 564 atoms. These are the same N = 552 and A = 408.28 Å² that enter the surface energy in section 12.</p>
+      <div class="pc-code"><div class="pc-codehead"><span class="code-chip">heal()</span><button class="mode-btn pc-copy" data-c="heal" type="button">Copy</button></div><pre class="code-block"><code data-code="heal"></code></pre></div>
+      <div class="pc-code"><div class="pc-codehead"><span class="code-chip">block_slabs()</span><button class="mode-btn pc-copy" data-c="block_slabs" type="button">Copy</button></div><pre class="code-block"><code data-code="block_slabs"></code></pre></div>
+      <div class="pc-ctl" role="group" aria-label="Slab"><button class="mode-btn active" data-sm="cut" aria-pressed="true">Just cut</button><button class="mode-btn" data-sm="heal" aria-pressed="false">After healing</button></div>
+      <figure class="fig"><div class="pc-box tall" id="slabFig"><canvas></canvas></div><figcaption id="slabCap"></figcaption></figure>
+
+      <h2 class="section-title" id="pc-dft" data-toc="DFT: the idea"><span class="stitle-num">7</span>Step 6: The Energy, From Physics (Density Functional Theory)</h2>
+      <p class="pc-src"><span class="pc-tag th">theory</span></p>
+      <dl class="bridge reading-guide"><dt>In plain words</dt><dd>Electrons are not little balls you can track; they behave as a cloud. DFT says: if you know how thick the cloud is at every point, you know the energy. So it guesses a cloud, computes the forces on it, gets a better cloud, and repeats until the cloud stops changing.</dd></dl>
+
+      <p class="sd">The exact energy comes from the Schrödinger equation for all nuclei and electrons. For the 564-atom slab (over 1800 electrons) it cannot be solved directly: the wavefunction depends on three coordinates per electron. <b>Hohenberg and Kohn (1964)</b> proved that the ground-state energy is fixed by the electron density ρ(r), which has only three coordinates. <b>Kohn and Sham (1965)</b> made that usable: replace the real, interacting electrons by N independent ones with the same density, each moving in one effective potential:</p>
+      <div class="eq"><span class="ex">[ −½∇² + v<sub>nuc</sub>(r) + v<sub>H</sub>[ρ](r) + v<sub>xc</sub>[ρ](r) ] φ<sub>i</sub> = ε<sub>i</sub> φ<sub>i</sub>, &nbsp; ρ(r) = Σ<sub>i</sub> f<sub>i</sub> |φ<sub>i</sub>(r)|², &nbsp; Σ<sub>i</sub> f<sub>i</sub> = N</span><span class="tag">(3)</span></div>
+      <div class="eq"><span class="ex">E[ρ] = T<sub>s</sub> + ∫ v<sub>nuc</sub> ρ + ½ ∫∫ ρ(r)ρ(r′)/|r − r′| + E<sub>xc</sub>[ρ]</span><span class="tag">(4)</span></div>
+      <div class="where"><p class="lead">where</p><dl><dt>v<sub>nuc</sub></dt><dd>attraction to the nuclei: −Z/|r − R| summed over the atoms. This is where each atom's Z enters.</dd><dt>v<sub>H</sub>, the Hartree term</dt><dd>repulsion of the electron cloud from itself.</dd><dt>v<sub>xc</sub>, E<sub>xc</sub></dt><dd>exchange–correlation: the quantum part, the only one that must be approximated (LDA, PBE, …).</dd><dt>f<sub>i</sub></dt><dd>how many electrons sit in orbital i (0, 1 or 2). They must add up to N.</dd></dl></div>
+      <figure class="fig"><div class="pc-box" id="scfFig"><svg></svg></div><figcaption>The self-consistent field (SCF) loop that every DFT program runs: the potential depends on the cloud, and the cloud on the potential, so it repeats until nothing changes.</figcaption></figure>
+
+      <h2 class="section-title" id="pc-dftcode" data-toc="Our DFT program"><span class="stitle-num">8</span>A DFT Program Written From Scratch, Run on the Atoms of ZIF-8</h2>
+      <p class="pc-src"><span class="pc-tag run">run here</span></p>
+      <dl class="bridge reading-guide"><dt>In plain words</dt><dd>To show exactly what happens inside DFT, here is a complete program (150 lines of Python) that does equations (3) and (4) for one atom. One atom is small enough to solve on a laptop, so its answer can be checked against published values. It does.</dd></dl>
+
+      <div class="pc-ctl"><label for="elPick">Atom</label><select id="elPick"><option>H</option><option>He</option><option>C</option><option>N</option><option selected>Zn</option></select></div>
+      <div class="table-wrap"><table class="data-table"><tbody id="toyTab"></tbody></table></div>
+      <p class="sd"><b>Check.</b> The US National Institute of Standards and Technology tabulates LDA energies of atoms. Ours: H −0.445669 Ha (NIST −0.445671), He −2.834825 (−2.834836), C −37.425649 (−37.425749), N −54.024879 (−54.025016). For Zn we compared with PySCF, an independent professional code with the same functional: −1776.572612 against −1776.572757 Ha. The remaining differences come from the size of the grid. (1 Ha = 27.2114 eV.)</p>
+      <div class="pc-code"><div class="pc-codehead"><span class="code-chip">dft_atom.py, the complete program</span><button class="mode-btn pc-copy" data-c="dft_atom" type="button">Copy</button></div><pre class="code-block"><code data-code="dft_atom"></code></pre></div>
+      <figure class="fig"><div class="pc-box" id="radFig"><svg></svg></div><figcaption>Where the electrons are: 4πr²ρ(r), electrons per bohr at distance r from the nucleus. Zinc's shells (K, L, M, N) appear as separate humps; the area under the curve is exactly N.</figcaption></figure>
+      <figure class="fig"><div class="pc-box short" id="convFig"><svg></svg></div><figcaption>The SCF loop converging: change in total energy per iteration, on a log scale, down to 10<sup>−9</sup> Ha.</figcaption></figure>
+
+      <h2 class="section-title" id="pc-dftreal" data-toc="PySCF and CP2K"><span class="stitle-num">9</span>Real DFT on a Piece of ZIF-8, and the Input Ready for the Slab</h2>
+      <dl class="bridge reading-guide"><dt>In plain words</dt><dd>A professional DFT program (PySCF) was run here on one linker cut straight out of the ZIF-8 crystal. It counts the electrons, runs the same loop and draws the electron cloud. For the full slab DFT needs a supercomputer; our code already writes that input.</dd></dl>
+
+      <p class="sd"><span class="pc-tag run">run here</span> The linker 2-methylimidazolate keeps the exact atom positions from the CIF. It carries one negative charge, so N = 4 × 6 (C) + 2 × 7 (N) + 5 × 1 (H) + 1 = <b>44 electrons</b>, which PySCF prints as <code>mol.nelectron</code>. The functional is PBE, the same one CHGNet's training data used.</p>
+      <div class="table-wrap"><table class="data-table"><tbody id="pyTab"></tbody></table></div>
+      <div class="pc-code"><div class="pc-codehead"><span class="code-chip">the PySCF run</span><button class="mode-btn pc-copy" data-c="pyscf_run" type="button">Copy</button></div><pre class="code-block"><code data-code="pyscf_run"></code></pre></div>
+      <p class="sd"><span class="pc-tag team">prepared, not run</span> For the 564-atom slab our function <code>cp2k_input()</code> writes a CP2K input: PBE with D3 dispersion, GTH pseudopotentials (the source of the 888 valence electrons), a 500 Ry grid and a dipole correction for the slab. It has not been run because no HPC time was available; the paper states this as a limitation.</p>
+      <div class="pc-code"><div class="pc-codehead"><span class="code-chip">CP2K input written for this slab</span><button class="mode-btn pc-copy" data-c="cp2k_slab" type="button">Copy</button></div><pre class="code-block"><code data-code="cp2k_slab"></code></pre></div>
+      <div class="pc-code"><div class="pc-codehead"><span class="code-chip">cp2k_input()</span><button class="mode-btn pc-copy" data-c="cp2k_input" type="button">Copy</button></div><pre class="code-block"><code data-code="cp2k_input"></code></pre></div>
+      <div class="pc-ctl" role="group" aria-label="Map"><button class="mode-btn active" data-pm="rho" aria-pressed="true">Electron density</button><button class="mode-btn" data-pm="homo" aria-pressed="false">Highest occupied orbital</button></div>
+      <figure class="fig"><div class="pc-box" id="planeFig"><canvas></canvas></div><figcaption id="planeCap"></figcaption></figure>
+      <figure class="fig"><div class="pc-box short" id="moFig"><svg></svg></div><figcaption>Orbital energies from the same run: 22 filled orbitals × 2 electrons = 44, and the first empty ones.</figcaption></figure>
+
+      <h2 class="section-title" id="pc-chgnet" data-toc="CHGNet"><span class="stitle-num">10</span>Step 7: CHGNet, the Energy Learned From DFT</h2>
+      <p class="pc-src"><span class="pc-tag run">run here</span></p>
+      <dl class="bridge reading-guide"><dt>In plain words</dt><dd>CHGNet is like a very experienced examiner who has seen 1.5 million DFT answers. Shown a new arrangement of atoms, it does not redo the quantum mechanics; it recognises the local patterns (which element, how far, at what angle) and gives the energy DFT would have given. That is why it takes seconds, not days.</dd></dl>
+
+      <p class="sd">CHGNet (412,525 fitted numbers, trained on Materials Project PBE and PBE+U calculations) is the model our pipeline uses for every slab. Its source code shows four steps:</p>
+      <p class="sd"><b>1. Element → vector.</b> <code>self.atom_embedding(g.atomic_numbers - 1)</code>: Z picks row Z−1 of a 94 × 64 table of learned numbers. This is the only place the element enters.<br><b>2. Graphs from distances.</b> Every pair closer than <b>6 Å</b> is an edge of the atom graph; bonds shorter than 3 Å that share an atom form the bond graph, which carries the angles. ZIF-8: <span id="gEdges"></span>.<br><b>3. Message passing.</b> Each atom's vector is updated from its neighbours', weighted by smooth functions of distance and angle, several times over.<br><b>4. Energy and forces.</b> A small network turns each atom's final vector into an energy; the cell energy is their sum plus a fixed reference energy per element. Forces are the exact derivative F = −∂E/∂r, by automatic differentiation.</p>
+      <div class="callout warn" data-kind="Correction to our maths note">The note says the atom graph uses 5 Å. The model as loaded has <code>atom_graph_cutoff = 6</code>. 6 Å is right; the note should be updated.</div>
+      <div class="pc-code"><div class="pc-codehead"><span class="code-chip">CHGNet source: AtomEmbedding</span><button class="mode-btn pc-copy" data-c="chgnet_embed" type="button">Copy</button></div><pre class="code-block"><code data-code="chgnet_embed"></code></pre></div>
+      <div class="pc-code"><div class="pc-codehead"><span class="code-chip">CHGNet source: the forward pass</span><button class="mode-btn pc-copy" data-c="chgnet_forward" type="button">Copy</button></div><pre class="code-block"><code data-code="chgnet_forward"></code></pre></div>
+      <figure class="fig"><div class="pc-box short" id="nbFig"><svg></svg></div><figcaption>What CHGNet sees around one zinc atom: every neighbour within 6 Å, the four nitrogens at 1.987 Å first. Only those within 3 Å enter the bond graph.</figcaption></figure>
+      <figure class="fig"><div class="pc-box" id="embFig"><svg></svg></div><figcaption>The learned element vectors compared (cosine similarity, 1 = identical direction). Nobody told the model that C, N and O are alike or that Zn and Cu are neighbours in the periodic table; it found that from the DFT data.</figcaption></figure>
+
+      <h3 class="sub-head">CHGNet run on ZIF-8</h3>
+      <div class="table-wrap"><table class="data-table"><tbody id="chgTab"></tbody></table></div>
+      <p class="sd">The relaxation moves the atoms (FIRE algorithm, cell fixed) until the largest force is below 0.05 eV/Å, the setting of our screen. It ends at <mark class="pc-hl">−6.2795401 eV per atom</mark>: the bulk energy e<sub>bulk</sub> that the team's GPU run used in the surface energy, to every digit.</p>
+      <figure class="fig"><div class="pc-box short" id="siteFig"><svg></svg></div><figcaption>Energy per atom by element: the fixed per-element reference (light) and the part the network computes from the surroundings (brand colour).</figcaption></figure>
+      <figure class="fig"><div class="pc-box" id="relaxFig"><svg></svg></div><figcaption>Relaxation of the ZIF-8 cell: energy per atom (line) and largest force (dots, log scale) at each step. The dashed line is the 0.05 eV/Å stop.</figcaption></figure>
+
+      <h2 class="section-title" id="pc-mace" data-toc="MACE"><span class="stitle-num">11</span>Step 8: MACE, a Second Learned Model Used as a Check</h2>
+      <p class="pc-src"><span class="pc-tag run">run here</span></p>
+      <dl class="bridge reading-guide"><dt>In plain words</dt><dd>A second examiner, trained on the same kind of answers but built differently. If both give the same order of faces, the result does not depend on which model we picked.</dd></dl>
+
+      <p class="sd">MACE-MP-0 (4.69 million parameters) turns each element into a learned vector, expands the direction to every neighbour within 6 Å in spherical harmonics, and multiplies neighbour features together up to four-body terms in two layers. The energy is again a sum over atoms plus fixed element energies; forces are its derivative.</p>
+      <div class="table-wrap"><table class="data-table"><tbody id="maceTab"></tbody></table></div>
+      <p class="sd">Two models trained on similar data agreeing is a consistency check, not a proof that either equals DFT. That needs the CP2K run of section 9.</p>
+      <div class="pc-code"><div class="pc-codehead"><span class="code-chip">MACE source: forward pass (excerpt)</span><button class="mode-btn pc-copy" data-c="mace_forward" type="button">Copy</button></div><pre class="code-block"><code data-code="mace_forward"></code></pre></div>
+      <figure class="fig"><div class="pc-box" id="parFig"><svg></svg></div><figcaption>Force on every atom in every direction (828 values), CHGNet against MACE, unrelaxed cell. The dashed diagonal is perfect agreement.</figcaption></figure>
+
+      <h2 class="section-title" id="pc-gamma" data-toc="Surface energy"><span class="stitle-num">12</span>Step 9: Surface Energy</h2>
+      <p class="pc-src"><span class="pc-tag team">team run</span></p>
+      <dl class="bridge reading-guide"><dt>In plain words</dt><dd>Energy of the cut sheet, minus the energy the same atoms have inside the crystal, minus the water used to mend the bonds. What is left is the price of the two surfaces. Divide by their area.</dd></dl>
+
+      <div class="eq"><span class="ex">γ = [ E<sub>slab</sub> − N·e<sub>bulk</sub> − n·(E<sub>H₂O</sub> + Δμ) ] / 2A × 16.0218</span><span class="tag">(5)</span></div>
+      <p class="sd">16.0218 converts eV/Å² to J/m². Δμ says where the water comes from: 0 is one water molecule in vacuum; −0.5695 eV is liquid water at 25 °C, the condition used for all our shapes. Move it:</p>
+      <div class="pc-ctl"><label for="dmu">Δμ (eV)</label><input id="dmu" type="range" min="-0.70" max="0" step="0.005" value="-0.5695"><span id="dmuV"></span></div>
+      <div class="table-wrap"><table class="data-table"><thead><tr><td>Face</td><td>γ, water molecule (J/m²)</td><td>γ, liquid water (J/m²)</td></tr></thead><tbody id="gTab"></tbody></table></div>
+      <div class="pc-code"><div class="pc-codehead"><span class="code-chip">gamma_J_m2()</span><button class="mode-btn pc-copy" data-c="gamma" type="button">Copy</button></div><pre class="code-block"><code data-code="gamma"></code></pre></div>
+      <div class="pc-calc" id="gCalc"></div>
+      <p class="sd">E<sub>slab</sub> is the relaxed 564-atom slab from the team's CHGNet run on GPU; relaxing it on a CPU takes too long for this page. e<sub>bulk</sub> is the value reproduced in section 10.</p>
+
+      <h2 class="section-title" id="pc-wulff" data-toc="Wulff shape"><span class="stitle-num">13</span>Step 10: The Wulff Shape</h2>
+      <dl class="bridge reading-guide"><dt>In plain words</dt><dd>A crystal settles into the shape with the cheapest total surface. Put a wall for every face direction at a distance equal to its cost; the solid inside all the walls is the crystal. Cheap faces sit close and become big; expensive faces sit far out and disappear.</dd></dl>
+
+      <p class="sd">For a cubic crystal only two ratios matter. With γ<sub>110</sub> fixed, {100} vanishes when γ<sub>100</sub>/γ<sub>110</sub> ≥ √2 = 1.414, and {111} when γ<sub>111</sub>/γ<sub>110</sub> ≥ √(3/2) = 1.225. ZIF-8 in liquid water has 1.467 and 1.256: both above, so only {110} is left, a <b>rhombic dodecahedron</b>.</p>
+      <div class="pc-ctl" role="group" aria-label="Presets" id="wPre"></div>
+      <div id="wSl"></div>
+      <div class="pc-code"><div class="pc-codehead"><span class="code-chip">wulff()</span><button class="mode-btn pc-copy" data-c="wulff" type="button">Copy</button></div><pre class="code-block"><code data-code="wulff"></code></pre></div>
+      <figure class="fig"><div class="pc-box tall" id="wFig"><canvas></canvas></div><figcaption id="wCap"></figcaption></figure>
+
+      <h2 class="section-title" id="pc-result" data-toc="Result"><span class="stitle-num">14</span>Result, and What It Does and Does Not Prove</h2>
+
+      <p class="sd">CHGNet surface energies in liquid water give ZIF-8 a rhombic dodecahedron with only {110} faces, the shape grown in the laboratory without additives. The faces matter for gas uptake: with a CO₂-sized probe, {110} is 30% open, {111} 19%, {100} 3%. A cube-shaped ZIF-8 crystal would expose about a tenth of the entry area of the normal one, with the same pores inside.</p>
+      <div class="table-wrap"><table class="data-table"><thead><tr><td>Statement</td><td>Status</td></tr></thead><tbody>
+        <tr><td class="dt-note">The code recognises the atoms and counts the electrons</td><td class="dt-note" style="color:var(--good)">Shown: 1392 / 888 for the cell, 44 for the linker</td></tr>
+        <tr><td class="dt-note">CHGNet reproduces our bulk energy</td><td class="dt-note" style="color:var(--good)">Yes, to every digit</td></tr>
+        <tr><td class="dt-note">CHGNet and MACE agree</td><td class="dt-note" style="color:var(--good)">Forces r = 0.998; same face order on 4 benchmark MOFs</td></tr>
+        <tr><td class="dt-note">Predicted ZIF-8 shape matches the laboratory</td><td class="dt-note" style="color:var(--good)">Yes (3 of 4 benchmark MOFs match)</td></tr>
+        <tr><td class="dt-note">CHGNet surface energies equal DFT values</td><td class="dt-note" style="color:var(--warn)">Not yet tested: CP2K input ready, needs HPC</td></tr>
+      </tbody></table></div>
+      <figure class="fig"><div class="pc-box short" id="openFig"><svg></svg></div><figcaption>How open each ZIF-8 face is to CO₂, and its share of the predicted crystal's surface.</figcaption></figure>
+
+      <h2 class="section-title" id="pc-more" data-toc="Other MOFs"><span class="stitle-num">15</span>The Same Steps on MOF-5, HKUST-1 and UiO-66</h2>
+      <p class="pc-src"><span class="pc-tag run">run here</span></p>
+      <dl class="bridge reading-guide"><dt>In plain words</dt><dd>Nothing above is special to ZIF-8. Pick another framework: the same code reads it, counts its atoms and electrons, finds its bonds, blocks and faces, and CHGNet relaxes it.</dd></dl>
+      <div class="pc-ctl" role="group" aria-label="MOF" id="mofPick"></div>
+
+      <div class="table-wrap"><table class="data-table"><tbody id="mofTab"></tbody></table></div>
+      <div class="table-wrap"><table class="data-table"><thead><tr><td>Element</td><td>Atoms</td><td>Z</td><td>All electrons</td><td>Valence</td></tr></thead><tbody id="mofEl"></tbody></table></div>
+      <div class="table-wrap"><table class="data-table"><thead><tr><td>Family</td><td>Directions</td><td>d (Å)</td><td>n</td><td>d<sub>eff</sub> (Å)</td></tr></thead><tbody id="mofFam"></tbody></table></div>
+      <div class="pc-ctl" role="group" aria-label="Colouring"><button class="mode-btn active" data-mm="el" aria-pressed="true">By element</button><button class="mode-btn" data-mm="blk" aria-pressed="false">By building block</button></div>
+      <figure class="fig"><div class="pc-box tall" id="mofFig"><canvas></canvas></div><figcaption id="mofCap"></figcaption></figure>
+      <p class="sd">Their Wulff shapes from CHGNet surface energies are among the presets in section 13 (HKUST-1 and UiO-66 from the team's benchmark runs; MOF-5 was not in the CHGNet benchmark).</p>
+
+      <h2 class="section-title" id="pc-reproduce" data-toc="Reproduce it"><span class="stitle-num">16</span>Run Every Number Yourself</h2>
+      <p class="sd">Every number marked <span class="pc-tag run">run here</span> comes from the scripts in <span class="code-chip">code/morphology/pipeline_walkthrough/</span>, run on an ordinary laptop with no GPU (about four minutes in total). They use the same <code>mofwulff.py</code> as the team's 200-MOF screen, copied into that folder.</p>
+      <pre class="code-block"><code>cd code/morphology/pipeline_walkthrough
+pip install chgnet mace-torch pyscf pymatgen spglib networkx
+python s1_structure.py      # CIF, atoms, electron count, bonds, building blocks
+python s2_faces_slab.py     # face families and spacings
+python s2b_slab_heal.py     # {110} slab, broken bonds, water caps, CP2K input
+python s3_ml.py             # CHGNet graph, embeddings, relaxation; MACE check
+python s4_dft.py            # our DFT program on H, He, C, N, Zn; PySCF on the linker
+python s5_multi.py          # the same steps on MOF-5, HKUST-1, UiO-66
+python build_page_data.py   # writes website/pipeline_code_data.js
+python ../../../website/_build/build_site.py</code></pre>
+
+      <h2 class="section-title" id="pc-faq" data-toc="Questions"><span class="stitle-num">17</span>Questions You Will Be Asked, Answered Exactly</h2>
+      <div class="pc-faq">
+        <details><summary>How does the program know which atoms are in the file?</summary><p>Each line of the CIF's atom table starts with an element symbol. pymatgen maps the symbol to an <code>Element</code>, which carries Z, mass and electron configuration. Section 2 shows it for any atom.</p></details>
+        <details><summary>How many electrons are in a ZIF-8 unit cell, and how is that computed?</summary><p>N = Σ Z over all atoms = 12×30 + 48×7 + 96×6 + 120×1 = 1392. With GTH pseudopotentials (CP2K) 888 valence electrons are treated explicitly; the 504 core electrons are part of the pseudopotential.</p></details>
+        <details><summary>Does DFT count electrons?</summary><p>Yes. N is fixed before the calculation and the density must integrate to N (equation 3). It does not track electrons individually; it solves for the density. Section 8 prints ∫ρ dV = N for each atom.</p></details>
+        <details><summary>Does CHGNet count electrons?</summary><p>No. It never forms N. It uses Z to select a learned vector, and positions to build its graphs. Its knowledge of electrons is indirect: it was fitted to DFT energies, forces, stresses and magnetic moments, and the magnetic moments let it tell apart oxidation states.</p></details>
+        <details><summary>Then how can CHGNet give a correct energy without electrons?</summary><p>The same way a fitted formula can predict without the underlying physics: it was trained on DFT results, and checked against DFT results it had not seen. Here it reproduces our relaxed bulk energy exactly, agrees with an independently built model (MACE, r = 0.998 on forces), and gives the laboratory shape for 3 of 4 benchmark MOFs. It has not yet been compared with DFT on our own slabs; the CP2K input for that is ready.</p></details>
+        <details><summary>Show me the DFT code.</summary><p>Section 8: a complete Kohn–Sham program written for this page, run on H, He, C, N and Zn and checked against NIST. Section 9: PySCF, a standard DFT package, run on the ZIF-8 linker. Section 9 also shows the CP2K input our pipeline writes for the slab.</p></details>
+        <details><summary>Why not run DFT on every slab?</summary><p>Cost. DFT time grows roughly with the cube of the number of electrons. A 564-atom slab with 888+ valence electrons needs a supercomputer for many hours per relaxation; our screen relaxed 2,564 slabs. CHGNet did the same in 60 GPU-hours on free cloud GPUs.</p></details>
+        <details><summary>Is the shape proven?</summary><p>For ZIF-8 it matches the laboratory shape. In general it is a prediction from a model; the paper states what is validated (benchmarks, model agreement) and what is not (DFT surface energies, laboratory shapes for the 200 screened MOFs).</p></details>
+      </div>
+
+          <nav class="page-nav" aria-label="Previous and next page"><a class="prev" href="ml_energies.html"><div class="dir">Previous</div><div class="ttl">Machine-Learned Surface Energies, Water and Negative Values</div></a><a class="next" href="advisor.html"><div class="dir">Next</div><div class="ttl">The MOF Shape Advisor: Ten MOFs, Steering and Gas Access</div></a></nav>
+        </main>
+        <aside id="toc" class="toc" aria-label="On this page"></aside>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">
+        The network, spectrum and shape-explorer numbers are computed in your browser from the CIF
+        files when the page loads; the other pages are generated from the result files of the Python
+        code by <code>website/_build/</code>, and the test suites in <code>website/tests/</code> check every
+        page against those files. Each figure names the script that produced it.
+        23CSE498 Final Year Project, Amrita Vishwa Vidyapeetham, Coimbatore.
+        <a href="https://github.com/Radha-Krishna-19/fyp">Source repository</a>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script src="assets/palette.js"></script>
+<script src="assets/glossary-data.js"></script>
+<script src="assets/glossary.js"></script>
+<script src="assets/site.js"></script>
+<script src="pipeline_code_data.js"></script>
+<script src="pipeline_code_page.js"></script>
+</body>
+</html>

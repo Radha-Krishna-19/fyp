@@ -106,6 +106,10 @@ PAGES = [
          title='Machine-Learned Surface Energies, Water and Negative Values',
          desc="The team's CHGNet pipeline and GNN surrogate (notebook of 14 November): why six faces came out with a negative surface energy, the three causes found, the corrected energies for every MOF, and what changes for the GNN."),
 
+    dict(file='pipeline_code.html', nav='Pipeline code', sections=[],
+         title='Inside the Pipeline: From a CIF to a Shape, With the Code',
+         desc='Every step of the pipeline on ZIF-8, from the CIF to the crystal shape: the code of each step, a live picture of it and the real numbers. How atoms are recognised and electrons counted, and the energy computed three ways: DFT (theory, our own DFT program and PySCF), CHGNet and MACE.'),
+
     dict(file='advisor.html',      nav='Shape advisor', sections=[],
          title='The MOF Shape Advisor: Ten MOFs, Steering and Gas Access',
          desc='For ten MOFs: the shape predicted from the structure alone, what laboratories saw, how far each face must be stabilised to change the shape, what each shape exposes to CO2 and N2, and the structure-only steps run on all 138 dataset structures.'),
@@ -170,6 +174,7 @@ SCRIPTS = {
     'experiment.html':    [],
     'morphology_map.html': [],
     'ml_energies.html':   [],
+    'pipeline_code.html': ['pipeline_code_data.js', 'pipeline_code_page.js'],
     'advisor.html':       ['face_card.js', 'mof_morphology.js', 'mof_cif_shape.js', 'mof_general_shape.js', 'advisor_data.js', 'advisor_page.js'],
     'bridge.html':        [],
     'relation.html':      [],
@@ -195,7 +200,7 @@ PARTS = [
                ('deform.html', 'Changing the cell'), ('graph_faces.html', 'Faces from the graph'),
                ('surface_energy.html', 'Surface energy'), ('hybrid.html', 'Blending BFDH and Wulff'),
                ('experiment.html', 'Against experiment'), ('morphology_map.html', 'The morphology map'),
-               ('ml_energies.html', 'ML energies and water'), ('advisor.html', 'The shape advisor')]),
+               ('ml_energies.html', 'ML energies and water'), ('pipeline_code.html', 'The pipeline, with its code'), ('advisor.html', 'The shape advisor')]),
     ('Connecting the two parts', [('relation.html', 'Spectrum and shape')]),
     ('Reference', [('lessons.html', 'Mistakes and fixes'), ('code.html', 'Source code'),
                ('resources.html', 'Resources'), ('references.html', 'References'),
