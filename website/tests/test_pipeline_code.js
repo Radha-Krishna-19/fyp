@@ -30,6 +30,8 @@ setTimeout(() => {
   panels.forEach(c => ok(c.textContent.trim().split('\n').length >= 3, `code panel ${c.dataset.code || c.id || '(commands)'} is filled`));
   ok(/def bond_kind|ORGANIC/.test(D.querySelector('[data-code="rules"]').textContent), 'bonding rules panel shows mofwulff.py');
   ok(/self\.atom_embedding\(\s*g\.atomic_numbers - 1/.test(D.querySelector('[data-code="chgnet_forward"]').textContent), 'CHGNet panel shows the embedding line');
+  const s0 = D.querySelector('[data-code="s0_out"]').textContent;
+  ok(/periodic_table\.json\.gz/.test(s0) && /NUC\['Zn'\] = 30/.test(s0) && /converter\.py:122/.test(s0) && /N = 1392/.test(s0), 'periodic-table proof shows pymatgen, PySCF, CHGNet lines and N = 1392');
   ok(/def lda_xc/.test(D.querySelector('[data-code="dft_atom"]').textContent), 'DFT panel shows the whole program');
 
   // electron count, computed independently from the atom list

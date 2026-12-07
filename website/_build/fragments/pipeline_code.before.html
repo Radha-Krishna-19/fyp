@@ -49,6 +49,10 @@ mark.pc-hl{background:var(--hl-soft);color:var(--text);padding:0 3px;border-radi
 
       <div class="table-wrap"><table class="data-table"><thead><tr><td>Element</td><td>Atoms</td><td>Z</td><td>All electrons</td><td>Valence (CP2K)</td><td>Shells</td></tr></thead><tbody id="elTab"></tbody></table></div>
       <p class="sd">Worked out: Zn 12 × 30 = 360, N 48 × 7 = 336, C 96 × 6 = 576, H 120 × 1 = 120. Total <mark class="pc-hl">1392 electrons</mark>. A DFT program for a cell this size (CP2K, VASP, Quantum ESPRESSO) does not treat the inner electrons explicitly: they sit close to the nucleus and do not take part in bonding, so a <b>pseudopotential</b> replaces nucleus + inner electrons by one effective core. Zinc keeps 12 of its 30 (3s² 3p⁶ 3d¹⁰ 4s²), C 4, N 5, H 1: <b>888 valence electrons</b>.</p>
+      <h3 class="sub-head">Proof: where each program looks up the periodic table</h3>
+      <p class="sd">This script runs on ZIF-8's own CIF and prints, for each program, the line of its own source code that turns the element symbol into the atomic number Z, and what comes out. The file names and line numbers are those of the installed libraries, so they can be opened and checked: pymatgen reads a periodic-table file shipped with it, PySCF (a DFT program) has its own list of the elements and adds up the nuclear charges to get N, and CHGNet takes Z from pymatgen and uses it only as a row number.</p>
+      <div class="pc-code"><div class="pc-codehead"><span class="code-chip">Output of s0_periodic_table.py on ZIF-8</span><button class="mode-btn pc-copy" data-c="s0_out" type="button">Copy</button></div><pre class="code-block"><code data-code="s0_out"></code></pre></div>
+      <div class="pc-code"><div class="pc-codehead"><span class="code-chip">s0_periodic_table.py</span><button class="mode-btn pc-copy" data-c="s0" type="button">Copy</button></div><pre class="code-block"><code data-code="s0"></code></pre></div>
       <figure class="fig"><div class="pc-box short" id="elFig"><svg></svg></div><figcaption>Electrons in one ZIF-8 cell by element. Dark: valence electrons that a pseudopotential DFT keeps. Light: core electrons it folds into the nucleus.</figcaption></figure>
       <div class="callout" data-kind="Where CHGNet and MACE stop">They use the element only to pick a row of a learned table. They never form the number 1392. Section 10 shows the single line of CHGNet's code that does this.</div>
 
@@ -192,6 +196,7 @@ mark.pc-hl{background:var(--hl-soft);color:var(--text);padding:0 3px;border-radi
       <p class="sd">Every number marked <span class="pc-tag run">run here</span> comes from the scripts in <span class="code-chip">code/morphology/pipeline_walkthrough/</span>, run on an ordinary laptop with no GPU (about four minutes in total). They use the same <code>mofwulff.py</code> as the team's 200-MOF screen, copied into that folder.</p>
       <pre class="code-block"><code>cd code/morphology/pipeline_walkthrough
 pip install chgnet mace-torch pyscf pymatgen spglib networkx
+python s0_periodic_table.py # where each program looks up the periodic table
 python s1_structure.py      # CIF, atoms, electron count, bonds, building blocks
 python s2_faces_slab.py     # face families and spacings
 python s2b_slab_heal.py     # {110} slab, broken bonds, water caps, CP2K input

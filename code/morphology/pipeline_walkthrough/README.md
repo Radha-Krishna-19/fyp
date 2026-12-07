@@ -5,6 +5,7 @@ and for MOF-5, HKUST-1 and UiO-66. They run on a laptop CPU in about four minute
 
 | Script | What it does |
 |---|---|
+| `s0_periodic_table.py` | Where pymatgen, PySCF, CHGNet and CP2K look up the periodic table, and how N follows from Z |
 | `s1_structure.py` | Reads the ZIF-8 CIF, element table and electron counts (all-electron and valence), bonds, building blocks |
 | `s2_faces_slab.py` | Face families, plane spacings and systematic-absence orders |
 | `s2b_slab_heal.py` | The {110} slab, its broken Zn-N bonds, water capping, and the CP2K input for it |

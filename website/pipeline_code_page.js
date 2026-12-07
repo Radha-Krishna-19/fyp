@@ -79,7 +79,7 @@ function init(D) {
   const S = D.S, F = D.F, M = D.M, DD = D.D, C = D.C, TT = D.T;
   C.pyscf_run = `from pyscf import gto, dft\n# atoms of one linker, positions taken from the ZIF-8 cell\nmol = gto.M(atom=linker_atoms, basis="def2-svp", charge=-1)\nprint(mol.nelectron)          # ${DD.linker.nelectron}: sum of Z over the atoms, plus 1 for the charge\nmf = dft.RKS(mol)\nmf.xc = "pbe"\nE = mf.kernel()               # self-consistent field loop\nrho = dft.numint.eval_rho(mol, ao_on_plane, mf.make_rdm1())   # density map`;
   C.cif = S.cif_text.split("\n").slice(0, 60).join("\n");
-  $$("[data-code]").forEach(el => { const k = el.dataset.code; if (C[k]) el.innerHTML = k === "cp2k_slab" ? esc(C[k]) : hl(C[k]); });
+  $$("[data-code]").forEach(el => { const k = el.dataset.code; if (C[k]) el.innerHTML = (k === "cp2k_slab" || k === "s0_out") ? esc(C[k]) : hl(C[k]); });
   $$(".pc-copy").forEach(b => b.addEventListener("click", async () => { try { await navigator.clipboard.writeText(C[b.dataset.c]); b.textContent = "Copied"; } catch (e) { b.textContent = "Select and copy"; } }));
 
   /* hero + blocks viewers */

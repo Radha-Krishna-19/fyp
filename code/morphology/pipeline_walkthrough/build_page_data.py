@@ -31,6 +31,8 @@ d = next(i for i, l in enumerate(lines) if "forces, virials, stress" in l) + 12
 C["mace_forward"] = "\n".join(lines[a:b] + ["        # ... (lines not shown: optional pair / embedding terms)", ""] + lines[c:d])
 cp = (OUT / "cp2k_slab.inp").read_text().splitlines()
 ci = next(i for i, l in enumerate(cp) if "&COORD" in l)
+C["s0"] = (HERE / "s0_periodic_table.py").read_text()
+C["s0_out"] = (OUT / "s0_output.txt").read_text()
 C["cp2k_slab"] = "\n".join(cp[:ci + 6] + ["      ... (558 more atom lines: Zn, N, C, H and the 4 capping waters) ..."] + cp[ci + 565:])
 
 # the team's numbers for the {110} slab (CHGNet on GPU, v6 screen of ZIF-8) and the water reference
