@@ -138,6 +138,10 @@ PAGES = [
          title='References',
          desc='Every paper, dataset and tool this project builds on.'),
 
+    dict(file='evidence.html',     nav='Evidence',      sections=[],
+         title='Evidence Register: What Backs Each Claim',
+         desc='Every claim on the pipeline page with its source, the line of code that does it, the number our run produced, and the test that checks it. Each claim is labelled by how far the evidence goes.'),
+
     dict(file='glossary.html',     nav='Glossary',      sections=[],
          title='Glossary',
          desc='Every term and symbol used anywhere on this site, defined from first principles and ordered so each one only depends on earlier ones.'),
@@ -182,6 +186,7 @@ SCRIPTS = {
     'code.html':          ['code_sources.js', 'code_viewer.js', 'single_page.js'],
     'resources.html':     [],
     'references.html':    [],
+    'evidence.html':      [],
     'glossary.html':      [],
     'team.html':          [],
 }
@@ -204,7 +209,7 @@ PARTS = [
     ('Connecting the two parts', [('relation.html', 'Spectrum and shape')]),
     ('Reference', [('lessons.html', 'Mistakes and fixes'), ('code.html', 'Source code'),
                ('resources.html', 'Resources'), ('references.html', 'References'),
-               ('glossary.html', 'Glossary'), ('team.html', 'Progress')]),
+               ('evidence.html', 'Evidence register'), ('glossary.html', 'Glossary'), ('team.html', 'Progress')]),
 ]
 # The reading order is the order of PARTS: sort PAGES to match, so chapter numbers and the
 # Previous/Next links follow the sidebar.
@@ -212,7 +217,7 @@ _ORDER = [f for _, items in PARTS for f, _ in items]
 PAGES.sort(key=lambda p: _ORDER.index(p['file']))
 
 # Pages outside the numbered reading sequence.
-REFERENCE = ('lessons.html', 'code.html', 'resources.html', 'references.html', 'glossary.html', 'team.html')
+REFERENCE = ('lessons.html', 'code.html', 'resources.html', 'references.html', 'evidence.html', 'glossary.html', 'team.html')
 
 
 # Short labels used when a cross-page link's visible text said "Section 7".
@@ -459,6 +464,8 @@ def main():
     # they can be edited as HTML rather than as escaped strings inside JSON.
     # <page>.<slot>.html is picked up automatically; slots are masthead,
     # before and after.
+    import build_evidence           # writes fragments/evidence.before.html; stops on a broken code reference
+    build_evidence.write()
     extras = {}
     for p in PAGES:
         stem = p['file'].replace('.html', '')

@@ -106,10 +106,13 @@ function init(D) {
   /* 2 atoms */
   const et = S.element_table; const tot = et.reduce((s, e) => s + e.e_all, 0), totv = et.reduce((s, e) => s + e.e_val, 0);
   $("#elTab").innerHTML = et.map(e => `<tr><td>${e.el}</td><td class="n">${e.n}</td><td class="n">${e.Z}</td><td class="n">${e.n} × ${e.Z} = ${e.e_all}</td><td class="n">${e.n} × ${e.val} = ${e.e_val}</td><td><code>${esc(e.config)}</code></td></tr>`).join("") + `<tr><td><b>Cell</b></td><td class="n"><b>${sym.length}</b></td><td></td><td class="n"><b>${tot}</b></td><td class="n"><b>${totv}</b></td><td></td></tr>`;
-  svgFig("elFig", (W, H) => { const mx = Math.max(...et.map(e => e.e_all)), l = 44, bw = (H - 40) / et.length - 10; let s = "";
-    et.forEach((e, k) => { const y = 16 + k * (bw + 10), w1 = (W - l - 70) * e.e_all / mx, w2 = (W - l - 70) * e.e_val / mx;
-      s += `<rect x="${l}" y="${y}" width="${w1}" height="${bw}" fill="${COL[e.el]}" opacity=".35"/><rect x="${l}" y="${y}" width="${w2}" height="${bw}" fill="${COL[e.el]}" stroke="#0004"/>` + T(l - 8, y + bw / 2 + 5, e.el, {a: "end", s: 14, b: 1}) + T(l + w1 + 6, y + bw / 2 + 5, `${e.e_all} (${e.e_val})`, {s: 13}); });
-    return s; });
+  // Horizontal bars, one per element. Light bar: all electrons; dark bar: the valence electrons a pseudopotential DFT keeps.
+  const key = (x, y, op, txt, col) => `<rect x="${x}" y="${y - 10}" width="14" height="12" fill="${col || css("--text-3")}" opacity="${op}"/>` + T(x + 20, y, txt, {s: 12});
+  svgFig("elFig", (W, H) => { const mx = Math.max(...et.map(e => e.e_all)), l = 44, top = 34, bot = 30, bw = (H - top - bot) / et.length - 10, sc = (W - l - 170) / mx;
+    let s = key(l, 14, .35, "all electrons") + key(l + 120, 14, 1, "valence electrons DFT keeps");
+    et.forEach((e, k) => { const y = top + k * (bw + 10);
+      s += `<rect x="${l}" y="${y}" width="${e.e_all * sc}" height="${bw}" fill="${COL[e.el]}" opacity=".35"/><rect x="${l}" y="${y}" width="${e.e_val * sc}" height="${bw}" fill="${COL[e.el]}" stroke="#0004"/>` + T(l - 8, y + bw / 2 + 5, e.el, {a: "end", s: 14, b: 1}) + T(l + e.e_all * sc + 6, y + bw / 2 + 5, `${e.e_all} in total, ${e.e_val} kept`, {s: 13}); });
+    return s + T(l, H - 8, `Electrons in one ZIF-8 cell, by element. Sum: ${tot} in total, ${totv} kept.`, {s: 12, c: css("--text-3")}); });
 
   /* 3 bonds */
   const bc = S.bonds.reduce((m, b) => (m[b[3]] = (m[b[3]] || 0) + 1, m), {});
@@ -117,10 +120,14 @@ function init(D) {
 
   /* 4 faces */
   $("#famTab").innerHTML = F.families.map(r => `<tr><td>${r.name}</td><td class="n">${r.n}</td><td class="n">${f(r.d_hkl, 3)}</td><td class="n">${r.order}</td><td class="n"><b>${f(r.d_eff, 3)}</b></td></tr>`).join("");
-  svgFig("famFig", (W, H) => { const fs = F.families, mx = 17.5, l = 56, bw = (H - 40) / fs.length - 12; let s = "";
-    fs.forEach((r, k) => { const y = 14 + k * (bw + 12), sc = (W - l - 60) / mx;
-      s += `<rect x="${l}" y="${y}" width="${r.d_hkl * sc}" height="${bw}" fill="${css("--acc")}" opacity=".22"/><rect x="${l}" y="${y}" width="${r.d_eff * sc}" height="${bw}" fill="${css("--acc")}"/>` + T(l - 8, y + bw / 2 + 5, r.name, {a: "end", s: 14, b: 1}) + T(l + r.d_hkl * sc + 6, y + bw / 2 + 5, f(r.d_eff, 2) + " Å", {s: 13}); });
-    return s; });
+  // Bars: light = spacing from equation (2); dark = true repeat after the body-centring test. Axis in angstrom.
+  svgFig("famFig", (W, H) => { const fs = F.families, mx = 17.5, l = 56, top = 34, bot = 44, bw = (H - top - bot) / fs.length - 12, sc = (W - l - 200) / mx;
+    let s = key(l, 14, .22, "spacing from equation (2)", css("--acc")) + key(l + 190, 14, 1, "true repeat d_eff", css("--acc"));
+    fs.forEach((r, k) => { const y = top + k * (bw + 12), same = Math.abs(r.d_hkl - r.d_eff) < 1e-6;
+      s += `<rect x="${l}" y="${y}" width="${r.d_hkl * sc}" height="${bw}" fill="${css("--acc")}" opacity=".22"/><rect x="${l}" y="${y}" width="${r.d_eff * sc}" height="${bw}" fill="${css("--acc")}"/>` + T(l - 8, y + bw / 2 + 5, r.name, {a: "end", s: 14, b: 1}) + T(l + r.d_hkl * sc + 6, y + bw / 2 + 5, same ? `${f(r.d_eff, 2)} Å, unchanged` : `${f(r.d_eff, 2)} Å, halved from ${f(r.d_hkl, 2)}`, {s: 13}); });
+    const ax = H - bot + 6; s += `<line x1="${l}" y1="${ax}" x2="${l + mx * sc}" y2="${ax}" stroke="${css("--border")}"/>`;
+    [0, 5, 10, 15].forEach(v => s += T(l + v * sc, ax + 14, String(v), {a: "middle", s: 11, c: css("--text-3")}));
+    return s + T(l, H - 4, "Spacing between identical layers (Å). Wider spacing: the face grows slower and ends up larger.", {s: 12, c: css("--text-3")}); });
 
   /* 5 slab */
   const sl = F.slab; $("#slabT").textContent = f(sl.thickness, 1); $("#slabN").textContent = sl.n_atoms; $("#slabA").textContent = f(sl.area, 2);
@@ -128,7 +135,7 @@ function init(D) {
   const bondsCut = distBonds(sl.sym, sl.cart), bondsHeal = distBonds(sl.healed_sym, sl.healed_cart);
   const setSlab = m => { if (m === "cut") sv.set(sl.cart.map(p => [p[0], p[2], p[1]]), bondsCut, sl.sym.map((s, i) => brk.has(i) ? "#e0352b" : COL[s]), sl.sym.map((s, i) => brk.has(i) ? 1.15 : RAD[s]));
     else sv.set(sl.healed_cart.map(p => [p[0], p[2], p[1]]), bondsHeal, sl.healed_sym.map((s, i) => i >= sl.n_atoms ? (s === "O" ? "#e0352b" : "#ffd23f") : COL[s]), sl.healed_sym.map((s, i) => i >= sl.n_atoms ? 1.1 : RAD[s]));
-    $("#slabCap").textContent = m === "cut" ? "The {110} slab, surface normal pointing up. The 8 atoms that lost a Zn–N bond are drawn large in red (4 Zn and 4 N)." : "After healing: 4 OH groups (red O) on the zinc atoms and 4 H (yellow) on the nitrogen atoms, = 4 water molecules split across the broken bonds."; };
+    $("#slabCap").textContent = m === "cut" ? "Just cut: a sheet of ZIF-8 with a {110} face on top and bottom. The 8 atoms drawn large in red (4 zinc, 4 nitrogen) each lost a Zn–N bond in the cut. Press \"After healing\" to see them mended." : "After healing: each broken bond is mended by one water molecule split in two, OH (red oxygen) on the zinc and H (yellow) on the nitrogen. 4 waters in all; no atom is left with a broken bond."; };
   setSlab("cut"); $$("[data-sm]").forEach(b => b.addEventListener("click", () => { press("[data-sm]", b); setSlab(b.dataset.sm); }));
 
   /* 6 SCF diagram */
@@ -291,10 +298,11 @@ function init(D) {
   }
 
   /* 11 openness */
-  svgFig("openFig", (W, H) => { const ks = ["110", "111", "100"], l = 54, bw = (H - 60) / 3 - 14; let s = T(l, 16, "open to CO₂ (bar)   share of crystal surface (number)", {s: 12});
-    ks.forEach((k, i) => { const y = 30 + i * (bw + 14), w = (W - l - 120) * TT.open_frac[k] / 0.35, share = k === "110" ? 100 : 0;
-      s += `<rect x="${l}" y="${y}" width="${w}" height="${bw}" fill="${FC[k]}"/>` + T(l - 6, y + bw / 2 + 5, `{${k}}`, {a: "end", s: 14, b: 1}) + T(l + w + 8, y + bw / 2 + 5, `${Math.round(TT.open_frac[k] * 100)}% open · ${share}% of surface`, {s: 13}); });
-    return s; });
+  // Bars: share of each face's area that a CO2-sized probe can enter. Right-hand text: the face's share of the predicted crystal.
+  svgFig("openFig", (W, H) => { const ks = ["110", "111", "100"], l = 54, top = 16, bot = 26, bw = (H - top - bot) / 3 - 14, sc = (W - l - 260) / 0.35; let s = "";
+    ks.forEach((k, i) => { const y = top + i * (bw + 14), share = k === "110" ? 100 : 0;
+      s += `<rect x="${l}" y="${y}" width="${TT.open_frac[k] * sc}" height="${bw}" fill="${FC[k]}"/>` + T(l - 6, y + bw / 2 + 5, `{${k}}`, {a: "end", s: 14, b: 1}) + T(l + TT.open_frac[k] * sc + 8, y + bw / 2 + 5, `${Math.round(TT.open_frac[k] * 100)}% open; ${share}% of the crystal's surface`, {s: 13}); });
+    return s + T(l, H - 6, "Bar: share of the face a CO₂ molecule can enter. Only {110} appears on the predicted crystal.", {s: 12, c: css("--text-3")}); });
 }
 const load = window.PIPELINE_CODE_DATA ? Promise.resolve(window.PIPELINE_CODE_DATA) : Promise.reject(new Error("pipeline_code_data.js did not load"));
 load.then(init).catch(e => { document.getElementById("main").insertAdjacentHTML("afterbegin", `<p class="note warm">The data file could not be loaded (${esc(e.message)}). The text is complete; the figures need data.json beside this page.</p>`); });

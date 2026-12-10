@@ -157,6 +157,12 @@ GUIDES = {
                    "potentials, PySCF and CP2K, the Wulff construction.",
         ours="The pipeline (mofwulff.py) and its run on ZIF-8; a Kohn-Sham DFT program written for this page and "
              "checked against NIST; the electron counts, graphs, relaxations and figures, all computed from the CIF."),
+    "evidence.html": dict(
+        voice="the team, for a reader who wants to check every claim",
+        plain="Each claim on the pipeline page has a tag such as E5. Here every tag is listed with the publication "
+              "behind it, the line of our code that does it, the number our run produced, and the test that checks it.",
+        background="The original publications, each linked by its DOI or the publisher's page.",
+        ours="The code references, the run numbers and the automated checks."),
     "advisor.html": dict(
         voice="a materials scientist advising a synthesis chemist",
         plain="For ten MOFs: the shape the structure tends to give, how hard it would be to push it to another "

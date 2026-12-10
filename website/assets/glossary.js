@@ -63,7 +63,7 @@
       acceptNode: function (n) {
         if (!n.nodeValue || n.nodeValue.trim().length < 3) return NodeFilter.FILTER_REJECT;
         for (var p = n.parentNode; p && p !== root; p = p.parentNode) {
-          if (SKIP.test(p.nodeName)) return NodeFilter.FILTER_REJECT;
+          if (SKIP.test(p.nodeName.toUpperCase())) return NodeFilter.FILTER_REJECT;   // SVG element names are lower case
           if (p.classList && (p.classList.contains('no-gloss') ||
                               p.classList.contains('toc') ||
                               p.classList.contains('site-nav'))) {
