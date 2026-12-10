@@ -163,6 +163,12 @@ GUIDES = {
               "behind it, the line of our code that does it, the number our run produced, and the test that checks it.",
         background="The original publications, each linked by its DOI or the publisher's page.",
         ours="The code references, the run numbers and the automated checks."),
+    "future_plan.html": dict(
+        voice="the team",
+        plain="What is still open in our work, and how the team will test each point: the method, what counts as a pass, "
+              "what it needs and how long it should take.",
+        background="Methods named here (DFT with CP2K, crystal records, GCMC) are standard and cited in the Evidence register.",
+        ours="The six items, their pass tests and the time estimates, which are planning estimates."),
     "advisor.html": dict(
         voice="a materials scientist advising a synthesis chemist",
         plain="For ten MOFs: the shape the structure tends to give, how hard it would be to push it to another "

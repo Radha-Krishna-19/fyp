@@ -85,7 +85,7 @@ def write():
 <tr><td><span class="ev-status ev-good">Proven here</span></td><td class="dt-note">Our own run shows it, and an automated test checks it every time the site is built.</td><td class="n">{counts['proven']}</td></tr>
 <tr><td><span class="ev-status ev-brand">Established in the literature</span></td><td class="dt-note">A known result, cited to its original publication.</td><td class="n">{counts['literature']}</td></tr>
 <tr><td><span class="ev-status ev-warn">Shown on benchmarks</span></td><td class="dt-note">Holds on the MOFs we tested it on; not yet shown for all MOFs.</td><td class="n">{counts['benchmark']}</td></tr>
-<tr><td><span class="ev-status ev-bad">Not yet tested</span></td><td class="dt-note">An open question, stated openly. The Future plan says how it will be tested.</td><td class="n">{counts['open']}</td></tr>
+<tr><td><span class="ev-status ev-bad">Not yet tested</span></td><td class="dt-note">An open question, stated openly. The <a href="future_plan.html">Future plan</a> says how it will be tested.</td><td class="n">{counts['open']}</td></tr>
 </tbody></table></div>
 <p class="sd">Every publication below was checked online before it was listed. Line numbers point to the current code on GitHub and are found again each time the site is built, so they follow the code when it changes.</p>
 <h2 class="section-title" id="ev-list" data-toc="The claims"><span class="stitle-num">2</span>The Claims and Their Evidence</h2>

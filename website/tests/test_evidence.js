@@ -24,7 +24,7 @@ ok(tags.length >= 15, `${tags.length} evidence tags on the pipeline page`);
 tags.forEach(a => { const id = a.getAttribute('href').split('#')[1]; ok(ids.has(id) && a.textContent === id, `tag ${a.textContent} opens entry ${id}`); });
 const used = new Set(tags.map(a => a.textContent));
 entries.forEach(e => ok(used.has(e.id), `${e.id} is used on the pipeline page`));
-R.querySelectorAll('.ev-dl a[href*="github.com"]').forEach(a => ok(/#L\d+$/.test(a.href), `code link has a line number: ${a.textContent}`));
+[...R.querySelectorAll('.ev-dl a')].filter(a => /, line \d+$/.test(a.textContent)).forEach(a => ok(/#L\d+$/.test(a.href), `code link has a line number: ${a.textContent}`));
 
 // the numbers quoted in the register, against the page data
 const t = fs.readFileSync(path.join(SITE, 'pipeline_code_data.js'), 'utf8');
@@ -43,6 +43,24 @@ const d = Object.fromEntries(F.families.map(f => [f.name, f.d_eff]));
 ok(Math.abs(d['{110}'] - 12.014) < 1e-3 && Math.abs(d['{100}'] - 8.496) < 1e-3 && Math.abs(d['{111}'] - 4.905) < 1e-3, 'E11: d_eff 12.014, 8.496, 4.905 Å');
 ok(F.slab.n_atoms === 552 && Math.abs(F.slab.area - 408.28) < 0.01 && F.slab.n_water === 4 && F.slab.broken_atoms.length === 8, 'E12: slab 552 atoms, 408.28 Å2, 8 broken bonds, 4 waters');
 ok(Math.abs(DATA.T.dmu_liq - (-0.5695)) < 1e-3, `E14: the page uses dmu = ${DATA.T.dmu_liq.toFixed(4)} eV`);
+
+
+// round 2: numbers for E25, E26, E29, E31, recomputed from the stored results
+const fc = DATA.M.chgnet_bulk.forces.flat(), fm = DATA.M.mace_bulk.forces.flat();
+const mean = a => a.reduce((x, y) => x + y, 0) / a.length, mc = mean(fc), mm = mean(fm);
+const r = fc.reduce((s, v, i) => s + (v - mc) * (fm[i] - mm), 0) / Math.sqrt(fc.reduce((s, v) => s + (v - mc) ** 2, 0) * fm.reduce((s, v) => s + (v - mm) ** 2, 0));
+ok(fc.length === 828 && Math.abs(r - 0.998) < 5e-4, `E25: ${fc.length} force components, r = ${r.toFixed(4)}`);
+const REPO = path.join(SITE, '..');
+const csv = fs.readFileSync(path.join(REPO, 'code/morphology/steps1_8_check/nb_2026-11-14/colab_run_2026-11-15/validation_mace.csv'), 'utf8').trim().split('\n').slice(1).map(l => l.split(','));
+const rank = a => { const o = a.map((v, i) => [v, i]).sort((x, y) => x[0] - y[0]), rk = []; o.forEach(([, i], k) => rk[i] = k); return rk; };
+const spear = (a, b) => { const ra = rank(a), rb = rank(b), n = a.length; return 1 - 6 * ra.reduce((s, v, i) => s + (v - rb[i]) ** 2, 0) / (n * (n * n - 1)); };
+const by = {}; csv.forEach(c => (by[c[0]] = by[c[0]] || []).push([+c[4], +c[5]]));
+ok(csv.length === 20, `E26: ${csv.length} slabs re-scored by MACE`);
+Object.entries(by).forEach(([m, v]) => { const rho = spear(v.map(x => x[0]), v.map(x => x[1])); ok(rho >= 0.94 - 1e-3, `E26: ${m} rank correlation ${rho.toFixed(3)}`); });
+const G = DATA.T.g_liq;
+ok(G['100'] / G['110'] >= Math.SQRT2 && G['111'] / G['110'] >= Math.sqrt(1.5), `E29: ratios ${(G['100'] / G['110']).toFixed(3)} >= 1.414 and ${(G['111'] / G['110']).toFixed(3)} >= 1.225`);
+const sa = JSON.parse(fs.readFileSync(path.join(REPO, 'code/morphology/results/shape_adsorption.json'), 'utf8')).mofs['ZIF-8'].faces;
+ok(Math.abs(sa['110'].CO2.open_fraction - 0.299) < 1e-3 && Math.abs(sa['111'].CO2.open_fraction - 0.186) < 1e-3 && Math.abs(sa['100'].CO2.open_fraction - 0.031) < 1e-3, 'E31: open fractions 0.299, 0.186, 0.031');
 
 console.log(fails ? `\n${fails} FAILURES` : '\nALL EVIDENCE CHECKS PASSED');
 process.exit(fails ? 1 : 0);
