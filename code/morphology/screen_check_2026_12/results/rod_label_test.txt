@@ -1,0 +1,4 @@
+qmof-691b73e R-3 | rod: the {101}, {001} end faces cannot be cut without breaking the framework, so they have no surface energy
+qmof-fe2bc2d Pnma | rod: the {101} end faces cannot be cut without breaking the framework, so they have no surface energy
+qmof-5c218b6 I-4 | rod: the {101}, {001} end faces cannot be cut without breaking the framework, so they have no surface energy
+qmof-e33a82c C2/c | rod: the {110}, {11̅1} end faces cannot be cut without breaking the framework, so they have no surface energy

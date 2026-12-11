@@ -1,0 +1,356 @@
+{
+ "qmof-00a989b": {},
+ "qmof-0b54781": {},
+ "qmof-13ec2a4": {},
+ "qmof-1b4e871": {},
+ "qmof-222fb1a": {},
+ "qmof-2ad6ccc": {},
+ "qmof-34988a2": {},
+ "qmof-3e7238d": {},
+ "qmof-486f508": {
+  "K": [
+   3,
+   4
+  ]
+ },
+ "qmof-4dab847": {},
+ "qmof-5c15ba0": {},
+ "qmof-6203b43": {},
+ "qmof-691b73e": {},
+ "qmof-6d7fa4e": {},
+ "qmof-7983067": {
+  "Pt": [
+   2,
+   2
+  ]
+ },
+ "qmof-8372ff0": {},
+ "qmof-8c44268": {},
+ "qmof-9174c13": {},
+ "qmof-9b31c46": {},
+ "qmof-a4f16de": {},
+ "qmof-b2c2ca4": {},
+ "qmof-baebcf8": {},
+ "qmof-c178c2f": {},
+ "qmof-ccded81": {},
+ "qmof-d390079": {
+  "Ba": [
+   6,
+   6
+  ]
+ },
+ "qmof-dc83d41": {},
+ "qmof-f67379e": {},
+ "qmof-fe2bc2d": {},
+ "qmof-01816cf": {},
+ "qmof-0e83e58": {},
+ "qmof-154f4dd": {},
+ "qmof-1c23440": {},
+ "qmof-2408284": {
+  "Ba": [
+   4,
+   4
+  ]
+ },
+ "qmof-2ae67fa": {
+  "K": [
+   4,
+   4
+  ]
+ },
+ "qmof-34facea": {},
+ "qmof-41e78d0": {},
+ "qmof-4930668": {},
+ "qmof-4e25873": {},
+ "qmof-5c218b6": {},
+ "qmof-6250e1f": {},
+ "qmof-6977d9d": {},
+ "qmof-6f5ab21": {},
+ "qmof-7c56a75": {},
+ "qmof-859646d": {},
+ "qmof-8c5c19b": {},
+ "qmof-93444eb": {},
+ "qmof-9dfbfd1": {},
+ "qmof-a5d6bc4": {},
+ "qmof-b3e0651": {},
+ "qmof-bd899c1": {},
+ "qmof-c304ffc": {
+  "Pd": [
+   1,
+   1
+  ]
+ },
+ "qmof-cee6232": {},
+ "qmof-d4dc82f": {},
+ "qmof-dda6765": {},
+ "qmof-e97bef9": {},
+ "qmof-f9117e4": {},
+ "qmof-fe4a7b4": {},
+ "qmof-02c648a": {},
+ "qmof-0ee370f": {
+  "Ni": [
+   1,
+   1
+  ]
+ },
+ "qmof-1647128": {},
+ "qmof-1c6ad32": {},
+ "qmof-25bf9fa": {},
+ "qmof-2c111ae": {},
+ "qmof-36b3041": {},
+ "qmof-4481da3": {},
+ "qmof-4a4c8d7": {},
+ "qmof-4efa4ac": {},
+ "qmof-5c4e179": {},
+ "qmof-62f1dcc": {},
+ "qmof-6af5d3b": {},
+ "qmof-6fd2462": {
+  "Au": [
+   4,
+   4
+  ]
+ },
+ "qmof-7c88828": {},
+ "qmof-871da53": {},
+ "qmof-963616d": {},
+ "qmof-9fa4d8b": {},
+ "qmof-ac29f9c": {},
+ "qmof-b454284": {},
+ "qmof-bdde1f9": {},
+ "qmof-c4b5b05": {},
+ "qmof-cf1fc30": {},
+ "qmof-d724ac4": {},
+ "qmof-de7acda": {},
+ "qmof-e9aa117": {},
+ "qmof-f9b8307": {},
+ "qmof-fec1478": {},
+ "qmof-041a99d": {},
+ "qmof-10df8cd": {},
+ "qmof-1801a47": {},
+ "qmof-1c7a916": {
+  "Ba": [
+   2,
+   2
+  ]
+ },
+ "qmof-26d7235": {
+  "Au": [
+   2,
+   2
+  ]
+ },
+ "qmof-2c1dcb9": {
+  "Rb": [
+   2,
+   2
+  ]
+ },
+ "qmof-3ad57ad": {},
+ "qmof-469075b": {},
+ "qmof-4b3dce4": {},
+ "qmof-5d36d6c": {},
+ "qmof-631229e": {},
+ "qmof-6b02bb3": {
+  "Ni": [
+   2,
+   2
+  ]
+ },
+ "qmof-70585b5": {},
+ "qmof-803cdbb": {},
+ "qmof-872b235": {
+  "K": [
+   1,
+   1
+  ]
+ },
+ "qmof-8f88adf": {},
+ "qmof-98440a2": {},
+ "qmof-a00d7e9": {
+  "Cs": [
+   2,
+   2
+  ]
+ },
+ "qmof-adc0e78": {},
+ "qmof-b46dc41": {},
+ "qmof-be02dba": {},
+ "qmof-c59d8b8": {},
+ "qmof-d135d88": {
+  "K": [
+   4,
+   4
+  ]
+ },
+ "qmof-d73f9b2": {},
+ "qmof-def2d98": {},
+ "qmof-eb80ee4": {},
+ "qmof-fa02d60": {},
+ "qmof-1182ebe": {},
+ "qmof-18e6c5c": {},
+ "qmof-1dacdd7": {},
+ "qmof-275dcce": {
+  "Co": [
+   2,
+   2
+  ]
+ },
+ "qmof-2f35f0d": {
+  "K": [
+   1,
+   1
+  ]
+ },
+ "qmof-3b2f138": {},
+ "qmof-46a3716": {
+  "Ni": [
+   1,
+   1
+  ]
+ },
+ "qmof-4c113e7": {
+  "K": [
+   4,
+   4
+  ]
+ },
+ "qmof-1dcac87": {},
+ "qmof-80a1d61": {},
+ "qmof-4c17a2b": {},
+ "qmof-903582e": {},
+ "qmof-475ad16": {},
+ "qmof-a13712f": {},
+ "qmof-121154f": {
+  "Au": [
+   2,
+   2
+  ]
+ },
+ "qmof-db13ee3": {},
+ "qmof-3bba393": {},
+ "qmof-190ac36": {},
+ "qmof-08e91e8": {},
+ "qmof-8ba1416": {},
+ "qmof-b21c6f8": {},
+ "qmof-d22ccb0": {},
+ "qmof-e603508": {},
+ "qmof-c10e1fd": {
+  "Pt": [
+   2,
+   2
+  ]
+ },
+ "qmof-53c5c03": {},
+ "qmof-fa3b974": {},
+ "qmof-6810890": {},
+ "qmof-d17d6a6": {
+  "K": [
+   4,
+   4
+  ]
+ },
+ "qmof-993b30b": {},
+ "qmof-addd68a": {},
+ "qmof-614fa01": {
+  "K": [
+   4,
+   4
+  ]
+ },
+ "qmof-6be1165": {},
+ "qmof-317089d": {},
+ "qmof-c9bb6d6": {},
+ "qmof-f16edf9": {
+  "Pd": [
+   2,
+   2
+  ]
+ },
+ "qmof-b6c2ee4": {},
+ "qmof-68682de": {},
+ "qmof-75bc730": {},
+ "qmof-5bd1c51": {},
+ "qmof-9a7a487": {},
+ "qmof-fd0958d": {
+  "Sr": [
+   2,
+   2
+  ]
+ },
+ "qmof-74f41a5": {},
+ "qmof-877774d": {},
+ "qmof-bedebdd": {},
+ "qmof-df87a37": {},
+ "qmof-fade50b": {},
+ "qmof-e33a82c": {},
+ "qmof-56e9544": {
+  "K": [
+   4,
+   4
+  ]
+ },
+ "qmof-8928501": {},
+ "qmof-1368332": {
+  "Co": [
+   4,
+   4
+  ]
+ },
+ "qmof-6cb27a7": {},
+ "qmof-1a0cf71": {},
+ "qmof-ccd25e1": {},
+ "qmof-0001b0d": {},
+ "qmof-b750fde": {},
+ "qmof-61aef3f": {},
+ "qmof-1e89fbc": {},
+ "qmof-905ce17": {},
+ "qmof-a385c15": {},
+ "qmof-c93d7b2": {},
+ "qmof-807e547": {},
+ "qmof-a058edc": {},
+ "qmof-5fbf730": {},
+ "qmof-d8f2c2d": {},
+ "qmof-6b221a4": {
+  "Ba": [
+   2,
+   2
+  ]
+ },
+ "qmof-edddea1": {},
+ "qmof-996950f": {
+  "Au": [
+   8,
+   8
+  ]
+ },
+ "qmof-6842f7a": {},
+ "qmof-afd2c56": {},
+ "qmof-bf537e0": {},
+ "qmof-d1c9be5": {
+  "K": [
+   2,
+   2
+  ]
+ },
+ "qmof-750f9b8": {},
+ "qmof-3336366": {},
+ "qmof-f3b9a1a": {},
+ "qmof-8287615": {},
+ "qmof-28ff07b": {},
+ "qmof-4d6534c": {
+  "K": [
+   2,
+   2
+  ]
+ },
+ "qmof-09a1847": {},
+ "qmof-4846b1b": {},
+ "qmof-3dfbcbd": {
+  "Pt": [
+   1,
+   1
+  ]
+ },
+ "qmof-8f9b8e4": {},
+ "qmof-b68a0ad": {}
+}

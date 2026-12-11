@@ -1,0 +1,1940 @@
+{
+ "qmof-00a989b": {
+  "name": "SABZED_FSR",
+  "metals": "Cu+Ho",
+  "natoms": 87,
+  "kept": 79,
+  "nonsolvent": {
+   "O2": 8
+  },
+  "solvent": {},
+  "habit": "plate: {010} 56%, {001} 21%, {100} 15%"
+ },
+ "qmof-0b54781": {
+  "name": "PIZDEH_FSR",
+  "metals": "Cu+Pd",
+  "natoms": 122,
+  "kept": 122,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "lath: {11\u03051} 62%, {110} 35%, {001} 3%"
+ },
+ "qmof-13ec2a4": {
+  "name": "QOKHIH_FSR",
+  "metals": "Ti",
+  "natoms": 134,
+  "kept": 134,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "undefined: gamma <= 0 for {100} at water"
+ },
+ "qmof-1b4e871": {
+  "name": "PAZXOD_FSR",
+  "metals": "Cr+Cu",
+  "natoms": 56,
+  "kept": 56,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "lath: {100} 81%, {010} 11%, {001} 9%"
+ },
+ "qmof-222fb1a": {
+  "name": "XEBXIL_FSR",
+  "metals": "Mn+V",
+  "natoms": 86,
+  "kept": 86,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "needle/rod: {011} 43%, {010} 29%, {11\u03051}"
+ },
+ "qmof-2ad6ccc": {
+  "name": "core_NUVYIN_freeONLY",
+  "metals": "Ni",
+  "natoms": 254,
+  "kept": 254,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "plate: {110} 70%, {111} 30%"
+ },
+ "qmof-34988a2": {
+  "name": "NIYPIX_FSR",
+  "metals": "Ag+Ho",
+  "natoms": 84,
+  "kept": 84,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "needle/rod: {100} 46%, {001} 25%, {01\u03051}"
+ },
+ "qmof-3e7238d": {
+  "name": "DIBXOD_FSR",
+  "metals": "Cu+Dy",
+  "natoms": 84,
+  "kept": 84,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "needle/rod: {001} 44%, {100} 29%, {1\u030510}"
+ },
+ "qmof-486f508": {
+  "name": "QACGOT_FSR",
+  "metals": "K+Pt",
+  "natoms": 112,
+  "kept": 54,
+  "nonsolvent": {},
+  "solvent": {
+   "H8C4O": 4,
+   "H2O": 2
+  },
+  "habit": "open: no face closes the crystal along ["
+ },
+ "qmof-4dab847": {
+  "name": "PAKQOK_FSR",
+  "metals": "Rb",
+  "natoms": 72,
+  "kept": 4,
+  "nonsolvent": {
+   "H5C7SN4": 4
+  },
+  "solvent": {},
+  "habit": "undefined: gamma <= 0 for {010} at water"
+ },
+ "qmof-5c15ba0": {
+  "name": "FIDXIC_FSR",
+  "metals": "Ag+U",
+  "natoms": 57,
+  "kept": 57,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "plate: {100} 70%, {001} 13%, {010} 11%"
+ },
+ "qmof-6203b43": {
+  "name": "DAQVIC_FSR",
+  "metals": "Er+Na",
+  "natoms": 96,
+  "kept": 96,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "plate: {001} 52%, {110} 21%, {010} 20%"
+ },
+ "qmof-691b73e": {
+  "name": "XESKAJ_FSR",
+  "metals": "Mg",
+  "natoms": 108,
+  "kept": 108,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "open: no face closes the crystal along ["
+ },
+ "qmof-6d7fa4e": {
+  "name": "KIBNUG_FSR",
+  "metals": "Gd+Zn",
+  "natoms": 116,
+  "kept": 116,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "plate: {001} 59%, {100} 24%, {010} 17%"
+ },
+ "qmof-7983067": {
+  "name": "HOXTIZ_FSR",
+  "metals": "Pt+Zn",
+  "natoms": 84,
+  "kept": 76,
+  "nonsolvent": {
+   "CN": 4
+  },
+  "solvent": {},
+  "habit": "block/prism: {11\u03051} 68%, {100} 32%"
+ },
+ "qmof-8372ff0": {
+  "name": "UDULEM_FSR",
+  "metals": "Co+Gd",
+  "natoms": 65,
+  "kept": 65,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "lath: {010} 54%, {100} 35%, {101} 11%"
+ },
+ "qmof-8c44268": {
+  "name": "XIWWUX_FSR",
+  "metals": "Cd+Pd",
+  "natoms": 113,
+  "kept": 111,
+  "nonsolvent": {
+   "Cl2": 2
+  },
+  "solvent": {},
+  "habit": "open: no face closes the crystal along ["
+ },
+ "qmof-9174c13": {
+  "name": "QEQLAC_FSR",
+  "metals": "Fe+Hg",
+  "natoms": 85,
+  "kept": 85,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "plate: {010} 55%, {100} 26%, {001} 20%"
+ },
+ "qmof-9b31c46": {
+  "name": "HAXYOW_FSR",
+  "metals": "Sm",
+  "natoms": 122,
+  "kept": 122,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "open: no face closes the crystal along ["
+ },
+ "qmof-a4f16de": {
+  "name": "NEYVIZ_FSR",
+  "metals": "Dy+Zn",
+  "natoms": 76,
+  "kept": 76,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "lath: {010} 91%, {100} 6%, {011} 2%"
+ },
+ "qmof-b2c2ca4": {
+  "name": "core_XOVPIH_freeONLY",
+  "metals": "Ce",
+  "natoms": 68,
+  "kept": 44,
+  "nonsolvent": {
+   "H4C3O2": 1
+  },
+  "solvent": {
+   "H2O": 2
+  },
+  "habit": "undefined: gamma <= 0 for {001} at water"
+ },
+ "qmof-baebcf8": {
+  "name": "DUKYIT_FSR",
+  "metals": "Co",
+  "natoms": 148,
+  "kept": 148,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "plate: {111} 88%, {101} 12%"
+ },
+ "qmof-c178c2f": {
+  "name": "HOXKUB_FSR",
+  "metals": "Yb",
+  "natoms": 224,
+  "kept": 224,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "plate: {100} 83%, {11\u03051} 16%, {110} 0%"
+ },
+ "qmof-ccded81": {
+  "name": "AMEVIX_FSR",
+  "metals": "Cu+Na",
+  "natoms": 90,
+  "kept": 84,
+  "nonsolvent": {
+   "Cl2": 2,
+   "O2": 4
+  },
+  "solvent": {},
+  "habit": "undefined: gamma <= 0 for {011} at water"
+ },
+ "qmof-d390079": {
+  "name": "NICJOA_FSR",
+  "metals": "Ba+Cu",
+  "natoms": 210,
+  "kept": 192,
+  "nonsolvent": {},
+  "solvent": {
+   "H2O": 6
+  },
+  "habit": "plate: {101} 63%, {2\u030510} 37%"
+ },
+ "qmof-dc83d41": {
+  "name": "CELLUC_FSR",
+  "metals": "Cd+Na",
+  "natoms": 102,
+  "kept": 102,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "lath: {001} 45%, {01\u03051} 37%, {10\u03051} 18%"
+ },
+ "qmof-f67379e": {
+  "name": "MUJSIT_FSR",
+  "metals": "Cu+V",
+  "natoms": 33,
+  "kept": 33,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "block/prism: {001} 40%, {010} 27%, {100}"
+ },
+ "qmof-fe2bc2d": {
+  "name": "GIJMOB_FSR",
+  "metals": "Na",
+  "natoms": 84,
+  "kept": 84,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "open: no face closes the crystal along ["
+ },
+ "qmof-01816cf": {
+  "name": "SCNTAD_FSR",
+  "metals": "Ca+Na",
+  "natoms": 84,
+  "kept": 84,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "mixed_dominant_{100}"
+ },
+ "qmof-0e83e58": {
+  "name": "YALHIE_FSR",
+  "metals": "Cd",
+  "natoms": 96,
+  "kept": 96,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "plate: {001} 76%, {010} 13%, {100} 11%"
+ },
+ "qmof-154f4dd": {
+  "name": "GICDAY_FSR",
+  "metals": "Ni+V",
+  "natoms": 64,
+  "kept": 64,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "lath: {01\u03051} 32%, {010} 30%, {001} 24%"
+ },
+ "qmof-1c23440": {
+  "name": "VUPLEY_FSR",
+  "metals": "Sn",
+  "natoms": 124,
+  "kept": 92,
+  "nonsolvent": {
+   "H3C": 8
+  },
+  "solvent": {},
+  "habit": "needle/rod: {110} 54%, {001} 36%, {100} "
+ },
+ "qmof-2408284": {
+  "name": "MAZTIR_FSR",
+  "metals": "Ba+Zn",
+  "natoms": 128,
+  "kept": 80,
+  "nonsolvent": {},
+  "solvent": {
+   "H2O": 16
+  },
+  "habit": "needle/rod: {111} 97%, {001} 3%"
+ },
+ "qmof-2ae67fa": {
+  "name": "LESVEN_FSR",
+  "metals": "K+Tb",
+  "natoms": 92,
+  "kept": 68,
+  "nonsolvent": {},
+  "solvent": {
+   "H2O": 8
+  },
+  "habit": "plate: {110} 71%, {001} 21%, {100} 9%"
+ },
+ "qmof-34facea": {
+  "name": "GOSPIP_FSR",
+  "metals": "Gd+Mn",
+  "natoms": 208,
+  "kept": 160,
+  "nonsolvent": {
+   "CO": 24
+  },
+  "solvent": {},
+  "habit": "lath: {110} 91%, {001} 9%"
+ },
+ "qmof-41e78d0": {
+  "name": "UGELAT_FSR",
+  "metals": "Ag",
+  "natoms": 68,
+  "kept": 68,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "lath: {001} 53%, {010} 29%, {111} 15%"
+ },
+ "qmof-4930668": {
+  "name": "LUJFED_FSR",
+  "metals": "Ag+Pd",
+  "natoms": 80,
+  "kept": 64,
+  "nonsolvent": {
+   "CS(OF)3": 2
+  },
+  "solvent": {},
+  "habit": "lath: {01\u03051} 46%, {001} 43%, {100} 11%"
+ },
+ "qmof-4e25873": {
+  "name": "YIKBOM_FSR",
+  "metals": "Co+Sr",
+  "natoms": 44,
+  "kept": 20,
+  "nonsolvent": {},
+  "solvent": {
+   "H2C": 2,
+   "H2O": 4
+  },
+  "habit": "not enough faces"
+ },
+ "qmof-5c218b6": {
+  "name": "NIGPOL01_FSR",
+  "metals": "U",
+  "natoms": 120,
+  "kept": 80,
+  "nonsolvent": {
+   "H2C3": 4
+  },
+  "solvent": {},
+  "habit": "open: no face closes the crystal along ["
+ },
+ "qmof-6250e1f": {
+  "name": "BUBPOF_FSR",
+  "metals": "Zn",
+  "natoms": 54,
+  "kept": 54,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "block/prism: {11\u03051} 53%, {111} 47%"
+ },
+ "qmof-6977d9d": {
+  "name": "KETYAM01_FSR",
+  "metals": "Cr",
+  "natoms": 46,
+  "kept": 30,
+  "nonsolvent": {
+   "H3C4N": 1
+  },
+  "solvent": {},
+  "habit": "needle/rod: {001} 43%, {100} 34%, {01\u03051}"
+ },
+ "qmof-6f5ab21": {
+  "name": "OKOJOP_FSR",
+  "metals": "Na+Zn",
+  "natoms": 56,
+  "kept": 56,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "block/prism: {011} 47%, {110} 36%, {010}"
+ },
+ "qmof-7c56a75": {
+  "name": "QAVYUJ_FSR",
+  "metals": "La+Ni",
+  "natoms": 77,
+  "kept": 71,
+  "nonsolvent": {},
+  "solvent": {
+   "H2O": 2
+  },
+  "habit": "open: no face closes the crystal along ["
+ },
+ "qmof-859646d": {
+  "name": "VUKSAV02_FSR",
+  "metals": "Ca+Cu",
+  "natoms": 54,
+  "kept": 54,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "plate: {110} 43%, {11\u03051} 42%, {100} 15%"
+ },
+ "qmof-8c5c19b": {
+  "name": "WIMWIB_FSR",
+  "metals": "Au+Na",
+  "natoms": 44,
+  "kept": 44,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "block/prism: {011} 54%, {111} 46%"
+ },
+ "qmof-93444eb": {
+  "name": "TUHREV_FSR",
+  "metals": "Ba+K",
+  "natoms": 258,
+  "kept": 4,
+  "nonsolvent": {
+   "P": 6,
+   "H9C4N": 6,
+   "H5C6": 12,
+   "Se": 6
+  },
+  "solvent": {
+   "H8C4O": 2
+  },
+  "habit": "undefined: gamma <= 0 for {001},{010},{1"
+ },
+ "qmof-9dfbfd1": {
+  "name": "PUZTOV_FSR",
+  "metals": "Ca+Cd",
+  "natoms": 120,
+  "kept": 120,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "lath: {110} 51%, {11\u03051} 30%, {100} 18%"
+ },
+ "qmof-a5d6bc4": {
+  "name": "KIGCEI_FSR",
+  "metals": "Nd",
+  "natoms": 104,
+  "kept": 92,
+  "nonsolvent": {
+   "Cl2": 12
+  },
+  "solvent": {},
+  "habit": "undefined: gamma <= 0 for {011},{010},{1"
+ },
+ "qmof-b3e0651": {
+  "name": "NIYNIV_FSR",
+  "metals": "Ag+Pr",
+  "natoms": 104,
+  "kept": 104,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "block/prism: {10\u03051} 40%, {110} 34%, {100"
+ },
+ "qmof-bd899c1": {
+  "name": "ZOGROF_FSR",
+  "metals": "Zr",
+  "natoms": 112,
+  "kept": 112,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "lath: {11\u03051} 87%, {100} 13%"
+ },
+ "qmof-c304ffc": {
+  "name": "TOPPOF_FSR",
+  "metals": "Pd+Zn",
+  "natoms": 46,
+  "kept": 42,
+  "nonsolvent": {
+   "CN": 2
+  },
+  "solvent": {},
+  "habit": "plate: {01\u03051} 81%, {010} 11%, {100} 8%"
+ },
+ "qmof-cee6232": {
+  "name": "HEWFAR_FSR",
+  "metals": "Ho",
+  "natoms": 50,
+  "kept": 50,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "plate: {010} 90%, {100} 4%, {001} 4%"
+ },
+ "qmof-d4dc82f": {
+  "name": "XOKTOH_FSR",
+  "metals": "Cu+Mn",
+  "natoms": 88,
+  "kept": 88,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "lath: {001} 62%, {101} 34%, {010} 5%"
+ },
+ "qmof-dda6765": {
+  "name": "XISROJ_FSR",
+  "metals": "Y",
+  "natoms": 92,
+  "kept": 92,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "needle/rod: {100} 28%, {011} 28%, {11\u03051}"
+ },
+ "qmof-e97bef9": {
+  "name": "FALQIU_FSR",
+  "metals": "Cu+Pr",
+  "natoms": 125,
+  "kept": 125,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "block/prism: {100} 60%, {101} 40%"
+ },
+ "qmof-f9117e4": {
+  "name": "HIZPAJ_FSR",
+  "metals": "Pb",
+  "natoms": 29,
+  "kept": 1,
+  "nonsolvent": {
+   "H5(C3N)2": 1,
+   "Cl2": 2
+  },
+  "solvent": {},
+  "habit": "undefined: gamma <= 0 for {001},{010},{0"
+ },
+ "qmof-fe4a7b4": {
+  "name": "DIMKAN_FSR",
+  "metals": "Sm+Zn",
+  "natoms": 144,
+  "kept": 144,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "needle/rod: {110} 41%, {011} 27%, {11\u03051}"
+ },
+ "qmof-02c648a": {
+  "name": "NAZJUV_FSR",
+  "metals": "Pr",
+  "natoms": 224,
+  "kept": 200,
+  "nonsolvent": {},
+  "solvent": {
+   "H2O": 8
+  },
+  "habit": "needle/rod: {110} 56%, {111} 23%, {001} "
+ },
+ "qmof-0ee370f": {
+  "name": "KUDLAY_FSR",
+  "metals": "Ni+Zn",
+  "natoms": 37,
+  "kept": 33,
+  "nonsolvent": {
+   "CN": 2
+  },
+  "solvent": {},
+  "habit": "open: no face closes the crystal along ["
+ },
+ "qmof-1647128": {
+  "name": "RIVTOI_FSR",
+  "metals": "Cu+Fe",
+  "natoms": 62,
+  "kept": 62,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "block/prism: {11\u03051} 61%, {001} 17%, {100"
+ },
+ "qmof-1c6ad32": {
+  "name": "HUSPUH_FSR",
+  "metals": "Mo",
+  "natoms": 124,
+  "kept": 124,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "block/prism: {111} 100%"
+ },
+ "qmof-25bf9fa": {
+  "name": "core_HUXWAY_freeONLY",
+  "metals": "Cu+Tb",
+  "natoms": 166,
+  "kept": 166,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "needle/rod: {100} 55%, {101} 32%, {001} "
+ },
+ "qmof-2c111ae": {
+  "name": "POKVIW_FSR",
+  "metals": "Cu+Er",
+  "natoms": 142,
+  "kept": 142,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "needle/rod: {010} 40%, {001} 38%, {11\u03051}"
+ },
+ "qmof-36b3041": {
+  "name": "DIVMIF_FSR",
+  "metals": "Dy",
+  "natoms": 92,
+  "kept": 48,
+  "nonsolvent": {
+   "H5C2N": 2,
+   "Se": 4,
+   "O2": 8
+  },
+  "solvent": {},
+  "habit": "lath: {100} 98%, {011} 2%, {001} 0%"
+ },
+ "qmof-4481da3": {
+  "name": "XILVEV_FSR",
+  "metals": "Mn+Zn",
+  "natoms": 131,
+  "kept": 131,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "needle/rod: {11\u03051} 66%, {001} 34%"
+ },
+ "qmof-4a4c8d7": {
+  "name": "OXUSOQ_FSR",
+  "metals": "Mo+Zn",
+  "natoms": 128,
+  "kept": 128,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "lath: {011} 82%, {110} 15%, {001} 2%"
+ },
+ "qmof-4efa4ac": {
+  "name": "HIWBIZ_FSR",
+  "metals": "Cr+Mn",
+  "natoms": 134,
+  "kept": 126,
+  "nonsolvent": {
+   "CN": 4
+  },
+  "solvent": {},
+  "habit": "lath: {011} 58%, {001} 34%, {100} 8%"
+ },
+ "qmof-5c4e179": {
+  "name": "QUVGUK_FSR",
+  "metals": "Cd+Co",
+  "natoms": 51,
+  "kept": 51,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "block/prism: {100} 50%, {101} 47%, {001}"
+ },
+ "qmof-62f1dcc": {
+  "name": "XECPEC_FSR",
+  "metals": "Mg+Na",
+  "natoms": 71,
+  "kept": 71,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "lath: {11\u03051} 85%, {110} 11%, {001} 4%"
+ },
+ "qmof-6af5d3b": {
+  "name": "BOZDOL_FSR",
+  "metals": "Cu+Mo",
+  "natoms": 79,
+  "kept": 79,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "open: no face closes the crystal along ["
+ },
+ "qmof-6fd2462": {
+  "name": "core_XALTEK_freeONLY",
+  "metals": "Au+Cu",
+  "natoms": 108,
+  "kept": 108,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "needle/rod: {011} 70%, {100} 21%, {010} "
+ },
+ "qmof-7c88828": {
+  "name": "PAXHOO_FSR",
+  "metals": "Ag+Mg",
+  "natoms": 188,
+  "kept": 188,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "needle/rod: {011} 92%, {100} 8%"
+ },
+ "qmof-871da53": {
+  "name": "NOHHEY_FSR",
+  "metals": "Ge",
+  "natoms": 62,
+  "kept": 62,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "undefined: gamma <= 0 for {001} at water"
+ },
+ "qmof-963616d": {
+  "name": "XEJSUC_FSR",
+  "metals": "Al+Li",
+  "natoms": 54,
+  "kept": 54,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "block/prism: {101} 46%, {001} 38%, {110}"
+ },
+ "qmof-9fa4d8b": {
+  "name": "EHODEL_FSR",
+  "metals": "Ag+Zn",
+  "natoms": 135,
+  "kept": 135,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "needle/rod: {001} 36%, {010} 32%, {1\u030510}"
+ },
+ "qmof-ac29f9c": {
+  "name": "DIGTEU_FSR",
+  "metals": "Ba",
+  "natoms": 56,
+  "kept": 2,
+  "nonsolvent": {
+   "H4C4NO3": 2
+  },
+  "solvent": {
+   "H2O": 2
+  },
+  "habit": "undefined: gamma <= 0 for {001},{010},{0"
+ },
+ "qmof-b454284": {
+  "name": "LEJVUR01_FSR",
+  "metals": "Bi",
+  "natoms": 84,
+  "kept": 4,
+  "nonsolvent": {
+   "H10C5S2N": 4,
+   "Br": 8
+  },
+  "solvent": {},
+  "habit": "undefined: gamma <= 0 for {001},{011},{0"
+ },
+ "qmof-bdde1f9": {
+  "name": "CUWRAO_FSR",
+  "metals": "Ag+Nb",
+  "natoms": 68,
+  "kept": 68,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "block/prism: {111} 49%, {001} 29%, {011}"
+ },
+ "qmof-c4b5b05": {
+  "name": "WEJVEN_FSR",
+  "metals": "Ag+Pt",
+  "natoms": 228,
+  "kept": 228,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "undefined: gamma <= 0 for {001} at water"
+ },
+ "qmof-cf1fc30": {
+  "name": "EDEDOJ_FSR",
+  "metals": "Cu+K",
+  "natoms": 136,
+  "kept": 110,
+  "nonsolvent": {
+   "I": 2,
+   "O2": 24
+  },
+  "solvent": {},
+  "habit": "undefined: gamma <= 0 for {100} at water"
+ },
+ "qmof-d724ac4": {
+  "name": "CETMAS_FSR",
+  "metals": "Cu+Ni",
+  "natoms": 280,
+  "kept": 260,
+  "nonsolvent": {
+   "I": 20
+  },
+  "solvent": {},
+  "habit": "undefined: gamma <= 0 for {001} at water"
+ },
+ "qmof-de7acda": {
+  "name": "GALLUC01_FSR",
+  "metals": "Tb",
+  "natoms": 116,
+  "kept": 116,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "lath: {110} 76%, {011} 18%, {010} 7%"
+ },
+ "qmof-e9aa117": {
+  "name": "WISJUF_FSR",
+  "metals": "Eu",
+  "natoms": 286,
+  "kept": 286,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "lath: {001} 65%, {010} 27%, {100} 9%"
+ },
+ "qmof-f9b8307": {
+  "name": "LEYPIQ_FSR",
+  "metals": "Na+Sm",
+  "natoms": 118,
+  "kept": 118,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "lath: {011} 66%, {001} 16%, {100} 11%"
+ },
+ "qmof-fec1478": {
+  "name": "DAQTAS_FSR",
+  "metals": "Na+Tb",
+  "natoms": 76,
+  "kept": 76,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "plate: {001} 60%, {010} 19%, {110} 16%"
+ },
+ "qmof-041a99d": {
+  "name": "HELDOU_FSR",
+  "metals": "La",
+  "natoms": 94,
+  "kept": 94,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "needle/rod: {111} 43%, {100} 29%, {001} "
+ },
+ "qmof-10df8cd": {
+  "name": "KELGOZ_FSR",
+  "metals": "Ag+Re",
+  "natoms": 76,
+  "kept": 76,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "lath: {010} 65%, {011} 31%, {110} 4%"
+ },
+ "qmof-1801a47": {
+  "name": "QAMXIL_FSR",
+  "metals": "Cu+Hg",
+  "natoms": 124,
+  "kept": 108,
+  "nonsolvent": {
+   "I": 16
+  },
+  "solvent": {},
+  "habit": "needle/rod: {110} 85%, {001} 15%"
+ },
+ "qmof-1c7a916": {
+  "name": "DACMOK_FSR",
+  "metals": "Ba+Co",
+  "natoms": 39,
+  "kept": 27,
+  "nonsolvent": {},
+  "solvent": {
+   "H2O": 4
+  },
+  "habit": "undefined: gamma <= 0 for {101} at water"
+ },
+ "qmof-26d7235": {
+  "name": "ICAZIX_FSR",
+  "metals": "Au+Sn",
+  "natoms": 78,
+  "kept": 12,
+  "nonsolvent": {
+   "H5C6": 6
+  },
+  "solvent": {},
+  "habit": "undefined: gamma <= 0 for {110},{010},{1"
+ },
+ "qmof-2c1dcb9": {
+  "name": "KEGVEA_FSR",
+  "metals": "Rb+U",
+  "natoms": 92,
+  "kept": 86,
+  "nonsolvent": {
+   "I": 6
+  },
+  "solvent": {},
+  "habit": "needle/rod: {001} 35%, {010} 31%, {011} "
+ },
+ "qmof-3ad57ad": {
+  "name": "COKPAU_FSR",
+  "metals": "Ag+Er",
+  "natoms": 148,
+  "kept": 148,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "needle/rod: {110} 47%, {010} 28%, {001} "
+ },
+ "qmof-469075b": {
+  "name": "POLDIE_FSR",
+  "metals": "Cu",
+  "natoms": 54,
+  "kept": 54,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "needle/rod: {100} 40%, {011} 29%, {010} "
+ },
+ "qmof-4b3dce4": {
+  "name": "ROQQUL_FSR",
+  "metals": "Cu+U",
+  "natoms": 40,
+  "kept": 40,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "open: no face closes the crystal along ["
+ },
+ "qmof-5d36d6c": {
+  "name": "EBIKIK_FSR",
+  "metals": "Fe+K",
+  "natoms": 102,
+  "kept": 102,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "block/prism: {101} 100%"
+ },
+ "qmof-631229e": {
+  "name": "QOGDOG_FSR",
+  "metals": "Gd+Ni",
+  "natoms": 127,
+  "kept": 127,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "open: no face closes the crystal along ["
+ },
+ "qmof-6b02bb3": {
+  "name": "WOKROF_FSR",
+  "metals": "Cd+Ni",
+  "natoms": 68,
+  "kept": 60,
+  "nonsolvent": {
+   "CN": 4
+  },
+  "solvent": {},
+  "habit": "undefined: gamma <= 0 for {001} at water"
+ },
+ "qmof-70585b5": {
+  "name": "OPITOY_FSR",
+  "metals": "W",
+  "natoms": 64,
+  "kept": 64,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "lath: {001} 45%, {101} 35%, {011} 20%"
+ },
+ "qmof-803cdbb": {
+  "name": "HOZDAD_FSR",
+  "metals": "Al",
+  "natoms": 92,
+  "kept": 52,
+  "nonsolvent": {
+   "H2C3": 4
+  },
+  "solvent": {},
+  "habit": "not enough faces"
+ },
+ "qmof-872b235": {
+  "name": "VIHNOR_FSR",
+  "metals": "Cr+K",
+  "natoms": 36,
+  "kept": 20,
+  "nonsolvent": {
+   "H4CN2O": 2
+  },
+  "solvent": {},
+  "habit": "open: no face closes the crystal along ["
+ },
+ "qmof-8f88adf": {
+  "name": "UHEXIP01_FSR",
+  "metals": "Ag+Nd",
+  "natoms": 164,
+  "kept": 152,
+  "nonsolvent": {},
+  "solvent": {
+   "H2O": 4
+  },
+  "habit": "lath: {100} 64%, {001} 20%, {011} 16%"
+ },
+ "qmof-98440a2": {
+  "name": "JUCPAB_FSR",
+  "metals": "Ag+Fe",
+  "natoms": 148,
+  "kept": 70,
+  "nonsolvent": {
+   "H5C8": 3
+  },
+  "solvent": {},
+  "habit": "block/prism: {010} 36%, {100} 31%, {001}"
+ },
+ "qmof-a00d7e9": {
+  "name": "VECCUC_FSR",
+  "metals": "Cs+U",
+  "natoms": 47,
+  "kept": 35,
+  "nonsolvent": {},
+  "solvent": {
+   "H2O": 4
+  },
+  "habit": "undefined: gamma <= 0 for {10\u03051} at wate"
+ },
+ "qmof-adc0e78": {
+  "name": "IXODUV_FSR",
+  "metals": "V",
+  "natoms": 128,
+  "kept": 72,
+  "nonsolvent": {
+   "H4C3": 4
+  },
+  "solvent": {},
+  "habit": "lath: {101} 89%, {011} 7%, {010} 4%"
+ },
+ "qmof-b46dc41": {
+  "name": "QAPCUH_FSR",
+  "metals": "Ga",
+  "natoms": 42,
+  "kept": 26,
+  "nonsolvent": {
+   "H3C": 4
+  },
+  "solvent": {},
+  "habit": "lath: {001} 64%, {110} 18%, {010} 18%"
+ },
+ "qmof-be02dba": {
+  "name": "JUKXIY_FSR",
+  "metals": "Mn",
+  "natoms": 50,
+  "kept": 50,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "block/prism: {011} 61%, {110} 39%"
+ },
+ "qmof-c59d8b8": {
+  "name": "CEDXAL_FSR",
+  "metals": "Fe",
+  "natoms": 94,
+  "kept": 94,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "block/prism: {011} 58%, {11\u03051} 42%"
+ },
+ "qmof-d135d88": {
+  "name": "KEKXEF_FSR",
+  "metals": "K+Na",
+  "natoms": 100,
+  "kept": 88,
+  "nonsolvent": {},
+  "solvent": {
+   "H2O": 4
+  },
+  "habit": "plate: {011} 66%, {110} 22%, {11\u03051} 12%"
+ },
+ "qmof-d73f9b2": {
+  "name": "UTEZOK_FSR",
+  "metals": "Cs",
+  "natoms": 100,
+  "kept": 4,
+  "nonsolvent": {
+   "H5C14N4O": 4
+  },
+  "solvent": {},
+  "habit": "undefined: gamma <= 0 for {010},{001},{0"
+ },
+ "qmof-def2d98": {
+  "name": "ELUJEC_FSR",
+  "metals": "Tb+Zn",
+  "natoms": 158,
+  "kept": 158,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "needle/rod: {001} 48%, {100} 39%, {010} "
+ },
+ "qmof-eb80ee4": {
+  "name": "RAQJAV01_FSR",
+  "metals": "Rh",
+  "natoms": 78,
+  "kept": 68,
+  "nonsolvent": {
+   "H4C": 2
+  },
+  "solvent": {},
+  "habit": "lath: {001} 51%, {100} 25%, {111} 24%"
+ },
+ "qmof-fa02d60": {
+  "name": "QUMSAT_FSR",
+  "metals": "Er",
+  "natoms": 92,
+  "kept": 92,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "block/prism: {111} 37%, {11\u03051} 36%, {110"
+ },
+ "qmof-1182ebe": {
+  "name": "UDUMIR_FSR",
+  "metals": "Co+Tb",
+  "natoms": 71,
+  "kept": 71,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "undefined: gamma <= 0 for {010} at water"
+ },
+ "qmof-18e6c5c": {
+  "name": "WUZHEF_FSR",
+  "metals": "Hg",
+  "natoms": 200,
+  "kept": 196,
+  "nonsolvent": {
+   "Br": 4
+  },
+  "solvent": {},
+  "habit": "undefined: gamma <= 0 for {01\u03051} at wate"
+ },
+ "qmof-1dacdd7": {
+  "name": "DILPAR_FSR",
+  "metals": "Ag+Sm",
+  "natoms": 138,
+  "kept": 138,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "plate: {100} 82%, {001} 10%, {010} 6%"
+ },
+ "qmof-275dcce": {
+  "name": "PIZFAI_FSR",
+  "metals": "Co+Nd",
+  "natoms": 100,
+  "kept": 34,
+  "nonsolvent": {
+   "H4C5N2": 2,
+   "CN": 8
+  },
+  "solvent": {
+   "H2O": 2
+  },
+  "habit": "lath: {100} 84%, {010} 10%, {001} 6%"
+ },
+ "qmof-2f35f0d": {
+  "name": "FAFDEX_FSR",
+  "metals": "K+Mn",
+  "natoms": 48,
+  "kept": 45,
+  "nonsolvent": {
+   "I": 3
+  },
+  "solvent": {},
+  "habit": "open: no face closes the crystal along ["
+ },
+ "qmof-3b2f138": {
+  "name": "GIZKEG_FSR",
+  "metals": "Tl",
+  "natoms": 68,
+  "kept": 4,
+  "nonsolvent": {
+   "H4C7NO4": 4
+  },
+  "solvent": {},
+  "habit": "undefined: gamma <= 0 for {010},{011} at"
+ },
+ "qmof-46a3716": {
+  "name": "LUYKEX_FSR",
+  "metals": "Fe+Ni",
+  "natoms": 36,
+  "kept": 36,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "undefined: gamma <= 0 for {100} at water"
+ },
+ "qmof-4c113e7": {
+  "name": "IGISAU_FSR",
+  "metals": "K+Zn",
+  "natoms": 78,
+  "kept": 54,
+  "nonsolvent": {},
+  "solvent": {
+   "H2O": 8
+  },
+  "habit": "undefined: gamma <= 0 for {011},{11\u03051} a"
+ },
+ "qmof-1dcac87": {
+  "name": "core_ODERIZ_freeONLY",
+  "metals": "Pd",
+  "natoms": 252,
+  "kept": 252,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "rhombic_dodecahedron"
+ },
+ "qmof-80a1d61": {
+  "name": "CUMDIZ_FSR",
+  "metals": "Dy+Na",
+  "natoms": 244,
+  "kept": 240,
+  "nonsolvent": {
+   "Cl2": 4
+  },
+  "solvent": {},
+  "habit": "undefined: gamma <= 0 for {01\u03051} at wate"
+ },
+ "qmof-4c17a2b": {
+  "name": "core_ILUFOL_freeONLY",
+  "metals": "Co+Dy",
+  "natoms": 226,
+  "kept": 226,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "needle/rod: {100} 68%, {101} 20%, {001} "
+ },
+ "qmof-903582e": {
+  "name": "KOTCUT_FSR",
+  "metals": "Lu",
+  "natoms": 132,
+  "kept": 132,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "block/prism: {011} 60%, {110} 24%, {101}"
+ },
+ "qmof-475ad16": {
+  "name": "KEDNUE_FSR",
+  "metals": "Ag+Al",
+  "natoms": 110,
+  "kept": 94,
+  "nonsolvent": {
+   "CS(OF)3": 2
+  },
+  "solvent": {},
+  "habit": "plate: {01\u03051} 72%, {001} 15%, {100} 13%"
+ },
+ "qmof-a13712f": {
+  "name": "CACHOE_FSR",
+  "metals": "Co+Mo",
+  "natoms": 90,
+  "kept": 90,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "lath: {010} 46%, {100} 34%, {011} 13%"
+ },
+ "qmof-121154f": {
+  "name": "TIDWAF_FSR",
+  "metals": "Au+Cd",
+  "natoms": 77,
+  "kept": 73,
+  "nonsolvent": {
+   "O2": 4
+  },
+  "solvent": {},
+  "habit": "lath: {01\u03051} 47%, {010} 43%, {100} 11%"
+ },
+ "qmof-db13ee3": {
+  "name": "core_EXEQII_SL",
+  "metals": "Sc",
+  "natoms": 72,
+  "kept": 72,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "needle/rod: {001} 34%, {010} 34%, {111} "
+ },
+ "qmof-3bba393": {
+  "name": "LOJPIL_FSR",
+  "metals": "Mn+Mo",
+  "natoms": 69,
+  "kept": 69,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "plate: {001} 43%, {100} 33%, {010} 16%"
+ },
+ "qmof-190ac36": {
+  "name": "DECBAQ_FSR",
+  "metals": "Co+V",
+  "natoms": 68,
+  "kept": 68,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "open: no face closes the crystal along ["
+ },
+ "qmof-08e91e8": {
+  "name": "HUSGEI_FSR",
+  "metals": "Ag+Cd",
+  "natoms": 39,
+  "kept": 39,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "undefined: gamma <= 0 for {010},{01\u03051},{"
+ },
+ "qmof-8ba1416": {
+  "name": "core_REFTON_SL",
+  "metals": "Cd+Zn",
+  "natoms": 240,
+  "kept": 240,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "lath: {110} 99%, {001} 1%"
+ },
+ "qmof-b21c6f8": {
+  "name": "HOGJIY_FSR",
+  "metals": "Ag+W",
+  "natoms": 150,
+  "kept": 150,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "lath: {001} 49%, {010} 35%, {100} 16%"
+ },
+ "qmof-d22ccb0": {
+  "name": "GEWJIE_FSR",
+  "metals": "Fe+Nd",
+  "natoms": 148,
+  "kept": 78,
+  "nonsolvent": {
+   "H5(C3O)2": 2,
+   "H4C6N": 2
+  },
+  "solvent": {},
+  "habit": "undefined: gamma <= 0 for {001} at water"
+ },
+ "qmof-e603508": {
+  "name": "XENCUO_FSR",
+  "metals": "V+Zn",
+  "natoms": 92,
+  "kept": 92,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "plate: {100} 63%, {010} 21%, {001} 16%"
+ },
+ "qmof-c10e1fd": {
+  "name": "DODPIV_FSR",
+  "metals": "Cu+Pt",
+  "natoms": 60,
+  "kept": 60,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "block/prism: {010} 34%, {001} 27%, {11\u03051"
+ },
+ "qmof-53c5c03": {
+  "name": "IXAJIB_FSR",
+  "metals": "Cr+Zn",
+  "natoms": 144,
+  "kept": 120,
+  "nonsolvent": {
+   "CO": 12
+  },
+  "solvent": {},
+  "habit": "needle/rod: {11\u03051} 77%, {100} 17%, {110}"
+ },
+ "qmof-fa3b974": {
+  "name": "DEXHOG_FSR",
+  "metals": "Ag+Au",
+  "natoms": 136,
+  "kept": 48,
+  "nonsolvent": {
+   "C6Cl2F3": 8
+  },
+  "solvent": {},
+  "habit": "undefined: gamma <= 0 for {100} at water"
+ },
+ "qmof-6810890": {
+  "name": "WUVBAR_FSR",
+  "metals": "Sb",
+  "natoms": 88,
+  "kept": 4,
+  "nonsolvent": {
+   "H7C8S2N": 4,
+   "I": 12
+  },
+  "solvent": {},
+  "habit": "undefined: gamma <= 0 for {001},{011},{1"
+ },
+ "qmof-d17d6a6": {
+  "name": "SIYHUE_FSR",
+  "metals": "K+V",
+  "natoms": 84,
+  "kept": 76,
+  "nonsolvent": {
+   "O2": 8
+  },
+  "solvent": {},
+  "habit": "block/prism: {011} 63%, {11\u03051} 22%, {110"
+ },
+ "qmof-993b30b": {
+  "name": "IXIHUS01_FSR",
+  "metals": "Co+Cu",
+  "natoms": 70,
+  "kept": 70,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "plate: {101} 100%"
+ },
+ "qmof-addd68a": {
+  "name": "OLUZUR_FSR",
+  "metals": "Al+Zn",
+  "natoms": 30,
+  "kept": 30,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "block/prism: {101} 46%, {010} 33%, {001}"
+ },
+ "qmof-614fa01": {
+  "name": "DOHVOM_FSR",
+  "metals": "Au+K",
+  "natoms": 148,
+  "kept": 136,
+  "nonsolvent": {},
+  "solvent": {
+   "H2O": 4
+  },
+  "habit": "block/prism: {011} 44%, {111} 29%, {010}"
+ },
+ "qmof-6be1165": {
+  "name": "RUBHUS_FSR",
+  "metals": "Ag+Tb",
+  "natoms": 136,
+  "kept": 136,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "needle/rod: {110} 46%, {011} 31%, {010} "
+ },
+ "qmof-317089d": {
+  "name": "QOGJAX_FSR",
+  "metals": "K",
+  "natoms": 98,
+  "kept": 2,
+  "nonsolvent": {
+   "H18C17N3O4": 2
+  },
+  "solvent": {
+   "H2O": 4
+  },
+  "habit": "undefined: gamma <= 0 for {001},{100},{1"
+ },
+ "qmof-c9bb6d6": {
+  "name": "ALOVON_FSR",
+  "metals": "Ag+Mo",
+  "natoms": 94,
+  "kept": 94,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "open: no face closes the crystal along ["
+ },
+ "qmof-f16edf9": {
+  "name": "NUHSUG_FSR",
+  "metals": "Fe+Pd",
+  "natoms": 92,
+  "kept": 84,
+  "nonsolvent": {
+   "CN": 4
+  },
+  "solvent": {},
+  "habit": "plate: {100} 65%, {11\u03051} 31%, {001} 4%"
+ },
+ "qmof-b6c2ee4": {
+  "name": "VAYREV_FSR",
+  "metals": "Cd+V",
+  "natoms": 54,
+  "kept": 54,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "block/prism: {100} 33%, {010} 32%, {001}"
+ },
+ "qmof-68682de": {
+  "name": "XEJQAG_FSR",
+  "metals": "Cu+Yb",
+  "natoms": 250,
+  "kept": 250,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "block/prism: {001} 41%, {11\u03051} 30%, {100"
+ },
+ "qmof-75bc730": {
+  "name": "POLQEN_FSR",
+  "metals": "Ag+Dy",
+  "natoms": 128,
+  "kept": 128,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "lath: {010} 67%, {001} 23%, {110} 10%"
+ },
+ "qmof-5bd1c51": {
+  "name": "MABFAZ_FSR",
+  "metals": "Cu+Sm",
+  "natoms": 94,
+  "kept": 88,
+  "nonsolvent": {},
+  "solvent": {
+   "H2O": 2
+  },
+  "habit": "block/prism: {100} 36%, {010} 34%, {001}"
+ },
+ "qmof-9a7a487": {
+  "name": "IJEZEE_FSR",
+  "metals": "Cu+La",
+  "natoms": 90,
+  "kept": 78,
+  "nonsolvent": {},
+  "solvent": {
+   "H2O": 4
+  },
+  "habit": "block/prism: {10\u03051} 46%, {010} 23%, {001"
+ },
+ "qmof-fd0958d": {
+  "name": "BOXMUY_FSR",
+  "metals": "Cu+Sr",
+  "natoms": 64,
+  "kept": 64,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "lath: {111} 64%, {11\u03051} 23%, {110} 13%"
+ },
+ "qmof-74f41a5": {
+  "name": "GOBPES_FSR",
+  "metals": "In",
+  "natoms": 132,
+  "kept": 76,
+  "nonsolvent": {
+   "H5C2": 8
+  },
+  "solvent": {},
+  "habit": "needle/rod: {001} 43%, {011} 39%, {110} "
+ },
+ "qmof-877774d": {
+  "name": "EGOHEO_FSR",
+  "metals": "Ag+V",
+  "natoms": 72,
+  "kept": 72,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "open: no face closes the crystal along ["
+ },
+ "qmof-bedebdd": {
+  "name": "XOZLEF_FSR",
+  "metals": "Cd+Cu",
+  "natoms": 45,
+  "kept": 45,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "lath: {100} 90%, {001} 5%, {011} 4%"
+ },
+ "qmof-df87a37": {
+  "name": "GIMHOA_FSR",
+  "metals": "Ag+Ni",
+  "natoms": 35,
+  "kept": 35,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "open: no face closes the crystal along ["
+ },
+ "qmof-fade50b": {
+  "name": "MIJSEE_FSR",
+  "metals": "Cd+Fe",
+  "natoms": 264,
+  "kept": 264,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "undefined: gamma <= 0 for {100} at water"
+ },
+ "qmof-e33a82c": {
+  "name": "core_QEVKOS_freeONLY",
+  "metals": "Cu+W",
+  "natoms": 156,
+  "kept": 156,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "open: no face closes the crystal along ["
+ },
+ "qmof-56e9544": {
+  "name": "KUYLUM_FSR",
+  "metals": "Co+K",
+  "natoms": 144,
+  "kept": 120,
+  "nonsolvent": {},
+  "solvent": {
+   "H2O": 8
+  },
+  "habit": "plate: {100} 62%, {011} 27%, {010} 11%"
+ },
+ "qmof-8928501": {
+  "name": "BOXMIM_FSR",
+  "metals": "Sr+Zn",
+  "natoms": 106,
+  "kept": 76,
+  "nonsolvent": {},
+  "solvent": {
+   "H2O": 10
+  },
+  "habit": "undefined: gamma <= 0 for {100} at water"
+ },
+ "qmof-1368332": {
+  "name": "core_INIRAY01_freeONLY",
+  "metals": "Co+Ni",
+  "natoms": 218,
+  "kept": 202,
+  "nonsolvent": {
+   "CN": 8
+  },
+  "solvent": {},
+  "habit": "needle/rod: {101} 61%, {110} 30%, {100} "
+ },
+ "qmof-6cb27a7": {
+  "name": "AKINIS_FSR",
+  "metals": "Au+Tl",
+  "natoms": 148,
+  "kept": 4,
+  "nonsolvent": {
+   "H14C8NO2": 2,
+   "C6Cl5": 4
+  },
+  "solvent": {},
+  "habit": "undefined: gamma <= 0 for {001},{010} at"
+ },
+ "qmof-1a0cf71": {
+  "name": "GAPNIX_FSR",
+  "metals": "Pb+U",
+  "natoms": 148,
+  "kept": 68,
+  "nonsolvent": {
+   "H4C5N": 4
+  },
+  "solvent": {},
+  "habit": "undefined: gamma <= 0 for {010} at water"
+ },
+ "qmof-ccd25e1": {
+  "name": "MEHTAX_FSR",
+  "metals": "Gd",
+  "natoms": 128,
+  "kept": 128,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "plate: {100} 68%, {110} 16%, {001} 15%"
+ },
+ "qmof-0001b0d": {
+  "name": "OPEPAB_FSR",
+  "metals": "Co+Zn",
+  "natoms": 113,
+  "kept": 113,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "lath: {010} 73%, {100} 14%, {001} 13%"
+ },
+ "qmof-b750fde": {
+  "name": "ICOWII01_FSR",
+  "metals": "Sr",
+  "natoms": 106,
+  "kept": 94,
+  "nonsolvent": {},
+  "solvent": {
+   "H2O": 4
+  },
+  "habit": "block/prism: {110} 58%, {11\u03051} 23%, {111"
+ },
+ "qmof-61aef3f": {
+  "name": "DEPSAS_FSR",
+  "metals": "Na+Pd",
+  "natoms": 60,
+  "kept": 60,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "lath: {010} 64%, {100} 26%, {001} 10%"
+ },
+ "qmof-1e89fbc": {
+  "name": "RATTIR_FSR",
+  "metals": "Ca",
+  "natoms": 58,
+  "kept": 58,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "needle/rod: {01\u03051} 42%, {001} 38%, {10\u03051"
+ },
+ "qmof-905ce17": {
+  "name": "DULDOF_FSR",
+  "metals": "Ag+Co",
+  "natoms": 56,
+  "kept": 30,
+  "nonsolvent": {
+   "N2": 2,
+   "O2": 4
+  },
+  "solvent": {
+   "HC": 2
+  },
+  "habit": "undefined: gamma <= 0 for {001},{010},{0"
+ },
+ "qmof-a385c15": {
+  "name": "MIKBAL_FSR",
+  "metals": "Na+V",
+  "natoms": 54,
+  "kept": 54,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "needle/rod: {100} 48%, {010} 44%, {001} "
+ },
+ "qmof-c93d7b2": {
+  "name": "ITEBUF_FSR",
+  "metals": "Au+Hg",
+  "natoms": 146,
+  "kept": 6,
+  "nonsolvent": {
+   "P": 4,
+   "H3C": 12,
+   "C6F5": 8
+  },
+  "solvent": {},
+  "habit": "undefined: gamma <= 0 for {100},{110},{1"
+ },
+ "qmof-807e547": {
+  "name": "POXLOF01_FSR",
+  "metals": "Th",
+  "natoms": 114,
+  "kept": 82,
+  "nonsolvent": {
+   "HC2O": 2
+  },
+  "solvent": {},
+  "habit": "needle/rod: {111} 67%, {110} 20%, {11\u03051}"
+ },
+ "qmof-a058edc": {
+  "name": "YUKWUY_FSR",
+  "metals": "Nd+Zn",
+  "natoms": 88,
+  "kept": 82,
+  "nonsolvent": {},
+  "solvent": {
+   "H2O": 2
+  },
+  "habit": "needle/rod: {010} 48%, {100} 26%, {001} "
+ },
+ "qmof-5fbf730": {
+  "name": "YENMIQ_FSR",
+  "metals": "Li+Mn",
+  "natoms": 82,
+  "kept": 82,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "needle/rod: {110} 79%, {111} 12%, {11\u03051}"
+ },
+ "qmof-d8f2c2d": {
+  "name": "KOBZOR_FSR",
+  "metals": "Au",
+  "natoms": 62,
+  "kept": 62,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "lath: {110} 97%, {11\u03051} 3%"
+ },
+ "qmof-6b221a4": {
+  "name": "MISHEC_FSR",
+  "metals": "Ba+Ni",
+  "natoms": 58,
+  "kept": 52,
+  "nonsolvent": {},
+  "solvent": {
+   "H2O": 2
+  },
+  "habit": "needle/rod: {11\u03051} 51%, {010} 27%, {100}"
+ },
+ "qmof-edddea1": {
+  "name": "RUGHUY_FSR",
+  "metals": "Tm",
+  "natoms": 25,
+  "kept": 25,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "plate: {001} 38%, {11\u03051} 23%, {110} 21%"
+ },
+ "qmof-996950f": {
+  "name": "GILHOB01_FSR",
+  "metals": "Au+Fe",
+  "natoms": 268,
+  "kept": 164,
+  "nonsolvent": {
+   "H5C8": 4
+  },
+  "solvent": {},
+  "habit": "lath: {110} 56%, {11\u03051} 34%, {100} 9%"
+ },
+ "qmof-6842f7a": {
+  "name": "BOFGUZ_FSR",
+  "metals": "Cu+Zn",
+  "natoms": 248,
+  "kept": 248,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "plate: {001} 44%, {11\u03051} 38%, {011} 18%"
+ },
+ "qmof-afd2c56": {
+  "name": "ZOXTIR_FSR",
+  "metals": "Er+Zn",
+  "natoms": 156,
+  "kept": 156,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "needle/rod: {110} 57%, {10\u03051} 31%, {001}"
+ },
+ "qmof-bf537e0": {
+  "name": "DEFHAA_FSR",
+  "metals": "Ru",
+  "natoms": 94,
+  "kept": 86,
+  "nonsolvent": {
+   "N2": 4
+  },
+  "solvent": {},
+  "habit": "plate: {100} 42%, {001} 26%, {010} 26%"
+ },
+ "qmof-d1c9be5": {
+  "name": "UFAFUD_FSR",
+  "metals": "Ag+K",
+  "natoms": 92,
+  "kept": 8,
+  "nonsolvent": {},
+  "solvent": {
+   "H4C2O": 2
+  },
+  "habit": "undefined: gamma <= 0 for {100},{001} at"
+ },
+ "qmof-750f9b8": {
+  "name": "VAWHOQ_FSR",
+  "metals": "Ag+Cu",
+  "natoms": 90,
+  "kept": 90,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "plate: {010} 87%, {110} 7%, {011} 6%"
+ },
+ "qmof-3336366": {
+  "name": "QOPHAF_FSR",
+  "metals": "Fe+Zn",
+  "natoms": 184,
+  "kept": 184,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "plate: {11\u03051} 36%, {011} 33%, {010} 27%"
+ },
+ "qmof-f3b9a1a": {
+  "name": "BENWAU_FSR",
+  "metals": "Cd+Sm",
+  "natoms": 134,
+  "kept": 134,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "block/prism: {100} 44%, {001} 32%, {111}"
+ },
+ "qmof-8287615": {
+  "name": "LEPVIN_FSR",
+  "metals": "Ag+La",
+  "natoms": 116,
+  "kept": 104,
+  "nonsolvent": {},
+  "solvent": {
+   "H2O": 4
+  },
+  "habit": "plate: {100} 35%, {010} 34%, {01\u03051} 21%"
+ },
+ "qmof-28ff07b": {
+  "name": "WECSEF_FSR",
+  "metals": "Na+Y",
+  "natoms": 110,
+  "kept": 110,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "lath: {11\u03051} 50%, {100} 45%, {110} 4%"
+ },
+ "qmof-4d6534c": {
+  "name": "RAPVAF02_FSR",
+  "metals": "Cd+K",
+  "natoms": 106,
+  "kept": 22,
+  "nonsolvent": {},
+  "solvent": {
+   "H4C2O": 2
+  },
+  "habit": "undefined: gamma <= 0 for {110},{010},{1"
+ },
+ "qmof-09a1847": {
+  "name": "CORZEP_FSR",
+  "metals": "Mo+Ni",
+  "natoms": 74,
+  "kept": 72,
+  "nonsolvent": {
+   "Te": 2
+  },
+  "solvent": {},
+  "habit": "needle/rod: {010} 43%, {10\u03051} 41%, {001}"
+ },
+ "qmof-4846b1b": {
+  "name": "NIRCUO_FSR",
+  "metals": "Li",
+  "natoms": 70,
+  "kept": 70,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "lath: {010} 44%, {111} 33%, {001} 12%"
+ },
+ "qmof-3dfbcbd": {
+  "name": "core_RURPAW_freeONLY",
+  "metals": "Fe+Pt",
+  "natoms": 20,
+  "kept": 20,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "plate: {011} 48%, {100} 48%, {001} 3%"
+ },
+ "qmof-8f9b8e4": {
+  "name": "XUMFUH_FSR",
+  "metals": "Gd+Na",
+  "natoms": 176,
+  "kept": 164,
+  "nonsolvent": {},
+  "solvent": {
+   "H2O": 4
+  },
+  "habit": "lath: {100} 85%, {010} 8%, {011} 7%"
+ },
+ "qmof-b68a0ad": {
+  "name": "core_BEZDUH_freeONLY",
+  "metals": "Ag+Mn",
+  "natoms": 58,
+  "kept": 58,
+  "nonsolvent": {},
+  "solvent": {},
+  "habit": "block/prism: {001} 34%, {100} 33%, {01\u03051"
+ }
+}

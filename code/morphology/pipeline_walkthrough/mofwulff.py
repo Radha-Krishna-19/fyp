@@ -29,11 +29,47 @@ EV_A2_TO_J_M2 = 16.0218
 # One set of rules, used by every step (blocks, slabs, healing, coordination counts).
 ORGANIC = {("C", "C"): 1.65, ("C", "O"): 1.50, ("C", "H"): 1.20, ("C", "N"): 1.60, ("N", "H"): 1.15,
            ("O", "H"): 1.15, ("N", "N"): 1.50, ("C", "S"): 1.90, ("C", "F"): 1.45, ("C", "Cl"): 1.85,
-           ("C", "Br"): 2.00, ("B", "O"): 1.60, ("B", "C"): 1.70, ("P", "O"): 1.70, ("S", "O"): 1.60}
-DONORS = {"O", "N", "S", "F", "Cl"}       # atoms that can bind a metal
-M_X = 2.55                                # metal-donor bond cutoff, A
+           ("C", "Br"): 2.00, ("B", "O"): 1.60, ("B", "C"): 1.70, ("P", "O"): 1.70, ("S", "O"): 1.60,
+           # added 2026-12: phosphines, iodo/seleno/telluro groups and silicon
+           ("P", "C"): 1.95, ("P", "N"): 1.80, ("C", "I"): 2.25, ("C", "Se"): 2.05, ("C", "Te"): 2.25,
+           ("Si", "C"): 1.95, ("Si", "O"): 1.75}
+DONORS = {"O", "N", "S", "F", "Cl"}       # atoms that can bind a metal (cutoff never below M_X)
+DONORS_EXTRA = {"C", "P", "Se", "Te", "Br", "I"}   # added 2026-12: cyanide/aryl C, phosphine P, heavier halides
+M_X = 2.55                                # metal-donor bond cutoff, A (O, N, S, F, Cl)
+X_TOL = 0.40                              # tolerance on the sum of covalent radii (Cordero et al. 2008)
+C_MAX = 2.60                              # 2026-12: longest metal-C bond accepted (cyanide, carbonyl, aryl are 1.8-2.5 A)
+# 2026-12: molecules removed as solvent. Anything else that is not bonded to a metal stays in the structure
+# (counter-ions keep the crystal neutral; ligands held only by long ionic contacts stay with their metal).
+SOLVENT_FORMULAS = ["H2O", "C4H8O", "C3H7NO", "CH4O", "C2H6O", "C3H6O", "C2H3N", "C4H9NO", "C4H8O2", "C2H6OS",
+                    "C5H5N", "CH2Cl2", "CHCl3", "C6H6", "C7H8", "C3H8O", "C4H10O", "C2H4O2", "C6H12", "NH3",
+                    "C6H14", "C5H9NO", "C2H6O2", "C5H11NO", "CH3NO"]   # water, THF, DMF, methanol, ethanol, acetone, acetonitrile, DMA,
+                                                    # dioxane, DMSO, pyridine, DCM, chloroform, benzene, toluene,
+                                                    # propanol, ether, acetic acid, cyclohexane, ammonia, hexane,
+                                                    # NMP, ethylene glycol, DEF, formamide
 M_M = 2.80                                # metal-metal bond cutoff, A (Cu2 paddlewheel 2.6; Mg...Mg in MOF-74 rods ~2.9 is not a bond)
-OUT_REACH = 3.0                           # neighbour search radius, A
+OUT_REACH = 3.0                           # neighbour radius of the GNN features (mofgnn), unchanged
+BOND_REACH = 3.6                          # 2026-12: neighbour search for bonds, covers the largest metal-donor cutoff
+
+
+from pymatgen.analysis.molecule_structure_comparator import CovalentRadius as _CR
+from pymatgen.core import Composition
+
+
+def mx_cutoff(m, x):
+    """Metal-donor bond cutoff. O, N, S, F, Cl: M_X as before. C, P, Se, Te, Br, I (added 2026-12): sum of
+    covalent radii + X_TOL, at most C_MAX for C and the neighbour search radius for the others."""
+    if x in DONORS:
+        return M_X
+    c = _CR.radius.get(m, 1.5) + _CR.radius.get(x, 0.75) + X_TOL
+    return min(c, C_MAX) if x == "C" else min(c, BOND_REACH - 0.05)
+
+
+def long_contact_cutoff(m, x):
+    """2026-12: an O/N/S/F/Cl atom between M_X and the sum of covalent radii + X_TOL from a metal is in contact
+    with it (K-O 2.6-3.2 A, Ba-O 2.6-2.9 A). Such contacts only decide what is kept as part of the structure
+    (standardize); they are never cut-and-capped bonds, because capping each long ionic contact with water
+    gave surface energies of 8-15 J/m^2 in a test (December 2026), which is not physical."""
+    return min(_CR.radius.get(m, 1.5) + _CR.radius.get(x, 0.75) + X_TOL, BOND_REACH - 0.05)
 
 
 def is_metal(el):
@@ -45,15 +81,20 @@ def _org(a, b):
     return ORGANIC.get((a, b), ORGANIC.get((b, a)))
 
 
-def bond_kind(a, b, d, lig_a=False, lig_b=False):
-    """Classify a pair: 'org', 'MM', 'ML' (metal-ligand donor), 'MO' (metal-oxo/hydroxo/aqua donor) or None."""
+def bond_kind(a, b, d, lig_a=False, lig_b=False, long_contacts=False):
+    """Classify a pair: 'org', 'MM', 'ML' (metal-ligand donor), 'MO' (metal-oxo/hydroxo/aqua donor) or None.
+    long_contacts=True (used only when deciding what is a guest) also returns 'MI' for a long metal contact."""
     ma, mb = is_metal(a), is_metal(b)
     if ma and mb:
         return "MM" if d <= M_M else None
     if ma or mb:
         x, lx = (b, lig_b) if ma else (a, lig_a)
-        if x in DONORS and d <= M_X:
+        if x in DONORS_EXTRA and x == "C" and not lx:
+            return None      # C binds a metal only as part of a linker (cyanide, aryl); see ligand_donors
+        if (x in DONORS or x in DONORS_EXTRA) and d <= mx_cutoff(a if ma else b, x):
             return "ML" if lx else "MO"
+        if long_contacts and x in DONORS and d <= long_contact_cutoff(a if ma else b, x):
+            return "MI"
         return None
     r = _org(a, b)
     return "org" if r is not None and d <= r else None
@@ -61,15 +102,31 @@ def bond_kind(a, b, d, lig_a=False, lig_b=False):
 
 def ligand_donors(s, nbs=None):
     """Indices of donor atoms bonded to C (carboxylate O, imidazolate N, ...): they belong to linkers."""
-    nbs = nbs if nbs is not None else s.get_all_neighbors(OUT_REACH)
+    nbs = nbs if nbs is not None else s.get_all_neighbors(BOND_REACH)
     sym = [x.specie.symbol for x in s]
-    return {i for i in range(len(s)) if sym[i] in DONORS
-            and any(n.specie.symbol == "C" and n.nn_distance <= _org(sym[i], "C") for n in nbs[i])}
+    old = {i for i in range(len(s)) if sym[i] in DONORS
+           and any(n.specie.symbol == "C" and n.nn_distance <= _org(sym[i], "C") for n in nbs[i])}
+    # 2026-12: O of a phosphonate or sulfonate (O-P-C, O-S-C) belongs to the linker too
+    def _carbon_bound(j):
+        return any(n.specie.symbol == "C" and n.nn_distance <= (_org(sym[j], "C") or 0) for n in nbs[j])
+    old |= {i for i in range(len(s)) if sym[i] == "O"
+            and any(n.specie.symbol in ("P", "S") and n.nn_distance <= (_org(n.specie.symbol, "O") or 0)
+                    and _carbon_bound(n.index) for n in nbs[i])}
+    def _bonded(i, el):
+        return [n for n in nbs[i] if n.specie.symbol == el and n.index != i and _org(sym[i], el)
+                and n.nn_distance <= _org(sym[i], el)]
+    # 2026-12: C of cyanide, carbonyl or aryl and P of phosphine (bonded to C, N or O). A C bonded to two or
+    # more O (carboxylate, carbonate, formate) is never a donor: in chelating carboxylates it sits close to
+    # the metal without a bond.
+    extra = {i for i in range(len(s)) if sym[i] in DONORS_EXTRA
+             and (_bonded(i, "C") or _bonded(i, "N") or _bonded(i, "O"))
+             and not (sym[i] == "C" and len(_bonded(i, "O")) >= 2)}
+    return old | extra
 
 
 def bond_counts(s, lig, nbs=None):
     """Per-site Counter of bond kinds. lig = set of ligand donor indices of s."""
-    nbs = nbs if nbs is not None else s.get_all_neighbors(OUT_REACH)
+    nbs = nbs if nbs is not None else s.get_all_neighbors(BOND_REACH)
     sym = [x.specie.symbol for x in s]
     out = []
     for i in range(len(s)):
@@ -124,15 +181,22 @@ def standardize(cif, symprec=0.1, disorder="majority", remove_guests=True, overl
         notes.append(f"overlap: {len(close)} sites closer than {overlap_tol} A to another site removed")
     # free guests
     if remove_guests:
-        nbs = s.get_all_neighbors(OUT_REACH)
+        nbs = s.get_all_neighbors(BOND_REACH)
         lig = ligand_donors(s, nbs)
         sym = [x.specie.symbol for x in s]
         G = nx.Graph(); G.add_nodes_from(range(len(s)))
         for i in range(len(s)):
             for n in nbs[i]:
-                if bond_kind(sym[i], sym[n.index], n.nn_distance, i in lig, n.index in lig):
+                if bond_kind(sym[i], sym[n.index], n.nn_distance, i in lig, n.index in lig, long_contacts=True):
                     G.add_edge(i, n.index)
-        guests = [c for c in nx.connected_components(G) if not any(is_metal(sym[i]) for i in c)]
+        free = [c for c in nx.connected_components(G) if not any(is_metal(sym[i]) for i in c)]
+        solv = {Composition(f) for f in SOLVENT_FORMULAS}
+        comp = lambda c: Composition(Counter(sym[i] for i in c))
+        rf = lambda c: comp(c).reduced_formula
+        guests = [c for c in free if comp(c) in solv]
+        kept = Counter(rf(c) for c in free if comp(c) not in solv)
+        if kept:
+            notes.append(f"not bonded to a metal but kept (not a solvent): {dict(kept)}")
         if guests:
             idx = sorted(i for c in guests for i in c)
             formulas = Counter(Structure(s.lattice, [sym[i] for i in c], [s[i].frac_coords for i in c])
@@ -188,7 +252,7 @@ def building_blocks(s, join_shared_donors=True):
     A block that wraps onto itself through a lattice translation is an infinite (rod/sheet)
     inorganic unit; it is cut at the cell boundary and flagged (periodic_dirs, cartesian).
     """
-    nbs = s.get_all_neighbors(OUT_REACH)
+    nbs = s.get_all_neighbors(BOND_REACH)
     lig = ligand_donors(s, nbs)
     sym = [x.specie.symbol for x in s]
     G = nx.MultiGraph(); G.add_nodes_from(range(len(s)))
@@ -287,7 +351,25 @@ def face_families(conv, rotations, max_index=1, n_keep=6, faces=None, ops=None):
     # of the reflection that symmetry does not extinguish; ranking by d_hkl kept faces that centring or
     # screw axes forbid.
     fams.sort(key=lambda f: (-f["d_eff"], -f["d_hkl"]))
-    return fams if faces else fams[:n_keep]
+    if faces:
+        return fams
+    # 2026-12: the kept faces must be able to close the crystal. If all their plane normals lie in one
+    # plane (seen in 19 low-symmetry MOFs of the QMOF-200 screen, which then came out 'open'), add the
+    # largest-spacing family outside that plane. Kept lists that already span 3D are returned unchanged.
+    kept = fams[:n_keep]
+    if not _spans_3d(conv, kept):
+        for f in fams[n_keep:]:
+            if _spans_3d(conv, kept + [f]):
+                kept = kept + [f]
+                break
+    return kept
+
+
+def _spans_3d(conv, fams):
+    """True if the plane normals of the given families point in all three directions."""
+    R = conv.lattice.reciprocal_lattice_crystallographic
+    N = np.array([R.get_cartesian_coords(h) for f in fams for h in f["members"]])
+    return len(N) > 0 and np.linalg.matrix_rank(N, tol=1e-6 * np.abs(N).max()) == 3
 
 
 def absence_order(conv, hkl, ops=None, n_max=6, symprec=0.1):
@@ -983,6 +1065,22 @@ def wulff_report(meta, fams, recs, out, mode, need_relaxed=True, dmu=None):
                        + f" at water dmu = {dmu:+.3f} eV (hydrating the cut is downhill at this water reference)"
         return row, None
     rots = [np.array(r) for r in meta["_rotations"]]
+    # 2026-12: a face family whose every cut breaks an organic or metal-metal bond has no surface energy.
+    # If the faces that do have one cannot close the crystal without it, the crystal grows as a rod whose
+    # ends are those uncuttable faces; it is reported as such rather than as an 'open' shape.
+    Rinv = [np.round(np.linalg.inv(R)).astype(int) for R in rots]
+    fams_m = [f if f.get("members") else dict(f, members=sorted(
+        {t for R in Rinv for hp in [tuple(int(x) for x in np.array(f["rep"]) @ R)] for t in (hp, tuple(-x for x in hp))}))
+        for f in fams]                                   # families read back from meta.json carry no members
+    uncut = [f for f in fams_m if f["key"] not in best
+             and [r for r in recs if r.get("family") == f["key"] and r.get("cap") == mode]
+             and all(str(r.get("status", "")).startswith("rejected: organic or metal-metal")
+                     for r in recs if r.get("family") == f["key"] and r.get("cap") == mode)]
+    have = [f for f in fams_m if f["key"] in best]
+    if uncut and not _spans_3d(conv, have) and _spans_3d(conv, have + uncut):
+        row["habit"] = ("rod: the " + ", ".join(f["name"] for f in uncut)
+                        + " end faces cannot be cut without breaking the framework, so they have no surface energy")
+        return row, None
     w = wulff(conv, fams, {k: b["gamma"] for k, b in best.items()}, rots)
     name = name_habit(w, fams, meta["crystal_system"], conv)
     fr = {next(f["name"] for f in fams if f["key"] == k) if k != "open" else "open": round(v, 3)

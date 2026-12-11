@@ -1,0 +1,1028 @@
+[
+ {
+  "id": "qmof-13ec2a4",
+  "name": "QOKHIH_FSR",
+  "metals": "Ti",
+  "sg": "P2_1/c",
+  "faces": {
+   "100": {
+    "gamma_liq": -0.0192,
+    "n_water": 2,
+    "status": "healed",
+    "positive_in": [],
+    "static_liq": 0.0359,
+    "kind": "negative only after relaxation"
+   }
+  },
+  "kinds": [
+   "negative only after relaxation"
+  ]
+ },
+ {
+  "id": "qmof-4dab847",
+  "name": "PAKQOK_FSR",
+  "metals": "Rb",
+  "sg": "P2_1/c",
+  "faces": {
+   "010": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   }
+  },
+  "kinds": [
+   "zero: cut passes between weakly held layers"
+  ]
+ },
+ {
+  "id": "qmof-b2c2ca4",
+  "name": "core_XOVPIH_freeONLY",
+  "metals": "Ce",
+  "sg": "P-1",
+  "faces": {
+   "001": {
+    "gamma_liq": -0.0032,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": -0.0025,
+    "kind": "negative even unrelaxed"
+   }
+  },
+  "kinds": [
+   "negative even unrelaxed"
+  ]
+ },
+ {
+  "id": "qmof-ccded81",
+  "name": "AMEVIX_FSR",
+  "metals": "Cu+Na",
+  "sg": "P-1",
+  "faces": {
+   "011": {
+    "gamma_liq": -0.0155,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": -0.0088,
+    "kind": "negative even unrelaxed"
+   }
+  },
+  "kinds": [
+   "negative even unrelaxed"
+  ]
+ },
+ {
+  "id": "qmof-93444eb",
+  "name": "TUHREV_FSR",
+  "metals": "Ba+K",
+  "sg": "P-1",
+  "faces": {
+   "001": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   },
+   "010": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   },
+   "100": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   },
+   "011": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   }
+  },
+  "kinds": [
+   "zero: cut passes between weakly held layers"
+  ]
+ },
+ {
+  "id": "qmof-a5d6bc4",
+  "name": "KIGCEI_FSR",
+  "metals": "Nd",
+  "sg": "P2_1/c",
+  "faces": {
+   "011": {
+    "gamma_liq": -0.1059,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0121,
+    "kind": "negative only after relaxation"
+   },
+   "010": {
+    "gamma_liq": -0.1244,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": -0.0309,
+    "kind": "negative even unrelaxed"
+   },
+   "11m1": {
+    "gamma_liq": -0.0753,
+    "n_water": 4,
+    "status": "healed",
+    "positive_in": [],
+    "static_liq": 0.189,
+    "kind": "negative only after relaxation"
+   },
+   "001": {
+    "gamma_liq": -0.0932,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": -0.0238,
+    "kind": "negative even unrelaxed"
+   }
+  },
+  "kinds": [
+   "negative even unrelaxed",
+   "negative only after relaxation"
+  ]
+ },
+ {
+  "id": "qmof-f9117e4",
+  "name": "HIZPAJ_FSR",
+  "metals": "Pb",
+  "sg": "P-1",
+  "faces": {
+   "001": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   },
+   "010": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   },
+   "01m1": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   },
+   "011": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   }
+  },
+  "kinds": [
+   "zero: cut passes between weakly held layers"
+  ]
+ },
+ {
+  "id": "qmof-871da53",
+  "name": "NOHHEY_FSR",
+  "metals": "Ge",
+  "sg": "P2_1",
+  "faces": {
+   "001": {
+    "gamma_liq": -0.0479,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": -0.0465,
+    "kind": "negative even unrelaxed"
+   }
+  },
+  "kinds": [
+   "negative even unrelaxed"
+  ]
+ },
+ {
+  "id": "qmof-ac29f9c",
+  "name": "DIGTEU_FSR",
+  "metals": "Ba",
+  "sg": "C2/c",
+  "faces": {
+   "001": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   },
+   "010": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   },
+   "011": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   }
+  },
+  "kinds": [
+   "zero: cut passes between weakly held layers"
+  ]
+ },
+ {
+  "id": "qmof-b454284",
+  "name": "LEJVUR01_FSR",
+  "metals": "Bi",
+  "sg": "P2_1/c",
+  "faces": {
+   "001": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   },
+   "011": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   },
+   "010": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   },
+   "110": {
+    "gamma_liq": -0.5278,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0831,
+    "kind": "negative only after relaxation"
+   }
+  },
+  "kinds": [
+   "negative only after relaxation",
+   "zero: cut passes between weakly held layers"
+  ]
+ },
+ {
+  "id": "qmof-c4b5b05",
+  "name": "WEJVEN_FSR",
+  "metals": "Ag+Pt",
+  "sg": "Pnma",
+  "faces": {
+   "001": {
+    "gamma_liq": -0.0109,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": -0.009,
+    "kind": "negative even unrelaxed"
+   }
+  },
+  "kinds": [
+   "negative even unrelaxed"
+  ]
+ },
+ {
+  "id": "qmof-cf1fc30",
+  "name": "EDEDOJ_FSR",
+  "metals": "Cu+K",
+  "sg": "P-1",
+  "faces": {
+   "100": {
+    "gamma_liq": -0.0251,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0288,
+    "kind": "negative only after relaxation"
+   }
+  },
+  "kinds": [
+   "negative only after relaxation"
+  ]
+ },
+ {
+  "id": "qmof-d724ac4",
+  "name": "CETMAS_FSR",
+  "metals": "Cu+Ni",
+  "sg": "P2_1/c",
+  "faces": {
+   "001": {
+    "gamma_liq": -0.0035,
+    "n_water": 2,
+    "status": "healed",
+    "positive_in": [
+     "vapour_400K_1bar"
+    ],
+    "static_liq": 0.0126,
+    "kind": "positive in drier conditions"
+   }
+  },
+  "kinds": [
+   "positive in drier conditions"
+  ]
+ },
+ {
+  "id": "qmof-1c7a916",
+  "name": "DACMOK_FSR",
+  "metals": "Ba+Co",
+  "sg": "P-1",
+  "faces": {
+   "101": {
+    "gamma_liq": -0.0324,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.3989,
+    "kind": "negative only after relaxation"
+   }
+  },
+  "kinds": [
+   "negative only after relaxation"
+  ]
+ },
+ {
+  "id": "qmof-26d7235",
+  "name": "ICAZIX_FSR",
+  "metals": "Au+Sn",
+  "sg": "C2/c",
+  "faces": {
+   "110": {
+    "gamma_liq": -0.2292,
+    "n_water": 1,
+    "status": "healed",
+    "positive_in": [],
+    "static_liq": 0.1253,
+    "kind": "negative only after relaxation"
+   },
+   "010": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   },
+   "11m1": {
+    "gamma_liq": -0.2074,
+    "n_water": 2,
+    "status": "healed",
+    "positive_in": [],
+    "static_liq": 0.1564,
+    "kind": "negative only after relaxation"
+   },
+   "100": {
+    "gamma_liq": -0.1929,
+    "n_water": 2,
+    "status": "healed",
+    "positive_in": [],
+    "static_liq": 0.1577,
+    "kind": "negative only after relaxation"
+   }
+  },
+  "kinds": [
+   "negative only after relaxation",
+   "zero: cut passes between weakly held layers"
+  ]
+ },
+ {
+  "id": "qmof-6b02bb3",
+  "name": "WOKROF_FSR",
+  "metals": "Cd+Ni",
+  "sg": "P-1",
+  "faces": {
+   "001": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.2443,
+    "kind": "zero: cut passes between weakly held layers"
+   }
+  },
+  "kinds": [
+   "zero: cut passes between weakly held layers"
+  ]
+ },
+ {
+  "id": "qmof-a00d7e9",
+  "name": "VECCUC_FSR",
+  "metals": "Cs+U",
+  "sg": "P-1",
+  "faces": {
+   "10m1": {
+    "gamma_liq": -0.0001,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0042,
+    "kind": "zero: cut passes between weakly held layers"
+   }
+  },
+  "kinds": [
+   "zero: cut passes between weakly held layers"
+  ]
+ },
+ {
+  "id": "qmof-d73f9b2",
+  "name": "UTEZOK_FSR",
+  "metals": "Cs",
+  "sg": "P2_1/c",
+  "faces": {
+   "010": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   },
+   "001": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   },
+   "011": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   }
+  },
+  "kinds": [
+   "zero: cut passes between weakly held layers"
+  ]
+ },
+ {
+  "id": "qmof-1182ebe",
+  "name": "UDUMIR_FSR",
+  "metals": "Co+Tb",
+  "sg": "P-1",
+  "faces": {
+   "010": {
+    "gamma_liq": -0.0058,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": -0.001,
+    "kind": "negative even unrelaxed"
+   }
+  },
+  "kinds": [
+   "negative even unrelaxed"
+  ]
+ },
+ {
+  "id": "qmof-18e6c5c",
+  "name": "WUZHEF_FSR",
+  "metals": "Hg",
+  "sg": "P-1",
+  "faces": {
+   "01m1": {
+    "gamma_liq": -0.0057,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0006,
+    "kind": "negative only after relaxation"
+   }
+  },
+  "kinds": [
+   "negative only after relaxation"
+  ]
+ },
+ {
+  "id": "qmof-3b2f138",
+  "name": "GIZKEG_FSR",
+  "metals": "Tl",
+  "sg": "P2_1/c",
+  "faces": {
+   "010": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   },
+   "011": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   }
+  },
+  "kinds": [
+   "zero: cut passes between weakly held layers"
+  ]
+ },
+ {
+  "id": "qmof-46a3716",
+  "name": "LUYKEX_FSR",
+  "metals": "Fe+Ni",
+  "sg": "C2/m",
+  "faces": {
+   "100": {
+    "gamma_liq": -0.0331,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": -0.0283,
+    "kind": "negative even unrelaxed"
+   }
+  },
+  "kinds": [
+   "negative even unrelaxed"
+  ]
+ },
+ {
+  "id": "qmof-4c113e7",
+  "name": "IGISAU_FSR",
+  "metals": "K+Zn",
+  "sg": "P2_1/c",
+  "faces": {
+   "011": {
+    "gamma_liq": -0.0585,
+    "n_water": 3,
+    "status": "healed",
+    "positive_in": [],
+    "static_liq": 0.6511,
+    "kind": "negative only after relaxation"
+   },
+   "11m1": {
+    "gamma_liq": -0.0494,
+    "n_water": 2,
+    "status": "healed",
+    "positive_in": [],
+    "static_liq": 0.3736,
+    "kind": "negative only after relaxation"
+   }
+  },
+  "kinds": [
+   "negative only after relaxation"
+  ]
+ },
+ {
+  "id": "qmof-80a1d61",
+  "name": "CUMDIZ_FSR",
+  "metals": "Dy+Na",
+  "sg": "P-1",
+  "faces": {
+   "01m1": {
+    "gamma_liq": -0.0104,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": -0.0104,
+    "kind": "negative even unrelaxed"
+   }
+  },
+  "kinds": [
+   "negative even unrelaxed"
+  ]
+ },
+ {
+  "id": "qmof-08e91e8",
+  "name": "HUSGEI_FSR",
+  "metals": "Ag+Cd",
+  "sg": "P-1",
+  "faces": {
+   "010": {
+    "gamma_liq": -0.0559,
+    "n_water": 2,
+    "status": "healed",
+    "positive_in": [],
+    "static_liq": 0.4293,
+    "kind": "negative only after relaxation"
+   },
+   "01m1": {
+    "gamma_liq": -0.0266,
+    "n_water": 4,
+    "status": "healed",
+    "positive_in": [
+     "vapour_400K_1bar"
+    ],
+    "static_liq": 0.4394,
+    "kind": "positive in drier conditions"
+   },
+   "100": {
+    "gamma_liq": -0.0695,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0109,
+    "kind": "negative only after relaxation"
+   }
+  },
+  "kinds": [
+   "negative only after relaxation",
+   "positive in drier conditions"
+  ]
+ },
+ {
+  "id": "qmof-d22ccb0",
+  "name": "GEWJIE_FSR",
+  "metals": "Fe+Nd",
+  "sg": "P-1",
+  "faces": {
+   "001": {
+    "gamma_liq": -0.0012,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0029,
+    "kind": "zero: cut passes between weakly held layers"
+   }
+  },
+  "kinds": [
+   "zero: cut passes between weakly held layers"
+  ]
+ },
+ {
+  "id": "qmof-fa3b974",
+  "name": "DEXHOG_FSR",
+  "metals": "Ag+Au",
+  "sg": "C2/c",
+  "faces": {
+   "100": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   }
+  },
+  "kinds": [
+   "zero: cut passes between weakly held layers"
+  ]
+ },
+ {
+  "id": "qmof-6810890",
+  "name": "WUVBAR_FSR",
+  "metals": "Sb",
+  "sg": "P2_1/c",
+  "faces": {
+   "001": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   },
+   "011": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   },
+   "110": {
+    "gamma_liq": -0.5179,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0386,
+    "kind": "negative only after relaxation"
+   },
+   "010": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   }
+  },
+  "kinds": [
+   "negative only after relaxation",
+   "zero: cut passes between weakly held layers"
+  ]
+ },
+ {
+  "id": "qmof-317089d",
+  "name": "QOGJAX_FSR",
+  "metals": "K",
+  "sg": "P2_1/m",
+  "faces": {
+   "001": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   },
+   "100": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   },
+   "10m1": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   },
+   "101": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   }
+  },
+  "kinds": [
+   "zero: cut passes between weakly held layers"
+  ]
+ },
+ {
+  "id": "qmof-fade50b",
+  "name": "MIJSEE_FSR",
+  "metals": "Cd+Fe",
+  "sg": "P2_1/c",
+  "faces": {
+   "100": {
+    "gamma_liq": -0.0034,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0061,
+    "kind": "negative only after relaxation"
+   }
+  },
+  "kinds": [
+   "negative only after relaxation"
+  ]
+ },
+ {
+  "id": "qmof-8928501",
+  "name": "BOXMIM_FSR",
+  "metals": "Sr+Zn",
+  "sg": "P-1",
+  "faces": {
+   "100": {
+    "gamma_liq": -0.0366,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.2185,
+    "kind": "negative only after relaxation"
+   }
+  },
+  "kinds": [
+   "negative only after relaxation"
+  ]
+ },
+ {
+  "id": "qmof-6cb27a7",
+  "name": "AKINIS_FSR",
+  "metals": "Au+Tl",
+  "sg": "P-1",
+  "faces": {
+   "001": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   },
+   "010": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   }
+  },
+  "kinds": [
+   "zero: cut passes between weakly held layers"
+  ]
+ },
+ {
+  "id": "qmof-1a0cf71",
+  "name": "GAPNIX_FSR",
+  "metals": "Pb+U",
+  "sg": "C2/c",
+  "faces": {
+   "010": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   }
+  },
+  "kinds": [
+   "zero: cut passes between weakly held layers"
+  ]
+ },
+ {
+  "id": "qmof-905ce17",
+  "name": "DULDOF_FSR",
+  "metals": "Ag+Co",
+  "sg": "P-1",
+  "faces": {
+   "001": {
+    "gamma_liq": -0.5891,
+    "n_water": 2,
+    "status": "healed (1 bound H2O)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "negative even unrelaxed"
+   },
+   "010": {
+    "gamma_liq": -0.761,
+    "n_water": 2,
+    "status": "healed (1 bound H2O)",
+    "positive_in": [],
+    "static_liq": 0.8425,
+    "kind": "negative only after relaxation"
+   },
+   "01m1": {
+    "gamma_liq": -0.9483,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.07,
+    "kind": "negative only after relaxation"
+   },
+   "100": {
+    "gamma_liq": -0.5702,
+    "n_water": 2,
+    "status": "healed (1 bound H2O)",
+    "positive_in": [],
+    "static_liq": 0.0696,
+    "kind": "negative only after relaxation"
+   }
+  },
+  "kinds": [
+   "negative even unrelaxed",
+   "negative only after relaxation"
+  ]
+ },
+ {
+  "id": "qmof-c93d7b2",
+  "name": "ITEBUF_FSR",
+  "metals": "Au+Hg",
+  "sg": "C2/c",
+  "faces": {
+   "100": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   },
+   "110": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   },
+   "11m1": {
+    "gamma_liq": -0.0643,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0319,
+    "kind": "negative only after relaxation"
+   },
+   "001": {
+    "gamma_liq": -0.023,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0634,
+    "kind": "negative only after relaxation"
+   }
+  },
+  "kinds": [
+   "negative only after relaxation",
+   "zero: cut passes between weakly held layers"
+  ]
+ },
+ {
+  "id": "qmof-d1c9be5",
+  "name": "UFAFUD_FSR",
+  "metals": "Ag+K",
+  "sg": "P2_1/c",
+  "faces": {
+   "100": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   },
+   "001": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   }
+  },
+  "kinds": [
+   "zero: cut passes between weakly held layers"
+  ]
+ },
+ {
+  "id": "qmof-4d6534c",
+  "name": "RAPVAF02_FSR",
+  "metals": "Cd+K",
+  "sg": "Cmc2_1",
+  "faces": {
+   "110": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   },
+   "010": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   },
+   "100": {
+    "gamma_liq": 0.0,
+    "n_water": 0,
+    "status": "intact (nothing to heal)",
+    "positive_in": [],
+    "static_liq": 0.0,
+    "kind": "zero: cut passes between weakly held layers"
+   }
+  },
+  "kinds": [
+   "zero: cut passes between weakly held layers"
+  ]
+ }
+]

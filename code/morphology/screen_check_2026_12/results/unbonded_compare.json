@@ -1,0 +1,512 @@
+{
+ "qmof-486f508": {
+  "metals": "K+Pt",
+  "free_old": 4,
+  "free_new": 0,
+  "blocks_old": {
+   "node:K1": 4,
+   "linker:H2C6S2Cl2": 4,
+   "node:Pt1": 2
+  },
+  "blocks_new": {
+   "node:K1": 4,
+   "linker:H2C6S2Cl2": 4,
+   "node:Pt1": 2
+  }
+ },
+ "qmof-7983067": {
+  "metals": "Pt+Zn",
+  "free_old": 2,
+  "free_new": 0,
+  "blocks_old": {
+   "node:Zn1H2O1": 2,
+   "linker:H11C15N3": 2,
+   "node:Pt1": 2,
+   "linker:C1N1": 4
+  },
+  "blocks_new": {
+   "node:Zn1H2O1": 2,
+   "linker:H11C15N3": 2,
+   "node:Pt1": 2,
+   "linker:C1N1": 4
+  }
+ },
+ "qmof-d390079": {
+  "metals": "Ba+Cu",
+  "free_old": 6,
+  "free_new": 0,
+  "blocks_old": {
+   "node:Ba1": 6,
+   "node:Cu1": 6,
+   "linker:H6C5O4": 12
+  },
+  "blocks_new": {
+   "node:Ba1": 6,
+   "node:Cu1": 6,
+   "linker:H6C5O4": 12
+  }
+ },
+ "qmof-2408284": {
+  "metals": "Ba+Zn",
+  "free_old": 4,
+  "free_new": 0,
+  "blocks_old": {
+   "node:Ba1": 4,
+   "node:Zn1": 4,
+   "linker:H2C3O4": 8
+  },
+  "blocks_new": {
+   "node:Ba1": 4,
+   "node:Zn1": 4,
+   "linker:H2C3O4": 8
+  }
+ },
+ "qmof-2ae67fa": {
+  "metals": "K+Tb",
+  "free_old": 4,
+  "free_new": 0,
+  "blocks_old": {
+   "node:K1": 4,
+   "node:Tb1H2O1": 4,
+   "linker:C2O4": 8
+  },
+  "blocks_new": {
+   "node:K1": 4,
+   "node:Tb1H2O1": 4,
+   "linker:C2O4": 8
+  }
+ },
+ "qmof-c304ffc": {
+  "metals": "Pd+Zn",
+  "free_old": 1,
+  "free_new": 0,
+  "blocks_old": {
+   "node:Zn1": 1,
+   "linker:H9C7N1O1": 2,
+   "node:Pd1": 1,
+   "linker:C1N1": 2
+  },
+  "blocks_new": {
+   "node:Zn1": 1,
+   "linker:H9C7N1O1": 2,
+   "node:Pd1": 1,
+   "linker:C1N1": 2
+  }
+ },
+ "qmof-0ee370f": {
+  "metals": "Ni+Zn",
+  "free_old": 1,
+  "free_new": 0,
+  "blocks_old": {
+   "node:Zn1H6N2": 2,
+   "node:Ni1": 1,
+   "linker:H2C4O4": 1,
+   "linker:C1N1": 2
+  },
+  "blocks_new": {
+   "node:Zn1H6N2": 2,
+   "node:Ni1": 1,
+   "linker:H2C4O4": 1,
+   "linker:C1N1": 2
+  }
+ },
+ "qmof-6fd2462": {
+  "metals": "Au+Cu",
+  "free_old": 4,
+  "free_new": 0,
+  "blocks_old": {
+   "node:Cu4": 2,
+   "linker:H6C2N1O1": 8,
+   "node:Au1": 4,
+   "linker:C1N1": 8
+  },
+  "blocks_new": {
+   "node:Cu4": 2,
+   "linker:H6C2N1O1": 8,
+   "node:Au1": 4,
+   "linker:C1N1": 8
+  }
+ },
+ "qmof-1c7a916": {
+  "metals": "Ba+Co",
+  "free_old": 2,
+  "free_new": 0,
+  "blocks_old": {
+   "node:Ba1": 2,
+   "node:Co1": 1,
+   "linker:H1C1O2": 6
+  },
+  "blocks_new": {
+   "node:Ba1": 2,
+   "node:Co1": 1,
+   "linker:H1C1O2": 6
+  }
+ },
+ "qmof-26d7235": {
+  "metals": "Au+Sn",
+  "free_old": 2,
+  "free_new": 0,
+  "blocks_old": {
+   "node:Sn1": 2,
+   "node:Au1": 2,
+   "linker:C1N1": 4
+  },
+  "blocks_new": {
+   "node:Sn1": 2,
+   "node:Au1": 2,
+   "linker:C1N1": 4
+  }
+ },
+ "qmof-2c1dcb9": {
+  "metals": "Rb+U",
+  "free_old": 2,
+  "free_new": 0,
+  "blocks_old": {
+   "node:Rb1": 2,
+   "node:U1O2": 2,
+   "linker:H4C7O2": 6
+  },
+  "blocks_new": {
+   "node:Rb1": 2,
+   "node:U1O2": 2,
+   "linker:H4C7O2": 6
+  }
+ },
+ "qmof-6b02bb3": {
+  "metals": "Cd+Ni",
+  "free_old": 2,
+  "free_new": 0,
+  "blocks_old": {
+   "node:Cd1H6N2": 2,
+   "node:Ni1": 2,
+   "linker:H8C6N2": 2,
+   "linker:C1N1": 4
+  },
+  "blocks_new": {
+   "node:Cd1H6N2": 2,
+   "node:Ni1": 2,
+   "linker:H8C6N2": 2,
+   "linker:C1N1": 4
+  }
+ },
+ "qmof-872b235": {
+  "metals": "Cr+K",
+  "free_old": 1,
+  "free_new": 0,
+  "blocks_old": {
+   "node:K1": 1,
+   "node:Cr1H4O2": 1,
+   "linker:C2O4": 2
+  },
+  "blocks_new": {
+   "node:K1": 1,
+   "node:Cr1H4O2": 1,
+   "linker:C2O4": 2
+  }
+ },
+ "qmof-a00d7e9": {
+  "metals": "Cs+U",
+  "free_old": 2,
+  "free_new": 0,
+  "blocks_old": {
+   "node:Cs1": 2,
+   "node:U1O2": 1,
+   "linker:H3C7N1O4": 2
+  },
+  "blocks_new": {
+   "node:Cs1": 2,
+   "node:U1O2": 1,
+   "linker:H3C7N1O4": 2
+  }
+ },
+ "qmof-d135d88": {
+  "metals": "K+Na",
+  "free_old": 4,
+  "free_new": 0,
+  "blocks_old": {
+   "node:K1": 4,
+   "node:Na2H8O4": 2,
+   "linker:H4C4O6": 4
+  },
+  "blocks_new": {
+   "node:K1": 4,
+   "node:Na2H8O4": 2,
+   "linker:H4C4O6": 4
+  }
+ },
+ "qmof-275dcce": {
+  "metals": "Co+Nd",
+  "free_old": 2,
+  "free_new": 0,
+  "blocks_old": {
+   "node:Nd1H2O3": 2,
+   "node:Co1": 2,
+   "linker:H2O1": 4,
+   "linker:C1N1": 4
+  },
+  "blocks_new": {
+   "node:Nd1H2O3": 2,
+   "node:Co1": 2,
+   "linker:H2O1": 4,
+   "linker:C1N1": 4
+  }
+ },
+ "qmof-2f35f0d": {
+  "metals": "K+Mn",
+  "free_old": 1,
+  "free_new": 0,
+  "blocks_old": {
+   "node:K1": 1,
+   "node:Mn1H2O1": 1,
+   "linker:H7C6O7": 2
+  },
+  "blocks_new": {
+   "node:K1": 1,
+   "node:Mn1H2O1": 1,
+   "linker:H7C6O7": 2
+  }
+ },
+ "qmof-46a3716": {
+  "metals": "Fe+Ni",
+  "free_old": 1,
+  "free_new": 0,
+  "blocks_old": {
+   "node:Fe1": 1,
+   "node:Ni1": 1,
+   "linker:H6C5N2": 2,
+   "linker:C1N1": 4
+  },
+  "blocks_new": {
+   "node:Fe1": 1,
+   "node:Ni1": 1,
+   "linker:H6C5N2": 2,
+   "linker:C1N1": 4
+  }
+ },
+ "qmof-4c113e7": {
+  "metals": "K+Zn",
+  "free_old": 4,
+  "free_new": 0,
+  "blocks_old": {
+   "node:K1": 4,
+   "node:Zn1": 2,
+   "linker:H1C2N9": 4
+  },
+  "blocks_new": {
+   "node:K1": 4,
+   "node:Zn1": 2,
+   "linker:H1C2N9": 4
+  }
+ },
+ "qmof-121154f": {
+  "metals": "Au+Cd",
+  "free_old": 2,
+  "free_new": 0,
+  "blocks_old": {
+   "node:Cd1": 1,
+   "linker:H16C12N3": 2,
+   "node:Au1": 2,
+   "linker:C1N1": 4
+  },
+  "blocks_new": {
+   "node:Cd1": 1,
+   "linker:H16C12N3": 2,
+   "node:Au1": 2,
+   "linker:C1N1": 4
+  }
+ },
+ "qmof-c10e1fd": {
+  "metals": "Cu+Pt",
+  "free_old": 2,
+  "free_new": 0,
+  "blocks_old": {
+   "node:Cu1": 2,
+   "linker:H8C10N2": 2,
+   "node:Pt1": 2,
+   "linker:C1N1": 8
+  },
+  "blocks_new": {
+   "node:Cu1": 2,
+   "linker:H8C10N2": 2,
+   "node:Pt1": 2,
+   "linker:C1N1": 8
+  }
+ },
+ "qmof-d17d6a6": {
+  "metals": "K+V",
+  "free_old": 4,
+  "free_new": 0,
+  "blocks_old": {
+   "node:K1": 4,
+   "node:V1O2": 4,
+   "linker:H2C7N2O4": 4
+  },
+  "blocks_new": {
+   "node:K1": 4,
+   "node:V1O2": 4,
+   "linker:H2C7N2O4": 4
+  }
+ },
+ "qmof-614fa01": {
+  "metals": "Au+K",
+  "free_old": 4,
+  "free_new": 0,
+  "blocks_old": {
+   "node:K1": 4,
+   "linker:H4C7S1N1O3": 8,
+   "node:Au1": 4
+  },
+  "blocks_new": {
+   "node:K1": 4,
+   "linker:H4C7S1N1O3": 8,
+   "node:Au1": 4
+  }
+ },
+ "qmof-f16edf9": {
+  "metals": "Fe+Pd",
+  "free_old": 2,
+  "free_new": 0,
+  "blocks_old": {
+   "node:Fe1": 2,
+   "linker:H7C8N3": 4,
+   "node:Pd1": 2,
+   "linker:C1N1": 4
+  },
+  "blocks_new": {
+   "node:Fe1": 2,
+   "linker:H7C8N3": 4,
+   "node:Pd1": 2,
+   "linker:C1N1": 4
+  }
+ },
+ "qmof-fd0958d": {
+  "metals": "Cu+Sr",
+  "free_old": 2,
+  "free_new": 0,
+  "blocks_old": {
+   "node:Sr1": 2,
+   "node:Cu1": 2,
+   "linker:H3C7N1O4": 4
+  },
+  "blocks_new": {
+   "node:Sr1": 2,
+   "node:Cu1": 2,
+   "linker:H3C7N1O4": 4
+  }
+ },
+ "qmof-56e9544": {
+  "metals": "Co+K",
+  "free_old": 4,
+  "free_new": 0,
+  "blocks_old": {
+   "node:K1": 4,
+   "node:Co1": 4,
+   "linker:H8C10N2": 4,
+   "linker:C1O3": 8
+  },
+  "blocks_new": {
+   "node:K1": 4,
+   "node:Co1": 4,
+   "linker:H8C10N2": 4,
+   "linker:C1O3": 8
+  }
+ },
+ "qmof-1368332": {
+  "metals": "Co+Ni",
+  "free_old": 4,
+  "free_new": 0,
+  "blocks_old": {
+   "node:Co1": 4,
+   "node:Ni1": 6,
+   "linker:H17C6N3": 4,
+   "linker:H16C6N3": 2,
+   "linker:H2O1": 2,
+   "linker:C1N1": 16
+  },
+  "blocks_new": {
+   "node:Co1": 4,
+   "node:Ni1": 6,
+   "linker:H17C6N3": 4,
+   "linker:H16C6N3": 2,
+   "linker:H2O1": 2,
+   "linker:C1N1": 16
+  }
+ },
+ "qmof-6b221a4": {
+  "metals": "Ba+Ni",
+  "free_old": 2,
+  "free_new": 0,
+  "blocks_old": {
+   "node:Ba1": 2,
+   "node:Ni1H4O2": 2,
+   "linker:H2C3O4": 4
+  },
+  "blocks_new": {
+   "node:Ba1": 2,
+   "node:Ni1H4O2": 2,
+   "linker:H2C3O4": 4
+  }
+ },
+ "qmof-996950f": {
+  "metals": "Au+Fe",
+  "free_old": 8,
+  "free_new": 0,
+  "blocks_old": {
+   "node:Fe1": 4,
+   "linker:H12C16N2": 4,
+   "node:Au1": 8,
+   "linker:C1N1": 16
+  },
+  "blocks_new": {
+   "node:Fe1": 4,
+   "linker:H12C16N2": 4,
+   "node:Au1": 8,
+   "linker:C1N1": 16
+  }
+ },
+ "qmof-d1c9be5": {
+  "metals": "Ag+K",
+  "free_old": 2,
+  "free_new": 0,
+  "blocks_old": {
+   "node:K1": 2,
+   "node:Ag1Cl2": 2
+  },
+  "blocks_new": {
+   "node:K1": 2,
+   "node:Ag1Cl2": 2
+  }
+ },
+ "qmof-4d6534c": {
+  "metals": "Cd+K",
+  "free_old": 2,
+  "free_new": 0,
+  "blocks_old": {
+   "node:K1": 2,
+   "node:Cd1": 2,
+   "linker:C1S1N1": 6
+  },
+  "blocks_new": {
+   "node:K1": 2,
+   "node:Cd1": 2,
+   "linker:C1S1N1": 6
+  }
+ },
+ "qmof-3dfbcbd": {
+  "metals": "Fe+Pt",
+  "free_old": 1,
+  "free_new": 0,
+  "blocks_old": {
+   "node:Fe1": 1,
+   "linker:H4C4N2": 1,
+   "node:Pt1": 1,
+   "linker:C1N1": 4
+  },
+  "blocks_new": {
+   "node:Fe1": 1,
+   "linker:H4C4N2": 1,
+   "node:Pt1": 1,
+   "linker:C1N1": 4
+  }
+ }
+}

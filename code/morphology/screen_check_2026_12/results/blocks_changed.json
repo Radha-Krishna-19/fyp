@@ -1,0 +1,80 @@
+[
+ {
+  "id": "qmof-691b73e",
+  "metals": "Mg",
+  "in_unbonded": false,
+  "old": {
+   "blocks": {
+    "node:Mg3P3H6O12": 2,
+    "linker:H12C6N2": 3
+   },
+   "infinite_inorganic_unit": true
+  },
+  "new": {
+   "blocks": {
+    "node:Mg3H6O3": 2,
+    "linker:P2H12C6N2O6": 3
+   },
+   "infinite_inorganic_unit": true
+  }
+ },
+ {
+  "id": "qmof-dc83d41",
+  "metals": "Cd+Na",
+  "in_unbonded": false,
+  "old": {
+   "blocks": {
+    "node:Na2Cd2H14C16S2O18": 1,
+    "linker:H7C3N1O1": 4
+   },
+   "infinite_inorganic_unit": false
+  },
+  "new": {
+   "blocks": {
+    "node:Na2Cd2H8O4": 1,
+    "linker:H3C8S1O7": 2,
+    "linker:H7C3N1O1": 4
+   },
+   "infinite_inorganic_unit": false
+  }
+ },
+ {
+  "id": "qmof-fe2bc2d",
+  "metals": "Na",
+  "in_unbonded": false,
+  "old": {
+   "blocks": {
+    "node:Na1H6C7S1N1O5": 4
+   },
+   "infinite_inorganic_unit": true
+  },
+  "new": {
+   "blocks": {
+    "node:Na1H2O1": 4,
+    "linker:H4C7S1N1O4": 4
+   },
+   "infinite_inorganic_unit": false
+  }
+ },
+ {
+  "id": "qmof-1dacdd7",
+  "metals": "Ag+Sm",
+  "in_unbonded": false,
+  "old": {
+   "blocks": {
+    "node:Sm2Ag2H34C42S4N6O16": 1,
+    "linker:H4C8O4": 2
+   },
+   "infinite_inorganic_unit": false
+  },
+  "new": {
+   "blocks": {
+    "node:Sm1H4O2": 2,
+    "node:Ag1": 2,
+    "linker:H13C21S2N3O6": 2,
+    "linker:H4C8O4": 2
+   },
+   "infinite_inorganic_unit": false
+  }
+ }
+]
