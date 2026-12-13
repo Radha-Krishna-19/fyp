@@ -53,7 +53,7 @@ With these rules, every metal in all 32 finished MOFs that had an unbonded metal
 
 ## 4. Re-run
 
-`notebooks/v6_fix/` holds five Kaggle notebooks (both T4 GPUs), one per team member. Together they re-run the 95 MOFs that any of the problems above touches: the 19 face-set MOFs, the MOFs with missing bond types, those whose guests or long contacts change, those whose building blocks change, and the 5 that failed. That is about 19 GPU-hours, judged from the original run times, or about 2 to 3 hours per notebook on two GPUs. The other 104 MOFs keep their results.
+`notebooks/v6_fix/` holds four Kaggle notebooks (both T4 GPUs), one per team member. Together they re-run the 95 MOFs that any of the problems above touches: the 19 face-set MOFs, the MOFs with missing bond types, those whose guests or long contacts change, those whose building blocks change, and the 5 that failed. That is about 19 GPU-hours, judged from the original run times, or about 2 to 3 hours per notebook on two GPUs. The other 104 MOFs keep their results.
 
 ## 5. Laboratory comparison
 
