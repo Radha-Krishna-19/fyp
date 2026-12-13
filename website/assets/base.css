@@ -282,7 +282,7 @@
 /* ---- Section 15: the band ---- */
 .band-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 button.mini{font:600 12px/1 system-ui,sans-serif;padding:7px 12px;border-radius:6px;
-  border:1px solid var(--border-strong);background:var(--surface-0);color:var(--code-bg-2);cursor:pointer}
+  border:1px solid var(--border-strong);background:var(--surface-0);color:var(--text);cursor:pointer}
 button.mini:hover{background:var(--surface-1);border-color:var(--border-strong)}
 button.mini.active{background:var(--brand-ink);border-color:var(--brand-ink);color:var(--surface-0)}
 .swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;vertical-align:middle}
@@ -297,7 +297,7 @@ h3.sub-head{font-size:16px;font-weight:700;color:var(--code-bg);margin:22px 0 8p
   font-size:13px;line-height:1.6;color:var(--node-ink);border-radius:0 5px 5px 0}
 
 .eqn{font-family:Georgia,serif;font-size:16px;text-align:center;padding:12px;margin:12px 0;
-  background:var(--surface-1);border-radius:6px;color:var(--code-bg)}
+  background:var(--surface-1);border-radius:6px;color:var(--text)}
 ul.tight{margin:8px 0 12px 20px;line-height:1.65}
 ul.tight li{margin-bottom:5px}
 

@@ -24,6 +24,10 @@
   </button>
   <a class="brand" href="index.html">MOF Graphs and Crystal Morphology</a>
   <div class="header-tools">
+    <button id="search-btn" class="search-btn" type="button" aria-label="Search every page (shortcut: /)">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Search</span><kbd>/</kbd>
+    </button>
     <button id="theme-btn" class="icon-btn" type="button" aria-label="Toggle colour theme"></button>
   </div>
 </header>
@@ -95,7 +99,7 @@
   <div class="page-col">
 <div class="masthead">
   <div class="container">
-<div class="place">Part II. Crystal shape. Chapter 17 of 24.</div>
+<div class="place">Part II. Crystal shape. Chapter 17 of 24. <span class="read-time">About 8 min to read.</span></div>
     <h1>Phase 4: Surface Energies from a Force Field</h1>
     <p class="lead">Cleavage energy of every crystal face computed from the atoms of each framework with a force field, the Wulff shapes that follow, and how robust they are.</p>
 <dl class="bridge reading-guide"><dt>In plain words</dt><dd>A surface energy is the cost of cutting a crystal open along a plane. Here it is estimated by counting the bonds each cut breaks, with a small correction for weaker attractions.</dd><dt>Known before us (background)</dt><dd>Surface energy and the Wulff construction are established; UFF is a published force field.</dd><dt>Our work here (foreground)</dt><dd>The cleavage energy of every face of four MOFs and the shapes that follow. The energy is in effect a broken-bond count (93–98 % of the value); it ranks faces, it is not an absolute energy.</dd><dt>Written as</dt><dd>a computational chemist</dd></dl>
@@ -180,6 +184,7 @@
 <script src="assets/glossary-data.js"></script>
 <script src="assets/glossary.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/search.js"></script>
 
 </body>
 </html>

@@ -55,7 +55,7 @@
      wrecks the type; inside code it would be plain wrong; inside an existing
      link it would nest two interactive elements.
      ------------------------------------------------------------------- */
-  var SKIP = /^(H1|H2|H3|H4|H5|H6|CODE|PRE|A|BUTTON|SCRIPT|STYLE|TEXTAREA|INPUT|SVG|CANVAS|DFN|TH|SELECT|OPTION)$/;
+  var SKIP = /^(H1|H2|H3|H4|H5|H6|CODE|PRE|A|BUTTON|SCRIPT|STYLE|TEXTAREA|INPUT|SVG|CANVAS|DFN|TH|SELECT|OPTION|SUMMARY|LABEL)$/;   // SUMMARY, LABEL: a term inside a control would be a control inside a control
 
   function collectTextNodes(root) {
     var out = [];

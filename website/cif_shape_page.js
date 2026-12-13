@@ -413,7 +413,7 @@
     }
     var svg = document.createElementNS(SVGNS, 'svg');
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('class', 'c2s-svg c2s-flat');
-    svg.setAttribute('role', 'img');
+    svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'the conventional unit cell seen along one axis, with its lattice points');
     host.appendChild(svg);
     var X = function (x) { return pad + x * s; }, Y = function (y) { return H - pad - y * s; };
     // the planes: lines h x + k y = m for the projection, m stepping by 1/2

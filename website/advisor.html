@@ -24,6 +24,10 @@
   </button>
   <a class="brand" href="index.html">MOF Graphs and Crystal Morphology</a>
   <div class="header-tools">
+    <button id="search-btn" class="search-btn" type="button" aria-label="Search every page (shortcut: /)">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Search</span><kbd>/</kbd>
+    </button>
     <button id="theme-btn" class="icon-btn" type="button" aria-label="Toggle colour theme"></button>
   </div>
 </header>
@@ -95,7 +99,7 @@
   <div class="page-col">
 <div class="masthead">
   <div class="container">
-<div class="place">Part II. Crystal shape. Chapter 23 of 24.</div>
+<div class="place">Part II. Crystal shape. Chapter 23 of 24. <span class="read-time">About 5 min to read.</span></div>
     <h1>The MOF Shape Advisor: Ten MOFs, Steering and Gas Access</h1>
     <p class="lead">For ten MOFs: the shape predicted from the structure alone, what laboratories saw, how far each face must be stabilised to change the shape, what each shape exposes to CO2 and N2, and the structure-only steps run on all 138 dataset structures.</p>
 <dl class="bridge reading-guide"><dt>In plain words</dt><dd>For ten MOFs: the shape the structure tends to give, how hard it would be to push it to another shape, and how open each shape's surface is to CO₂ and N₂.</dd><dt>Known before us (background)</dt><dd>The laboratory shapes come from published papers; the gas sizes are standard.</dd><dt>Our work here (foreground)</dt><dd>The predictions, the steering numbers and the access indicators. No adsorption is calculated; these are geometric indicators only.</dd><dt>Written as</dt><dd>a materials scientist advising a synthesis chemist</dd></dl>
@@ -178,6 +182,7 @@
 <script src="assets/glossary-data.js"></script>
 <script src="assets/glossary.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/search.js"></script>
 <script src="face_card.js"></script>
 <script src="mof_morphology.js"></script>
 <script src="mof_cif_shape.js"></script>

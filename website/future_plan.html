@@ -24,6 +24,10 @@
   </button>
   <a class="brand" href="index.html">MOF Graphs and Crystal Morphology</a>
   <div class="header-tools">
+    <button id="search-btn" class="search-btn" type="button" aria-label="Search every page (shortcut: /)">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Search</span><kbd>/</kbd>
+    </button>
     <button id="theme-btn" class="icon-btn" type="button" aria-label="Toggle colour theme"></button>
   </div>
 </header>
@@ -95,7 +99,7 @@
   <div class="page-col">
 <div class="masthead">
   <div class="container">
-<div class="place ref">Reference. Reference material, outside the reading sequence.</div>
+<div class="place ref">Reference. Reference material, outside the reading sequence. <span class="read-time">About 6 min to read.</span></div>
     <h1>Future Plan: How the Team Will Close Each Open Question</h1>
     <p class="lead">Six items, each with its goal, the reason, the method, what counts as a pass, what it needs and a time estimate. Every item settles a claim in the Evidence register.</p>
 <dl class="bridge reading-guide"><dt>In plain words</dt><dd>What is still open in our work, and how the team will test each point: the method, what counts as a pass, what it needs and how long it should take.</dd><dt>Known before us (background)</dt><dd>Methods named here (DFT with CP2K, crystal records, GCMC) are standard and cited in the Evidence register.</dd><dt>Our work here (foreground)</dt><dd>The six items, their pass tests and the time estimates, which are planning estimates.</dd><dt>Written as</dt><dd>the team</dd></dl>
@@ -206,6 +210,7 @@ a.ev{font-family:var(--sans);font-size:12px;font-weight:700;text-decoration:none
 <script src="assets/glossary-data.js"></script>
 <script src="assets/glossary.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/search.js"></script>
 
 </body>
 </html>

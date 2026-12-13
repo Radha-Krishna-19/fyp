@@ -45,7 +45,7 @@
 
   --text:          #0f172a;   /* body copy */
   --text-2:        #475569;   /* secondary prose, table notes */
-  --text-3:        #64748b;   /* metadata, captions, axis labels */
+  --text-3:        #556070;   /* metadata, captions, axis labels (4.5:1 or more on every light surface, WCAG AA) */
 
   /* ---- brand --------------------------------------------------------- */
   --brand:         #1d4ed8;

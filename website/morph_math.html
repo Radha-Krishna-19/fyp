@@ -24,6 +24,10 @@
   </button>
   <a class="brand" href="index.html">MOF Graphs and Crystal Morphology</a>
   <div class="header-tools">
+    <button id="search-btn" class="search-btn" type="button" aria-label="Search every page (shortcut: /)">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Search</span><kbd>/</kbd>
+    </button>
     <button id="theme-btn" class="icon-btn" type="button" aria-label="Toggle colour theme"></button>
   </div>
 </header>
@@ -95,7 +99,7 @@
   <div class="page-col">
 <div class="masthead">
   <div class="container">
-<div class="place">Part II. Crystal shape. Chapter 12 of 24.</div>
+<div class="place">Part II. Crystal shape. Chapter 12 of 24. <span class="read-time">About 20 min to read.</span></div>
     <h1>Phase 2: The Mathematics of Crystal Shape</h1>
     <p class="lead">Every rule used by the morphology work stated as a proposition and proved, with each proposition checked numerically in your browser.</p>
 <dl class="bridge reading-guide"><dt>In plain words</dt><dd>Every rule the shape program uses, written as a statement and proved, so that nobody has to take the program's word for it. Each statement is also checked by a calculation in your browser.</dd><dt>Known before us (background)</dt><dd>Most of the facts are classical crystallography; the page cites them.</dd><dt>Our work here (foreground)</dt><dd>The 16 propositions in this form, their proofs, and the numerical checks. The proofs have not yet been checked by a second team member.</dd><dt>Written as</dt><dd>a mathematician</dd></dl>
@@ -306,6 +310,7 @@
 <script src="assets/glossary-data.js"></script>
 <script src="assets/glossary.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/search.js"></script>
 <script src="mof_morphology.js"></script>
 <script src="mof_deform.js"></script>
 <script src="morph_math_page.js"></script>

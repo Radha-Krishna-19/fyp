@@ -24,6 +24,10 @@
   </button>
   <a class="brand" href="index.html">MOF Graphs and Crystal Morphology</a>
   <div class="header-tools">
+    <button id="search-btn" class="search-btn" type="button" aria-label="Search every page (shortcut: /)">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Search</span><kbd>/</kbd>
+    </button>
     <button id="theme-btn" class="icon-btn" type="button" aria-label="Toggle colour theme"></button>
   </div>
 </header>
@@ -95,7 +99,7 @@
   <div class="page-col">
 <div class="masthead">
   <div class="container">
-<div class="place">Part II. Crystal shape. Chapter 15 of 24.</div>
+<div class="place">Part II. Crystal shape. Chapter 15 of 24. <span class="read-time">About 8 min to read.</span></div>
     <h1>Changing the Unit Cell: Plates, Crystals and Rods</h1>
     <p class="lead">The second reading of the panel's question: change the unit-cell parameters of an established MOF and see which shapes follow, with the exact rules and a live explorer.</p>
 <dl class="bridge reading-guide"><dt>In plain words</dt><dd>The second reading of the panel's question: what happens to the crystal shape if the unit cell itself is stretched or sheared? Long cells give rods, flat cells give plates.</dd><dt>Known before us (background)</dt><dd>The link between cell shape and crystal habit is classical.</dd><dt>Our work here (foreground)</dt><dd>Exact rules (Propositions 14 to 16) and 52 computed cases. The stretched cells are hypothetical frameworks, not real ones.</dd><dt>Written as</dt><dd>a crystallographer</dd></dl>
@@ -179,6 +183,7 @@
 <script src="assets/glossary-data.js"></script>
 <script src="assets/glossary.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/search.js"></script>
 <script src="face_card.js"></script>
 <script src="mof_morphology.js"></script>
 <script src="mof_deform.js"></script>

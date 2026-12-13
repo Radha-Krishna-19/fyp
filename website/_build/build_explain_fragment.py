@@ -174,10 +174,10 @@ RUN = '<span class="xp-tag-run">running</span>'
 OPENT = '<span class="xp-tag-open">not yet tested</span>'
 
 COPY_JS = """<script>
-document.querySelectorAll('.xp-copy').forEach(function(b){b.addEventListener('click',function(ev){
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('.xp-copy');if(!b)return;
   ev.preventDefault();var t=b.closest('.xp-code').querySelector('pre code').textContent;
   try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})}catch(e){}
-});});
+});
 </script>
 """
 
@@ -215,6 +215,46 @@ CSS2 = """<style>
 .xp-deep{font-family:var(--sans);font-size:14px;margin:6px 0 18px}
 .xp-deep a{display:inline-block;border:1px solid var(--brand-line);border-radius:999px;padding:3px 12px;margin:3px 6px 3px 0;text-decoration:none;background:var(--surface-0)}
 @media(max-width:600px){.xp-bar{grid-template-columns:7.5em minmax(0,1fr) 2.8em}}
+.xp-hero{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,1.15fr);gap:22px;align-items:center;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-0);padding:16px 18px;margin:0 0 26px}
+@media(max-width:820px){.xp-hero{grid-template-columns:minmax(0,1fr)}}
+.xp-hero-model{aspect-ratio:1/1;max-width:420px;width:100%;margin:0 auto;position:relative;touch-action:none;cursor:grab;border-radius:12px;background:radial-gradient(circle at 50% 40%,var(--surface-1),transparent 70%)}
+.xp-hero-model:active{cursor:grabbing}.xp-hero-model:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.xp-hero-model svg{width:100%;height:100%;display:block}
+.xp-hero-h{font-family:var(--sans);font-size:20px;font-weight:700;line-height:1.35;margin:2px 0 8px}
+.xp-tip{position:absolute;pointer-events:none;background:var(--page);border:1px solid var(--border-strong);border-radius:6px;padding:5px 9px;font-family:var(--sans);font-size:13px;box-shadow:var(--shadow-2);white-space:nowrap;z-index:3}
+.xp-sliders{display:grid;gap:10px;margin:10px 0 12px;font-family:var(--sans);font-size:14px}
+.xp-sl label{display:flex;justify-content:space-between;gap:8px;font-weight:600}.xp-sl label span{font-weight:400;color:var(--text-2);font-variant-numeric:tabular-nums}
+.xp-sl input[type=range]{width:100%;accent-color:var(--brand)}
+.xp-sl .marks{position:relative;height:32px;font-size:11.5px;color:var(--text-3)}
+.xp-sl .marks i{position:absolute;top:0;transform:translateX(-50%);font-style:normal;white-space:nowrap}
+.xp-sl .marks i::before{content:"";display:block;width:2px;height:6px;margin:0 auto 1px;background:currentColor}
+.xp-sl .marks i.real{color:var(--good-ink);top:15px}.xp-sl .marks i.real::before{display:none}.xp-sl .marks i.real::after{content:"";display:block;width:2px;height:6px;margin:1px auto 0;background:currentColor;position:absolute;left:50%;top:-8px}
+.xp-shape-out{font-family:var(--sans);font-size:14px;color:var(--text-2);margin:2px 0 0}
+.xp-chip{display:inline-block;border-radius:999px;padding:1px 9px;margin:0 4px 4px 0;font-size:12.5px;font-weight:650;color:var(--text);border:1px solid var(--border-strong)}
+.xp-reset{font-family:var(--sans);font-size:13px;border:1px solid var(--border-strong);background:var(--surface-0);color:var(--text);border-radius:6px;padding:3px 10px;cursor:pointer;margin-right:6px}
+.xp-present-btn,.xp-run{font-family:var(--sans);font-size:14.5px;font-weight:650;background:var(--brand);color:var(--on-brand);border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+.xp-present-btn:hover,.xp-run:hover{background:var(--brand-strong)}
+.xp-present-cta{font-family:var(--sans);font-size:13px;color:var(--text-3);margin:8px 0 0}
+kbd{font-family:var(--sans);font-size:11.5px;border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--surface-0)}
+.xp-dftrun{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-0);padding:12px 14px;margin:12px 0 16px;max-width:calc(var(--measure) + 80px)}
+.xp-dftrun-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-family:var(--sans);font-size:14px}
+.xp-dftrun-bar select{font-size:14px;padding:4px 6px;border-radius:6px;border:1px solid var(--border-strong);background:var(--page);color:var(--text)}
+.xp-dftrun-out{font-variant-numeric:tabular-nums;color:var(--text-2)}
+.xp-scf .scf-box{transition:fill .15s}.xp-scf .scf-box.on{fill:var(--warn-soft)!important;stroke:var(--warn)!important;stroke-width:2.5!important}
+.xp-conv svg{width:100%;height:auto;display:block}
+@media (prefers-reduced-motion: reduce){.xp-scf .scf-box{transition:none}}
+/* presenter mode */
+.xp-deck{position:fixed;inset:0;z-index:2000;background:var(--page);display:flex;flex-direction:column}
+.xp-deck[hidden]{display:none}
+.xp-deck-top{display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:1px solid var(--border);font-family:var(--sans);font-size:14px;color:var(--text-2)}
+.xp-deck-top .bar{flex:1;height:4px;background:var(--surface-1);border-radius:2px;overflow:hidden}.xp-deck-top .bar i{display:block;height:100%;background:var(--brand)}
+.xp-deck-top button{font-family:var(--sans);font-size:13px;border:1px solid var(--border-strong);background:var(--surface-0);color:var(--text);border-radius:6px;padding:4px 10px;cursor:pointer}
+.xp-slide{flex:1;overflow:auto;padding:28px max(24px,6vw) 18px}
+.xp-slide h2{font-size:clamp(26px,3.2vw,40px);margin:0 0 10px;border:0}
+.xp-slide .pc-point{font-size:clamp(17px,1.7vw,22px);max-width:62ch}
+.xp-slide .xp-svg,.xp-slide .xp-bars,.xp-slide .xp-flow,.xp-slide .xp-time,.xp-slide .xp-eg,.xp-slide .xp-plain{max-width:980px}
+.xp-slide .xp-say{max-width:980px}.xp-slide .xp-say p{font-size:clamp(16px,1.35vw,19px)}
+.xp-slide .xp-code-list{margin-top:14px}
 </style>
 """
 
@@ -233,7 +273,7 @@ def deep(*links):
 
 def bars(items, maxv=None, unit=''):
     maxv = maxv or max(v for _, v, _ in items)
-    out = ['<div class="xp-bars" role="img" aria-label="' + e('; '.join(f'{l}: {v}' for l, v, _ in items)) + '">']
+    out = ['<div class="xp-bars no-gloss" role="img" aria-label="' + e('; '.join(f'{l}: {v}' for l, v, _ in items)) + '">']
     for l, v, c in items:
         out.append(f'<div class="xp-bar"><span class="l">{l}</span><span class="track"><span class="fill {c}" style="width:{100 * v / maxv:.1f}%"></span></span><span class="xv">{v}{unit}</span></div>')
     return ''.join(out) + '</div>\n'
@@ -242,7 +282,7 @@ def bars(items, maxv=None, unit=''):
 def pair_bars(rows):
     """rows: (label, old, new). Two bars per row: first run (grey) and re-run (colour)."""
     m = max(max(o, n) for _, o, n in rows)
-    out = ['<div class="xp-bars xp-pair" role="img" aria-label="' + e('; '.join(f'{l}: {o} then {n}' for l, o, n in rows)) + '">']
+    out = ['<div class="xp-bars xp-pair no-gloss" role="img" aria-label="' + e('; '.join(f'{l}: {o} then {n}' for l, o, n in rows)) + '">']
     for l, o, n in rows:
         out.append(f'<div class="xp-bar"><span class="l">{l}</span><span class="track"><span class="fill old" style="width:{100 * o / m:.1f}%"></span></span><span class="xv">{o}</span></div>')
         out.append(f'<div class="xp-bar"><span class="l"></span><span class="track"><span class="fill" style="width:{100 * n / m:.1f}%"></span></span><span class="xv">{n}</span></div>')
@@ -255,11 +295,11 @@ def svg_scf():
     T = 'style="fill:var(--text);font-family:var(--sans,sans-serif);font-size:15px"'
     S = 'style="fill:var(--text-3);font-family:var(--sans,sans-serif);font-size:12.5px"'
     box = lambda x, y, w, h, t1, t2, hl=False: (
-        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" style="fill:var({"--brand-soft" if hl else "--surface-0"});stroke:var(--brand);stroke-width:1.5"/>'
+        f'<rect class="scf-box" x="{x}" y="{y}" width="{w}" height="{h}" rx="10" style="fill:var({"--brand-soft" if hl else "--surface-0"});stroke:var(--brand);stroke-width:1.5"/>'
         f'<text x="{x + w / 2}" y="{y + 24}" text-anchor="middle" {T}>{t1}</text>'
         f'<text x="{x + w / 2}" y="{y + 44}" text-anchor="middle" {S}>{t2}</text>')
     arr = lambda x1, y1, x2, y2: f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" style="stroke:var(--text-2);stroke-width:1.8" marker-end="url(#xa)"/>'
-    return ('<div class="xp-svg"><svg viewBox="0 0 720 330" role="img" aria-label="The self-consistent field loop: guess the density, build the potential, solve for the orbitals, fill them with N electrons to get a new density, and repeat until the energy stops changing.">'
+    return ('<div class="xp-svg xp-scf"><svg viewBox="0 0 720 330" role="img" aria-label="The self-consistent field loop: guess the density, build the potential, solve for the orbitals, fill them with N electrons to get a new density, and repeat until the energy stops changing.">'
             '<defs><marker id="xa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--text-2)"/></marker></defs>'
             + box(20, 20, 200, 60, '1. Guess the density ρ', 'a first cloud holding N electrons', True)
             + box(460, 20, 200, 60, '2. Build the potential', 'nuclei (Z) + cloud + exchange')
@@ -310,6 +350,21 @@ def main():
     sys.path.insert(0, HERE)
     import build_journey_fragment as J
     P = [CSS, CSS2]
+    PCD = json.loads((lambda t: t[t.index('{'):t.rindex('}') + 1])(open(os.path.join(REPO, 'website', 'pipeline_code_data.js'), encoding='utf-8').read()))
+    NIST = {'H': -0.445671, 'He': -2.834836, 'C': -37.425749, 'N': -54.025016, 'Zn': -1776.573850}   # NIST LDA atomic reference energies, as cited on the pipeline page (E18)
+    XP = dict(gamma=PCD['T']['g_liq'],
+              dft={el: dict(N=v['N'], E=v['E'], nist=NIST[el], hist=[[h['it'], h['E'], h['dE']] for h in v['history']]) for el, v in PCD['D']['toy'].items()},
+              pyscf_zn=PCD['D']['pyscf_atom_check']['Zn']['E'])
+    need(abs(XP['gamma']['110'] - 0.0565) < 5e-4 and abs(XP['gamma']['100'] - 0.0829) < 5e-4, 'ZIF-8 surface energies changed')
+    P.append('<script>window.XP_DATA = ' + json.dumps(XP, separators=(',', ':')) + ';</script>\n')
+    P.append('<div class="xp-hero"><div class="xp-hero-model" data-xp3d="zif8" role="group" aria-label="3D model of the ZIF-8 crystal shape predicted by our pipeline"></div>'
+             '<div class="xp-hero-text"><p class="xp-lab">The result, in one model</p>'
+             '<p class="xp-hero-h">ZIF-8 as our pipeline predicts it: a rhombic dodecahedron, only {110} faces.</p>'
+             '<p class="sd">Built from our CHGNet surface energies in liquid water. Drag to turn it; point at a face for its energy. '
+             'Move the sliders to make a face cheaper and watch it appear: {100} appears below &radic;2 = 1.414 times the {110} energy, {111} below &radic;(3/2) = 1.225.</p>'
+             '<div class="xp-sliders" data-xp3d-controls="zif8"></div>'
+             '<p class="xp-present-cta"><button type="button" class="xp-present-btn" data-xp-present>Present this page</button> <span>or press <kbd>P</kbd>. Arrow keys move, <kbd>Esc</kbd> returns.</span></p>'
+             '</div></div>\n')
 
     # ---------------------------------------------------------------- how to use
     P.append(h2('xp-use', 'How to use this page', 'How to Use This Page'))
@@ -369,7 +424,12 @@ def main():
                  'Kohn and Sham made it usable: replace the real electrons by independent ones with the same density, each moving in one effective potential ' + ev('E17') + '. '
                  'That potential has three parts: the pull of the nuclei, where each atom\'s Z enters; the repulsion of the cloud from itself; and exchange and correlation, the only approximated part.',
                  'The program solves this in a loop until the answer agrees with itself.'))
+    P.append('<div class="xp-dftrun" data-xp-dft><div class="xp-dftrun-bar"><label>Atom <select data-el>'
+             + ''.join(f'<option value="{el}"{" selected" if el == "N" else ""}>{el}</option>' for el in ['H', 'He', 'C', 'N', 'Zn'])
+             + '</select></label> <button type="button" class="xp-run" data-run>Run our DFT program</button> <span class="xp-dftrun-out" aria-live="polite"></span></div>')
     P.append(svg_scf())
+    P.append('<div class="xp-conv" aria-hidden="true"></div><p class="xp-cap">The real run of <code>dft_atom.py</code>, replayed round by round: the change in energy between rounds, on a log scale. '
+             'It stops below 10<sup>&minus;9</sup> hartree. Data: <code>pipeline_code_data.js</code>, written by <code>build_page_data.py</code>.</p></div>\n')
     P.append(eg('Seasoning a soup: taste, adjust, taste again, and stop when another taste changes nothing. The loop stops when the energy changes by less than 10<sup>&minus;9</sup> hartree between rounds.'))
     P.append(say('To show it is not a black box, we wrote a complete DFT program for one atom. It reproduces the NIST reference energies: hydrogen &minus;0.445669 hartree against NIST &minus;0.445671, nitrogen &minus;54.024879 against &minus;54.025016 ' + ev('E18') + '.',
                  'On a real piece of ZIF-8, one linker cut from the crystal, the standard package PySCF counts 44 electrons and runs the same loop with PBE ' + ev('E19') + '.',

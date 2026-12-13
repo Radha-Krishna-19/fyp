@@ -24,6 +24,10 @@
   </button>
   <a class="brand" href="index.html">MOF Graphs and Crystal Morphology</a>
   <div class="header-tools">
+    <button id="search-btn" class="search-btn" type="button" aria-label="Search every page (shortcut: /)">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Search</span><kbd>/</kbd>
+    </button>
     <button id="theme-btn" class="icon-btn" type="button" aria-label="Toggle colour theme"></button>
   </div>
 </header>
@@ -95,7 +99,7 @@
   <div class="page-col">
 <div class="masthead">
   <div class="container">
-<div class="place">Part II. Crystal shape. Chapter 21 of 24.</div>
+<div class="place">Part II. Crystal shape. Chapter 21 of 24. <span class="read-time">About 28 min to read.</span></div>
     <h1>Machine-Learned Surface Energies, Water and Negative Values</h1>
     <p class="lead">The team's CHGNet pipeline and GNN surrogate (notebook of 14 November): why six faces came out with a negative surface energy, the three causes found, the corrected energies for every MOF, and what changes for the GNN.</p>
 <dl class="bridge reading-guide"><dt>In plain words</dt><dd>The team's notebook cuts each crystal, caps the broken bonds with water, and asks a machine-learned model (CHGNet) for the energy. Six faces came out with a negative surface energy, which is impossible for a stable crystal. This page explains why and fixes it.</dd><dt>Known before us (background)</dt><dd>CHGNet, MACE-MP-0, water capping and the thermodynamics of water at surfaces are published (see Sources).</dd><dt>Our work here (foreground)</dt><dd>The cause of the negative values (the water reference, a capping bug and two lost fixes), the correction, its effect on every MOF, and its effect on the GNN that learns from these energies.</dd><dt>Written as</dt><dd>a computational chemist, with a machine-learning specialist for the last section</dd></dl>
@@ -262,6 +266,7 @@
 <script src="assets/glossary-data.js"></script>
 <script src="assets/glossary.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/search.js"></script>
 
 </body>
 </html>

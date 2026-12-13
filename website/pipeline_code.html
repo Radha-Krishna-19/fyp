@@ -24,6 +24,10 @@
   </button>
   <a class="brand" href="index.html">MOF Graphs and Crystal Morphology</a>
   <div class="header-tools">
+    <button id="search-btn" class="search-btn" type="button" aria-label="Search every page (shortcut: /)">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Search</span><kbd>/</kbd>
+    </button>
     <button id="theme-btn" class="icon-btn" type="button" aria-label="Toggle colour theme"></button>
   </div>
 </header>
@@ -95,7 +99,7 @@
   <div class="page-col">
 <div class="masthead">
   <div class="container">
-<div class="place">Part II. Crystal shape. Chapter 22 of 24.</div>
+<div class="place">Part II. Crystal shape. Chapter 22 of 24. <span class="read-time">About 24 min to read.</span></div>
     <h1>Inside the Pipeline: From a CIF to a Shape, With the Code</h1>
     <p class="lead">Every step of the pipeline on ZIF-8, from the CIF to the crystal shape: the code of each step, a live picture of it and the real numbers. How atoms are recognised and electrons counted, and the energy computed three ways: DFT (theory, our own DFT program and PySCF), CHGNet and MACE.</p>
 <dl class="bridge reading-guide"><dt>In plain words</dt><dd>A CIF is a list of atoms. The program reads each element name, which gives its atomic number and so its electrons, finds the bonds and building blocks, cuts the crystal along each face, mends the cut with water, asks an energy model what the cut costs, and builds the crystal shape from those costs. This page does all of it for ZIF-8, with the code shown at every step.</dd><dt>Known before us (background)</dt><dd>Density functional theory (Hohenberg-Kohn, Kohn-Sham), the CHGNet and MACE machine-learned potentials, PySCF and CP2K, the Wulff construction.</dd><dt>Our work here (foreground)</dt><dd>The pipeline (mofwulff.py) and its run on ZIF-8; a Kohn-Sham DFT program written for this page and checked against NIST; the electron counts, graphs, relaxations and figures, all computed from the CIF.</dd><dt>Written as</dt><dd>the team, for a reader who wants to see the code behind every number</dd></dl>
@@ -362,6 +366,7 @@ python ../../../website/_build/build_site.py</code></pre>
 <script src="assets/glossary-data.js"></script>
 <script src="assets/glossary.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/search.js"></script>
 <script src="pipeline_code_data.js"></script>
 <script src="pipeline_code_page.js"></script>
 </body>

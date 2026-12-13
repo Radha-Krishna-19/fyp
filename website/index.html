@@ -25,6 +25,10 @@
   </button>
   <a class="brand" href="index.html">MOF Graphs and Crystal Morphology</a>
   <div class="header-tools">
+    <button id="search-btn" class="search-btn" type="button" aria-label="Search every page (shortcut: /)">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Search</span><kbd>/</kbd>
+    </button>
     <button id="theme-btn" class="icon-btn" type="button" aria-label="Toggle colour theme"></button>
   </div>
 </header>
@@ -96,10 +100,14 @@
   <div class="page-col">
 <div class="masthead">
   <div class="container">
-<div class="place">Start. Chapter 1 of 24.</div>
+<div class="place">Start. Chapter 1 of 24. <span class="read-time">About 16 min to read.</span></div>
     <h1>Overview</h1>
     <p class="lead">What a metal-organic framework is, the question this project asks, and the honest answer so far.</p>
-    <a class="start-here" href="explain.html"><span class="sh-k">Start here</span><span class="sh-t">The project explained, with code</span><span class="sh-d">The whole project in about 15 minutes: the story so far, the DFT and the electron count, CHGNet and MACE, the 200-MOF screen, what we fixed and the plan. Every step opens its code.</span></a>
+    <div class="paths">
+      <a class="start-here" href="explain.html"><span class="sh-k">Start here</span><span class="sh-t">15-minute tour</span><span class="sh-d">The whole project in talk order: the story so far, DFT and the electron count, CHGNet and MACE, the 200-MOF screen, what we fixed and the plan. Every step opens its code.</span></a>
+      <a class="start-here path" href="evidence.html"><span class="sh-k">Reviewer</span><span class="sh-t">Check our claims</span><span class="sh-d">Every claim with its source, the line of code that does it and the test that checks it, labelled by how far the evidence goes.</span></a>
+      <a class="start-here path" href="learn_shape.html"><span class="sh-k">New to this</span><span class="sh-t">Learn from zero</span><span class="sh-d">Crystals, faces, symmetry and surface energy explained with a picture for each idea, before the project pages.</span></a>
+    </div>
     <div class="meta-strip">
       <div><div class="k">Course</div><div class="v">23CSE498 &middot; Phase II</div></div>
       <div><div class="k">Institution</div><div class="v">Amrita Vishwa Vidyapeetham, Coimbatore</div></div>
@@ -395,6 +403,7 @@
 <script src="assets/glossary-data.js"></script>
 <script src="assets/glossary.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/search.js"></script>
 <script src="default_cif_data.js"></script>
 <script src="mof_decompose.js"></script>
 <script src="mof_network.js"></script>

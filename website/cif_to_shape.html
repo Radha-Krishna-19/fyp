@@ -24,6 +24,10 @@
   </button>
   <a class="brand" href="index.html">MOF Graphs and Crystal Morphology</a>
   <div class="header-tools">
+    <button id="search-btn" class="search-btn" type="button" aria-label="Search every page (shortcut: /)">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Search</span><kbd>/</kbd>
+    </button>
     <button id="theme-btn" class="icon-btn" type="button" aria-label="Toggle colour theme"></button>
   </div>
 </header>
@@ -95,7 +99,7 @@
   <div class="page-col">
 <div class="masthead">
   <div class="container">
-<div class="place">Part II. Crystal shape. Chapter 13 of 24.</div>
+<div class="place">Part II. Crystal shape. Chapter 13 of 24. <span class="read-time">About 19 min to read.</span></div>
     <h1>From a CIF File to a Crystal Shape</h1>
     <p class="lead">Every step from the numbers in a CIF file to the crystal shape, computed in your browser with the full working shown: lattice, metric tensor, centring and point group found from the atoms, structure factors, face spacings, the BFDH rule, the shape built plane by plane, and the map of every shape a cubic crystal can take.</p>
 <dl class="bridge reading-guide"><dt>In plain words</dt><dd>Give the page a crystal file and it works out, step by step and in your browser, which faces the crystal may have and what shape those faces make. This is the project's main tool.</dd><dt>Known before us (background)</dt><dd>Symmetry analysis, systematic absences and the BFDH rule are established methods.</dd><dt>Our work here (foreground)</dt><dd>The program that chains them together from a CIF to a 3D shape, with every step shown, written twice (Python and JavaScript) and checked to agree.</dd><dt>Written as</dt><dd>a crystallographer</dd></dl>
@@ -161,7 +165,7 @@
 
       <div class="panel">
         <div class="toolbar" id="c2s-structs"><span class="lbl">CIF file</span></div>
-        <div class="toolbar" id="c2s-file-row"><span class="lbl">or your own</span><input type="file" id="c2s-file" class="c2s-file" accept=".cif,.txt"></div>
+        <div class="toolbar" id="c2s-file-row"><span class="lbl">or your own</span><input type="file" id="c2s-file" class="c2s-file" accept=".cif,.txt" aria-label="Load your own CIF file"></div>
         <div id="c2s-summary"></div>
       </div>
 
@@ -371,6 +375,7 @@
 <script src="assets/glossary-data.js"></script>
 <script src="assets/glossary.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/search.js"></script>
 <script src="face_card.js"></script>
 <script src="default_cif_data.js"></script>
 <script src="mof_morphology.js"></script>

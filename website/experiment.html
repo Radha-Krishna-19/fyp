@@ -24,6 +24,10 @@
   </button>
   <a class="brand" href="index.html">MOF Graphs and Crystal Morphology</a>
   <div class="header-tools">
+    <button id="search-btn" class="search-btn" type="button" aria-label="Search every page (shortcut: /)">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Search</span><kbd>/</kbd>
+    </button>
     <button id="theme-btn" class="icon-btn" type="button" aria-label="Toggle colour theme"></button>
   </div>
 </header>
@@ -95,7 +99,7 @@
   <div class="page-col">
 <div class="masthead">
   <div class="container">
-<div class="place">Part II. Crystal shape. Chapter 19 of 24.</div>
+<div class="place">Part II. Crystal shape. Chapter 19 of 24. <span class="read-time">About 19 min to read.</span></div>
     <h1>Experiment, CHGNet and Every Method Compared</h1>
     <p class="lead">Real crystals of these MOFs and the conditions they were grown under, the machine-learned (CHGNet) surface energies, the chemistry problems found in the slabs, every shape method scored against experiment, and the pipeline run on CoRE MOF structures.</p>
 <dl class="bridge reading-guide"><dt>In plain words</dt><dd>What real crystals of these MOFs look like in published experiments, and how well each of our shape methods predicts them.</dd><dt>Known before us (background)</dt><dd>The laboratory records come from 35 published papers, cited row by row.</dd><dt>Our work here (foreground)</dt><dd>The collection of 134 records, the scoring of every method against them, and the machine-learned (CHGNet) surface energies.</dd><dt>Written as</dt><dd>an experimental materials chemist and a statistician</dd></dl>
@@ -213,6 +217,7 @@
 <script src="assets/glossary-data.js"></script>
 <script src="assets/glossary.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/search.js"></script>
 
 </body>
 </html>

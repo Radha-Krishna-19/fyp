@@ -24,6 +24,10 @@
   </button>
   <a class="brand" href="index.html">MOF Graphs and Crystal Morphology</a>
   <div class="header-tools">
+    <button id="search-btn" class="search-btn" type="button" aria-label="Search every page (shortcut: /)">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Search</span><kbd>/</kbd>
+    </button>
     <button id="theme-btn" class="icon-btn" type="button" aria-label="Toggle colour theme"></button>
   </div>
 </header>
@@ -95,7 +99,7 @@
   <div class="page-col">
 <div class="masthead">
   <div class="container">
-<div class="place">Part I. Graphs and the spectrum. Chapter 7 of 24.</div>
+<div class="place">Part I. Graphs and the spectrum. Chapter 7 of 24. <span class="read-time">About 24 min to read.</span></div>
     <h1>The Multifractal Spectrum</h1>
     <p class="lead">What the parabola on every chart here actually means, the published method we build on, the mathematics, and all 61 real spectra as computed.</p>
 <dl class="bridge reading-guide"><dt>In plain words</dt><dd>The multifractal spectrum describes how unevenly a network's connections are spread out. Part I hoped its width (Δα) would tell good MOFs from poor ones without simulation.</dd><dt>Known before us (background)</dt><dd>Multifractal analysis of networks by box covering is a published method (see the page).</dd><dt>Our work here (foreground)</dt><dd>Our computation of it on 138 MOFs. It turned out to measure mostly the size of the calculation, so the conclusions built on it are withdrawn (Results).</dd><dt>Written as</dt><dd>an applied mathematician</dd></dl>
@@ -580,6 +584,7 @@
 <script src="assets/glossary-data.js"></script>
 <script src="assets/glossary.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/search.js"></script>
 <script src="mof_decompose.js"></script>
 <script src="mof_network.js"></script>
 <script src="mof_multifractal.js"></script>

@@ -24,6 +24,10 @@
   </button>
   <a class="brand" href="index.html">MOF Graphs and Crystal Morphology</a>
   <div class="header-tools">
+    <button id="search-btn" class="search-btn" type="button" aria-label="Search every page (shortcut: /)">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Search</span><kbd>/</kbd>
+    </button>
     <button id="theme-btn" class="icon-btn" type="button" aria-label="Toggle colour theme"></button>
   </div>
 </header>
@@ -95,7 +99,7 @@
   <div class="page-col">
 <div class="masthead">
   <div class="container">
-<div class="place">Part I. Graphs and the spectrum. Chapter 6 of 24.</div>
+<div class="place">Part I. Graphs and the spectrum. Chapter 6 of 24. <span class="read-time">About 17 min to read.</span></div>
     <h1>From Crystal to Network</h1>
     <p class="lead">Every graph-theory term defined from scratch, the periodic quotient graph, centrality, defects, and the Laplacian spectrum.</p>
 <dl class="bridge reading-guide"><dt>In plain words</dt><dd>Once a MOF is split into blocks, the blocks become dots and the bonds between them become lines: a network. This page defines every network term the project uses.</dd><dt>Known before us (background)</dt><dd>Graph theory and the periodic (quotient) graph of a crystal are established mathematics.</dd><dt>Our work here (foreground)</dt><dd>How we build the periodic graph of each MOF and the measurements taken on it.</dd><dt>Written as</dt><dd>a graph theorist</dd></dl>
@@ -668,6 +672,7 @@
 <script src="assets/glossary-data.js"></script>
 <script src="assets/glossary.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/search.js"></script>
 <script src="three.min.js"></script>
 <script>if(!window.THREE){document.write('<script src="https:\/\/cdnjs.cloudflare.com\/ajax\/libs\/three.js\/r128\/three.min.js"><\/script>');}</script>
 <script src="mof_decompose.js"></script>

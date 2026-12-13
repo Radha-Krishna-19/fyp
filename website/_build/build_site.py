@@ -164,7 +164,7 @@ PAGES = [
 # do not have a code browser on them.
 SCRIPTS = {
     'index.html':         ['default_cif_data.js', 'mof_decompose.js', 'mof_network.js', 'overview_page.js'],
-    'explain.html':       [],
+    'explain.html':       ['mof_morphology.js', 'xp_page.js'],
     'journey.html':       [],
     'methodology.html':   ['default_cif_data.js', 'mof_decompose.js', 'mof_network.js', 'overview_page.js'],
     'decomposition.html': ['THREE', 'mof_decompose.js', 'mof_render.js', 'mof_stages.js', 'mof_controls.js',
@@ -360,6 +360,10 @@ def shell(page, idx, body_html, masthead_html):
   </button>
   <a class="brand" href="index.html">MOF Graphs and Crystal Morphology</a>
   <div class="header-tools">
+    <button id="search-btn" class="search-btn" type="button" aria-label="Search every page (shortcut: /)">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Search</span><kbd>/</kbd>
+    </button>
     <button id="theme-btn" class="icon-btn" type="button" aria-label="Toggle colour theme"></button>
   </div>
 </header>
@@ -401,28 +405,37 @@ def shell(page, idx, body_html, masthead_html):
 <script src="assets/glossary-data.js"></script>
 <script src="assets/glossary.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/search.js"></script>
 {script_tags(SCRIPTS[page['file']])}
 </body>
 </html>
 """
 
 
-def step_of(idx):
+def read_minutes(body_html):
+    """Reading time at 200 words a minute; code listings, scripts and styles are not counted."""
+    t = re.sub(r'<(script|style|pre)\b.*?</\1>', ' ', body_html, flags=re.S)
+    t = re.sub(r'<[^>]+>', ' ', t)
+    return max(1, round(len(html.unescape(t).split()) / 200))
+
+
+def step_of(idx, minutes=None):
     """Where this page sits: its part, and its place in the reading sequence."""
     here = PAGES[idx]['file']
+    rt = f' <span class="read-time">About {minutes} min to read.</span>' if minutes else ''
     part = next(name for name, items in PARTS if here in [f for f, _ in items])
     steps = [p for p in PAGES if p['file'] not in REFERENCE]
     names = [p['file'] for p in steps]
     if here not in names:
-        return f'<div class="place ref">{part}. Reference material, outside the reading sequence.</div>'
+        return f'<div class="place ref">{part}. Reference material, outside the reading sequence.{rt}</div>'
     n = names.index(here) + 1
-    return f'<div class="place">{part}. Chapter {n} of {len(steps)}.</div>'
+    return f'<div class="place">{part}. Chapter {n} of {len(steps)}.{rt}</div>'
 
 
-def masthead(page, idx, extra=''):
+def masthead(page, idx, extra='', minutes=None):
     return f"""<div class="masthead">
   <div class="container">
-{step_of(idx)}
+{step_of(idx, minutes)}
     <h1>{page['title']}</h1>
     <p class="lead">{page['desc']}</p>
 {extra}  </div>
@@ -510,10 +523,12 @@ def main():
 
         from reading_guides import guide_html
         head_extra = extras.get(p['file'], {}).get('masthead', '') + guide_html(p['file'])
-        out = shell(p, i, assembled, masthead(p, i, head_extra))
+        out = shell(p, i, assembled, masthead(p, i, head_extra, read_minutes(assembled)))
         open(os.path.join(OUT, p['file']), 'w', encoding='utf-8').write(out)
         print(f'{p["file"]:20s} {len(out)//1024:4d} KB  {len(p["sections"])} sections')
 
+    import build_search_index       # writes assets/search-index.js from the pages just written
+    build_search_index.write(PAGES)
     print(f'\n{len(PAGES)} pages, all {len(sec)} source sections placed.')
 
 

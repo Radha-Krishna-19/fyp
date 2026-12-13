@@ -24,6 +24,10 @@
   </button>
   <a class="brand" href="index.html">MOF Graphs and Crystal Morphology</a>
   <div class="header-tools">
+    <button id="search-btn" class="search-btn" type="button" aria-label="Search every page (shortcut: /)">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Search</span><kbd>/</kbd>
+    </button>
     <button id="theme-btn" class="icon-btn" type="button" aria-label="Toggle colour theme"></button>
   </div>
 </header>
@@ -95,7 +99,7 @@
   <div class="page-col">
 <div class="masthead">
   <div class="container">
-<div class="place">Part II. Crystal shape. Chapter 14 of 24.</div>
+<div class="place">Part II. Crystal shape. Chapter 14 of 24. <span class="read-time">About 11 min to read.</span></div>
     <h1>Morphology: Crystal Shapes from the Unit Cell</h1>
     <p class="lead">The panel's second question: from one established unit cell, generate several crystal morphologies, mathematically and computationally. Method, live shape explorer, results for four MOFs, and the comparison with experiment.</p>
 <dl class="bridge reading-guide"><dt>In plain words</dt><dd>The panel asked whether several crystal shapes can be generated from one MOF's unit cell. This page shows that they can: symmetry fixes which faces exist, and changing how fast each face grows moves the crystal along a family of shapes.</dd><dt>Known before us (background)</dt><dd>Wulff and BFDH shapes are established; their use for MOFs is reported in the literature.</dd><dt>Our work here (foreground)</dt><dd>The shape families of four MOFs computed from their own cells, and a comparison with experiment.</dd><dt>Written as</dt><dd>a crystallographer answering the panel's question</dd></dl>
@@ -288,6 +292,7 @@
 <script src="assets/glossary-data.js"></script>
 <script src="assets/glossary.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/search.js"></script>
 <script src="face_card.js"></script>
 <script src="mof_morphology.js"></script>
 <script src="morphology_page.js"></script>

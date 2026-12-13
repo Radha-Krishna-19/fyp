@@ -24,6 +24,10 @@
   </button>
   <a class="brand" href="index.html">MOF Graphs and Crystal Morphology</a>
   <div class="header-tools">
+    <button id="search-btn" class="search-btn" type="button" aria-label="Search every page (shortcut: /)">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Search</span><kbd>/</kbd>
+    </button>
     <button id="theme-btn" class="icon-btn" type="button" aria-label="Toggle colour theme"></button>
   </div>
 </header>
@@ -95,7 +99,7 @@
   <div class="page-col">
 <div class="masthead">
   <div class="container">
-<div class="place">Part II. Crystal shape. Chapter 11 of 24.</div>
+<div class="place">Part II. Crystal shape. Chapter 11 of 24. <span class="read-time">About 9 min to read.</span></div>
     <h1>Learn: Energies, Statistics and Tools</h1>
     <p class="lead">Just enough, from scratch, to follow the rest of the project: surface and cleavage energy, slabs and terminations, where energies come from (force field, CHGNet, DFT), combining two shape methods, the statistics used, finite particles, and the software tools.</p>
 <dl class="bridge reading-guide"><dt>In plain words</dt><dd>Why some crystal faces are cheaper to make than others, where the energies come from (simple bond counts, machine-learned models, quantum chemistry), and the statistics used to score predictions.</dd><dt>Known before us (background)</dt><dd>Surface energy, DFT, machine-learned potentials and the statistics used are established.</dd><dt>Our work here (foreground)</dt><dd>Only the figures and the selection of what is needed for this project.</dd><dt>Written as</dt><dd>a computational chemist and a statistician teaching from first principles</dd></dl>
@@ -212,6 +216,7 @@
 <script src="assets/glossary-data.js"></script>
 <script src="assets/glossary.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/search.js"></script>
 
 </body>
 </html>

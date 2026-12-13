@@ -24,6 +24,10 @@
   </button>
   <a class="brand" href="index.html">MOF Graphs and Crystal Morphology</a>
   <div class="header-tools">
+    <button id="search-btn" class="search-btn" type="button" aria-label="Search every page (shortcut: /)">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Search</span><kbd>/</kbd>
+    </button>
     <button id="theme-btn" class="icon-btn" type="button" aria-label="Toggle colour theme"></button>
   </div>
 </header>
@@ -95,7 +99,7 @@
   <div class="page-col">
 <div class="masthead">
   <div class="container">
-<div class="place">Part I. Graphs and the spectrum. Chapter 5 of 24.</div>
+<div class="place">Part I. Graphs and the spectrum. Chapter 5 of 24. <span class="read-time">About 2 min to read.</span></div>
     <h1>The Decomposition Algorithm</h1>
     <p class="lead">The published metal-oxo decomposition, module by module, with the real code beside a live 3D model.</p>
 <dl class="bridge reading-guide"><dt>In plain words</dt><dd>To study a MOF as a network, it is first split into its building blocks: the metal clusters (the joints) and the organic linkers (the rods). This page shows how that split is done.</dd><dt>Known before us (background)</dt><dd>The metal-oxo decomposition algorithm is published (see the page); we did not invent it.</dd><dt>Our work here (foreground)</dt><dd>Our implementation of it, run beside a live 3D model, and checked on known MOFs.</dd><dt>Written as</dt><dd>a computational chemist</dd></dl>
@@ -119,7 +123,7 @@
   <div class="cif-row">
     <span>Structure being walked through:</span>
     <label for="w-cif-pick">Bundled structure</label> <select id="w-cif-pick"></select>
-    <input type="file" id="w-cif-file" accept=".cif">
+    <input type="file" id="w-cif-file" accept=".cif" aria-label="Load your own CIF file">
     <button id="w-cif-reset">Reset to HKUST-1</button>
     <span id="w-cif-status" class="cif-status"></span>
   </div>
@@ -162,6 +166,7 @@
 <script src="assets/glossary-data.js"></script>
 <script src="assets/glossary.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/search.js"></script>
 <script src="three.min.js"></script>
 <script>if(!window.THREE){document.write('<script src="https:\/\/cdnjs.cloudflare.com\/ajax\/libs\/three.js\/r128\/three.min.js"><\/script>');}</script>
 <script src="mof_decompose.js"></script>

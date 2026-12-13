@@ -147,7 +147,7 @@
 
   --page:#fafbfa; --surface-0:#ffffff; --surface-1:#f2f4f3; --surface-2:#e8ecea;
   --border:#dde2df; --border-strong:#bac3bf;
-  --text:#1f2633; --text-2:#3f4857; --text-3:#687180;
+  --text:#1f2633; --text-2:#3f4857; --text-3:#58606d;
   --brand:#24459a; --brand-strong:#17306f; --brand-ink:#17306f;
   --brand-soft:#eef2fa; --brand-line:#c8d3ee;
   --hl:#fbe98a; --hl-soft:#fcf1bb;
@@ -159,7 +159,7 @@
 :root[data-theme="dark"]{
   --page:#13171d; --surface-0:#181d24; --surface-1:#1e242c; --surface-2:#262d37;
   --border:#2b333e; --border-strong:#414b58;
-  --text:#e6e9ee; --text-2:#c4cad3; --text-3:#919aa7;
+  --text:#e6e9ee; --text-2:#c4cad3; --text-3:#9aa3b0;
   --brand:#9db5ff; --brand-strong:#c3d2ff; --brand-ink:#c3d2ff;
   --brand-soft:#1c2538; --brand-line:#34405a;
   --hl:#5c5124; --hl-soft:#3f3920;

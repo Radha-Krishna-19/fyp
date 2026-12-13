@@ -244,9 +244,23 @@
     side.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
   }
 
+  /* Scrollable regions (wide tables, long code) must be reachable by keyboard: a region that
+     scrolls sideways gets a tab stop and a name, so arrow keys can scroll it (WCAG 2.1.1). Run
+     again after the page's own scripts have drawn their tables. */
+  function scrollables() {
+    document.querySelectorAll('main .table-wrap, main pre, main .eq, main .code-block').forEach(function (el) {
+      if (el.hasAttribute('tabindex')) return;
+      if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) {
+        el.setAttribute('tabindex', '0');
+        if (!el.hasAttribute('role')) el.setAttribute('role', 'region');
+        if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', el.tagName === 'PRE' ? 'Code, scrollable' : 'Table, scrollable');
+      }
+    });
+  }
+
   function boot() {
     // reveal() is no longer called: the pages read as notes, with nothing fading in.
-    [theme, tables, toc, progress, rail, anchors].forEach(function (fn) {
+    [theme, tables, toc, progress, rail, anchors, scrollables].forEach(function (fn) {
       try { fn(); } catch (e) {
         // Chrome is presentation. A failure here must never take down the
         // computational parts of the page below it.
@@ -255,6 +269,7 @@
     });
   }
 
+  window.addEventListener('load', function () { setTimeout(function () { try { tables(); scrollables(); } catch (e) {} }, 300); });
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);
   } else {
