@@ -19,7 +19,7 @@ function load(page, scripts) {
 }
 
 // ---- every image on the morphology pages exists, and has alt text --------------------
-['learn_shape.html', 'morph_math.html', 'morphology.html', 'graph_faces.html', 'surface_energy.html', 'deform.html', 'experiment.html'].forEach(p => {
+['learn_shape.html', 'morph_math.html', 'morphology.html', 'experiment.html'].forEach(p => {
   const D = new JSDOM(fs.readFileSync(path.join(SITE, p), 'utf8')).window.document;
   const imgs = [...D.querySelectorAll('main img')];
   imgs.forEach(i => {
@@ -48,7 +48,7 @@ const W = {}; new Function('window', data)(W);
     ok(b && a.E_att === b.E_att && a.gamma === b.gamma && a.cls === b.cls, `phase3_data.js ${n} ${f} equals the Python output`);
   });
 });
-const GF = load('graph_faces.html', ['phase3_data.js', 'graph_faces_page.js']);
+const GF = load('morphology.html', ['phase3_data.js', 'graph_faces_page.js']);
 ok(GF.D.querySelectorAll('#gf-net tbody tr').length === 4, 'graph_faces.html: net table has four structures');
 ok(GF.D.querySelectorAll('#gf-face-tables table').length === 4, 'graph_faces.html: one face table per structure');
 const shapes = GF.D.getElementById('gf-shapes').textContent;
@@ -62,7 +62,7 @@ ok(slow('MOF-5') === '{100}' && slow('HKUST-1') === '{111}' && slow('UiO-66') ==
 
 // ---- the Surface Energy page shows exactly the Python numbers (Phase 4) ----------------
 const P4 = JSON.parse(fs.readFileSync(path.join(SITE, '..', 'code', 'morphology', 'results', 'phase4_results.json'), 'utf8'));
-const SE = load('surface_energy.html', []);
+const SE = load('morphology.html', []);
 let n4 = 0;
 SE.D.querySelectorAll('tr[data-face]').forEach(tr => {
   const [m, f] = tr.getAttribute('data-face').split('|');
@@ -75,7 +75,7 @@ ok(low('MOF-5') === '{100}' && low('HKUST-1') === '{111}' && /^\{111\}/.test(low
 
 // ---- the Cell Deform page: live explorer agrees with the Python results ----------------------
 const DF = JSON.parse(fs.readFileSync(path.join(SITE, '..', 'code', 'morphology', 'results', 'deform_results.json'), 'utf8'));
-const DM = load('deform.html', ['face_card.js', 'mof_morphology.js', 'mof_deform.js', 'deform_page.js']);
+const DM = load('morphology.html', ['face_card.js', 'mof_morphology.js', 'mof_deform.js', 'deform_page.js']);
 ok(DM.D.querySelectorAll('#df-view svg polygon').length > 3, 'deform.html: explorer draws a crystal');
 ok(/equant/.test(DM.D.getElementById('df-name').textContent), 'deform.html: the real cell is equant');
 const CEN = { 'MOF-5': ['F', 'm-3m', 25.866], 'HKUST-1': ['F', 'm-3m', 26.297], 'UiO-66': ['F', '-43m', 20.518], 'ZIF-8': ['I', '-43m', 16.991] };

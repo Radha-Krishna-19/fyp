@@ -57,26 +57,21 @@
         <p class="nav-part-title">Part II. Crystal shape</p>
         <ol>
         <li><a href="bridge.html"><span class="nav-n">9</span><span class="nav-t">Why crystal shape</span></a></li>
-        <li><a href="learn_shape.html"><span class="nav-n">10</span><span class="nav-t">Learn: crystal shapes</span></a></li>
-        <li><a href="learn_energy.html"><span class="nav-n">11</span><span class="nav-t">Learn: surface energy</span></a></li>
-        <li><a href="morph_math.html"><span class="nav-n">12</span><span class="nav-t">The mathematics</span></a></li>
-        <li><a href="cif_to_shape.html" aria-current="page"><span class="nav-n">13</span><span class="nav-t">From a CIF to a shape</span></a></li>
-        <li><a href="morphology.html"><span class="nav-n">14</span><span class="nav-t">Morphology</span></a></li>
-        <li><a href="deform.html"><span class="nav-n">15</span><span class="nav-t">Changing the cell</span></a></li>
-        <li><a href="graph_faces.html"><span class="nav-n">16</span><span class="nav-t">Faces from the graph</span></a></li>
-        <li><a href="surface_energy.html"><span class="nav-n">17</span><span class="nav-t">Surface energy</span></a></li>
-        <li><a href="hybrid.html"><span class="nav-n">18</span><span class="nav-t">Blending BFDH and Wulff</span></a></li>
-        <li><a href="experiment.html"><span class="nav-n">19</span><span class="nav-t">Against experiment</span></a></li>
-        <li><a href="morphology_map.html"><span class="nav-n">20</span><span class="nav-t">The morphology map</span></a></li>
-        <li><a href="ml_energies.html"><span class="nav-n">21</span><span class="nav-t">ML energies and water</span></a></li>
-        <li><a href="pipeline_code.html"><span class="nav-n">22</span><span class="nav-t">The pipeline, with its code</span></a></li>
-        <li><a href="advisor.html"><span class="nav-n">23</span><span class="nav-t">The shape advisor</span></a></li>
+        <li><a href="learn_shape.html"><span class="nav-n">10</span><span class="nav-t">Learn from zero</span></a></li>
+        <li><a href="morph_math.html"><span class="nav-n">11</span><span class="nav-t">The mathematics</span></a></li>
+        <li><a href="cif_to_shape.html" aria-current="page"><span class="nav-n">12</span><span class="nav-t">From a CIF to a shape</span></a></li>
+        <li><a href="morphology.html"><span class="nav-n">13</span><span class="nav-t">Earlier shape methods</span></a></li>
+        <li><a href="experiment.html"><span class="nav-n">14</span><span class="nav-t">Against experiment</span></a></li>
+        <li><a href="morphology_map.html"><span class="nav-n">15</span><span class="nav-t">The morphology map</span></a></li>
+        <li><a href="ml_energies.html"><span class="nav-n">16</span><span class="nav-t">ML energies and water</span></a></li>
+        <li><a href="pipeline_code.html"><span class="nav-n">17</span><span class="nav-t">The pipeline, with its code</span></a></li>
+        <li><a href="advisor.html"><span class="nav-n">18</span><span class="nav-t">The shape advisor</span></a></li>
         </ol>
       </div>
       <div class="nav-part">
         <p class="nav-part-title">Connecting the two parts</p>
         <ol>
-        <li><a href="relation.html"><span class="nav-n">24</span><span class="nav-t">Spectrum and shape</span></a></li>
+        <li><a href="relation.html"><span class="nav-n">19</span><span class="nav-t">Spectrum and shape</span></a></li>
         </ol>
       </div>
       <div class="nav-part">
@@ -87,9 +82,8 @@
         <li><a href="resources.html"><span class="nav-n"></span><span class="nav-t">Resources</span></a></li>
         <li><a href="references.html"><span class="nav-n"></span><span class="nav-t">References</span></a></li>
         <li><a href="evidence.html"><span class="nav-n"></span><span class="nav-t">Evidence register</span></a></li>
-        <li><a href="future_plan.html"><span class="nav-n"></span><span class="nav-t">Future plan</span></a></li>
+        <li><a href="future_plan.html"><span class="nav-n"></span><span class="nav-t">Status and plan</span></a></li>
         <li><a href="glossary.html"><span class="nav-n"></span><span class="nav-t">Glossary</span></a></li>
-        <li><a href="team.html"><span class="nav-n"></span><span class="nav-t">Progress</span></a></li>
         </ol>
       </div>
     </nav>
@@ -99,7 +93,7 @@
   <div class="page-col">
 <div class="masthead">
   <div class="container">
-<div class="place">Part II. Crystal shape. Chapter 13 of 24. <span class="read-time">About 19 min to read.</span></div>
+<div class="place">Part II. Crystal shape. Chapter 12 of 19. <span class="read-time">About 19 min to read.</span></div>
     <h1>From a CIF File to a Crystal Shape</h1>
     <p class="lead">Every step from the numbers in a CIF file to the crystal shape, computed in your browser with the full working shown: lattice, metric tensor, centring and point group found from the atoms, structure factors, face spacings, the BFDH rule, the shape built plane by plane, and the map of every shape a cubic crystal can take.</p>
 <dl class="bridge reading-guide"><dt>In plain words</dt><dd>Give the page a crystal file and it works out, step by step and in your browser, which faces the crystal may have and what shape those faces make. This is the project's main tool.</dd><dt>Known before us (background)</dt><dd>Symmetry analysis, systematic absences and the BFDH rule are established methods.</dd><dt>Our work here (foreground)</dt><dd>The program that chains them together from a CIF to a 3D shape, with every step shown, written twice (Python and JavaScript) and checked to agree.</dd><dt>Written as</dt><dd>a crystallographer</dd></dl>
@@ -190,7 +184,7 @@
       </div>
       <ul class="c2s-list">
         <li><b>What the examples show.</b> In their files, Mg-MOF-74, MIL-53(Cr), MIL-47(V), MIL-140A, MOF-177 and the open form of MIL-88A come out as rods; MIL-88A dry, ZIF-7 and MOF-5 come out compact. In the four chain MOFs the rod lies along the short repeat of the metal&ndash;oxide chain: <i>c</i> for MOF-74, MIL-53 (in its C2/c setting) and MIL-140A, <i>a</i> for MIL-47. MIL-88A and MOF-177 have no chains; their rods lie along <i>c</i> because a symmetry operation cancels the (001) planes, halving their effective spacing. Rod-like crystals are reported in the laboratory for MIL-53(Al), as needles grown along the direction of the Al&ndash;O backbone (Joshi et al., <i>CrystEngComm</i>, 2022), and for MIL-88B and MIL-88C, as spindle-shaped rods (Dawood et al., <i>Phys. Chem. Chem. Phys.</i>, 2021). These are qualitative agreements. Of the non-cubic MOFs, the laboratory dataset holds records for Mg-MOF-74 and MIL-53(Fe); the rod predicted for Mg-MOF-74 is scored against them on the <a href="advisor.html">Shape advisor</a> page.</li>
-        <li><b>The same framework can change class.</b> MIL-88A swells by about 40 % in <i>a</i> when solvent enters; on these files BFDH gives a rod for the open form and a compact crystal for the dry form. Stretching or squashing a cell with the sliders shows the same effect on any file: MOF-5 with <i>c</i> &times; 1/4 becomes a rod, with <i>c</i> &times; 2.5 a plate. Stretched cells are hypothetical frameworks, as on the <a href="deform.html">Changing the cell</a> page.</li>
+        <li><b>The same framework can change class.</b> MIL-88A swells by about 40 % in <i>a</i> when solvent enters; on these files BFDH gives a rod for the open form and a compact crystal for the dry form. Stretching or squashing a cell with the sliders shows the same effect on any file: MOF-5 with <i>c</i> &times; 1/4 becomes a rod, with <i>c</i> &times; 2.5 a plate. Stretched cells are hypothetical frameworks, as on the <a href="morphology.html#deform">Changing the cell</a> page.</li>
         <li><b>Rods are common; plates are rare.</b> The RASPA2 structure library holds 94 MOF files (and 8 COF files, left out here). Of the 93 that can be read, this section gives 27 rods, 65 compact crystals and 1 plate. The one plate (IRMOF-11) and 15 of the others are stored without exact symmetry, so the page finds too few operations and flags them; their results should not be trusted. A plate needs one long cell axis whose planes do not cancel, which these frameworks do not have. Plate-shaped MOF crystals in the laboratory usually come from layered structures or from additives that block one face, which BFDH does not model. Survey: <code>code/morphology/survey_general_lattice.js</code>, results in <code>code/morphology/results/general_survey_raspa2.json</code>.</li>
         <li><b>Geometry only.</b> As in the steps below, BFDH ignores bond strengths, solvent, temperature and additives. For a layered framework held together by weak stacking it can predict the wrong habit, because it cannot see that the layers bind weakly.</li>
       </ul>
@@ -340,7 +334,7 @@
       <h2 class="section-title" id="c2s-limits" data-toc="What this shows, and its limits"><span class="stitle-num">14</span>What This Shows, and What It Does Not</h2>
       <ul class="c2s-list">
         <li><b>Steps 1 to 7 are exact crystallography of the file.</b> The cell, the cubic lattice, the centring, the point group, the space group and the effective spacings follow from the numbers in the CIF, and for the four bundled files they agree with spglib.</li>
-        <li><b>Step 8 is a rule, not a physical model of growth.</b> BFDH ignores the chemistry of the faces, the solvent, the temperature and any modulator. Step 8 also shows that the BFDH shape depends only on the centring and the point group, so MOF-5, HKUST-1 and UiO-66, all face-centred cubic, receive the same truncated octahedron. Laboratories grow these three MOFs in different shapes, so BFDH cannot by itself tell them apart. How the project's other models (graph attachment numbers, force-field and CHGNet surface energies) move each MOF to a different point of the map in Step 12, and how those points compare with laboratory crystals, is on the <a href="morphology.html">Morphology</a>, <a href="surface_energy.html">Surface Energy</a> and <a href="experiment.html">Experiment</a> pages.</li>
+        <li><b>Step 8 is a rule, not a physical model of growth.</b> BFDH ignores the chemistry of the faces, the solvent, the temperature and any modulator. Step 8 also shows that the BFDH shape depends only on the centring and the point group, so MOF-5, HKUST-1 and UiO-66, all face-centred cubic, receive the same truncated octahedron. Laboratories grow these three MOFs in different shapes, so BFDH cannot by itself tell them apart. How the project's other models (graph attachment numbers, force-field and CHGNet surface energies) move each MOF to a different point of the map in Step 12, and how those points compare with laboratory crystals, is on the <a href="morphology.html">Morphology</a>, <a href="morphology.html#surface_energy">Surface Energy</a> and <a href="experiment.html">Experiment</a> pages.</li>
         <li><b>Only equilibrium-like shapes are produced.</b> Every shape here is a convex polytope with flat faces. A rod or a plate appears only when the cell itself is elongated or flattened, or its symmetry cancels the planes along one axis (the "Any Lattice" section). Spheres, and rods or plates grown under kinetic control or with additives that block particular faces, are not produced by this construction.</li>
         <li><b>The numbered steps are for cubic crystals.</b> A file whose lattice is not cubic stops at Step 3 with a message; the "Any Lattice" section near the top of the page handles it.</li>
       </ul>
@@ -352,7 +346,7 @@
         Check: <code>website/tests/test_cif_to_shape.js</code>.
       </div>
 
-          <nav class="page-nav" aria-label="Previous and next page"><a class="prev" href="morph_math.html"><div class="dir">Previous</div><div class="ttl">Phase 2: The Mathematics of Crystal Shape</div></a><a class="next" href="morphology.html"><div class="dir">Next</div><div class="ttl">Morphology: Crystal Shapes from the Unit Cell</div></a></nav>
+          <nav class="page-nav" aria-label="Previous and next page"><a class="prev" href="morph_math.html"><div class="dir">Previous</div><div class="ttl">Phase 2: The Mathematics of Crystal Shape</div></a><a class="next" href="morphology.html"><div class="dir">Next</div><div class="ttl">Shape Methods Before the Pipeline: Phases 1 to 4</div></a></nav>
         </main>
         <aside id="toc" class="toc" aria-label="On this page"></aside>
       </div>

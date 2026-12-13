@@ -57,26 +57,21 @@
         <p class="nav-part-title">Part II. Crystal shape</p>
         <ol>
         <li><a href="bridge.html"><span class="nav-n">9</span><span class="nav-t">Why crystal shape</span></a></li>
-        <li><a href="learn_shape.html"><span class="nav-n">10</span><span class="nav-t">Learn: crystal shapes</span></a></li>
-        <li><a href="learn_energy.html"><span class="nav-n">11</span><span class="nav-t">Learn: surface energy</span></a></li>
-        <li><a href="morph_math.html"><span class="nav-n">12</span><span class="nav-t">The mathematics</span></a></li>
-        <li><a href="cif_to_shape.html"><span class="nav-n">13</span><span class="nav-t">From a CIF to a shape</span></a></li>
-        <li><a href="morphology.html"><span class="nav-n">14</span><span class="nav-t">Morphology</span></a></li>
-        <li><a href="deform.html"><span class="nav-n">15</span><span class="nav-t">Changing the cell</span></a></li>
-        <li><a href="graph_faces.html"><span class="nav-n">16</span><span class="nav-t">Faces from the graph</span></a></li>
-        <li><a href="surface_energy.html"><span class="nav-n">17</span><span class="nav-t">Surface energy</span></a></li>
-        <li><a href="hybrid.html"><span class="nav-n">18</span><span class="nav-t">Blending BFDH and Wulff</span></a></li>
-        <li><a href="experiment.html"><span class="nav-n">19</span><span class="nav-t">Against experiment</span></a></li>
-        <li><a href="morphology_map.html"><span class="nav-n">20</span><span class="nav-t">The morphology map</span></a></li>
-        <li><a href="ml_energies.html"><span class="nav-n">21</span><span class="nav-t">ML energies and water</span></a></li>
-        <li><a href="pipeline_code.html"><span class="nav-n">22</span><span class="nav-t">The pipeline, with its code</span></a></li>
-        <li><a href="advisor.html" aria-current="page"><span class="nav-n">23</span><span class="nav-t">The shape advisor</span></a></li>
+        <li><a href="learn_shape.html"><span class="nav-n">10</span><span class="nav-t">Learn from zero</span></a></li>
+        <li><a href="morph_math.html"><span class="nav-n">11</span><span class="nav-t">The mathematics</span></a></li>
+        <li><a href="cif_to_shape.html"><span class="nav-n">12</span><span class="nav-t">From a CIF to a shape</span></a></li>
+        <li><a href="morphology.html"><span class="nav-n">13</span><span class="nav-t">Earlier shape methods</span></a></li>
+        <li><a href="experiment.html"><span class="nav-n">14</span><span class="nav-t">Against experiment</span></a></li>
+        <li><a href="morphology_map.html"><span class="nav-n">15</span><span class="nav-t">The morphology map</span></a></li>
+        <li><a href="ml_energies.html"><span class="nav-n">16</span><span class="nav-t">ML energies and water</span></a></li>
+        <li><a href="pipeline_code.html"><span class="nav-n">17</span><span class="nav-t">The pipeline, with its code</span></a></li>
+        <li><a href="advisor.html" aria-current="page"><span class="nav-n">18</span><span class="nav-t">The shape advisor</span></a></li>
         </ol>
       </div>
       <div class="nav-part">
         <p class="nav-part-title">Connecting the two parts</p>
         <ol>
-        <li><a href="relation.html"><span class="nav-n">24</span><span class="nav-t">Spectrum and shape</span></a></li>
+        <li><a href="relation.html"><span class="nav-n">19</span><span class="nav-t">Spectrum and shape</span></a></li>
         </ol>
       </div>
       <div class="nav-part">
@@ -87,9 +82,8 @@
         <li><a href="resources.html"><span class="nav-n"></span><span class="nav-t">Resources</span></a></li>
         <li><a href="references.html"><span class="nav-n"></span><span class="nav-t">References</span></a></li>
         <li><a href="evidence.html"><span class="nav-n"></span><span class="nav-t">Evidence register</span></a></li>
-        <li><a href="future_plan.html"><span class="nav-n"></span><span class="nav-t">Future plan</span></a></li>
+        <li><a href="future_plan.html"><span class="nav-n"></span><span class="nav-t">Status and plan</span></a></li>
         <li><a href="glossary.html"><span class="nav-n"></span><span class="nav-t">Glossary</span></a></li>
-        <li><a href="team.html"><span class="nav-n"></span><span class="nav-t">Progress</span></a></li>
         </ol>
       </div>
     </nav>
@@ -99,7 +93,7 @@
   <div class="page-col">
 <div class="masthead">
   <div class="container">
-<div class="place">Part II. Crystal shape. Chapter 23 of 24. <span class="read-time">About 5 min to read.</span></div>
+<div class="place">Part II. Crystal shape. Chapter 18 of 19. <span class="read-time">About 5 min to read.</span></div>
     <h1>The MOF Shape Advisor: Ten MOFs, Steering and Gas Access</h1>
     <p class="lead">For ten MOFs: the shape predicted from the structure alone, what laboratories saw, how far each face must be stabilised to change the shape, what each shape exposes to CO2 and N2, and the structure-only steps run on all 138 dataset structures.</p>
 <dl class="bridge reading-guide"><dt>In plain words</dt><dd>For ten MOFs: the shape the structure tends to give, how hard it would be to push it to another shape, and how open each shape's surface is to CO₂ and N₂.</dd><dt>Known before us (background)</dt><dd>The laboratory shapes come from published papers; the gas sizes are standard.</dd><dt>Our work here (foreground)</dt><dd>The predictions, the steering numbers and the access indicators. No adsorption is calculated; these are geometric indicators only.</dd><dt>Written as</dt><dd>a materials scientist advising a synthesis chemist</dd></dl>
@@ -119,7 +113,7 @@
 
       <h2 class="section-title" id="adv-intro" data-toc="What this page is for"><span class="stitle-num">1</span>What This Page Is For</h2>
       <p class="sd">A MOF powder is a heap of small crystals, and a gas enters each crystal only through its surface. Which faces form that surface, and how much surface the crystal has for its volume, depend on the crystal's shape. Two batches of the same MOF with different shapes can therefore take up gas at different rates even though their pores are identical. Before a chemist spends weeks adjusting a synthesis, three answers help. Which shape does the structure tend to give on its own? How hard is it to push it to another shape? Would that other shape expose more open pores? This page puts the project's answers to those three questions for each MOF in one place. Every number on it is read from a result file named under <a href="#adv-sources">Sources</a>.</p>
-      <dl class="bridge"><dt>You know</dt><dd>How a structure becomes a shape (<a href="cif_to_shape.html">From a CIF to a shape</a>), the surface energies (<a href="surface_energy.html">Surface energy</a>), and the morphology map (<a href="morphology_map.html">The morphology map</a>).</dd><dt>This page adds</dt><dd>Ten MOFs instead of four, a score against the <span id="adv-nrec">134</span> laboratory records, how much each face must be stabilised to change the shape, and what each shape exposes to CO<sub>2</sub> and N<sub>2</sub>.</dd></dl>
+      <dl class="bridge"><dt>You know</dt><dd>How a structure becomes a shape (<a href="cif_to_shape.html">From a CIF to a shape</a>), the surface energies (<a href="morphology.html#surface_energy">Surface energy</a>), and the morphology map (<a href="morphology_map.html">The morphology map</a>).</dd><dt>This page adds</dt><dd>Ten MOFs instead of four, a score against the <span id="adv-nrec">134</span> laboratory records, how much each face must be stabilised to change the shape, and what each shape exposes to CO<sub>2</sub> and N<sub>2</sub>.</dd></dl>
 
       <h2 class="section-title" id="adv-mof" data-toc="One MOF at a time"><span class="stitle-num">2</span>One MOF at a Time</h2>
       <p class="sd">Choose a MOF. The shape is drawn with the same code as the other pages. Cubic MOFs get a Wulff shape from their surface energies; other lattices get the BFDH shape, because the energy step here works for cubic crystals only. Drag to turn it; click a face for its share of the surface and how open it is to gas. A star marks a MOF scored with a close stand-in structure.</p>
@@ -149,7 +143,7 @@
 
       <h2 class="section-title" id="adv-limits" data-toc="Limits"><span class="stitle-num">5</span>Limits</h2>
       <ul class="sd">
-        <li>The surface energies are unrelaxed: every cut bond costs the same 70 kcal/mol and UFF van der Waals terms add 2&ndash;7 % (<a href="surface_energy.html">Surface energy</a>), with no solvent or electrostatics. They rank faces; they are not absolute energies, and the steering percentages are relative indications, not additive binding energies.</li>
+        <li>The surface energies are unrelaxed: every cut bond costs the same 70 kcal/mol and UFF van der Waals terms add 2&ndash;7 % (<a href="morphology.html#surface_energy">Surface energy</a>), with no solvent or electrostatics. They rank faces; they are not absolute energies, and the steering percentages are relative indications, not additive binding energies.</li>
         <li>The IRMOF-8 file keeps only P2<sub>1</sub>/c symmetry because of how its naphthalene linkers are ordered, so its faces are not those of an ideal Fm-3m framework.</li>
         <li>ZIF-67 is built from ZIF-8 by replacing zinc with cobalt; MIL-53(Fe) and UiO-66-NH<sub>2</sub> are scored with stand-in structures and reported separately. SNU-70 and Zn<sub>4</sub>O(FMA)<sub>3</sub> have no structure file here and are not predicted.</li>
         <li>Mg-MOF-74 has a hexagonal lattice (space group R-3); only the BFDH shape is drawn, so its steering is not computed.</li>

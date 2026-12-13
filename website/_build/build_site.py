@@ -62,13 +62,10 @@ PAGES = [
          title='Results: The Band',
          desc='The multifractal band across 77 frameworks, the size confound that killed the pore-size claim, and what survives.'),
 
-    dict(file='learn_shape.html',  nav='Learn',         sections=[],
-         title='Learn: Crystals and Their Shapes',
-         desc='Everything needed to follow the morphology work, from scratch and with a picture for each idea: unit cells, Miller planes, symmetry, how crystals grow, shape rules, measuring shape, and periodic graphs.'),
+    dict(file='learn_shape.html', nav='Learn from zero', sections=[],
+         title='Learn From Zero: Crystals, Shapes and Energies',
+         desc='Everything needed to follow the shape work, from scratch, with a picture for each idea. Part 1: unit cells, Miller planes, symmetry, how crystals grow, shape rules, measuring shape and periodic graphs. Part 2: surface and cleavage energy, slabs and terminations, where energies come from (force field, CHGNet, DFT), combining two shape methods, the statistics used, finite particles and the software tools.'),
 
-    dict(file='learn_energy.html', nav='Learn 2',      sections=[],
-         title='Learn: Energies, Statistics and Tools',
-         desc='Just enough, from scratch, to follow the rest of the project: surface and cleavage energy, slabs and terminations, where energies come from (force field, CHGNet, DFT), combining two shape methods, the statistics used, finite particles, and the software tools.'),
 
     dict(file='morph_math.html',   nav='Maths',         sections=[],
          title='Phase 2: The Mathematics of Crystal Shape',
@@ -78,25 +75,13 @@ PAGES = [
          title='From a CIF File to a Crystal Shape',
          desc='Every step from the numbers in a CIF file to the crystal shape, computed in your browser with the full working shown: lattice, metric tensor, centring and point group found from the atoms, structure factors, face spacings, the BFDH rule, the shape built plane by plane, and the map of every shape a cubic crystal can take.'),
 
-    dict(file='morphology.html',   nav='Morphology',    sections=[],
-         title='Morphology: Crystal Shapes from the Unit Cell',
-         desc='The panel\'s second question: from one established unit cell, generate several crystal morphologies, mathematically and computationally. Method, live shape explorer, results for four MOFs, and the comparison with experiment.'),
+    dict(file='morphology.html', nav='Earlier shape methods', sections=[],
+         title='Shape Methods Before the Pipeline: Phases 1 to 4',
+         desc='The methods that came before the CHGNet pipeline, on one page. Part 1: crystal shapes from the unit cell, with a live shape explorer. Part 2: changing the unit-cell parameters (plates, crystals and rods). Part 3: crystal faces from the periodic graph. Part 4: surface energies from a force field and the Wulff shapes that follow. Part 5: blending the geometric (BFDH) and energetic (Wulff) methods, and why no best weight is claimed.'),
 
-    dict(file='deform.html',       nav='Cell Deform',   sections=[],
-         title='Changing the Unit Cell: Plates, Crystals and Rods',
-         desc='The second reading of the panel\'s question: change the unit-cell parameters of an established MOF and see which shapes follow, with the exact rules and a live explorer.'),
 
-    dict(file='graph_faces.html',  nav='Graph Faces',   sections=[],
-         title='Phase 3: Crystal Faces from the Periodic Graph',
-         desc='Which faces are flat, how fast each grows, and which shape results, computed from each framework\'s own periodic graph and compared with experiment.'),
 
-    dict(file='surface_energy.html', nav='Surface Energy', sections=[],
-         title='Phase 4: Surface Energies from a Force Field',
-         desc='Cleavage energy of every crystal face computed from the atoms of each framework with a force field, the Wulff shapes that follow, and how robust they are.'),
 
-    dict(file='hybrid.html',       nav='Hybrid',        sections=[],
-         title='Combining BFDH and Wulff',
-         desc='One rule that blends the geometric (BFDH) and energetic (Wulff) shape methods, what it gives for four MOFs, why no best weight is claimed, and the notebook that runs it on any crystal file.'),
 
     dict(file='experiment.html',   nav='Experiment',    sections=[],
          title='Experiment, CHGNet and Every Method Compared',
@@ -146,17 +131,14 @@ PAGES = [
          title='Evidence Register: What Backs Each Claim',
          desc='Every claim on the pipeline page with its source, the line of code that does it, the number our run produced, and the test that checks it. Each claim is labelled by how far the evidence goes.'),
 
-    dict(file='future_plan.html',  nav='Future plan',   sections=[],
-         title='Future Plan: How the Team Will Close Each Open Question',
-         desc='Six items, each with its goal, the reason, the method, what counts as a pass, what it needs and a time estimate. Every item settles a claim in the Evidence register.'),
+    dict(file='future_plan.html', nav='Status and plan', sections=[],
+         title='Status and Plan: Where the Project Stands and How the Team Will Close Each Open Question',
+         desc='What is done, what is open and where every deliverable lives, then six items, each with its goal, the reason, the method, what counts as a pass, what it needs and a time estimate. Every item settles a claim in the Evidence register.'),
 
     dict(file='glossary.html',     nav='Glossary',      sections=[],
          title='Glossary',
          desc='Every term and symbol used anywhere on this site, defined from first principles and ordered so each one only depends on earlier ones.'),
 
-    dict(file='team.html',         nav='Progress',      sections=[],
-         title='Progress and Deliverables',
-         desc='How far the implementation has actually got, what is still open, and where every deliverable lives.'),
 ]
 
 # Which engine scripts each page needs. Loading only what a page uses keeps
@@ -176,14 +158,9 @@ SCRIPTS = {
     'results.html':       ['band_data.js', 'band_page.js',
                            'real_band_data.js', 'real_band_page.js'],
     'learn_shape.html':   [],
-    'learn_energy.html':  [],
     'morph_math.html':    ['mof_morphology.js', 'mof_deform.js', 'morph_math_page.js'],
     'cif_to_shape.html':  ['face_card.js', 'default_cif_data.js', 'mof_morphology.js', 'mof_cif_shape.js', 'mof_general_shape.js', 'general_shape_data.js', 'cif_shape_data.js', 'cif_shape_page.js'],
-    'morphology.html':    ['face_card.js', 'mof_morphology.js', 'morphology_page.js'],
-    'deform.html':        ['face_card.js', 'mof_morphology.js', 'mof_deform.js', 'deform_page.js'],
-    'graph_faces.html':   ['phase3_data.js', 'graph_faces_page.js'],
-    'surface_energy.html': [],
-    'hybrid.html':        [],
+    'morphology.html':    ['face_card.js', 'mof_morphology.js', 'morphology_page.js', 'mof_deform.js', 'deform_page.js', 'phase3_data.js', 'graph_faces_page.js'],
     'experiment.html':    [],
     'morphology_map.html': [],
     'ml_energies.html':   [],
@@ -198,7 +175,6 @@ SCRIPTS = {
     'evidence.html':      [],
     'future_plan.html':   [],
     'glossary.html':      [],
-    'team.html':          [],
 }
 
 # The contents rail groups the pages into the parts a reader moves through. Each entry is
@@ -209,17 +185,15 @@ PARTS = [
     ('Part I. Graphs and the spectrum', [('decomposition.html', 'Decomposition'),
                ('network.html', 'From crystal to network'), ('spectrum.html', 'The multifractal spectrum'),
                ('results.html', 'Results: the band')]),
-    ('Part II. Crystal shape', [('bridge.html', 'Why crystal shape'), ('learn_shape.html', 'Learn: crystal shapes'),
-               ('learn_energy.html', 'Learn: surface energy'), ('morph_math.html', 'The mathematics'),
-               ('cif_to_shape.html', 'From a CIF to a shape'), ('morphology.html', 'Morphology'),
-               ('deform.html', 'Changing the cell'), ('graph_faces.html', 'Faces from the graph'),
-               ('surface_energy.html', 'Surface energy'), ('hybrid.html', 'Blending BFDH and Wulff'),
+    ('Part II. Crystal shape', [('bridge.html', 'Why crystal shape'), ('learn_shape.html', 'Learn from zero'),
+               ('morph_math.html', 'The mathematics'),
+               ('cif_to_shape.html', 'From a CIF to a shape'), ('morphology.html', 'Earlier shape methods'),
                ('experiment.html', 'Against experiment'), ('morphology_map.html', 'The morphology map'),
                ('ml_energies.html', 'ML energies and water'), ('pipeline_code.html', 'The pipeline, with its code'), ('advisor.html', 'The shape advisor')]),
     ('Connecting the two parts', [('relation.html', 'Spectrum and shape')]),
     ('Reference', [('lessons.html', 'Mistakes and fixes'), ('code.html', 'Source code'),
                ('resources.html', 'Resources'), ('references.html', 'References'),
-               ('evidence.html', 'Evidence register'), ('future_plan.html', 'Future plan'), ('glossary.html', 'Glossary'), ('team.html', 'Progress')]),
+               ('evidence.html', 'Evidence register'), ('future_plan.html', 'Status and plan'), ('glossary.html', 'Glossary')]),
 ]
 # The reading order is the order of PARTS: sort PAGES to match, so chapter numbers and the
 # Previous/Next links follow the sidebar.
@@ -227,7 +201,38 @@ _ORDER = [f for _, items in PARTS for f, _ in items]
 PAGES.sort(key=lambda p: _ORDER.index(p['file']))
 
 # Pages outside the numbered reading sequence.
-REFERENCE = ('lessons.html', 'code.html', 'resources.html', 'references.html', 'evidence.html', 'future_plan.html', 'glossary.html', 'team.html')
+REFERENCE = ('lessons.html', 'code.html', 'resources.html', 'references.html', 'evidence.html', 'future_plan.html', 'glossary.html')
+
+# Pages merged into another (December 2026): their fragments are appended to the survivor, each under a part
+# divider whose id is the old page's name, and the old file becomes a short page that forwards to it.
+MERGED = {
+    'learn_shape.html': [('learn_energy', 'Part 2', 'Energies, statistics and tools')],
+    'morphology.html':  [('deform', 'Part 2', 'Changing the unit cell: plates, crystals and rods'),
+                         ('graph_faces', 'Part 3', 'Crystal faces from the periodic graph'),
+                         ('surface_energy', 'Part 4', 'Surface energies from a force field'),
+                         ('hybrid', 'Part 5', 'Blending BFDH and Wulff')],
+    'future_plan.html': [('team', 'Part 2', 'Progress and deliverables')],
+}
+MOVED = {f'{old}.html': new for new, parts in MERGED.items() for old, _, _ in parts}
+
+
+def forward_links(html):
+    """Point every link to a merged page at its survivor: old.html#x -> new.html#x, old.html -> new.html#old."""
+    def repl(m):
+        old, frag = m.group(1), m.group(2)
+        new = MOVED[old]
+        return f'href="{new}#{frag}"' if frag else f'href="{new}#{old[:-5]}"'
+    return re.sub(r'href="(' + '|'.join(re.escape(k) for k in MOVED) + r')(?:#([^"]*))?"', repl, html)
+
+
+def stub(old, new):
+    anchor = old[:-5]
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Moved</title>
+<meta http-equiv="refresh" content="0; url={new}#{anchor}"><link rel="canonical" href="{new}#{anchor}">
+<script>location.replace('{new}' + (location.hash || '#{anchor}'));</script></head>
+<body><p>This page is now part of <a href="{new}#{anchor}">{new}</a>.</p></body></html>
+"""
 
 
 # Short labels used when a cross-page link's visible text said "Section 7".
@@ -498,6 +503,22 @@ def main():
             frag = os.path.join(FRAG, f'{stem}.{slot}.html')
             if os.path.exists(frag):
                 extras.setdefault(p['file'], {})[slot] = open(frag, encoding='utf-8').read()
+        for old, part, title in MERGED.get(p['file'], []):
+            add = ''.join(open(os.path.join(FRAG, f'{old}.{slot}.html'), encoding='utf-8').read()
+                          for slot in ('before', 'after') if os.path.exists(os.path.join(FRAG, f'{old}.{slot}.html')))
+            div = f'<div class="part-divider no-gloss" id="{old}"><span>{part}</span>{title}</div>\n'
+            # inside a combined page the former page's opening section introduces a part, not the page,
+            # and its entry in the on-this-page list names the part
+            add = add.replace('What This Page Does', 'What This Part Does').replace('This page adds', 'This part adds')
+            add = re.sub(r'data-toc="[^"]*"', f'data-toc="{part}: {title.split(":")[0]}"', add, count=1)
+            if not extras.get(p['file'], {}).get('before') and not add:
+                continue
+            extras.setdefault(p['file'], {})
+            extras[p['file']]['after'] = extras[p['file']].get('after', '') + div + add
+        if MERGED.get(p['file']):
+            first = '<div class="part-divider no-gloss" id="part-1"><span>Part 1</span>' + {'learn_shape.html': 'Crystals and their shapes', 'morphology.html': 'Crystal shapes from the unit cell',
+                     'future_plan.html': 'Where we stand and the plan'}[p['file']] + '</div>\n'
+            extras[p['file']]['before'] = first + extras[p['file']].get('before', '')
 
     for i, p in enumerate(PAGES):
         parts = []
@@ -523,10 +544,12 @@ def main():
 
         from reading_guides import guide_html
         head_extra = extras.get(p['file'], {}).get('masthead', '') + guide_html(p['file'])
-        out = shell(p, i, assembled, masthead(p, i, head_extra, read_minutes(assembled)))
+        out = forward_links(shell(p, i, assembled, masthead(p, i, head_extra, read_minutes(assembled))))
         open(os.path.join(OUT, p['file']), 'w', encoding='utf-8').write(out)
         print(f'{p["file"]:20s} {len(out)//1024:4d} KB  {len(p["sections"])} sections')
 
+    for old, new in MOVED.items():
+        open(os.path.join(OUT, old), 'w', encoding='utf-8').write(stub(old, new))
     import build_search_index       # writes assets/search-index.js from the pages just written
     build_search_index.write(PAGES)
     print(f'\n{len(PAGES)} pages, all {len(sec)} source sections placed.')

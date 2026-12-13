@@ -57,26 +57,21 @@
         <p class="nav-part-title">Part II. Crystal shape</p>
         <ol>
         <li><a href="bridge.html"><span class="nav-n">9</span><span class="nav-t">Why crystal shape</span></a></li>
-        <li><a href="learn_shape.html"><span class="nav-n">10</span><span class="nav-t">Learn: crystal shapes</span></a></li>
-        <li><a href="learn_energy.html"><span class="nav-n">11</span><span class="nav-t">Learn: surface energy</span></a></li>
-        <li><a href="morph_math.html"><span class="nav-n">12</span><span class="nav-t">The mathematics</span></a></li>
-        <li><a href="cif_to_shape.html"><span class="nav-n">13</span><span class="nav-t">From a CIF to a shape</span></a></li>
-        <li><a href="morphology.html"><span class="nav-n">14</span><span class="nav-t">Morphology</span></a></li>
-        <li><a href="deform.html"><span class="nav-n">15</span><span class="nav-t">Changing the cell</span></a></li>
-        <li><a href="graph_faces.html"><span class="nav-n">16</span><span class="nav-t">Faces from the graph</span></a></li>
-        <li><a href="surface_energy.html"><span class="nav-n">17</span><span class="nav-t">Surface energy</span></a></li>
-        <li><a href="hybrid.html"><span class="nav-n">18</span><span class="nav-t">Blending BFDH and Wulff</span></a></li>
-        <li><a href="experiment.html"><span class="nav-n">19</span><span class="nav-t">Against experiment</span></a></li>
-        <li><a href="morphology_map.html"><span class="nav-n">20</span><span class="nav-t">The morphology map</span></a></li>
-        <li><a href="ml_energies.html"><span class="nav-n">21</span><span class="nav-t">ML energies and water</span></a></li>
-        <li><a href="pipeline_code.html"><span class="nav-n">22</span><span class="nav-t">The pipeline, with its code</span></a></li>
-        <li><a href="advisor.html"><span class="nav-n">23</span><span class="nav-t">The shape advisor</span></a></li>
+        <li><a href="learn_shape.html"><span class="nav-n">10</span><span class="nav-t">Learn from zero</span></a></li>
+        <li><a href="morph_math.html"><span class="nav-n">11</span><span class="nav-t">The mathematics</span></a></li>
+        <li><a href="cif_to_shape.html"><span class="nav-n">12</span><span class="nav-t">From a CIF to a shape</span></a></li>
+        <li><a href="morphology.html"><span class="nav-n">13</span><span class="nav-t">Earlier shape methods</span></a></li>
+        <li><a href="experiment.html"><span class="nav-n">14</span><span class="nav-t">Against experiment</span></a></li>
+        <li><a href="morphology_map.html"><span class="nav-n">15</span><span class="nav-t">The morphology map</span></a></li>
+        <li><a href="ml_energies.html"><span class="nav-n">16</span><span class="nav-t">ML energies and water</span></a></li>
+        <li><a href="pipeline_code.html"><span class="nav-n">17</span><span class="nav-t">The pipeline, with its code</span></a></li>
+        <li><a href="advisor.html"><span class="nav-n">18</span><span class="nav-t">The shape advisor</span></a></li>
         </ol>
       </div>
       <div class="nav-part">
         <p class="nav-part-title">Connecting the two parts</p>
         <ol>
-        <li><a href="relation.html" aria-current="page"><span class="nav-n">24</span><span class="nav-t">Spectrum and shape</span></a></li>
+        <li><a href="relation.html" aria-current="page"><span class="nav-n">19</span><span class="nav-t">Spectrum and shape</span></a></li>
         </ol>
       </div>
       <div class="nav-part">
@@ -87,9 +82,8 @@
         <li><a href="resources.html"><span class="nav-n"></span><span class="nav-t">Resources</span></a></li>
         <li><a href="references.html"><span class="nav-n"></span><span class="nav-t">References</span></a></li>
         <li><a href="evidence.html"><span class="nav-n"></span><span class="nav-t">Evidence register</span></a></li>
-        <li><a href="future_plan.html"><span class="nav-n"></span><span class="nav-t">Future plan</span></a></li>
+        <li><a href="future_plan.html"><span class="nav-n"></span><span class="nav-t">Status and plan</span></a></li>
         <li><a href="glossary.html"><span class="nav-n"></span><span class="nav-t">Glossary</span></a></li>
-        <li><a href="team.html"><span class="nav-n"></span><span class="nav-t">Progress</span></a></li>
         </ol>
       </div>
     </nav>
@@ -99,7 +93,7 @@
   <div class="page-col">
 <div class="masthead">
   <div class="container">
-<div class="place">Connecting the two parts. Chapter 24 of 24. <span class="read-time">About 13 min to read.</span></div>
+<div class="place">Connecting the two parts. Chapter 19 of 19. <span class="read-time">About 13 min to read.</span></div>
     <h1>Spectrum and Crystal Shape: Testing the Relation</h1>
     <p class="lead">Four calculations that test whether the spectrum width of the first half of the project, and the related mass-radius dimension profile, carry information about the crystal shapes predicted in the second half.</p>
 <dl class="bridge reading-guide"><dt>In plain words</dt><dd>Does the network measurement of Part I say anything about the crystal shape of Part II? Four tests check this.</dd><dt>Known before us (background)</dt><dd>Correlation and confounding are standard statistics.</dd><dt>Our work here (foreground)</dt><dd>The four tests and their result: what looks like a relation is driven by graph size.</dd><dt>Written as</dt><dd>a statistician</dd></dl>
@@ -110,7 +104,7 @@
       <div class="with-toc">
         <main id="main">
       <h2 class="section-title" id="rel-intro" data-toc="What this page tests"><span class="stitle-num">1</span>What This Page Tests</h2>
-      <dl class="bridge"><dt>You know</dt><dd>The spectrum width &Delta;&alpha; of the first half (<a href="spectrum.html">Spectrum</a>, <a href="results.html">Results</a>) and the predicted crystal shapes of the second half (<a href="morphology.html">Morphology</a>, <a href="hybrid.html">Hybrid</a>). Why shape matters: <a href="bridge.html">Why Shape</a>.</dd><dt>This page adds</dt><dd>Three calculations that test whether the two halves are related, and a fourth that applies the scaling idea behind the spectrum in a different form.</dd><dt>Which lets us</dt><dd>Say exactly which part of the earlier work carries over to morphology, and which does not.</dd></dl>
+      <dl class="bridge"><dt>You know</dt><dd>The spectrum width &Delta;&alpha; of the first half (<a href="spectrum.html">Spectrum</a>, <a href="results.html">Results</a>) and the predicted crystal shapes of the second half (<a href="morphology.html">Morphology</a>, <a href="morphology.html#hybrid">Hybrid</a>). Why shape matters: <a href="bridge.html">Why Shape</a>.</dd><dt>This page adds</dt><dd>Three calculations that test whether the two halves are related, and a fourth that applies the scaling idea behind the spectrum in a different form.</dd><dt>Which lets us</dt><dd>Say exactly which part of the earlier work carries over to morphology, and which does not.</dd></dl>
       <div class="callout" data-kind="Where every number on this page comes from">All tables and figures were produced by the notebook <code>code/spectrum_shape_relation/Spectrum_Shape_Relation.ipynb</code>, run in Google Colab (Linux) on 2026-10-16 05:46 UTC (Python 3.13.16, every calculation recomputed: RECOMPUTE=True). Its printed output is saved in <code>code/spectrum_shape_relation/results/RUN_REPORT_spectrum_shape_relation.md</code>, and all 15 checks of <code>check_spectrum_shape_relation.py</code> that existed then passed. Test 4 was added afterwards: it is produced by <code>run_04_dimension_profile_of_crystal_particles.py</code> (about one minute on a laptop), is included in the notebook, and brings the checks to 21, all of which pass. The figures are drawn from the same result files by <code>make_figures_spectrum_shape_relation.py</code>. How to rerun: <code>code/spectrum_shape_relation/README.md</code>.</div>
       <h3 class="sub-head">In simple words</h3>
       <p class="sd">Before the panel we described each MOF by one number from how its building blocks are connected. After the panel we predicted the outside shape of its crystals. Here we ask three questions. If we build small MOF crystals of different shapes, does that number change? Does it change between the shapes our different methods predict? And across many real MOFs, does the number tell us anything about the predicted shape?</p>
@@ -158,7 +152,7 @@
         <tr><td class="dt-label">Does the mass&ndash;radius curve of a finite particle carry shape information?</td><td class="dt-note">Yes: dimensionality (cube, plate, rod) and the compact shapes (cube, truncated cube, truncated octahedron)</td><td class="dt-note">Test 4</td></tr>
         <tr><td class="dt-label">Does r&frac12;/D follow a crystal along the morphology map?</td><td class="dt-note">Yes for MOF-5: it changes in one direction along both axes of the map (3 seeds; one number cannot name a point of a two-dimensional map)</td><td class="dt-note"><a href="morphology_map.html#map-dimension">Morphology map</a></td></tr>
       </tbody></table></div>
-      <p class="sd">What carries over is the <b>graph</b> (the labelled quotient graph, used by the morphology work in <a href="graph_faces.html">Faces from the graph</a>) and the habit of controlling size. The spectrum width itself becomes useful for shape only when it is measured on a finite particle, and then only for anisotropy (plate, rod). The full mass&ndash;radius curve (Test 4) carries more: it also separates the compact shapes. The next tests are the cell-deformation shapes of <a href="deform.html">Changing the cell</a>, which are plates and rods, and a second MOF with a connected block graph.</p>
+      <p class="sd">What carries over is the <b>graph</b> (the labelled quotient graph, used by the morphology work in <a href="morphology.html#graph_faces">Faces from the graph</a>) and the habit of controlling size. The spectrum width itself becomes useful for shape only when it is measured on a finite particle, and then only for anisotropy (plate, rod). The full mass&ndash;radius curve (Test 4) carries more: it also separates the compact shapes. The next tests are the cell-deformation shapes of <a href="morphology.html#deform">Changing the cell</a>, which are plates and rods, and a second MOF with a connected block graph.</p>
       <div class="callout warn" data-kind="Limits">Tests 1, 2 and 4 use one structure (MOF-5): it is the only demonstration MOF whose file holds an orthogonal conventional cell and whose block graph is connected. A block belongs to a particle if its centroid is inside the shape, so surfaces are a staircase one block high. BFDH shape names for low-symmetry crystals use cubic-style labels and are not used in any statistic; only sphericity and aspect ratio are.</div>
 
           <nav class="page-nav" aria-label="Previous and next page"><a class="prev" href="advisor.html"><div class="dir">Previous</div><div class="ttl">The MOF Shape Advisor: Ten MOFs, Steering and Gas Access</div></a><a class="next" href="lessons.html"><div class="dir">Next</div><div class="ttl">What We Got Wrong and How We Fixed It</div></a></nav>

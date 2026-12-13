@@ -57,26 +57,21 @@
         <p class="nav-part-title">Part II. Crystal shape</p>
         <ol>
         <li><a href="bridge.html"><span class="nav-n">9</span><span class="nav-t">Why crystal shape</span></a></li>
-        <li><a href="learn_shape.html"><span class="nav-n">10</span><span class="nav-t">Learn: crystal shapes</span></a></li>
-        <li><a href="learn_energy.html"><span class="nav-n">11</span><span class="nav-t">Learn: surface energy</span></a></li>
-        <li><a href="morph_math.html"><span class="nav-n">12</span><span class="nav-t">The mathematics</span></a></li>
-        <li><a href="cif_to_shape.html"><span class="nav-n">13</span><span class="nav-t">From a CIF to a shape</span></a></li>
-        <li><a href="morphology.html"><span class="nav-n">14</span><span class="nav-t">Morphology</span></a></li>
-        <li><a href="deform.html"><span class="nav-n">15</span><span class="nav-t">Changing the cell</span></a></li>
-        <li><a href="graph_faces.html"><span class="nav-n">16</span><span class="nav-t">Faces from the graph</span></a></li>
-        <li><a href="surface_energy.html"><span class="nav-n">17</span><span class="nav-t">Surface energy</span></a></li>
-        <li><a href="hybrid.html"><span class="nav-n">18</span><span class="nav-t">Blending BFDH and Wulff</span></a></li>
-        <li><a href="experiment.html" aria-current="page"><span class="nav-n">19</span><span class="nav-t">Against experiment</span></a></li>
-        <li><a href="morphology_map.html"><span class="nav-n">20</span><span class="nav-t">The morphology map</span></a></li>
-        <li><a href="ml_energies.html"><span class="nav-n">21</span><span class="nav-t">ML energies and water</span></a></li>
-        <li><a href="pipeline_code.html"><span class="nav-n">22</span><span class="nav-t">The pipeline, with its code</span></a></li>
-        <li><a href="advisor.html"><span class="nav-n">23</span><span class="nav-t">The shape advisor</span></a></li>
+        <li><a href="learn_shape.html"><span class="nav-n">10</span><span class="nav-t">Learn from zero</span></a></li>
+        <li><a href="morph_math.html"><span class="nav-n">11</span><span class="nav-t">The mathematics</span></a></li>
+        <li><a href="cif_to_shape.html"><span class="nav-n">12</span><span class="nav-t">From a CIF to a shape</span></a></li>
+        <li><a href="morphology.html"><span class="nav-n">13</span><span class="nav-t">Earlier shape methods</span></a></li>
+        <li><a href="experiment.html" aria-current="page"><span class="nav-n">14</span><span class="nav-t">Against experiment</span></a></li>
+        <li><a href="morphology_map.html"><span class="nav-n">15</span><span class="nav-t">The morphology map</span></a></li>
+        <li><a href="ml_energies.html"><span class="nav-n">16</span><span class="nav-t">ML energies and water</span></a></li>
+        <li><a href="pipeline_code.html"><span class="nav-n">17</span><span class="nav-t">The pipeline, with its code</span></a></li>
+        <li><a href="advisor.html"><span class="nav-n">18</span><span class="nav-t">The shape advisor</span></a></li>
         </ol>
       </div>
       <div class="nav-part">
         <p class="nav-part-title">Connecting the two parts</p>
         <ol>
-        <li><a href="relation.html"><span class="nav-n">24</span><span class="nav-t">Spectrum and shape</span></a></li>
+        <li><a href="relation.html"><span class="nav-n">19</span><span class="nav-t">Spectrum and shape</span></a></li>
         </ol>
       </div>
       <div class="nav-part">
@@ -87,9 +82,8 @@
         <li><a href="resources.html"><span class="nav-n"></span><span class="nav-t">Resources</span></a></li>
         <li><a href="references.html"><span class="nav-n"></span><span class="nav-t">References</span></a></li>
         <li><a href="evidence.html"><span class="nav-n"></span><span class="nav-t">Evidence register</span></a></li>
-        <li><a href="future_plan.html"><span class="nav-n"></span><span class="nav-t">Future plan</span></a></li>
+        <li><a href="future_plan.html"><span class="nav-n"></span><span class="nav-t">Status and plan</span></a></li>
         <li><a href="glossary.html"><span class="nav-n"></span><span class="nav-t">Glossary</span></a></li>
-        <li><a href="team.html"><span class="nav-n"></span><span class="nav-t">Progress</span></a></li>
         </ol>
       </div>
     </nav>
@@ -99,7 +93,7 @@
   <div class="page-col">
 <div class="masthead">
   <div class="container">
-<div class="place">Part II. Crystal shape. Chapter 19 of 24. <span class="read-time">About 19 min to read.</span></div>
+<div class="place">Part II. Crystal shape. Chapter 14 of 19. <span class="read-time">About 19 min to read.</span></div>
     <h1>Experiment, CHGNet and Every Method Compared</h1>
     <p class="lead">Real crystals of these MOFs and the conditions they were grown under, the machine-learned (CHGNet) surface energies, the chemistry problems found in the slabs, every shape method scored against experiment, and the pipeline run on CoRE MOF structures.</p>
 <dl class="bridge reading-guide"><dt>In plain words</dt><dd>What real crystals of these MOFs look like in published experiments, and how well each of our shape methods predicts them.</dd><dt>Known before us (background)</dt><dd>The laboratory records come from 35 published papers, cited row by row.</dd><dt>Our work here (foreground)</dt><dd>The collection of 134 records, the scoring of every method against them, and the machine-learned (CHGNet) surface energies.</dd><dt>Written as</dt><dd>an experimental materials chemist and a statistician</dd></dl>
@@ -110,7 +104,7 @@
       <div class="with-toc">
         <main id="main">
       <h2 class="section-title" id="ex-intro" data-toc="What this page does"><span class="stitle-num">1</span>What This Page Does</h2>
-      <dl class="bridge"><dt>You know</dt><dd>How a set of face energies or growth rates becomes a shape (<a href="learn_shape.html">Learn</a>, <a href="morph_math.html">Maths</a>), and the three energy models of <a href="graph_faces.html">Faces from the graph</a> and <a href="surface_energy.html">Surface energy</a>.</dd><dt>This page adds</dt><dd>What real crystals of these MOFs look like, with the synthesis conditions that produced them; the machine-learned (CHGNet) surface-energy runs; a check of every method against experiment; the chemistry problems found in the slab calculations; and the same pipeline run on CoRE MOF structures of every crystal system.</dd></dl>
+      <dl class="bridge"><dt>You know</dt><dd>How a set of face energies or growth rates becomes a shape (<a href="learn_shape.html">Learn</a>, <a href="morph_math.html">Maths</a>), and the three energy models of <a href="morphology.html#graph_faces">Faces from the graph</a> and <a href="morphology.html#surface_energy">Surface energy</a>.</dd><dt>This page adds</dt><dd>What real crystals of these MOFs look like, with the synthesis conditions that produced them; the machine-learned (CHGNet) surface-energy runs; a check of every method against experiment; the chemistry problems found in the slab calculations; and the same pipeline run on CoRE MOF structures of every crystal system.</dd></dl>
       <p class="section-sub">A predicted shape means little until it is compared with crystals grown in a laboratory. This page collects those crystals, states the conditions they were grown under, scores each method against them, and records what limits the comparison.</p>
       <div class="callout warn" data-kind="Read this first">Every prediction on this site is for a bare crystal in vacuum: no solvent, no modulator, no temperature. Real crystals are grown in solvent, often with additives, and their shape can depend on those conditions more than on the framework. A match or mismatch below is therefore evidence about the method under that assumption, not a final verdict on it. The four MOFs on this page are too few to rank methods; the <a href="advisor.html">Shape advisor</a> extends the comparison to ten MOFs.</div>
 
@@ -194,7 +188,7 @@
         <li><b>Eleven records</b> whose source could not be identified (no DOI, no copy, not found by search) are held in <code>experimental_morphology_unverified.csv</code> and kept out of every table above until their source is confirmed.</li>
       </ul>
 
-          <nav class="page-nav" aria-label="Previous and next page"><a class="prev" href="hybrid.html"><div class="dir">Previous</div><div class="ttl">Combining BFDH and Wulff</div></a><a class="next" href="morphology_map.html"><div class="dir">Next</div><div class="ttl">The Morphology Map: Models, Conditions and Possible Shapes</div></a></nav>
+          <nav class="page-nav" aria-label="Previous and next page"><a class="prev" href="morphology.html"><div class="dir">Previous</div><div class="ttl">Shape Methods Before the Pipeline: Phases 1 to 4</div></a><a class="next" href="morphology_map.html"><div class="dir">Next</div><div class="ttl">The Morphology Map: Models, Conditions and Possible Shapes</div></a></nav>
         </main>
         <aside id="toc" class="toc" aria-label="On this page"></aside>
       </div>

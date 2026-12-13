@@ -57,26 +57,21 @@
         <p class="nav-part-title">Part II. Crystal shape</p>
         <ol>
         <li><a href="bridge.html"><span class="nav-n">9</span><span class="nav-t">Why crystal shape</span></a></li>
-        <li><a href="learn_shape.html"><span class="nav-n">10</span><span class="nav-t">Learn: crystal shapes</span></a></li>
-        <li><a href="learn_energy.html"><span class="nav-n">11</span><span class="nav-t">Learn: surface energy</span></a></li>
-        <li><a href="morph_math.html"><span class="nav-n">12</span><span class="nav-t">The mathematics</span></a></li>
-        <li><a href="cif_to_shape.html"><span class="nav-n">13</span><span class="nav-t">From a CIF to a shape</span></a></li>
-        <li><a href="morphology.html"><span class="nav-n">14</span><span class="nav-t">Morphology</span></a></li>
-        <li><a href="deform.html"><span class="nav-n">15</span><span class="nav-t">Changing the cell</span></a></li>
-        <li><a href="graph_faces.html"><span class="nav-n">16</span><span class="nav-t">Faces from the graph</span></a></li>
-        <li><a href="surface_energy.html"><span class="nav-n">17</span><span class="nav-t">Surface energy</span></a></li>
-        <li><a href="hybrid.html"><span class="nav-n">18</span><span class="nav-t">Blending BFDH and Wulff</span></a></li>
-        <li><a href="experiment.html"><span class="nav-n">19</span><span class="nav-t">Against experiment</span></a></li>
-        <li><a href="morphology_map.html"><span class="nav-n">20</span><span class="nav-t">The morphology map</span></a></li>
-        <li><a href="ml_energies.html"><span class="nav-n">21</span><span class="nav-t">ML energies and water</span></a></li>
-        <li><a href="pipeline_code.html" aria-current="page"><span class="nav-n">22</span><span class="nav-t">The pipeline, with its code</span></a></li>
-        <li><a href="advisor.html"><span class="nav-n">23</span><span class="nav-t">The shape advisor</span></a></li>
+        <li><a href="learn_shape.html"><span class="nav-n">10</span><span class="nav-t">Learn from zero</span></a></li>
+        <li><a href="morph_math.html"><span class="nav-n">11</span><span class="nav-t">The mathematics</span></a></li>
+        <li><a href="cif_to_shape.html"><span class="nav-n">12</span><span class="nav-t">From a CIF to a shape</span></a></li>
+        <li><a href="morphology.html"><span class="nav-n">13</span><span class="nav-t">Earlier shape methods</span></a></li>
+        <li><a href="experiment.html"><span class="nav-n">14</span><span class="nav-t">Against experiment</span></a></li>
+        <li><a href="morphology_map.html"><span class="nav-n">15</span><span class="nav-t">The morphology map</span></a></li>
+        <li><a href="ml_energies.html"><span class="nav-n">16</span><span class="nav-t">ML energies and water</span></a></li>
+        <li><a href="pipeline_code.html" aria-current="page"><span class="nav-n">17</span><span class="nav-t">The pipeline, with its code</span></a></li>
+        <li><a href="advisor.html"><span class="nav-n">18</span><span class="nav-t">The shape advisor</span></a></li>
         </ol>
       </div>
       <div class="nav-part">
         <p class="nav-part-title">Connecting the two parts</p>
         <ol>
-        <li><a href="relation.html"><span class="nav-n">24</span><span class="nav-t">Spectrum and shape</span></a></li>
+        <li><a href="relation.html"><span class="nav-n">19</span><span class="nav-t">Spectrum and shape</span></a></li>
         </ol>
       </div>
       <div class="nav-part">
@@ -87,9 +82,8 @@
         <li><a href="resources.html"><span class="nav-n"></span><span class="nav-t">Resources</span></a></li>
         <li><a href="references.html"><span class="nav-n"></span><span class="nav-t">References</span></a></li>
         <li><a href="evidence.html"><span class="nav-n"></span><span class="nav-t">Evidence register</span></a></li>
-        <li><a href="future_plan.html"><span class="nav-n"></span><span class="nav-t">Future plan</span></a></li>
+        <li><a href="future_plan.html"><span class="nav-n"></span><span class="nav-t">Status and plan</span></a></li>
         <li><a href="glossary.html"><span class="nav-n"></span><span class="nav-t">Glossary</span></a></li>
-        <li><a href="team.html"><span class="nav-n"></span><span class="nav-t">Progress</span></a></li>
         </ol>
       </div>
     </nav>
@@ -99,7 +93,7 @@
   <div class="page-col">
 <div class="masthead">
   <div class="container">
-<div class="place">Part II. Crystal shape. Chapter 22 of 24. <span class="read-time">About 24 min to read.</span></div>
+<div class="place">Part II. Crystal shape. Chapter 17 of 19. <span class="read-time">About 24 min to read.</span></div>
     <h1>Inside the Pipeline: From a CIF to a Shape, With the Code</h1>
     <p class="lead">Every step of the pipeline on ZIF-8, from the CIF to the crystal shape: the code of each step, a live picture of it and the real numbers. How atoms are recognised and electrons counted, and the energy computed three ways: DFT (theory, our own DFT program and PySCF), CHGNet and MACE.</p>
 <dl class="bridge reading-guide"><dt>In plain words</dt><dd>A CIF is a list of atoms. The program reads each element name, which gives its atomic number and so its electrons, finds the bonds and building blocks, cuts the crystal along each face, mends the cut with water, asks an energy model what the cut costs, and builds the crystal shape from those costs. This page does all of it for ZIF-8, with the code shown at every step.</dd><dt>Known before us (background)</dt><dd>Density functional theory (Hohenberg-Kohn, Kohn-Sham), the CHGNet and MACE machine-learned potentials, PySCF and CP2K, the Wulff construction.</dd><dt>Our work here (foreground)</dt><dd>The pipeline (mofwulff.py) and its run on ZIF-8; a Kohn-Sham DFT program written for this page and checked against NIST; the electron counts, graphs, relaxations and figures, all computed from the CIF.</dd><dt>Written as</dt><dd>the team, for a reader who wants to see the code behind every number</dd></dl>
@@ -136,7 +130,7 @@ a.ev:hover,a.ev:focus-visible{background:var(--hl)}
 <h2 class="section-title" id="pc-question" data-toc="The question"><span class="stitle-num">1</span>The Question This Page Answers</h2>
       <p class="pc-point">The point of this page: every number behind our crystal shapes comes from code that is shown here and can be run again, starting from one file.</p>
       <p class="sd">Worked example: <b>ZIF-8</b>, in full. The same steps run on MOF-5, HKUST-1 and UiO-66 in <a href="#pc-more">section 15</a>.</p>
-      <dl class="bridge"><dt>You know</dt><dd>That our pipeline predicts a MOF's crystal shape from surface energies (<a href="ml_energies.html">ML energies and water</a>, <a href="learn_energy.html">Learn: surface energy</a>).</dd><dt>This page</dt><dd class="now">Opens every step: how the program reads the file, recognises the atoms, counts the electrons, gets an energy and turns it into a shape.</dd></dl>
+      <dl class="bridge"><dt>You know</dt><dd>That our pipeline predicts a MOF's crystal shape from surface energies (<a href="ml_energies.html">ML energies and water</a>, <a href="learn_shape.html#learn_energy">Learn: surface energy</a>).</dd><dt>This page</dt><dd class="now">Opens every step: how the program reads the file, recognises the atoms, counts the electrons, gets an energy and turns it into a shape.</dd></dl>
 
       <dl class="bridge reading-guide"><dt>In plain words</dt><dd>A CIF is a list of atoms with their element names and positions. The element name is looked up in the periodic table, which gives the <b>atomic number Z</b>: the charge of the nucleus and, for a neutral atom, the number of electrons. After that, the three energy methods differ only in what they do with those atoms.</dd></dl>
       <div class="table-wrap"><table class="data-table"><thead><tr><td>Method</td><td>What it does with each atom</td><td>Electrons</td></tr></thead><tbody>

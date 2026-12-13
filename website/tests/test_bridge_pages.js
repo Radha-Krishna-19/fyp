@@ -42,7 +42,7 @@ ok(!!BR.querySelector('a[href="relation.html"]'), 'bridge: links to the relation
 
 // ---- Hybrid page equals hybrid_results.json
 const H = JSON.parse(fs.readFileSync(path.join(ROOT, 'code/morphology/results/hybrid_results.json'), 'utf8'));
-const HD = doc('hybrid.html');
+const HD = doc('morphology.html');
 Object.keys(H).forEach(m => {
   const row = HD.querySelector(`#hy-table tr[data-mof="${m}"]`);
   ok(!!row, `hybrid: row ${m}`);
@@ -75,7 +75,7 @@ ok(J.querySelectorAll('#j-notebooks-table tbody tr').length >= 8, 'journey: purp
 ok(J.querySelectorAll('#j-decisions-table tbody tr').length >= 10, 'journey: each key decision defended');
 
 // ---- Learn 2 (learn_energy.html): every newly defined term is actually taught on the page
-const LE = doc('learn_energy.html');
+const LE = doc('learn_shape.html');
 const leText = LE.body.textContent.toLowerCase();
 ['surface energy', 'cleavage energy', 'termination', 'slab', 'vacuum', 'stoichiometric', 'symmetric slab', 'relaxation',
  'force field', 'lennard-jones', 'dft', 'chgnet', 'modulator', 'overfitting', 'hold-out', 'spearman', 'permutation',
@@ -85,7 +85,7 @@ ok([...LE.querySelectorAll('img')].every(i => fs.existsSync(path.join(SITE, i.ge
 ok(/make_learn_energy_figures\.py/.test(LE.body.textContent), 'learn 2: names the script that drew its figures');
 
 // ---- Team page agrees with the dataset
-const T = doc('team.html').body.textContent;
+const T = doc('future_plan.html').body.textContent;
 ok(/134 records/.test(T) && !/104 records/.test(T), 'team: dataset size is 134 records, not the old 104');
 console.log(fails ? `\n${fails} FAILURES` : '\nAll bridge-page tests passed.');
 process.exit(fails ? 1 : 0);
