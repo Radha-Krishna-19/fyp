@@ -114,6 +114,8 @@ GUEST = json.load(open(os.path.join(REPO, CHK, 'results/guest_analysis.json'), e
 ns = [v for v in GUEST.values() if v['nonsolvent']]
 need(len(GUEST) == 194 and len(ns) == 57 and sum((v['natoms'] - v['kept']) > v['natoms'] / 2 for v in ns) == 16, 'guest analysis changed')
 CAT = json.load(open(os.path.join(REPO, CHK, 'results/categories.json'), encoding='utf-8'))
+SHCHK = json.load(open(os.path.join(REPO, CHK, 'results/screen_shapes_check.json'), encoding='utf-8'))
+need(len(SHCHK) == 194 and sum(c['same'] for c in SHCHK) == 191 and all(c['rebuilt'] == 'rod' for c in SHCHK if not c['same']), 'screen shapes check changed')
 need(len(CAT['rerun']) == 95, 'rerun list changed')
 
 
@@ -215,6 +217,43 @@ CSS2 = """<style>
 .xp-deep{font-family:var(--sans);font-size:14px;margin:6px 0 18px}
 .xp-deep a{display:inline-block;border:1px solid var(--brand-line);border-radius:999px;padding:3px 12px;margin:3px 6px 3px 0;text-decoration:none;background:var(--surface-0)}
 @media(max-width:600px){.xp-bar{grid-template-columns:7.5em minmax(0,1fr) 2.8em}}
+.xp-mol{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-0);padding:10px;margin:10px 0 4px;max-width:calc(var(--measure) + 80px)}
+.xp-mol-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--sans);font-size:13.5px;margin:0 0 6px}
+.xp-mol-bar button{font-family:var(--sans);font-size:13px;border:1px solid var(--border-strong);background:var(--page);color:var(--text);border-radius:999px;padding:3px 12px;cursor:pointer}
+.xp-mol-bar button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.xp-mol-bar .lg{margin-left:auto;color:var(--text-2);font-size:12.5px}.xp-mol-bar .lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 10px;vertical-align:-1px}
+.xp-mol-view{aspect-ratio:16/10;position:relative;touch-action:none;cursor:grab}.xp-mol-view svg{width:100%;height:100%;display:block}
+.xp-mol-view:focus-visible{outline:3px solid var(--ring)}
+.xp-grow{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:16px;align-items:center;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-0);padding:12px;margin:10px 0 14px;max-width:calc(var(--measure) + 80px)}
+@media(max-width:700px){.xp-grow{grid-template-columns:minmax(0,1fr)}}
+.xp-grow-model{aspect-ratio:1/1;position:relative;touch-action:none}.xp-grow-model svg{width:100%;height:100%}
+.xp-grow-step{font-family:var(--sans);font-weight:650;font-size:15px;min-height:2.6em}
+.xp-maps{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:12px 0 4px;max-width:calc(var(--measure) + 80px)}
+.xp-map{border:1px solid var(--border);border-radius:8px;background:var(--surface-0);padding:8px;text-align:center;font-family:var(--sans)}
+.xp-map canvas{width:100%;height:auto;display:block;border-radius:4px;background:var(--surface-0)}
+.xp-map b{display:block;font-size:15px;margin-top:6px}.xp-map span{font-size:12.5px;color:var(--text-2)}
+.xs{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-0);padding:14px;margin:14px 0 18px}
+.xs-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;font-family:var(--sans);font-size:13.5px;margin:0 0 10px}
+.xs-bar label{display:flex;flex-direction:column;gap:3px;color:var(--text-2);font-weight:600}
+.xs-bar select,.xs-bar input{font-size:14px;padding:5px 7px;border-radius:6px;border:1px solid var(--border-strong);background:var(--page);color:var(--text);min-width:9em}
+.xs-count{margin-left:auto;color:var(--text-3)}
+.xs-body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr);gap:14px}
+@media(max-width:900px){.xs-body{grid-template-columns:minmax(0,1fr)}}
+.xs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;max-height:560px;overflow:auto;padding:2px}
+.xs-card{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--border);border-radius:8px;background:var(--page);padding:6px 4px;cursor:pointer;font-family:var(--sans);color:var(--text)}
+.xs-card:hover{border-color:var(--brand-line)}.xs-card[aria-pressed="true"]{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-soft)}
+.xs-thumb{width:64px;height:64px;display:flex;align-items:center;justify-content:center}.xs-thumb svg{width:100%;height:100%}
+.xs-m{font-size:11.5px;font-weight:650;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xs-c{font-size:10.5px;font-weight:700}
+.xs-none{font-family:var(--sans);font-size:11px;color:var(--text-3)}
+.xs-info{border-left:1px solid var(--border);padding-left:14px;min-width:0}
+@media(max-width:900px){.xs-info{border-left:0;padding-left:0;border-top:1px solid var(--border);padding-top:12px}}
+.xs-model{width:100%;max-width:300px;aspect-ratio:1/1;margin:0 auto 6px;position:relative;touch-action:none;cursor:grab}
+.xs-model svg{width:100%;height:100%}
+.xs-id{font-family:var(--sans);font-weight:700;font-size:16px;margin:4px 0 0}.xs-id span{font-weight:400;color:var(--text-3);font-size:13px}
+.xs-cls{font-family:var(--sans);font-weight:700;font-size:15px;margin:2px 0 6px}
+.xs-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:14px;margin:8px 0}.xs-dl dt{font-family:var(--sans);color:var(--text-3);font-size:12.5px}.xs-dl dd{margin:0;overflow-wrap:anywhere}
+.xs-note{font-family:var(--sans);font-size:12.5px;color:var(--bad-ink)}
 .xp-hero{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,1.15fr);gap:22px;align-items:center;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-0);padding:16px 18px;margin:0 0 26px}
 @media(max-width:820px){.xp-hero{grid-template-columns:minmax(0,1fr)}}
 .xp-hero-model{aspect-ratio:1/1;max-width:420px;width:100%;margin:0 auto;position:relative;touch-action:none;cursor:grab;border-radius:12px;background:radial-gradient(circle at 50% 40%,var(--surface-1),transparent 70%)}
@@ -355,6 +394,22 @@ def main():
     XP = dict(gamma=PCD['T']['g_liq'],
               dft={el: dict(N=v['N'], E=v['E'], nist=NIST[el], hist=[[h['it'], h['E'], h['dE']] for h in v['history']]) for el, v in PCD['D']['toy'].items()},
               pyscf_zn=PCD['D']['pyscf_atom_check']['Zn']['E'])
+    S_, SL = PCD['S'], PCD['F']['slab']
+    kind = {}
+    for bi, b in enumerate(S_['blocks']):
+        for a in b['atoms']:
+            kind[a] = 0 if b['kind'] == 'node' else 1
+    XP['cell'] = dict(sym=S_['atoms']['sym'], xyz=[[round(c, 3) for c in x] for x in S_['atoms']['cart']], M=S_['lattice']['matrix'],
+                      bonds=[[b[0], b[1], b[4]] for b in S_['bonds']], block=[kind.get(i, 1) for i in range(len(S_['atoms']['sym']))])
+    XP['slab'] = dict(sym=SL['sym'], xyz=SL['cart'], broken=SL['broken_atoms'], hsym=SL['healed_sym'], hxyz=SL['healed_cart'],
+                      n_water=SL['n_water'], area=round(SL['area'], 2), thick=SL['thickness'])
+    need(len(XP['cell']['sym']) == 276 and sum(1 for x in XP['cell']['sym'] if x == 'Zn') == 12, 'ZIF-8 cell changed')
+    need(len(XP['slab']['sym']) == 552 and len(XP['slab']['hsym']) == 564 and XP['slab']['n_water'] == 4, 'ZIF-8 slab changed')
+    FM = json.load(open(os.path.join(REPO, 'code/morphology/results/face_maps_zif8.json'), encoding='utf-8'))
+    SA = json.load(open(os.path.join(REPO, 'code/morphology/results/shape_adsorption.json'), encoding='utf-8'))['mofs']['ZIF-8']['faces']
+    for k_, m_ in FM['faces'].items():
+        need(abs(m_['open_fraction'] - SA[k_]['CO2']['open_fraction']) < 1e-3, 'face map ' + k_ + ' disagrees with shape_adsorption.json')
+    XP['maps'] = FM['faces']
     need(abs(XP['gamma']['110'] - 0.0565) < 5e-4 and abs(XP['gamma']['100'] - 0.0829) < 5e-4, 'ZIF-8 surface energies changed')
     P.append('<script>window.XP_DATA = ' + json.dumps(XP, separators=(',', ':')) + ';</script>\n')
     P.append('<div class="xp-hero"><div class="xp-hero-model" data-xp3d="zif8" role="group" aria-label="3D model of the ZIF-8 crystal shape predicted by our pipeline"></div>'
@@ -404,6 +459,9 @@ def main():
         hl = ' class="xp-hl"' if i in (5, 6, 7) else ''
         lis.append(f'<li{hl}><a href="pipeline_code.html#{a}"><b>{t}</b></a>{fn}</li>')
     P.append('<ol class="xp-flow">' + ''.join(lis) + '</ol>\n<p class="xp-cap">Each box opens that step worked out on ZIF-8. Highlighted: the energy steps this talk explains. Function names and line numbers are those of <code>mofwulff.py</code>.</p>\n')
+    P.append('<h3>The input: one ZIF-8 unit cell</h3>\n<div class="xp-mol" data-xp-mol="cell" data-modes="element,block"></div>\n'
+             '<p class="xp-cap">The 276 atoms of the ZIF-8 cell from its CIF, with the bonds our code finds. Switch to <i>building blocks</i> to see step 3: zinc nodes and imidazolate linkers. Drag to turn. '
+             'Data: the pipeline run on <code>ZIF-8.cif</code> (<code>pipeline_code_data.js</code>).</p>\n')
     P.append(say('We give the program one crystal file. It finds the atoms and bonds, splits the framework into metal nodes and organic linkers, lists the faces the crystal can have, cuts a slab for each face, mends the broken bonds with water, computes the energy, turns it into a surface energy, and builds the shape.',
                  'For ZIF-8 the result is the rhombic dodecahedron with only {110} faces, the shape grown in the laboratory without additives ' + ev('E15') + '.'))
     P.append(code(cut(MW, '"""MOF crystal habit', '"""'), 'The module header: the ten steps in one list'))
@@ -418,6 +476,9 @@ def main():
     P.append(say('Each line of the CIF starts with an element symbol. The program looks it up in the periodic table: zinc is Z = 30.',
                  'One ZIF-8 cell has 12 Zn, 48 N, 96 C and 120 H: 12 &times; 30 + 48 &times; 7 + 96 &times; 6 + 120 &times; 1 = 1392 electrons ' + ev('E5') + '.',
                  'A DFT program for a cell this size treats only the outer electrons. The inner ones sit close to the nucleus and never take part in bonding, so a pseudopotential folds them into the core. Zinc keeps 12, carbon 4, nitrogen 5, hydrogen 1: 888 valence electrons.'))
+    P.append('<div class="xp-mol" data-xp-mol="cell" data-modes="all,valence"></div>\n'
+             '<p class="xp-cap">Each atom drawn with an area proportional to its electrons. <i>All electrons</i>: 1392 in the cell, zinc dominates. '
+             '<i>Valence</i>: the 888 a DFT program for this cell treats explicitly; each zinc keeps 12 of its 30.</p>\n')
     P.append(code(cut(WALK + 's0_periodic_table.py', 'print("\\nSTEP 3', 'N = {N} electrons'), 'Count the electrons from the CIF (step 3 of s0_periodic_table.py)'))
     P.append(code(cut(WALK + 's0_periodic_table.py', 'print("\\nSTEP 6', 'valence electrons")'), 'The 888 valence electrons: one pseudopotential per element (step 6)'))
     P.append(say('Hohenberg and Kohn proved that the energy is fixed by the electron density, a function of only three coordinates ' + ev('E16') + '. '
@@ -473,11 +534,18 @@ def main():
     P.append(h2('xp-gamma', 'Surface energy and shape', 'Surface Energy and the Shape'))
     P.append('<p class="pc-point">The surface energy is what a cut costs per square metre. The shape follows from those costs by the Wulff construction: cheap faces grow large.</p>\n')
     P.append(eg('Cutting a cake: every cut makes new surface, and some cuts are messier than others. A crystal keeps the faces whose cut costs least, and those faces end up largest.'))
+    P.append('<h3>Cutting a slab and mending it</h3>\n<div class="xp-mol" data-xp-mol="slab" data-modes="cut,healed"></div>\n'
+             '<p class="xp-cap">The {110} slab of ZIF-8 our code cuts: 552 atoms, ' + f'{XP["slab"]["area"]}' + ' &Aring;&sup2; of surface on each side. <i>As cut</i>: the 8 atoms whose metal&ndash;linker bond was broken are ringed. '
+             '<i>Mended</i>: 4 water molecules cap them (H<sup>+</sup> to the linker, OH<sup>&minus;</sup> to the zinc), 564 atoms. Data: the team\'s CHGNet run.</p>\n')
     P.append(say('Energy of the slab, minus the same atoms inside the crystal, minus the water used to mend the cut bonds, divided by the two surfaces.',
                  'The water is priced as liquid water at 25 &deg;C, &Delta;&mu; = &minus;0.5695 eV, from the NIST-JANAF and CODATA tables ' + ev('E14') + '. Priced as a free molecule at 0 K, the earlier notebook gave impossible negative values.',
                  'ZIF-8 in liquid water: {110} 0.0565, {100} 0.0829, {111} 0.0709 J/m&sup2;. {100} vanishes when it costs more than &radic;2 = 1.414 times {110}; here it is 1.467, so only {110} is left ' + ev('E27') + ' ' + ev('E29') + '.'))
     P.append(bars([('{110}', 0.0565, 'good'), ('{111}', 0.0709, ''), ('{100}', 0.0829, '')], maxv=0.09, unit=''))
     P.append('<p class="xp-cap">ZIF-8 surface energies in liquid water, J/m&sup2;. The cheapest face, {110}, is the only one left on the crystal.</p>\n')
+    P.append('<h3>How the shape forms from the energies</h3>\n<div class="xp-grow" data-xp-grow><div class="xp-grow-model" tabindex="0" aria-label="The Wulff shape forming plane by plane"></div>'
+             '<div class="xp-grow-side"><p class="xp-grow-step" aria-live="polite"></p><p><button type="button" class="xp-run" data-play>Play</button> <button type="button" class="xp-reset" data-stepb>One plane</button> <button type="button" class="xp-reset" data-reset>Start again</button></p>'
+             '<p class="sd">Each face family puts planes at a distance from the centre equal to its surface energy. The crystal is what lies inside every plane. '
+             'The {110} planes, the cheapest, cut first and closest; the {100} and {111} planes then sit outside the shape and remove nothing.</p></div></div>\n')
     P.append(code(cut(MW, 'def gamma_J_m2('), 'gamma_J_m2() and the water chemical potentials (NIST-JANAF, CODATA)'))
     P.append(code(cut(MW, 'def wulff('), 'The Wulff construction: wulff()'))
     P.append(deep(('pipeline_code.html#pc-gamma', 'Slide the water condition'), ('pipeline_code.html#pc-wulff', 'Build the ZIF-8 shape live'), ('morph_math.html', 'The proofs behind the shape rules')))
@@ -515,6 +583,16 @@ def main():
              f'Crystal systems: triclinic {CS["triclinic"]}, monoclinic {CS["monoclinic"]}, orthorhombic {CS["orthorhombic"]}, others {len(SCREEN) - CS["triclinic"] - CS["monoclinic"] - CS["orthorhombic"]}. '
              'Source: <code>data/qmof_screen/QMOF200_results_all.csv</code>; the QMOF counts from <code>scale/manifest.csv</code> in the team result zips. '
              'The 200th MOF, qmof-e8e4dc5 (Co+Na), stopped before it finished: the notebook log shows relaxations that had not settled after 800 steps.</p>\n')
+    systems = sorted({r['crystal_system'] for r in SCREEN if r['crystal_system'] != 'none'})
+    P.append('<h3>Explore all 199 MOFs</h3>\n<div class="xs no-gloss" data-xp-explorer><div class="xs-bar">'
+             '<label>Shape<select data-f="cls"><option value="">all</option><option value="named">named shape</option><option>lath</option><option>needle/rod</option><option>plate</option><option>block/prism</option><option>undefined</option><option>open</option><option>failed</option></select></label>'
+             '<label>Crystal system<select data-f="cs"><option value="">all</option>' + ''.join(f'<option>{c}</option>' for c in systems) + '</select></label>'
+             '<label>Run<select data-f="re"><option value="">all</option><option value="re">re-run (part 1)</option><option value="changed">changed in the re-run</option></select></label>'
+             '<label>Metal or id<input data-f="q" type="search" placeholder="for example Zn, qmof-2f35f0d"></label><span class="xs-count" aria-live="polite"></span></div>'
+             '<div class="xs-body"><div class="xs-grid" role="group" aria-label="MOFs of the screen"></div><div class="xs-info"></div></div></div>\n')
+    P.append('<p class="xp-cap">Every shape is rebuilt in Python from the stored slab energies with the screen\'s own <code>wulff_report</code>; 191 of 194 rebuild to the class in the results table, '
+             'and the other 3 now read "rod" because of the corrected label. MOFs of re-run part 1 (marked &bull;) show the corrected result. '
+             'Script: <code>code/morphology/screen_check_2026_12/screen_shapes.py</code>; check: <code>results/screen_shapes_check.json</code>.</p>\n')
     P.append(code(cut(NB_V6, 'def build_manifest(', cell=7), 'Which QMOF structures are kept: build_manifest()'))
     P.append(code(cut(NB_V6, 'def pick_tiers(', cell=7), 'How the 200 are picked: pick_tiers()'))
     P.append(code(cut(NB_V6, 'def _shard(', cell=7), 'How the list is split into parts: _shard()'))
@@ -529,6 +607,7 @@ def main():
     P.append(eg('Four walls make a tube, not a box. Without a floor and a ceiling the tube never closes, however the walls are arranged.'))
     P.append(say('The screen keeps the 4 face families with the widest layer spacing. In 14 low-symmetry MOFs all 4 had their normals in one plane, so nothing could close the crystal in the third direction, whatever the energies. The same fault hit 5 MOFs labelled undefined: 19 in all.',
                  f'Fix: if the kept faces lie in one plane, add the widest-spacing face outside it. With the fix, the geometric shape of all {len(flat)} MOFs that could be re-checked is closed. Face lists that already close are unchanged.'))
+    P.append('<p><button type="button" class="xp-reset" data-xp-show="open">See the open shapes of the first run in the explorer</button></p>\n')
     P.append(code(cut(MW_OLD, 'return fams if faces else fams[:n_keep]', 'return fams if faces else fams[:n_keep]'), 'Before: the first 4 families were kept, whatever their directions'))
     P.append(code(cut(MW, '# 2026-12: the kept faces must be able to close', 'return kept'), 'After: add a face outside the plane when needed'))
     P.append(code(cut(MW, 'def _spans_3d('), 'The test: do the face normals point in all three directions?'))
@@ -593,6 +672,8 @@ def main():
     P.append('<p class="pc-point">The goal: from a MOF\'s crystal file alone, predict its crystal shape, and so which faces, and which pore openings, the crystal shows to a gas. Four steps are left.</p>\n')
     P.append(bars([('{110} face', 30, 'good'), ('{111} face', 19, ''), ('{100} face', 3, 'bad')], maxv=35, unit=' %'))
     P.append('<p class="xp-cap">How much of each ZIF-8 face a CO&#8322;-sized probe can enter ' + ev('E31') + '. The face the crystal actually shows, {110}, is also the most open: shape decides how much of the surface lets gas in.</p>\n')
+    P.append('<div class="xp-maps" data-xp-maps></div>\n<p class="xp-cap">Where a CO&#8322;-sized probe (radius 1.65 &Aring;) can enter each ZIF-8 face, over one surface cell at the termination the crystal most likely ends on. '
+             'Blue: open; grey: blocked by atoms. Several surface cells of each face are shown, each with its true shape. Computed by <code>code/morphology/face_maps.py</code> with the sampling of <code>run_shape_adsorption.py</code>; the build checks the open fractions against <code>shape_adsorption.json</code>.</p>\n')
     P.append(table(['Step', 'Why', 'Status'],
                    [['1. Finish the re-run, merge with the 104 unchanged MOFs, run qmof-e8e4dc5 again, update the paper', 'The screen is the main result; it must rest on the corrected code', 'Part 1 ' + OK + ', parts 2&ndash;4 ' + RUN + ' ' + ev('E36')],
                     ['2. Compare predicted shapes with laboratory crystals on at least 30 MOFs grown without additives, against the geometry-only rule (BFDH)', 'Today 3 of 4 benchmark MOFs match ' + ev('E30') + '; four cannot separate a good model from luck', 'Sheet of all 199 MOFs ready; filled from the free CCDC service'],

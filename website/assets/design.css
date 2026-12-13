@@ -1162,3 +1162,15 @@ body.search-open { overflow: hidden; }
 .paths .start-here { margin: 0; max-width: none; }
 .paths .path { border-width: 1px; border-color: var(--border-strong); background: var(--surface-0); }
 .paths .path .sh-k { background: var(--surface-1); color: var(--text-2); }
+
+/* PRINT. A page printed or saved as PDF keeps the text, tables, pictures and code titles; the site's
+   navigation, the controls of the interactive models and presenter mode are left out. */
+@media print {
+  .site-header, .sidebar, .sidebar-scrim, #toc, .toc, .page-nav, .site-footer, .search-btn, .search-box,
+  .xp-present-cta, .xp-sliders, .xp-dftrun-bar, .xp-mol-bar button, .xp-grow-side button, .xs-bar, .xp-deck, .xp-copy, .start-here kbd { display: none !important; }
+  .layout, .page-col, .container, .with-toc, main { display: block !important; width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+  .xp-hero, .xp-say, .xp-eg, .xp-code, .xs, .xp-mol, .xp-grow, .xp-map, .xp-dftrun, figure { break-inside: avoid; }
+  .xs-grid { max-height: none !important; overflow: visible !important; }
+  a { color: inherit; text-decoration: underline; }
+  body { background: #fff; }
+}
