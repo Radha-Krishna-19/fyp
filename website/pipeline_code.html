@@ -128,7 +128,6 @@ a.ev:hover,a.ev:focus-visible{background:var(--hl)}
 .pc-why{border-left:3px solid var(--hl);padding:2px 0 2px 14px;margin:14px 0 18px;max-width:var(--measure)}
 .pc-why>b:first-child{font-family:var(--sans)}
 .pc-point{font-family:var(--sans);font-size:17px;font-weight:600;line-height:1.5;margin:4px 0 14px;max-width:var(--measure)}
-.pc-faq details{border-bottom:1px solid var(--border);padding:2px 0}.pc-faq summary{cursor:pointer;font-family:var(--sans);font-weight:700;padding:10px 0;min-height:44px}.pc-faq p{margin:0 0 12px;max-width:var(--measure)}
 </style>
 <h2 class="section-title" id="pc-question" data-toc="The question"><span class="stitle-num">1</span>The Question This Page Answers</h2>
       <p class="pc-point">The point of this page: every number behind our crystal shapes comes from code that is shown here and can be run again, starting from one file.</p>
@@ -338,17 +337,7 @@ python s5_multi.py          # the same steps on MOF-5, HKUST-1, UiO-66
 python build_page_data.py   # writes website/pipeline_code_data.js
 python ../../../website/_build/build_site.py</code></pre>
 
-      <h2 class="section-title" id="pc-faq" data-toc="Questions"><span class="stitle-num">17</span>Questions You Will Be Asked, Answered Exactly</h2>
-      <div class="pc-faq">
-        <details><summary>How does the program know which atoms are in the file?</summary><p>Each line of the CIF's atom table starts with an element symbol. pymatgen maps the symbol to an <code>Element</code>, which carries Z, mass and electron configuration. Section 2 shows it for any atom.</p></details>
-        <details><summary>How many electrons are in a ZIF-8 unit cell, and how is that computed?</summary><p>N = Σ Z over all atoms = 12×30 + 48×7 + 96×6 + 120×1 = 1392. With GTH pseudopotentials (CP2K) 888 valence electrons are treated explicitly; the 504 core electrons are part of the pseudopotential.</p></details>
-        <details><summary>Does DFT count electrons?</summary><p>Yes. N is fixed before the calculation and the density must integrate to N (equation 3). It does not track electrons individually; it solves for the density. Section 8 prints ∫ρ dV = N for each atom.</p></details>
-        <details><summary>Does CHGNet count electrons?</summary><p>No. It never forms N. It uses Z to select a learned vector, and positions to build its graphs. Its knowledge of electrons is indirect: it was fitted to DFT energies, forces, stresses and magnetic moments, and the magnetic moments let it tell apart oxidation states.</p></details>
-        <details><summary>Then how can CHGNet give a correct energy without electrons?</summary><p>The same way a fitted formula can predict without the underlying physics: it was trained on DFT results, and checked against DFT results it had not seen. Here it reproduces our relaxed bulk energy exactly, agrees with an independently built model (MACE, r = 0.998 on forces), and gives the laboratory shape for 3 of 4 benchmark MOFs. It has not yet been compared with DFT on our own slabs; the CP2K input for that is ready.</p></details>
-        <details><summary>Show me the DFT code.</summary><p>Section 8: a complete Kohn–Sham program written for this page, run on H, He, C, N and Zn and checked against NIST. Section 9: PySCF, a standard DFT package, run on the ZIF-8 linker. Section 9 also shows the CP2K input our pipeline writes for the slab.</p></details>
-        <details><summary>Why not run DFT on every slab?</summary><p>Cost. DFT time grows roughly with the cube of the number of electrons. A 564-atom slab with 888+ valence electrons needs a supercomputer for many hours per relaxation; our screen relaxed 2,564 slabs. CHGNet did the same in 60 GPU-hours on free cloud GPUs.</p></details>
-        <details><summary>Is the shape proven?</summary><p>For ZIF-8 it matches the laboratory shape. In general it is a prediction from a model; the paper states what is validated (benchmarks, model agreement) and what is not (DFT surface energies, laboratory shapes for the 200 screened MOFs).</p></details>
-      </div>
+      <p class="sd">Questions about this page, with short answers, are on <a href="explain.html#xp-qa">The project explained</a>.</p>
 
           <nav class="page-nav" aria-label="Previous and next page"><a class="prev" href="ml_energies.html"><div class="dir">Previous</div><div class="ttl">Machine-Learned Surface Energies, Water and Negative Values</div></a><a class="next" href="advisor.html"><div class="dir">Next</div><div class="ttl">The MOF Shape Advisor: Ten MOFs, Steering and Gas Access</div></a></nav>
         </main>

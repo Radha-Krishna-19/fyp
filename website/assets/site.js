@@ -194,11 +194,25 @@
      =================================================================== */
   function tables() {
     document.querySelectorAll('main table').forEach(function (t) {
-      if (t.closest('.table-wrap')) return;
-      var w = document.createElement('div');
-      w.className = 'table-wrap';
-      t.parentNode.insertBefore(w, t);
-      w.appendChild(t);
+      if (!t.closest('.table-wrap')) {
+        var w = document.createElement('div');
+        w.className = 'table-wrap';
+        t.parentNode.insertBefore(w, t);
+        w.appendChild(t);
+      }
+      // On a phone a wide table hides its right-hand columns. Tables with a header row and
+      // three or more columns get each cell labelled with its column name, so CSS can stack
+      // every row into a small card on narrow screens (design.css, "stacked tables").
+      var head = t.querySelector('thead tr');
+      if (!head || t.classList.contains('no-stack')) return;
+      var names = Array.prototype.map.call(head.children, function (c) { return c.textContent.trim(); });
+      if (names.length < 3) return;
+      t.classList.add('stackable');
+      t.querySelectorAll('tbody tr').forEach(function (tr) {
+        Array.prototype.forEach.call(tr.children, function (td, i) {
+          if (names[i] && !td.hasAttribute('data-label')) td.setAttribute('data-label', names[i]);
+        });
+      });
     });
   }
 
