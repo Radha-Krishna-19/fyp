@@ -20,6 +20,13 @@ GUIDES = {
         ours="A program that takes a MOF's crystal file (CIF) and computes the faces its symmetry allows and the "
              "shapes it can take, written twice (Python and JavaScript) and scored against 134 laboratory records. "
              "Part I is a documented negative result."),
+    "explain.html": dict(
+        voice="the team, presenting the project to the guide",
+        plain="The whole project in the order to present it. Each step says what to say, shows the result and opens the "
+              "code that produced it, so any statement can be checked on the spot.",
+        background="DFT, the Wulff construction and the QMOF database are established; their sources are on the pipeline page and in the Evidence register.",
+        ours="The pipeline, the 200-MOF screen, the check that found four faults in it, the fixes, the re-run (part 1 of 4 "
+             "finished) and the plan."),
     "journey.html": dict(
         voice="a research supervisor writing the project's history",
         plain="The order in which things were done, what each step was built on, which mistakes were made and how "

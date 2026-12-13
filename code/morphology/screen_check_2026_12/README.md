@@ -77,3 +77,16 @@ With these rules, every metal in all 32 finished MOFs that had an unbonded metal
 | `lab_sheet.py` | The laboratory comparison sheet |
 | `bench_compare.py`, `bench_heal.py` | The four benchmarks, old against new module |
 | `mofwulff_v6_original.py` | The module exactly as the screen ran it, for the comparisons |
+
+## 6. Re-run, part 1 of 4 (13 December 2026)
+
+`rerun_compare.py` compares re-run results with the first run: `python rerun_compare.py ../../../data/qmof_screen/rerun` writes `results/rerun_compare.json`. Part 1 (28 MOFs, Kaggle, two T4 GPUs) is in `data/qmof_screen/rerun/`.
+
+| Part 1, 28 MOFs | First run | Re-run |
+|---|---|---|
+| Named shape | 10 | 21 |
+| Open | 5 | 0 |
+| Undefined | 11 | 5 |
+| Failed | 2 | 2 |
+
+Of the 10 MOFs that had a named shape, 4 keep it, 5 get a different shape and 1 (qmof-74f41a5) becomes undefined. Still failing: qmof-db61142 (Cu+Nd, out of GPU memory) and qmof-51d44f0 (Cd+Tb, no slab could be cut). Parts 2 to 4 are running.

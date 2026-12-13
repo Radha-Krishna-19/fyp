@@ -22,8 +22,10 @@ entries.forEach(e => {
 const tags = [...P.querySelectorAll('a.ev')];
 ok(tags.length >= 15, `${tags.length} evidence tags on the pipeline page`);
 tags.forEach(a => { const id = a.getAttribute('href').split('#')[1]; ok(ids.has(id) && a.textContent === id, `tag ${a.textContent} opens entry ${id}`); });
-const used = new Set(tags.map(a => a.textContent));
-entries.forEach(e => ok(used.has(e.id), `${e.id} is used on the pipeline page`));
+const XT = [...doc('explain.html').querySelectorAll('a.ev')];
+XT.forEach(a => { const id = a.getAttribute('href').split('#')[1]; ok(ids.has(id) && a.textContent === id, `explain.html: tag ${a.textContent} opens entry ${id}`); });
+const used = new Set(tags.concat(XT).map(a => a.textContent));
+entries.forEach(e => ok(used.has(e.id), `${e.id} is used on the pipeline page or the explain page`));
 [...R.querySelectorAll('.ev-dl a')].filter(a => /, line \d+$/.test(a.textContent)).forEach(a => ok(/#L\d+$/.test(a.href), `code link has a line number: ${a.textContent}`));
 
 // the numbers quoted in the register, against the page data
@@ -61,6 +63,19 @@ const G = DATA.T.g_liq;
 ok(G['100'] / G['110'] >= Math.SQRT2 && G['111'] / G['110'] >= Math.sqrt(1.5), `E29: ratios ${(G['100'] / G['110']).toFixed(3)} >= 1.414 and ${(G['111'] / G['110']).toFixed(3)} >= 1.225`);
 const sa = JSON.parse(fs.readFileSync(path.join(REPO, 'code/morphology/results/shape_adsorption.json'), 'utf8')).mofs['ZIF-8'].faces;
 ok(Math.abs(sa['110'].CO2.open_fraction - 0.299) < 1e-3 && Math.abs(sa['111'].CO2.open_fraction - 0.186) < 1e-3 && Math.abs(sa['100'].CO2.open_fraction - 0.031) < 1e-3, 'E31: open fractions 0.299, 0.186, 0.031');
+
+// round 3: the check of the QMOF-200 screen and the re-run (E33-E35), from the stored results
+const CHKR = f => JSON.parse(fs.readFileSync(path.join(REPO, 'code/morphology/screen_check_2026_12/results', f), 'utf8'));
+const bench = CHKR('benchmark_compare.json');
+ok(['ZIF-8', 'HKUST-1', 'Mg-MOF-74', 'UiO-66'].every(k => bench[k] && bench[k].identical === true), 'E33: four benchmarks identical with the corrected module');
+const unb = CHKR('unbonded_compare.json');
+ok(Object.keys(unb).length === 32 && Object.values(unb).every(v => v.free_new === 0), `E34: ${Object.keys(unb).length} MOFs, every metal bonded with the corrected rules`);
+const rc = CHKR('rerun_compare.json').rows, cnt = k => rc.filter(r => r.new === k).length, cold = k => rc.filter(r => r.old === k).length;
+const named = f => ['lath', 'needle/rod', 'plate', 'block/prism'].reduce((s, k) => s + f(k), 0);
+ok(rc.length === 28 && cnt('open') === 0 && cold('open') === 5 && named(cnt) === 21 && named(cold) === 10 && cnt('undefined') === 5 && cnt('failed') === 2,
+   `E35: part 1 ${rc.length} MOFs, open ${cold('open')} -> ${cnt('open')}, named ${named(cold)} -> ${named(cnt)}, undefined ${cnt('undefined')}, failed ${cnt('failed')}`);
+const X = doc('explain.html');
+ok(/no open shapes are left, and named shapes went from 10 to 21/.test(X.body.textContent), 'explain.html states the part-1 result as stored');
 
 console.log(fails ? `\n${fails} FAILURES` : '\nALL EVIDENCE CHECKS PASSED');
 process.exit(fails ? 1 : 0);

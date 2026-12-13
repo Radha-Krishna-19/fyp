@@ -1,1 +1,306 @@
-{}
+{
+ "ZIF-8": {
+  "identical": true,
+  "old": {
+   "sg": "I-43m",
+   "n_conv": 276,
+   "n_prim": 276,
+   "notes": [
+    "symmetry: full structure is SG 1; skeleton 'no_H' is I-43m; input cell used, skeleton point group used for face families"
+   ],
+   "blocks": {
+    "blocks": {
+     "node:Zn1": 12,
+     "linker:H5C4N2": 24
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "110",
+    "100",
+    "111"
+   ],
+   "slabs": {
+    "110": [
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "111": [
+     "<class 'dict'>"
+    ]
+   }
+  },
+  "new": {
+   "sg": "I-43m",
+   "n_conv": 276,
+   "n_prim": 276,
+   "notes": [
+    "symmetry: full structure is SG 1; skeleton 'no_H' is I-43m; input cell used, skeleton point group used for face families"
+   ],
+   "blocks": {
+    "blocks": {
+     "node:Zn1": 12,
+     "linker:H5C4N2": 24
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "110",
+    "100",
+    "111"
+   ],
+   "slabs": {
+    "110": [
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "111": [
+     "<class 'dict'>"
+    ]
+   }
+  }
+ },
+ "HKUST-1": {
+  "identical": true,
+  "old": {
+   "sg": "Fm-3m",
+   "n_conv": 624,
+   "n_prim": 156,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "linker:H3C9O6": 8,
+     "node:Cu2": 6
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "111",
+    "100",
+    "110"
+   ],
+   "slabs": {
+    "111": [
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "110": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ]
+   }
+  },
+  "new": {
+   "sg": "Fm-3m",
+   "n_conv": 624,
+   "n_prim": 156,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "linker:H3C9O6": 8,
+     "node:Cu2": 6
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "111",
+    "100",
+    "110"
+   ],
+   "slabs": {
+    "111": [
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "110": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ]
+   }
+  }
+ },
+ "Mg-MOF-74": {
+  "identical": true,
+  "old": {
+   "sg": "R-3",
+   "n_conv": 162,
+   "n_prim": 54,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "linker:H2C8O6": 3,
+     "node:Mg3": 2
+    },
+    "infinite_inorganic_unit": true
+   },
+   "fams": [
+    "2m10",
+    "100",
+    "101",
+    "001",
+    "10m1",
+    "2m1m1"
+   ],
+   "slabs": {
+    "2m10": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>"
+    ],
+    "101": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "001": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "10m1": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "2m1m1": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ]
+   }
+  },
+  "new": {
+   "sg": "R-3",
+   "n_conv": 162,
+   "n_prim": 54,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "linker:H2C8O6": 3,
+     "node:Mg3": 2
+    },
+    "infinite_inorganic_unit": true
+   },
+   "fams": [
+    "2m10",
+    "100",
+    "101",
+    "001",
+    "10m1",
+    "2m1m1"
+   ],
+   "slabs": {
+    "2m10": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>"
+    ],
+    "101": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "001": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "10m1": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "2m1m1": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ]
+   }
+  }
+ },
+ "UiO-66": {
+  "identical": true,
+  "old": {
+   "sg": "Fm-3m",
+   "n_conv": 432,
+   "n_prim": 432,
+   "notes": [
+    "symmetry: full structure is SG 1; skeleton 'metal+C' is Fm-3m; input cell used, skeleton point group used for face families"
+   ],
+   "blocks": {
+    "blocks": {
+     "node:Zr6O6": 4,
+     "linker:H4C8O4": 24
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "111",
+    "100",
+    "110"
+   ],
+   "slabs": {
+    "111": [
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>"
+    ],
+    "110": [
+     "<class 'dict'>"
+    ]
+   }
+  },
+  "new": {
+   "sg": "Fm-3m",
+   "n_conv": 432,
+   "n_prim": 432,
+   "notes": [
+    "symmetry: full structure is SG 1; skeleton 'metal+C' is Fm-3m; input cell used, skeleton point group used for face families"
+   ],
+   "blocks": {
+    "blocks": {
+     "node:Zr6O6": 4,
+     "linker:H4C8O4": 24
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "111",
+    "100",
+    "110"
+   ],
+   "slabs": {
+    "111": [
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>"
+    ],
+    "110": [
+     "<class 'dict'>"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,978 @@
+<style>
+.xp-say{border-left:4px solid var(--brand);background:var(--brand-soft);border-radius:0 6px 6px 0;padding:10px 14px;margin:12px 0 14px;max-width:var(--measure)}
+.xp-say p{margin:0 0 6px;font-size:16.5px;line-height:1.55}.xp-say p:last-child{margin:0}
+.xp-lab{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--brand-ink);margin:0 0 4px}
+.xp-show{max-width:var(--measure);font-size:15.5px}.xp-show .xp-lab{display:inline;margin-right:6px;color:var(--good-ink)}
+.xp-code{border:1px solid var(--border);border-radius:6px;margin:8px 0 14px;background:var(--surface-0)}
+.xp-code summary{cursor:pointer;padding:8px 12px;font-family:var(--sans);font-size:14.5px}
+.xp-tag{font-size:12px;font-weight:700;background:var(--code-bg);color:var(--code-text);border-radius:3px;padding:1px 6px;margin-right:6px}
+.xp-src{font-family:var(--sans);font-size:13px;color:var(--text-3);padding:0 12px 6px;overflow-wrap:anywhere}
+.xp-code pre{margin:0;border-radius:0 0 6px 6px;max-height:520px;overflow:auto;font-size:12.5px}
+.xp-copy{font-family:var(--sans);font-size:12px;border:1px solid var(--border);background:var(--surface-1);color:var(--text);border-radius:4px;padding:1px 8px;cursor:pointer;margin-left:6px}
+.xp-eq{font-family:var(--serif, serif);font-size:16px;background:var(--surface-1);border-radius:6px;padding:10px 14px;margin:8px 0 12px;overflow-x:auto;max-width:var(--measure)}
+.xp-run{counter-reset:xs;list-style:none;padding:0;max-width:var(--measure)}
+.xp-run li{counter-increment:xs;position:relative;padding:6px 0 6px 40px;border-bottom:1px solid var(--border)}
+.xp-run li::before{content:counter(xs);position:absolute;left:0;top:6px;width:26px;height:26px;border-radius:50%;background:var(--brand-soft);color:var(--brand-ink);font-family:var(--sans);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.xp-q{border:1px solid var(--border);border-radius:6px;margin:0 0 8px;background:var(--surface-0)}
+.xp-q summary{cursor:pointer;padding:8px 12px;font-weight:600;font-family:var(--sans);font-size:15px}
+.xp-q div{padding:0 14px 10px;max-width:var(--measure)}
+a.ev{font-family:var(--sans);font-size:12px;font-weight:700;text-decoration:none;color:var(--text);background:var(--hl-soft);border:1px solid var(--hl);border-radius:3px;padding:0 4px;white-space:nowrap}
+.pc-point{font-family:var(--sans);font-size:17px;font-weight:600;line-height:1.5;margin:4px 0 14px;max-width:var(--measure)}
+.xp-page .sd code,main .sd code{overflow-wrap:anywhere}
+.xp-tag-open{font-family:var(--sans);font-size:12px;font-weight:700;color:var(--bad-ink);border:1px solid var(--bad-line);background:var(--bad-soft);border-radius:3px;padding:0 5px;white-space:nowrap}
+.xp-tag-ok{font-family:var(--sans);font-size:12px;font-weight:700;color:var(--good-ink);border:1px solid var(--good-line);background:var(--good-soft);border-radius:3px;padding:0 5px;white-space:nowrap}
+.xp-tag-run{font-family:var(--sans);font-size:12px;font-weight:700;color:var(--warn-ink);border:1px solid var(--warn-line);background:var(--warn-soft);border-radius:3px;padding:0 5px;white-space:nowrap}
+</style>
+<h2 class="section-title" id="xp-use" data-toc="How to use this page"><span class="stitle-num">0</span>How to Use This Page</h2>
+<p class="pc-point">This page is the whole project, in the order to present it. Each step has what to say, what to show, and the code that does it, cut from the repository files.</p>
+<p class="sd">Open a <b>Code</b> box to show the code. The box names the file and the line numbers, and links to the same lines on GitHub. Every number on this page is read from a result file in the repository when the site is built; if the file changes, the build stops until the text is corrected. What is not yet tested is marked <span class="xp-tag-open">not yet tested</span>.</p>
+<ol class="xp-run"><li><a href="#xp-pipe">Where the pipeline stands</a>: CIF to crystal shape in ten steps.</li><li><a href="#xp-dft">DFT and the electron count</a>: the equations, the count, our DFT program, PySCF, the CP2K input.</li><li><a href="#xp-chgnet">CHGNet</a>: the energy model the pipeline uses.</li><li><a href="#xp-mace">MACE</a>: the second model, used as a check.</li><li><a href="#xp-gamma">Surface energy and shape</a>: the formula, the water reference, the Wulff shape.</li><li><a href="#xp-nb">The notebooks</a>: every notebook of the morphology work and what it does.</li><li><a href="#xp-run1">The 200-MOF screen</a>: how the MOFs were chosen, how the team ran them, the results.</li><li><a href="#xp-found">What the check of the screen found</a>: four problems, with the code before and after.</li><li><a href="#xp-rerun">The re-run</a>: 95 MOFs, part 1 finished, parts 2 to 4 running.</li><li><a href="#xp-plan">The plan and the goal</a>: what is left, in order.</li><li><a href="#xp-qa">Questions</a>: short answers, each pointing to its code.</li></ol>
+<h2 class="section-title" id="xp-pipe" data-toc="Where the pipeline stands"><span class="stitle-num">0</span>Where the Pipeline Stands</h2>
+<p class="pc-point">From a crystal file (CIF) the pipeline computes the shape the crystal grows into. It runs end to end with CHGNet energies on four benchmark MOFs and on a screen of 200 MOFs; DFT is run on small pieces and is ready for the full slab, and MACE checks CHGNet on the benchmarks.</p>
+<div class="xp-say"><p class="xp-lab">Say</p><p>We give the program one crystal file. It finds the atoms and the bonds, splits the framework into metal nodes and organic linkers, lists the faces the crystal can have, cuts a slab for each face, mends the broken bonds with water, computes the energy of each slab, turns that into a surface energy, and builds the shape from the surface energies.</p><p>For ZIF-8 the predicted shape is the rhombic dodecahedron with only {110} faces. That is the shape grown in the laboratory without additives <a class="ev" href="evidence.html#E15">E15</a>.</p></div>
+<div class="table-wrap"><table class="data-table "><thead><tr><td>Step</td><td>What it does</td><td>Function in <code>mofwulff.py</code></td><td>Worked example</td></tr></thead><tbody><tr><td class="dt-note">1</td><td class="dt-note">Read the CIF</td><td class="dt-note"><code>standardize</code>, line 143</td><td class="dt-note"><a href="pipeline_code.html#pc-cif">ZIF-8, step by step</a></td></tr><tr><td class="dt-note">2</td><td class="dt-note">Atoms and electrons</td><td class="dt-note">&mdash;</td><td class="dt-note"><a href="pipeline_code.html#pc-atoms">ZIF-8, step by step</a></td></tr><tr><td class="dt-note">3</td><td class="dt-note">Bonds and building blocks</td><td class="dt-note"><code>building_blocks</code>, line 246</td><td class="dt-note"><a href="pipeline_code.html#pc-bonds">ZIF-8, step by step</a></td></tr><tr><td class="dt-note">4</td><td class="dt-note">Faces the crystal can have</td><td class="dt-note"><code>face_families</code>, line 318</td><td class="dt-note"><a href="pipeline_code.html#pc-faces">ZIF-8, step by step</a></td></tr><tr><td class="dt-note">5</td><td class="dt-note">Cut a slab, cap it with water</td><td class="dt-note"><code>heal</code>, line 525</td><td class="dt-note"><a href="pipeline_code.html#pc-slab">ZIF-8, step by step</a></td></tr><tr><td class="dt-note">6</td><td class="dt-note">Energy from physics (DFT)</td><td class="dt-note">&mdash;</td><td class="dt-note"><a href="pipeline_code.html#pc-dft">ZIF-8, step by step</a></td></tr><tr><td class="dt-note">7</td><td class="dt-note">Energy from CHGNet</td><td class="dt-note"><code>Engine</code>, line 607</td><td class="dt-note"><a href="pipeline_code.html#pc-chgnet">ZIF-8, step by step</a></td></tr><tr><td class="dt-note">8</td><td class="dt-note">Check with MACE</td><td class="dt-note">&mdash;</td><td class="dt-note"><a href="pipeline_code.html#pc-mace">ZIF-8, step by step</a></td></tr><tr><td class="dt-note">9</td><td class="dt-note">Surface energy</td><td class="dt-note"><code>gamma_J_m2</code>, line 635</td><td class="dt-note"><a href="pipeline_code.html#pc-gamma">ZIF-8, step by step</a></td></tr><tr><td class="dt-note">10</td><td class="dt-note">Wulff shape</td><td class="dt-note"><code>wulff</code>, line 672</td><td class="dt-note"><a href="pipeline_code.html#pc-wulff">ZIF-8, step by step</a></td></tr></tbody></table></div>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> The module header: the ten steps in one list</summary><div class="xp-src"><code>code/morphology/pipeline_walkthrough/mofwulff.py</code>, lines 1&ndash;13 &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/code/morphology/pipeline_walkthrough/mofwulff.py#L1-L13">open these lines on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>&quot;&quot;&quot;MOF crystal habit from machine-learned surface energies (pipeline steps 1-8).
+
+Step 1  standardize()        read CIF, disorder/overlap/guest policy, symmetry, conv + working cell
+Step 2  building_blocks()    metal nodes vs organic linkers, unwrapped, periodic-node detection
+Step 3  face_families()      symmetry-unique {hkl} families + distinct block terminations
+Step 4  block_slabs()        whole-block, stoichiometric slabs (asserted), vacuum
+Step 5  heal()               heterolytic H2O capping of every broken metal-ligand bond (H+ to ligand, OH- to metal)
+Step 6  CHGNet energies      bulk relaxed at fixed cell; static screen of all terminations, relax lowest K
+Step 7  validation helpers   independent-model (MACE-MP-0) re-scoring, CP2K PBE-D3 inputs, DFT comparison
+Step 8  wulff()              Wulff polyhedron from true point-group symmetry, area fractions, habit name, 3D render
+
+Every rule that discards or caps something is written in a docstring and logged in the outputs.
+&quot;&quot;&quot;</code></pre></details>
+<h2 class="section-title" id="xp-dft" data-toc="DFT and the electron count"><span class="stitle-num">0</span>DFT and the Electron Count</h2>
+<p class="pc-point">The program reads each atom's element, looks up its atomic number Z, and adds the Z values: one ZIF-8 cell has 1392 electrons. DFT then finds the energy from the electron density.</p>
+<div class="xp-say"><p class="xp-lab">Say</p><p>Each line of the CIF starts with an element symbol. The program looks it up in the periodic table: zinc is Z = 30, so a neutral zinc atom has 30 electrons.</p><p>One ZIF-8 cell has 12 Zn, 48 N, 96 C and 120 H. 12 &times; 30 + 48 &times; 7 + 96 &times; 6 + 120 &times; 1 = 1392 electrons <a class="ev" href="evidence.html#E5">E5</a>.</p><p>A DFT program for a cell this size treats only the outer electrons; the inner ones are folded into the nucleus by a pseudopotential. Zinc keeps 12, carbon 4, nitrogen 5, hydrogen 1: 888 valence electrons.</p></div>
+<div class="table-wrap"><table class="data-table "><thead><tr><td>Element</td><td>Atoms &times; Z</td><td>All electrons</td><td>Valence (DFT)</td></tr></thead><tbody><tr><td class="dt-note">Zn</td><td class="dt-note">12 &times; 30</td><td class="dt-note">360</td><td class="dt-note">12 &times; 12 = 144</td></tr><tr><td class="dt-note">N</td><td class="dt-note">48 &times; 7</td><td class="dt-note">336</td><td class="dt-note">48 &times; 5 = 240</td></tr><tr><td class="dt-note">C</td><td class="dt-note">96 &times; 6</td><td class="dt-note">576</td><td class="dt-note">96 &times; 4 = 384</td></tr><tr><td class="dt-note">H</td><td class="dt-note">120 &times; 1</td><td class="dt-note">120</td><td class="dt-note">120 &times; 1 = 120</td></tr><tr><td class="dt-note"><b>Total</b></td><td class="dt-note"><b>276 atoms</b></td><td class="dt-note"><b>1392</b></td><td class="dt-note"><b>888</b></td></tr></tbody></table></div>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> Count the electrons from the CIF (step 3 of s0_periodic_table.py)</summary><div class="xp-src"><code>code/morphology/pipeline_walkthrough/s0_periodic_table.py</code>, lines 44&ndash;50 &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/code/morphology/pipeline_walkthrough/s0_periodic_table.py#L44-L50">open these lines on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>print(&quot;\nSTEP 3  Count atoms in the cell, add up Z: the number of electrons&quot;)
+s = Structure.from_file(str(ZIF8_CIF))
+cnt = Counter(x.symbol for x in s.species)
+N = 0
+for el, n in sorted(cnt.items(), key=lambda x: -Element(x[0]).Z):
+    print(f&quot;      {el}: {n:3d} atoms x Z = {Element(el).Z:2d}  -&gt;  {n * Element(el).Z:4d} electrons&quot;); N += n * Element(el).Z
+print(f&quot;      N = {N} electrons in one ZIF-8 unit cell ({len(s)} atoms)&quot;)</code></pre></details>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> The 888 valence electrons: one pseudopotential per element (step 6)</summary><div class="xp-src"><code>code/morphology/pipeline_walkthrough/s0_periodic_table.py</code>, lines 66&ndash;70 &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/code/morphology/pipeline_walkthrough/s0_periodic_table.py#L66-L70">open these lines on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>print(&quot;\nSTEP 6  CP2K (DFT for the full slab) reads the element and picks a pseudopotential&quot;)
+print(&quot;      In our CP2K input:  &amp;KIND Zn / POTENTIAL GTH-PBE  -&gt;  file GTH_POTENTIALS, entry &#x27;Zn GTH-PBE-q12&#x27;&quot;)
+print(&quot;      q12 means 12 valence electrons for Zn (q4 for C, q5 for N, q1 for H), so the cell has&quot;)
+v = {&quot;Zn&quot;: 12, &quot;N&quot;: 5, &quot;C&quot;: 4, &quot;H&quot;: 1}
+print(&quot;      &quot; + &quot; + &quot;.join(f&quot;{cnt[e]}x{v[e]}&quot; for e in [&quot;Zn&quot;, &quot;N&quot;, &quot;C&quot;, &quot;H&quot;]) + f&quot; = {sum(cnt[e] * v[e] for e in v)} valence electrons&quot;)</code></pre></details>
+<div class="xp-say"><p class="xp-lab">Say</p><p>DFT does not follow electrons one by one. Hohenberg and Kohn proved that the energy is fixed by the electron density &rho;(r), a function of three coordinates <a class="ev" href="evidence.html#E16">E16</a>. Kohn and Sham made it usable: solve for independent electrons that have the same density, in one effective potential <a class="ev" href="evidence.html#E17">E17</a>.</p></div>
+<div class="xp-eq">[ &minus;&frac12;&nabla;&sup2; + v<sub>nuc</sub>(r) + v<sub>H</sub>[&rho;](r) + v<sub>xc</sub>[&rho;](r) ] &phi;<sub>i</sub> = &epsilon;<sub>i</sub> &phi;<sub>i</sub>, &nbsp; &rho;(r) = &Sigma;<sub>i</sub> f<sub>i</sub> |&phi;<sub>i</sub>(r)|&sup2;, &nbsp; &Sigma;<sub>i</sub> f<sub>i</sub> = N<br>E[&rho;] = T<sub>s</sub> + &int; v<sub>nuc</sub> &rho; + &frac12; &int;&int; &rho;(r)&rho;(r&prime;) / |r &minus; r&prime;| + E<sub>xc</sub>[&rho;]</div>
+<div class="table-wrap"><table class="data-table "><thead><tr><td>Term</td><td>Meaning</td></tr></thead><tbody><tr><td class="dt-note">v<sub>nuc</sub></td><td class="dt-note">pull of the nuclei, &minus;Z/|r &minus; R| summed over atoms: this is where each atom's Z enters</td></tr><tr><td class="dt-note">v<sub>H</sub></td><td class="dt-note">repulsion of the electron cloud from itself (Hartree)</td></tr><tr><td class="dt-note">v<sub>xc</sub>, E<sub>xc</sub></td><td class="dt-note">exchange and correlation, the quantum part; the only approximated term (LDA, PBE)</td></tr><tr><td class="dt-note">f<sub>i</sub>, N</td><td class="dt-note">electrons in orbital i (0, 1 or 2); they must add up to N, the electron count above</td></tr></tbody></table></div>
+<div class="xp-say"><p class="xp-lab">Say</p><p>The program guesses a density, builds the potential from it, solves for the orbitals, fills them with N electrons, gets a new density, and repeats until the energy stops changing. That loop is the self-consistent field.</p><p>To show it is not a black box, we wrote a complete DFT program for one atom. It reproduces the NIST reference energies: hydrogen &minus;0.445669 Ha against NIST &minus;0.445671, nitrogen &minus;54.024879 against &minus;54.025016 <a class="ev" href="evidence.html#E18">E18</a>.</p></div>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> Our DFT program: the self-consistent loop of dft_atom.py</summary><div class="xp-src"><code>code/morphology/pipeline_walkthrough/dft_atom.py</code>, lines 113&ndash;146 &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/code/morphology/pipeline_walkthrough/dft_atom.py#L113-L146">open these lines on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>def run(el, mix=0.3, tol=1e-9, max_iter=300, log=None):
+    Z = Z_OF[el]; cfg = CONFIG[el]
+    N = sum(o for _, _, o in cfg)                                # number of electrons = Z for a neutral atom
+    r, h = grid(Z)
+    dV = 4 * np.pi * r**2 * r * h                                # volume of each spherical shell
+    v_nuc = -Z / r
+    rho = Z**3 / np.pi * np.exp(-2 * Z * r) * N / Z             # starting guess: hydrogen-like cloud holding N electrons
+    v_eff = v_nuc + hartree(r, h, rho) + lda_xc(rho)[1]
+    hist, E_old = [], 0.0
+    for it in range(1, max_iter + 1):
+        # 1) orbitals in the current potential, one l at a time
+        rho_new = np.zeros_like(r); eig = {}; e_sum = 0.0
+        for l in sorted({l for _, l, _ in cfg}):
+            shells = [(n, o) for n, ll, o in cfg if ll == l]
+            eps, u = solve_radial(r, h, v_eff, l, len(shells))
+            for k, (n, occ) in enumerate(sorted(shells)):
+                eig[f&quot;{n}{L_NAME[l]}&quot;] = float(eps[k])
+                e_sum += occ * eps[k]
+                rho_new += occ * u[:, k] ** 2 / (4 * np.pi * r**2)  # 2) electrons fill the orbitals -&gt; new density
+        # 3) total energy from the new density
+        vH = hartree(r, h, rho_new); exc, vxc = lda_xc(rho_new)
+        v_out = v_nuc + vH + vxc
+        E_H = 0.5 * np.sum(rho_new * vH * dV)
+        E_xc = np.sum(rho_new * exc * dV)
+        E_ne = np.sum(rho_new * v_nuc * dV)
+        E_kin = e_sum - np.sum(rho_new * v_eff * dV)            # kinetic energy from the orbital energies
+        E = E_kin + E_ne + E_H + E_xc
+        hist.append(dict(it=it, E=float(E), dE=float(abs(E - E_old))))
+        if log: log(f&quot;iter {it:3d}  E = {E:.8f} Ha   change {abs(E - E_old):.1e}&quot;)
+        if abs(E - E_old) &lt; tol and it &gt; 3:
+            break
+        E_old = E
+        v_eff = (1 - mix) * v_eff + mix * v_out                 # 4) mix old and new potential, repeat
+    return dict(el=el, Z=Z, N=N, electrons_counted=float(np.sum(rho_new * dV)), E=float(E),</code></pre></details>
+<div class="xp-say"><p class="xp-lab">Say</p><p>On a real piece of ZIF-8, one linker cut from the crystal, the standard DFT package PySCF counts 44 electrons and runs the same loop with the PBE functional <a class="ev" href="evidence.html#E19">E19</a>.</p><p>For the full slab, 564 atoms, our code writes the CP2K input: PBE with D3 dispersion, GTH pseudopotentials, a 500 Ry grid. <span class="xp-tag-open">not yet tested</span>: it needs a supercomputer, and none was available <a class="ev" href="evidence.html#E20">E20</a> <a class="ev" href="evidence.html#E32">E32</a>.</p></div>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> PySCF on the ZIF-8 linker (s4_dft.py)</summary><div class="xp-src"><code>code/morphology/pipeline_walkthrough/s4_dft.py</code>, lines 25&ndash;37 &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/code/morphology/pipeline_walkthrough/s4_dft.py#L25-L37">open these lines on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code># linker cut from ZIF-8 (deprotonated 2-methylimidazolate, charge -1)
+info = pickle.load(open(str(OUT / &quot;info.pkl&quot;), &quot;rb&quot;))[&quot;info&quot;]
+blocks, _ = mw.building_blocks(info[&quot;conv&quot;])
+lk = next(b for b in blocks if b[&quot;kind&quot;] == &quot;linker&quot;)
+syms, xyz = [str(x) for x in lk[&quot;species&quot;]], np.array(lk[&quot;cart&quot;])
+xyz = xyz - xyz.mean(0)
+mol = gto.M(atom=[[s_, tuple(p)] for s_, p in zip(syms, xyz)], basis=&quot;def2-svp&quot;, charge=-1, verbose=0)
+out[&quot;linker&quot;] = dict(sym=syms, xyz=np.round(xyz, 4).tolist(), nelectron=int(mol.nelectron), charges=mol.atom_charges().tolist(),
+                     nbasis=int(mol.nao), formula=lk[&quot;formula&quot;])
+mf = dft.RKS(mol); mf.xc = &quot;pbe&quot;; mf.conv_tol = 1e-9
+hist = []
+def cb(env): hist.append(float(env[&quot;e_tot&quot;]))
+mf.callback = cb</code></pre></details>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> The CP2K input for the slab: cp2k_input()</summary><div class="xp-src"><code>code/morphology/pipeline_walkthrough/mofwulff.py</code>, lines 805&ndash;877 &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/code/morphology/pipeline_walkthrough/mofwulff.py#L805-L877">open these lines on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>def cp2k_input(struct, project, charge=0, slab=False):
+    &quot;&quot;&quot;Minimal CP2K PBE-D3(BJ) single-point input (DZVP-MOLOPT-SR, GTH) for a slab or bulk cell.
+
+    K9 (15 Nov 2026): a slab is turned so that its normal (the third lattice vector, perpendicular to the
+    first two) lies along z, and the surface dipole correction is switched on, because a slab with two
+    different terminations carries a dipole that the periodic cell would otherwise repeat. Open-shell
+    metals get a ferromagnetic high-spin multiplicity from UNPAIRED (Cu2+ d9: one unpaired electron each).
+    The true ground state of the Cu2 paddlewheel is antiferromagnetic; using the same ferromagnetic state
+    for bulk and slab makes most of that difference cancel in gamma. A metal not in UNPAIRED is flagged.&quot;&quot;&quot;
+    if slab:
+        L = struct.lattice
+        struct = Structure(Lattice.from_parameters(*L.abc, *L.angles), struct.species, struct.frac_coords)
+    els = sorted({x.specie.symbol for x in struct})
+    unknown = sorted({e for e in els if is_metal(e) and e not in UNPAIRED})
+    n_up = sum(UNPAIRED.get(x.specie.symbol, 0) for x in struct)
+    spin = f&quot;    MULTIPLICITY {n_up + 1}\n&quot; if n_up else &quot;&quot;
+    if unknown:
+        spin += f&quot;    ! unpaired electrons of {&#x27;, &#x27;.join(unknown)} not known: set MULTIPLICITY by hand\n&quot;
+    dip = &quot;    SURFACE_DIPOLE_CORRECTION .TRUE.\n    SURF_DIP_DIR Z\n&quot; if slab else &quot;&quot;
+    kinds = &quot;\n&quot;.join(f&quot;    &amp;KIND {e}\n      BASIS_SET DZVP-MOLOPT-SR-GTH\n      POTENTIAL GTH-PBE\n    &amp;END KIND&quot; for e in els)
+    a, b, c = struct.lattice.matrix
+    xyz = &quot;\n&quot;.join(f&quot;      {x.specie.symbol} {x.coords[0]:.6f} {x.coords[1]:.6f} {x.coords[2]:.6f}&quot; for x in struct)
+    return f&quot;&quot;&quot;&amp;GLOBAL
+  PROJECT {project}
+  RUN_TYPE ENERGY
+&amp;END GLOBAL
+&amp;FORCE_EVAL
+  METHOD Quickstep
+  &amp;DFT
+    BASIS_SET_FILE_NAME BASIS_MOLOPT
+    POTENTIAL_FILE_NAME GTH_POTENTIALS
+    CHARGE {charge}
+    UKS .TRUE.
+{spin}{dip}    &amp;MGRID
+      CUTOFF 500
+      REL_CUTOFF 50
+    &amp;END MGRID
+    &amp;SCF
+      EPS_SCF 1.0E-6
+      MAX_SCF 50
+      &amp;OT
+        MINIMIZER DIIS
+      &amp;END OT
+      &amp;OUTER_SCF
+        MAX_SCF 20
+      &amp;END OUTER_SCF
+    &amp;END SCF
+    &amp;XC
+      &amp;XC_FUNCTIONAL PBE
+      &amp;END XC_FUNCTIONAL
+      &amp;VDW_POTENTIAL
+        POTENTIAL_TYPE PAIR_POTENTIAL
+        &amp;PAIR_POTENTIAL
+          TYPE DFTD3(BJ)
+          PARAMETER_FILE_NAME dftd3.dat
+          REFERENCE_FUNCTIONAL PBE
+        &amp;END PAIR_POTENTIAL
+      &amp;END VDW_POTENTIAL
+    &amp;END XC
+  &amp;END DFT
+  &amp;SUBSYS
+    &amp;CELL
+      A {a[0]:.6f} {a[1]:.6f} {a[2]:.6f}
+      B {b[0]:.6f} {b[1]:.6f} {b[2]:.6f}
+      C {c[0]:.6f} {c[1]:.6f} {c[2]:.6f}
+    &amp;END CELL
+    &amp;COORD
+{xyz}
+    &amp;END COORD
+{kinds}
+  &amp;END SUBSYS
+&amp;END FORCE_EVAL
+&quot;&quot;&quot;</code></pre></details>
+<p class="xp-show"><span class="xp-lab">Show</span> <a href="pipeline_code.html#pc-dft">the DFT step of the pipeline page</a> for the loop diagram, <a href="pipeline_code.html#pc-dftcode">our DFT program</a> for the electron shells of zinc, and <a href="pipeline_code.html#pc-dftreal">PySCF on the linker</a> for its orbitals: 22 filled orbitals &times; 2 = 44 electrons.</p>
+<h2 class="section-title" id="xp-chgnet" data-toc="CHGNet"><span class="stitle-num">0</span>CHGNet: the Energy the Pipeline Uses</h2>
+<p class="pc-point">CHGNet is a neural network trained on about 1.58 million DFT calculations. It gives a DFT-like energy and forces for a slab on a GPU, where DFT would need a supercomputer.</p>
+<div class="xp-say"><p class="xp-lab">Say</p><p>CHGNet was trained on the Materials Project data: energies, forces and stresses from PBE calculations <a class="ev" href="evidence.html#E21">E21</a>. It has 412,525 fitted numbers.</p><p>It does not count electrons. The element enters in one line: Z picks row Z &minus; 1 of a learned table. Atoms closer than 6 &Aring; are joined in its graph <a class="ev" href="evidence.html#E22">E22</a>.</p><p>Relaxing the ZIF-8 cell with CHGNet ends at &minus;6.2795401 eV per atom, the same bulk energy the team's GPU run used, to every digit <a class="ev" href="evidence.html#E23">E23</a>.</p></div>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> CHGNet source: the element becomes a learned vector (AtomEmbedding)</summary><div class="xp-src"><code>chgnet/model/encoders.py, class AtomEmbedding</code> (installed library) &middot; <a href="https://github.com/CederGroupHub/chgnet">the library on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>class AtomEmbedding(nn.Module):
+    &quot;&quot;&quot;Encode an atom by its atomic number using a learnable embedding layer.&quot;&quot;&quot;
+
+    def __init__(self, atom_feature_dim: int, max_num_elements: int = 94) -&gt; None:
+        &quot;&quot;&quot;Initialize the Atom featurizer.
+
+        Args:
+            atom_feature_dim (int): dimension of atomic embedding.
+            max_num_elements (int): maximum number of elements in the dataset.
+                Default = 94
+        &quot;&quot;&quot;
+        super().__init__()
+        self.embedding = nn.Embedding(max_num_elements, atom_feature_dim)
+
+    def forward(self, atomic_numbers: Tensor) -&gt; Tensor:
+        &quot;&quot;&quot;Convert the structure to a atom embedding tensor.
+
+        Args:
+            atomic_numbers (Tensor): [n_atom, 1].
+
+        Returns:
+            atom_fea (Tensor): atom embeddings [n_atom, atom_feature_dim].
+        &quot;&quot;&quot;
+        return self.embedding(atomic_numbers)</code></pre></details>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> CHGNet source: the forward pass, from graph to energy and forces</summary><div class="xp-src"><code>chgnet/model/model.py, CHGNet.forward (excerpt)</code> (installed library) &middot; <a href="https://github.com/CederGroupHub/chgnet">the library on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>                m (Tensor) : magnetic moments of sites [num_batch_atoms, 3]
+        &quot;&quot;&quot;
+        prediction = {}
+        atoms_per_graph = torch.bincount(g.atom_owners)
+        prediction[&quot;atoms_per_graph&quot;] = atoms_per_graph
+
+        # Embed Atoms, Bonds and Angles
+        atom_feas = self.atom_embedding(
+            g.atomic_numbers - 1
+        )  # let H be the first embedding column
+        bond_feas = self.bond_embedding(g.bond_bases_ag)
+        bond_weights_ag = self.bond_weights_ag(g.bond_bases_ag)
+        bond_weights_bg = self.bond_weights_bg(g.bond_bases_bg)
+        if len(g.angle_bases) != 0:
+            angle_feas = self.angle_embedding(g.angle_bases)
+
+        # Message Passing
+        for idx, (atom_layer, bond_layer, angle_layer) in enumerate(
+            zip(
+                self.atom_conv_layers[:-1],
+                self.bond_conv_layers,
+                self.angle_layers,
+                strict=False,
+            )
+        ):
+            # Atom Conv
+            atom_feas = atom_layer(
+                atom_feas=atom_feas,
+                bond_feas=bond_feas,
+                bond_weights=bond_weights_ag,
+                atom_graph=g.batched_atom_graph,
+                directed2undirected=g.directed2undirected,
+            )
+
+            # Bond Conv
+            if len(g.angle_bases) != 0 and bond_layer is not None:
+                bond_feas = bond_layer(
+                    atom_feas=atom_feas,
+                    bond_feas=bond_feas,
+                    bond_weights=bond_weights_bg,
+                    angle_feas=angle_feas,
+                    bond_graph=g.batched_bond_graph,
+                )
+
+                # Angle Update
+                if angle_layer is not None:
+                    angle_feas = angle_layer(
+                        atom_feas=atom_feas,
+                        bond_feas=bond_feas,
+                        angle_feas=angle_feas,
+                        bond_graph=g.batched_bond_graph,
+                    )
+            if idx == self.n_conv - 2:
+                if return_atom_feas:
+                    prediction[&quot;atom_fea&quot;] = torch.split(
+                        atom_feas, atoms_per_graph.tolist()
+                    )
+                # Compute site-wise magnetic moments
+                if compute_magmom:
+                    magmom = torch.abs(self.site_wise(atom_feas))
+                    prediction[&quot;m&quot;] = list(
+                        torch.split(magmom.view(-1), atoms_per_graph.tolist())
+                    )
+
+        # Last conv layer
+        atom_feas = self.atom_conv_layers[-1](
+            atom_feas=atom_feas,
+            bond_feas=bond_feas,
+            bond_weights=bond_weights_ag,
+            atom_graph=g.batched_atom_graph,
+            directed2undirected=g.directed2undirected,
+        )
+        if self.readout_norm is not None:
+            atom_feas = self.readout_norm(atom_feas)
+
+        # Aggregate nodes and ReadOut
+        if self.mlp_first:
+            energies = self.mlp(atom_feas)
+            energy = self.pooling(energies, g.atom_owners).view(-1)
+            if return_site_energies:
+                prediction[&quot;site_energies&quot;] = torch.split(
+                    energies.squeeze(1), atoms_per_graph.tolist()
+                )
+            if return_crystal_feas:
+                prediction[&quot;crystal_fea&quot;] = self.pooling(atom_feas, g.atom_owners)
+        else:  # ave or attn to create crystal_fea first
+            crystal_feas = self.pooling(atom_feas, g.atom_owners)
+            energy = self.mlp(crystal_feas).view(-1) * atoms_per_graph
+            if return_crystal_feas:
+                prediction[&quot;crystal_fea&quot;] = crystal_feas
+
+        # Compute force
+        if compute_force:
+            # Need to retain_graph here, because energy is used in loss function,
+            # so its gradient need to be calculated later
+            # The graphs of force and stress need to be created for same reason.
+            force = torch.autograd.grad(
+                energy.sum(), g.atom_positions, create_graph=True, retain_graph=True
+            )
+            prediction[&quot;f&quot;] = [-1 * force_dim for force_dim in force]
+
+        # Compute stress
+        if compute_stress:
+            stress = torch.autograd.grad(
+                energy.sum(), g.strains, create_graph=True, retain_graph=True
+            )
+            # Convert Stress unit from eV/A^3 to GPa
+            scale = 1 / g.volumes * 160.21766208
+            stress = [i * j for i, j in zip(stress, scale, strict=False)]
+            prediction[&quot;s&quot;] = stress
+
+        # Normalize energy if model is intensive
+        if self.is_intensive:
+            energy /= atoms_per_graph
+        prediction[&quot;e&quot;] = energy</code></pre></details>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> How our pipeline calls CHGNet: class Engine (static energies, fixed-cell relaxation, water)</summary><div class="xp-src"><code>code/morphology/pipeline_walkthrough/mofwulff.py</code>, lines 607&ndash;632 &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/code/morphology/pipeline_walkthrough/mofwulff.py#L607-L632">open these lines on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>class Engine:
+    &quot;&quot;&quot;CHGNet wrapper: static energies (batched) and fixed-cell relaxations.&quot;&quot;&quot;
+    def __init__(self, device=None):
+        import torch
+        from chgnet.model import CHGNet
+        self.device = device or (&quot;cuda&quot; if torch.cuda.is_available() else &quot;cpu&quot;)
+        self.model = CHGNet.load(use_device=self.device, verbose=False)
+
+    def static(self, structs):
+        # batches of 4 on a GPU; one at a time on a CPU, where a batch of large slabs can exhaust the memory
+        preds = self.model.predict_structure(list(structs), task=&quot;e&quot;, batch_size=4 if self.device == &quot;cuda&quot; else 1)
+        preds = preds if isinstance(preds, list) else [preds]
+        return [float(p[&quot;e&quot;]) * len(s) for p, s in zip(preds, structs)]
+
+    def relax(self, s, fmax, steps):
+        from chgnet.model import StructOptimizer
+        r = StructOptimizer(model=self.model, use_device=self.device).relax(
+            s, fmax=fmax, steps=steps, relax_cell=False, verbose=False)
+        tr = r[&quot;trajectory&quot;]
+        f = float(np.linalg.norm(np.array(tr.forces[-1]), axis=1).max())
+        return float(tr.energies[-1]), r[&quot;final_structure&quot;], len(tr.energies), f
+
+    def water(self, fmax=0.02):
+        mol = Molecule([&quot;O&quot;, &quot;H&quot;, &quot;H&quot;], [[0, 0, 0], [0.757, 0.586, 0], [-0.757, 0.586, 0]])
+        e, _, _, _ = self.relax(mol.get_boxed_structure(15, 15, 15), fmax, 300)
+        return e</code></pre></details>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> The model size and graph cut-offs, read from the loaded model (s3_ml.py)</summary><div class="xp-src"><code>code/morphology/pipeline_walkthrough/s3_ml.py</code>, lines 9&ndash;15 &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/code/morphology/pipeline_walkthrough/s3_ml.py#L9-L15">open these lines on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>m = CHGNet.load()
+out[&quot;chgnet_params&quot;] = sum(p.numel() for p in m.parameters())
+# graph
+g = m.graph_converter(s)
+ag, bg = g.atom_graph, g.bond_graph
+out[&quot;graph&quot;] = dict(atom_cutoff=float(m.graph_converter.atom_graph_cutoff), bond_cutoff=float(m.graph_converter.bond_graph_cutoff),
+                    n_atoms=len(s), n_atom_edges=int(ag.shape[0]), n_bond_edges=int(len(g.bond_graph)))</code></pre></details>
+<p class="xp-show"><span class="xp-lab">Show</span> <a href="pipeline_code.html#pc-chgnet">the CHGNet step</a>: what CHGNet sees around one zinc atom, and how the ZIF-8 cell settles in 41 steps.</p>
+<h2 class="section-title" id="xp-mace" data-toc="MACE"><span class="stitle-num">0</span>MACE: a Second Model as a Check</h2>
+<p class="pc-point">MACE is built differently from CHGNet but trained on the same kind of data. Where the two agree, the result does not hinge on which model was picked.</p>
+<div class="xp-say"><p class="xp-lab">Say</p><p>On the ZIF-8 cell the forces from CHGNet and MACE agree: correlation r = 0.998 over all 828 force components <a class="ev" href="evidence.html#E25">E25</a>.</p><p>MACE re-scored all 20 slabs of the four benchmark MOFs. The order of the faces is nearly the same: rank correlation 1.00 for ZIF-8, 0.94 for HKUST-1, 1.00 for Mg-MOF-74 and 1.00 for UiO-66 <a class="ev" href="evidence.html#E26">E26</a>.</p><p>Two models agreeing is a consistency check. It does not prove either equals DFT; that is the CP2K run <span class="xp-tag-open">not yet tested</span>.</p></div>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> MACE source: the forward pass (excerpt)</summary><div class="xp-src"><code>mace/modules/models.py, ScaleShiftMACE.forward (excerpt)</code> (installed library) &middot; <a href="https://github.com/ACEsuit/mace">the library on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>        # Atomic energies
+        node_e0 = self.atomic_energies_fn(data[&quot;node_attrs&quot;])[
+            num_atoms_arange, node_heads
+        ]
+        e0 = scatter_sum(
+            src=node_e0, index=data[&quot;batch&quot;], dim=0, dim_size=num_graphs
+        ).to(
+            vectors.dtype
+        )  # [n_graphs, num_heads]
+
+        # Embeddings
+        node_feats = self.node_embedding(data[&quot;node_attrs&quot;])
+        edge_attrs = self.spherical_harmonics(vectors)
+        edge_feats, cutoff = self.radial_embedding(
+            lengths, data[&quot;node_attrs&quot;], data[&quot;edge_index&quot;], self.atomic_numbers
+        )
+        # ... (lines not shown: optional pair / embedding terms)
+
+        for i, (interaction, product) in enumerate(
+            zip(self.interactions, self.products)
+        ):
+            node_attrs_slice = data[&quot;node_attrs&quot;]
+            if is_lammps and i &gt; 0:
+                node_attrs_slice = node_attrs_slice[: lammps_natoms[0]]
+            node_feats, sc = interaction(
+                node_attrs=node_attrs_slice,
+                node_feats=node_feats,
+                edge_attrs=edge_attrs,
+                edge_feats=edge_feats,
+                edge_index=data[&quot;edge_index&quot;],
+                cutoff=cutoff,
+                first_layer=(i == 0),
+                lammps_class=lammps_class,
+                lammps_natoms=lammps_natoms,
+            )
+            if is_lammps and i == 0:
+                node_attrs_slice = node_attrs_slice[: lammps_natoms[0]]
+            node_feats = product(
+                node_feats=node_feats, sc=sc, node_attrs=node_attrs_slice
+            )
+            node_feats_list.append(node_feats)
+
+        for i, readout in enumerate(self.readouts):
+            feat_idx = -1 if len(self.readouts) == 1 else i
+            node_es_list.append(
+                readout(node_feats_list[feat_idx], node_heads)[
+                    num_atoms_arange, node_heads
+                ]
+            )
+
+        node_feats_out = torch.cat(node_feats_list, dim=-1)
+        node_inter_es = torch.sum(torch.stack(node_es_list, dim=0), dim=0)
+        node_inter_es = self.scale_shift(node_inter_es, node_heads)
+        inter_e = scatter_sum(node_inter_es, data[&quot;batch&quot;], dim=-1, dim_size=num_graphs)
+
+        total_energy = e0 + inter_e
+        node_energy = safe_double(node_e0.clone()) + safe_double(node_inter_es.clone())
+
+        forces, virials, stress, hessian, edge_forces, _ = get_outputs(
+            energy=inter_e,
+            positions=positions,
+            displacement=displacement,
+            vectors=vectors,
+            cell=cell,
+            pbc=pbc,
+            training=training,
+            compute_force=compute_force,
+            compute_virials=compute_virials,
+            compute_stress=compute_stress,
+            compute_hessian=compute_hessian,</code></pre></details>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> MACE on ZIF-8 and the force comparison with CHGNet (s3_ml.py)</summary><div class="xp-src"><code>code/morphology/pipeline_walkthrough/s3_ml.py</code>, lines 54&ndash;68 &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/code/morphology/pipeline_walkthrough/s3_ml.py#L54-L68">open these lines on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code># MACE
+from mace.calculators import mace_mp
+atoms = AseAtomsAdaptor.get_atoms(s)
+for name, model in [(&quot;MACE-MP-0 medium&quot;, &quot;medium&quot;)]:
+    calc = mace_mp(model=model, default_dtype=&quot;float64&quot;, device=&quot;cpu&quot;)
+    atoms.calc = calc
+    t = time.time(); e = atoms.get_potential_energy(); f = atoms.get_forces()
+    out[&quot;mace_bulk&quot;] = dict(model=name, e_per_atom=float(e / len(s)), fmax=float(np.abs(f).max()), seconds=round(time.time() - t, 2), forces=np.round(f, 4).tolist())
+    mm = calc.models[0]
+    out[&quot;mace_info&quot;] = dict(r_max=float(mm.r_max), num_interactions=int(mm.num_interactions), correlation=str(getattr(mm.products[0].symmetric_contractions, &quot;correlation&quot;, &quot;?&quot;)) if hasattr(mm, &quot;products&quot;) else &quot;?&quot;,
+                            params=int(sum(p.numel() for p in mm.parameters())))
+    print(out[&quot;mace_bulk&quot;][&quot;e_per_atom&quot;], out[&quot;mace_info&quot;])
+fc, fmace = np.array(out[&quot;chgnet_bulk&quot;][&quot;forces&quot;]), np.array(out[&quot;mace_bulk&quot;][&quot;forces&quot;])
+out[&quot;force_corr&quot;] = float(np.corrcoef(fc.ravel(), fmace.ravel())[0, 1])
+print(&quot;force corr&quot;, out[&quot;force_corr&quot;])</code></pre></details>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> In the screen notebook any of these models can replace CHGNet: make_calculator()</summary><div class="xp-src"><code>notebooks/v6/MOF_v6_RadhaKrishna.ipynb</code>, the cell that begins <code>%%writefile /content/mofscale.py</code>, lines 84&ndash;125 of that cell &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/notebooks/v6/MOF_v6_RadhaKrishna.ipynb">open the notebook on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>def make_calculator(name, device=None, **kw):
+    &quot;&quot;&quot;ASE calculator by short name. Each one needs its own pip package (see notebook cell 16a).
+    chgnet        CHGNet (MPtrj)                         pip: chgnet
+    mace-mp       MACE-MP-0 medium (MPtrj)               pip: mace-torch
+    mace-mpa      MACE-MPA-0 (MPtrj + Alexandria)        pip: mace-torch
+    mace-omat     MACE-OMAT-0 (OMat24)                   pip: mace-torch
+    mace-file     any MACE model file, e.g. uMOF-MH from figshare (kw: path, head)
+    orb-v3        orb-v3 conservative, OMat24            pip: orb-models
+    uma-odac      Meta UMA, ODAC task (MOF + H2O DFT)    pip: fairchem-core, Hugging Face access to facebook/UMA
+    &quot;&quot;&quot;
+    import torch
+    device = device or (&quot;cuda&quot; if torch.cuda.is_available() else &quot;cpu&quot;)
+    n = name.lower()
+    if n == &quot;chgnet&quot;:
+        from chgnet.model.dynamics import CHGNetCalculator
+        return CHGNetCalculator(use_device=device)
+    if n in (&quot;mace-mp&quot;, &quot;mace-mpa&quot;, &quot;mace-omat&quot;):
+        from mace.calculators import mace_mp
+        model = {&quot;mace-mp&quot;: &quot;medium&quot;, &quot;mace-mpa&quot;: &quot;medium-mpa-0&quot;, &quot;mace-omat&quot;: &quot;medium-omat-0&quot;}[n]
+        return mace_mp(model=kw.get(&quot;model&quot;, model), default_dtype=kw.get(&quot;dtype&quot;, &quot;float32&quot;), device=device)
+    if n == &quot;mace-file&quot;:
+        from mace.calculators import MACECalculator
+        args = dict(model_paths=kw[&quot;path&quot;], device=device, default_dtype=kw.get(&quot;dtype&quot;, &quot;float32&quot;))
+        if kw.get(&quot;head&quot;):
+            args[&quot;head&quot;] = kw[&quot;head&quot;]
+        return MACECalculator(**args)
+    if n == &quot;orb-v3&quot;:
+        from orb_models.forcefield import pretrained
+        try:                                           # orb-models &gt;= 0.6
+            from orb_models.forcefield.inference.calculator import ORBCalculator
+        except ImportError:                            # older releases
+            from orb_models.forcefield.calculator import ORBCalculator
+        out = getattr(pretrained, kw.get(&quot;model&quot;, &quot;orb_v3_conservative_inf_omat&quot;))(
+            device=device, precision=kw.get(&quot;precision&quot;, &quot;float32-high&quot;))
+        if isinstance(out, tuple):                     # (model, atoms_adapter) in &gt;= 0.6
+            return ORBCalculator(out[0], out[1], device=device)
+        return ORBCalculator(out, device=device)
+    if n == &quot;uma-odac&quot;:
+        from fairchem.core import FAIRChemCalculator, pretrained_mlip
+        pu = pretrained_mlip.get_predict_unit(kw.get(&quot;model&quot;, &quot;uma-s-1p2&quot;), device=device)
+        return FAIRChemCalculator(pu, task_name=kw.get(&quot;task&quot;, &quot;odac&quot;))
+    raise ValueError(f&quot;unknown model {name!r}&quot;)</code></pre></details>
+<h2 class="section-title" id="xp-gamma" data-toc="Surface energy and shape"><span class="stitle-num">0</span>Surface Energy and the Shape</h2>
+<p class="pc-point">The surface energy is the energy the cut costs per square metre. The crystal shape follows from the surface energies by the Wulff construction.</p>
+<div class="xp-say"><p class="xp-lab">Say</p><p>Energy of the slab, minus the same atoms inside the crystal, minus the water used to mend the cut bonds, divided by the two surfaces.</p><p>The water is priced as liquid water at 25 &deg;C, &Delta;&mu; = &minus;0.5695 eV, from the NIST-JANAF and CODATA tables <a class="ev" href="evidence.html#E14">E14</a>. With water priced as a free molecule at 0 K, the earlier notebook gave impossible negative values.</p><p>ZIF-8 in liquid water: {110} 0.0565, {100} 0.0829, {111} 0.0709 J/m&sup2;. {100} vanishes when its energy is above &radic;2 = 1.414 times that of {110}; here it is 1.467, so only {110} is left <a class="ev" href="evidence.html#E27">E27</a> <a class="ev" href="evidence.html#E29">E29</a>.</p></div>
+<div class="xp-eq">&gamma; = [ E<sub>slab</sub> &minus; N&middot;e<sub>bulk</sub> &minus; n<sub>H&#8322;O</sub>(E<sub>H&#8322;O</sub> + &Delta;&mu;) ] / 2A &times; 16.0218 &nbsp; (J/m&sup2;)</div>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> gamma_J_m2() and the water chemical potentials from NIST-JANAF and CODATA</summary><div class="xp-src"><code>code/morphology/pipeline_walkthrough/mofwulff.py</code>, lines 635&ndash;655 &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/code/morphology/pipeline_walkthrough/mofwulff.py#L635-L655">open these lines on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>def gamma_J_m2(E, n_bulk_atoms, e_bulk_atom, n_water, e_water, area, dmu_water=0.0):
+    &quot;&quot;&quot;gamma = (E_slab - N e_bulk - n_H2O (E_H2O + dmu)) / 2A, in J/m^2.
+
+    dmu_water = mu_H2O - E_H2O (eV per molecule). dmu = 0 takes the water from an isolated molecule at 0 K
+    (no thermal energy, no entropy), which is the most favourable water there can be and makes strongly
+    hydrated faces come out too low, even negative. Stored columns gamma_*_J_m2 keep dmu = 0 so they stay
+    comparable with earlier runs; the shape (step 8) uses the condition in config[&quot;water_dmu_eV&quot;].&quot;&quot;&quot;
+    return (E - n_bulk_atoms * e_bulk_atom - n_water * (e_water + dmu_water)) / (2 * area) * EV_A2_TO_J_M2
+
+
+# Water chemical potential relative to the 0 K molecule, eV per molecule (no zero-point energy on either
+# side, as usual in ab initio thermodynamics). NIST-JANAF H-064: H(298.15)-H(0) = 9.904 kJ/mol,
+# S(298.15) = 188.834 J/mol/K, S(400) = 198.788, H(400)-H(298.15) = 3.452; CODATA: Gibbs energy of
+# vaporisation at 298.15 K = 8.547 kJ/mol. dmu(T, p) = [H(T) - H(0)] - T S(T) + kT ln(p / 1 bar).
+WATER_DMU_EV = {
+    &quot;0K_molecule&quot;: 0.0,
+    &quot;vapour_298K_1bar&quot;: -0.4809,
+    &quot;liquid_298K&quot;: -0.5695,
+    &quot;vapour_298K_RH50&quot;: -0.5874,
+    &quot;vapour_400K_1bar&quot;: -0.6857,
+}</code></pre></details>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> The Wulff construction: wulff()</summary><div class="xp-src"><code>code/morphology/pipeline_walkthrough/mofwulff.py</code>, lines 672&ndash;727 &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/code/morphology/pipeline_walkthrough/mofwulff.py#L672-L727">open these lines on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>def wulff(conv, families, gammas, rotations, bounded=None):
+    &quot;&quot;&quot;Wulff polyhedron from the true point group (not the lattice symmetry).
+
+    families: list of family dicts (members include every symmetry-equivalent hkl and -hkl)
+    gammas:   {family key: gamma}. Each member plane: n.x &lt;= gamma, n = unit reciprocal vector.
+    Returns dict with vertices, faces [(polygon, family key)], area fractions, volume,
+    principal extents, bounded flag (False -&gt; open along a direction: needle/rod limit).
+    &quot;&quot;&quot;
+    from scipy.optimize import linprog
+    from scipy.spatial import ConvexHull, HalfspaceIntersection
+    R = conv.lattice.reciprocal_lattice_crystallographic
+    planes = []
+    for f in families:
+        if f[&quot;key&quot;] not in gammas or not np.isfinite(gammas[f[&quot;key&quot;]]):
+            continue
+        g = gammas[f[&quot;key&quot;]]
+        for h in f[&quot;members&quot;]:
+            n = R.get_cartesian_coords(h); n = n / np.linalg.norm(n)
+            planes.append((n, g, f[&quot;key&quot;]))
+    if not planes:
+        return None
+    gmax = max(p[1] for p in planes)
+    A = np.array([p[0] for p in planes]); bvec = np.array([p[1] for p in planes])
+    open_dirs = []
+    if bounded is not True:
+        for d in DIRS[::4]:
+            res = linprog(-d, A_ub=A, b_ub=bvec, bounds=[(None, None)] * 3, method=&quot;highs&quot;)
+            if res.status == 3:
+                open_dirs.append(d)
+    bounded = not open_dirs
+    if not bounded:   # clip with a box so it can be drawn; clipped faces are labelled &#x27;open&#x27;
+        L = 6 * gmax
+        for n in np.eye(3):
+            for s in (1, -1):
+                planes.append((s * n, L, &quot;open&quot;))
+    hs = np.array([[*n, -g] for n, g, _ in planes])
+    V = HalfspaceIntersection(hs, np.zeros(3)).intersections
+    V = np.unique(np.round(V, 8), axis=0)
+    hull = ConvexHull(V)
+    faces, area = [], Counter()
+    for n, g, key in planes:
+        on = V[np.abs(V @ n - g) &lt; 1e-5 * max(1, g)]
+        if len(on) &lt; 3:
+            continue
+        ctr = on.mean(0); u = on[0] - ctr; u /= np.linalg.norm(u); w = np.cross(n, u)
+        poly = on[np.argsort(np.arctan2((on - ctr) @ w, (on - ctr) @ u))]
+        a = 0.5 * np.linalg.norm(sum(np.cross(poly[i], poly[(i + 1) % len(poly)]) for i in range(len(poly))))
+        if a &lt; 1e-9:
+            continue
+        faces.append((poly, key)); area[key] += a
+    tot = sum(v for k, v in area.items() if k != &quot;open&quot;)
+    frac = {k: v / sum(area.values()) for k, v in area.items()}
+    ext = np.linalg.svd(V - V.mean(0), compute_uv=False)
+    axes = np.linalg.svd(V - V.mean(0))[2]
+    return dict(vertices=V, faces=faces, area_fractions=frac, volume=hull.volume, extents=ext, axes=axes,
+                bounded=bounded, open_dirs=[d.tolist() for d in open_dirs])</code></pre></details>
+<p class="xp-show"><span class="xp-lab">Show</span> <a href="pipeline_code.html#pc-gamma">the surface-energy step</a> has a slider for the water condition, and <a href="pipeline_code.html#pc-wulff">the Wulff step</a> builds the shape live.</p>
+<h2 class="section-title" id="xp-nb" data-toc="The notebooks"><span class="stitle-num">0</span>Every Notebook of the Morphology Work</h2>
+<p class="pc-point">Each notebook added one thing to the one before. The modules inside them are the same files as in the repository.</p>
+<div class="table-wrap"><table class="data-table "><thead><tr><td>Notebook</td><td>What it does</td><td>Status</td></tr></thead><tbody><tr><td class="dt-note"><code>code/morphology/steps1_8_check/MOF_Wulff_steps1-8.ipynb</code></td><td class="dt-note">CIF to Wulff shape, steps 1 to 8: whole building-block slabs, water caps on cut bonds, CHGNet energies, DFT plan</td><td class="dt-note">Run on 4 benchmark MOFs; checked outside Colab</td></tr><tr><td class="dt-note"><code>&hellip;/nb_2026-11-14/MOF_Wulff_steps1_8_plus_GNN.ipynb</code></td><td class="dt-note">Adds a graph neural network (GNN) that learns surface energy from the slab, to skip the slow relaxation</td><td class="dt-note">Gave 6 negative surface energies</td></tr><tr><td class="dt-note"><code>&hellip;/nb_2026-11-14/MOF_Wulff_steps1_8_plus_GNN_corrected.ipynb</code></td><td class="dt-note">The correction: water priced as liquid water, capping rule fixed (K1&ndash;K4, K11, K12)</td><td class="dt-note">No negative values in 109 relaxed slabs</td></tr><tr><td class="dt-note"><code>&hellip;/nb_2026-11-15_v4_isha/MOF_Wulff_steps1-8_plus_GNN_v4.ipynb</code></td><td class="dt-note">Team version v4, with the morphology spectrum (how far each other shape is)</td><td class="dt-note">The corrections were merged into the team notebook (v5), on which v6 is built</td></tr><tr><td class="dt-note"><code>notebooks/v6/MOF_v6_&lt;name&gt;.ipynb</code></td><td class="dt-note">The 200-MOF screen: picks the MOFs from QMOF, splits them into 7 parts, runs each part on a GPU, one notebook per team member</td><td class="dt-note">Run by the team, November 2026</td></tr><tr><td class="dt-note"><code>notebooks/v6_fix/MOF_v6_rerun_&lt;name&gt;_partNof4_Kaggle.ipynb</code></td><td class="dt-note">The re-run of the 95 MOFs touched by the problems found in the check, with the corrected module, on Kaggle's two GPUs</td><td class="dt-note">Part 1 <span class="xp-tag-ok">done</span>, parts 2&ndash;4 <span class="xp-tag-run">running</span></td></tr></tbody></table></div>
+<div class="xp-say"><p class="xp-lab">Say</p><p>Every screen notebook writes the same four modules from its cells: mofwulff (the ten steps), mofgnn (the GNN), morphspec (the morphology spectrum) and mofscale (choosing and running many MOFs). The GNN is built but not trained on the screen yet: the team decided to collect more data first.</p></div>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> The settings every team member ran with (v6, cell 4)</summary><div class="xp-src"><code>notebooks/v6/MOF_v6_RadhaKrishna.ipynb</code>, the cell that begins <code># 4. Settings</code>, lines 1&ndash;22 of that cell &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/notebooks/v6/MOF_v6_RadhaKrishna.ipynb">open the notebook on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code># 4. Settings
+QUICK_TEST   = False   #@param {type:&quot;boolean&quot;}
+ONLY         = &quot;&quot;      #@param {type:&quot;string&quot;}
+CAP          = &quot;water&quot; #@param [&quot;water&quot;, &quot;bare&quot;, &quot;both&quot;]
+RELAX_STEPS  = 800     #@param {type:&quot;integer&quot;}
+FMAX         = 0.05    #@param {type:&quot;number&quot;}
+RELAX_TOP_K  = 2       #@param {type:&quot;integer&quot;}
+MAX_TERMS    = 8       #@param {type:&quot;integer&quot;}
+N_FAMILIES   = 4       #@param {type:&quot;integer&quot;}
+MAX_INDEX    = 1       #@param {type:&quot;integer&quot;}
+THICKNESS    = 15.0    #@param {type:&quot;number&quot;}
+VACUUM       = 15.0    #@param {type:&quot;number&quot;}
+SYMPREC      = 0.1     #@param {type:&quot;number&quot;}
+DISORDER     = &quot;majority&quot; #@param [&quot;majority&quot;, &quot;reject&quot;]
+# QUICK_TEST = static energies only (seconds per MOF). Not publishable; use it to check that a MOF runs.
+WATER_DMU_EV = -0.5695  #@param {type:&quot;number&quot;}
+# Water condition for the shapes and the GNN labels: chemical potential of water relative to a free molecule
+# at 0 K, in eV. -0.5695 = liquid water at 25 C (default); -0.4809 = vapour, 25 C, 1 bar; 0 = the old
+# reference, which gave negative surface energies.
+RUN_GNN = False  #@param {type:&quot;boolean&quot;}
+# RUN_GNN = False: &quot;Run all&quot; skips the GNN cells (9-13, 15a-15c, 17d) and tier B. Turn it on later to train the GNN
+# on everything this run produces (the relaxed slabs are kept on Drive).</code></pre></details>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> mofgnn: what the GNN learns and why (v6, cell 5)</summary><div class="xp-src"><code>notebooks/v6/MOF_v6_RadhaKrishna.ipynb</code>, the cell that begins <code>%%writefile /content/mofgnn.py</code>, lines 2&ndash;30 of that cell &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/notebooks/v6/MOF_v6_RadhaKrishna.ipynb">open the notebook on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>&quot;&quot;&quot;GNN surrogate for MOF slab surface energies (option a: structure graph -&gt; gamma).
+
+Teacher : steps 1-6 of mofwulff (healed slab + CHGNet relaxation) -&gt; gamma_relaxed per (MOF, face, termination)
+Student : a message-passing GNN on the atom graph of the *unrelaxed* healed slab -&gt; gamma
+Then    : lowest predicted gamma per face family -&gt; mofwulff.wulff -&gt; habit (unchanged step 8)
+
+Design rules (each one is a choice, documented here so it can be defended):
+  * Input geometry = UNRELAXED healed slab (steps 1-5 only). Relaxation is the expensive step the
+    student is meant to skip, so it cannot be an input at inference. Training on relaxed CIFs would
+    give a model that needs CHGNet relaxation before it can be used.
+  * Edges = the pipeline&#x27;s own bond rules (mofwulff.bond_kind: org / MM / ML / MO), periodic in-plane.
+  * Readout is physical: each atom gets an excess energy e_i (eV); gamma = sum(e_i) / (2A).
+    This mirrors gamma = (E_slab - N e_bulk - n E_H2O) / 2A, so the model is size-consistent
+    (thicker slab or bigger surface cell -&gt; same gamma).
+  * Split by MOF (leave-one-MOF-out, or grouped k-fold for &gt;10 MOFs). A MOF in the test fold never
+    appears in training.
+  * Baselines are run in every fold: constant mean, linear fit on broken bonds per area, and (when the
+    label is relaxed gamma) CHGNet static gamma. The GNN is only useful if it beats them.
+  * Surface-localised readout: e_i is multiplied by a smooth cutoff w(depth) that is 1 at the surface
+    and 0 deeper than DEPTH_MAX. Atoms deep inside the slab are bulk, so they must add nothing; without
+    this, a small per-atom bias adds up in thick slabs (MIL-101: 14,700-atom slabs -&gt; gamma -0.45).
+  * positive=True (default for target=&quot;gamma&quot;) makes gamma = softplus(raw): a crystal with a Wulff shape
+    needs gamma &gt; 0 on every face.
+  * BFDH (geometry only, project note &quot;CIF to Shape&quot;): d_eff = d_hkl / n, n = first order whose
+    structure factor is not cancelled; growth distance proportional to 1/d_eff. Used as a baseline in
+    cross-validation and as a cross-check printed next to every GNN prediction.
+  * target=&quot;delta&quot; learns gamma_relaxed - gamma_static instead (needs one CHGNet single point per slab
+    at inference, seconds on a GPU). target=&quot;gamma&quot; needs no CHGNet at all.
+&quot;&quot;&quot;</code></pre></details>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> morphspec: the morphology spectrum (v6, cell 6)</summary><div class="xp-src"><code>notebooks/v6/MOF_v6_RadhaKrishna.ipynb</code>, the cell that begins <code>%%writefile /content/morphspec.py</code>, lines 2&ndash;29 of that cell &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/notebooks/v6/MOF_v6_RadhaKrishna.ipynb">open the notebook on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>&quot;&quot;&quot;Morphology spectrum: every distinct Wulff shape class that a MOF&#x27;s face set can produce when the
+relative surface energies change, and how far each class is from the favoured (computed) shape.
+
+Structure only, by design: no solvent, temperature, additive or concentration inputs anywhere.
+
+Definitions (documented so the output can be defended):
+  * Face set: the face families that have a gamma (from CHGNet, the GNN or BFDH). Low-index only
+    (MAX_INDEX of the pipeline), so faces such as {211} can never appear.
+  * Map axes: gamma ratios r_k = gamma_k / gamma_ref, ref = {100} if present, else the first family.
+    A Wulff shape depends only on these ratios (it is scale-invariant), so n faces give n-1 axes.
+    Cubic {100},{110},{111}: x = gamma{110}/gamma{100}, y = gamma{111}/gamma{100}.
+  * Scan: up to 2 axes -&gt; full grid (default 0.3..2.5, step 0.05, widened to include the favoured
+    and BFDH points). 3 or more axes -&gt; scrambled Sobol points, log-uniform in the same range, in
+    batches until two batches in a row add no new class or max_samples is reached.
+  * Shape class: habit label (mofwulff.name_habit, follows the project note) + the set of faces
+    covering at least FACE_MIN of the surface. Truncated shapes are continuous families, so area
+    fractions are reported as ranges inside a class, not used to split classes.
+  * Distance from the favoured shape (the structure-specific result): for a gamma vector g and the
+    favoured g0, spread = max_k ln(g_k/g0_k) - min_k ln(g_k/g0_k). It does not depend on the overall
+    scale or on the choice of ref. Reported as min_ratio_change_pct = (exp(spread) - 1) * 100:
+    &quot;the gamma ratio of two faces must change by at least this much&quot;. lower_face is the face that
+    becomes relatively cheaper, raise_face the one that becomes dearer. The closest scanned point of
+    each class is refined by bisection along the straight line (in log-gamma space) from g0, and the
+    returned gamma vector is re-checked to be in that class, so the number is an upper bound reached by
+    a real, verified gamma vector.
+  * Favoured gamma &lt;= 0 (e.g. CHGNet for Mg-MOF-74, CALF-20-Cl): no favoured shape and no distances;
+    the class list is still produced (it then reflects symmetry and face set only).
+&quot;&quot;&quot;</code></pre></details>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> mofscale: the scale-up tools (v6, cell 7)</summary><div class="xp-src"><code>notebooks/v6/MOF_v6_RadhaKrishna.ipynb</code>, the cell that begins <code>%%writefile /content/mofscale.py</code>, lines 2&ndash;19 of that cell &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/notebooks/v6/MOF_v6_RadhaKrishna.ipynb">open the notebook on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>&quot;&quot;&quot;Scale-up tools for the MOF Wulff pipeline (notebook sections 15-17, v5).
+
+Section 15  label audit, rescue of unconverged relaxations, gradient-boosting baseline, learning curve
+Section 16  MLIP committee: any ASE calculator as a drop-in Engine; re-score slabs; agreement table
+Section 17  many MOFs: manifest from QMOF (+ any folder/zip of CIFs), stratified tiers, resumable sharded
+            runs, merged results table and plots
+
+Design rules (each one is a choice, written here so it can be defended):
+  * Nothing here changes mofwulff / mofgnn / morphspec. Every number still comes from their functions
+    (run_mof, wulff_report, predict_mof, scan_morphology_map, evaluate_mof).
+  * Folds for every baseline are built exactly like mofgnn.cross_validate (same groups, same seed), so
+    GNN and baselines are scored on the same held-out MOFs.
+  * Tiers: A = relaxed teacher gamma (main results), B = GNN + BFDH (screening, every row flagged),
+    C = static gamma (pretraining labels only, never reported as results).
+  * Runs are resumable and shardable: one done-marker per MOF, results appended after every MOF,
+    one CSV per shard so Colab and Kaggle can run different shards at the same time.
+  * A different teacher model writes into its own results tree (run_mof caches do not record the model).
+&quot;&quot;&quot;</code></pre></details>
+<h2 class="section-title" id="xp-run1" data-toc="The 200-MOF screen"><span class="stitle-num">0</span>The 200-MOF Screen: the First Run</h2>
+<p class="pc-point">200 MOFs were chosen from the QMOF database by a fixed rule and split into 7 parts that the team ran on GPUs. 194 finished.</p>
+<div class="xp-say"><p class="xp-lab">Say</p><p>QMOF provides 24,519 DFT-relaxed structure files. We kept those that were actually synthesised, at most 500 atoms, containing a metal and not duplicated: 16,229.</p><p>From those, 200 with at most 300 atoms, chosen round-robin over metal sets so that rare metals are included, and different crystal systems first. The random seed is fixed, so every team member rebuilds exactly the same list.</p><p>The 200 were split into 7 parts. The team ran them: Rohith 57, Isha 47, Kshitij 38, Keerthi 29 and Radha Krishna 28 MOFs.</p></div>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> Which QMOF structures are kept: build_manifest()</summary><div class="xp-src"><code>notebooks/v6/MOF_v6_RadhaKrishna.ipynb</code>, the cell that begins <code>%%writefile /content/mofscale.py</code>, lines 702&ndash;735 of that cell &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/notebooks/v6/MOF_v6_RadhaKrishna.ipynb">open the notebook on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>def build_manifest(tables, data_dir, max_atoms=500, synthesized_only=True, exclude_formulas_sg=(), log=print):
+    &quot;&quot;&quot;Merge sources, filter, dedupe, annotate strata.
+    Filters: readable; natoms &lt;= max_atoms (cell size controls slab size and cost); contains a metal;
+    QMOF &#x27;synthesized&#x27; flag when present (drops hypothetical MOFs); not a duplicate (reduced formula +
+    space group) of an earlier source or of a MOF already in the pipeline (exclude_formulas_sg).&quot;&quot;&quot;
+    T = pd.concat(tables, ignore_index=True)
+    n0 = len(T)
+    if n0 == 0 or &quot;id&quot; not in T:
+        raise RuntimeError(&quot;build_manifest: the input tables are empty (no CIFs were found). Check the QMOF unpack log above.&quot;)
+    T = annotate(T, data_dir, log=log)
+    T[&quot;natoms&quot;] = pd.to_numeric(T[&quot;natoms&quot;], errors=&quot;coerce&quot;)
+    T[&quot;sg_number&quot;] = pd.to_numeric(T[&quot;sg_number&quot;], errors=&quot;coerce&quot;)
+    steps = [(&quot;readable&quot;, T[&quot;natoms&quot;] &gt; 0)]
+    T = T[steps[-1][1]]
+    if synthesized_only and &quot;synthesized&quot; in T and T[&quot;synthesized&quot;].notna().any():
+        keep = T[&quot;synthesized&quot;].isna() | T[&quot;synthesized&quot;].map(_truthy)
+        steps.append((&quot;synthesized&quot;, keep)); T = T[keep]
+    keep = T[&quot;natoms&quot;] &lt;= max_atoms
+    steps.append((f&quot;natoms &lt;= {max_atoms}&quot;, keep)); T = T[keep]
+    T[&quot;metals&quot;] = T[&quot;formula&quot;].map(lambda f: &quot;+&quot;.join(metals_of(f)))
+    keep = T[&quot;metals&quot;] != &quot;&quot;
+    steps.append((&quot;contains a metal&quot;, keep)); T = T[keep]
+    T[&quot;reduced_formula&quot;] = T[&quot;formula&quot;].map(lambda f: Composition(str(f)).reduced_formula)
+    T[&quot;dup_key&quot;] = T[&quot;reduced_formula&quot;] + &quot;|&quot; + T[&quot;sg_number&quot;].astype(&quot;Int64&quot;).astype(str)
+    excl = set(exclude_formulas_sg)
+    keep = ~T[&quot;dup_key&quot;].isin(excl) &amp; ~T.duplicated(&quot;dup_key&quot;, keep=&quot;first&quot;)
+    steps.append((&quot;not a duplicate&quot;, keep)); T = T[keep]
+    T[&quot;crystal_system&quot;] = T[&quot;crystal_system&quot;].astype(str).str.lower()
+    T[&quot;iso_group&quot;] = [_isoreticular_key(r) for r in T.to_dict(&quot;records&quot;)]
+    T[&quot;stratum&quot;] = T[&quot;metals&quot;] + &quot;|&quot; + T[&quot;crystal_system&quot;]
+    log(f&quot;manifest: {n0} structures in&quot;)
+    for name, mask in steps:
+        log(f&quot;   {name:&lt;22s} -&gt; {int(mask.sum())}&quot;)
+    return T.sort_values(&quot;id&quot;).reset_index(drop=True)</code></pre></details>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> How the 200 are picked: pick_tiers()</summary><div class="xp-src"><code>notebooks/v6/MOF_v6_RadhaKrishna.ipynb</code>, the cell that begins <code>%%writefile /content/mofscale.py</code>, lines 751&ndash;780 of that cell &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/notebooks/v6/MOF_v6_RadhaKrishna.ipynb">open the notebook on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>def pick_tiers(M, n_A=200, n_B=3000, max_atoms_A=300, seed=0):
+    &quot;&quot;&quot;Tier A (relaxed teacher): stratified round-robin over metal sets, so rare metals are in; inside a
+    metal set, different crystal systems / isoreticular groups first; only cells &lt;= max_atoms_A (cost).
+    Tier B (GNN + BFDH screening): a seeded random sample of the rest. Everything else: &#x27;-&#x27;.&quot;&quot;&quot;
+    rng = np.random.default_rng(seed)
+    M = M.copy(); M[&quot;tier&quot;] = &quot;-&quot;
+    candA = M[M[&quot;natoms&quot;] &lt;= max_atoms_A].copy()
+    candA[&quot;_r&quot;] = rng.random(len(candA))
+    queues = {}
+    for metals, g in candA.groupby(&quot;metals&quot;):
+        g = g.sort_values(&quot;_r&quot;)
+        g[&quot;_rank&quot;] = g.groupby(&quot;crystal_system&quot;).cumcount() * 1000 + g.groupby(&quot;iso_group&quot;).cumcount()
+        queues[metals] = list(g.sort_values([&quot;_rank&quot;, &quot;_r&quot;]).index)
+    order = sorted(queues, key=lambda k: (-len(queues[k]), k))
+    picked, used_groups = [], set()
+    while len(picked) &lt; n_A and any(queues.values()):
+        for k in order:
+            while queues[k]:
+                i = queues[k].pop(0)
+                if M.at[i, &quot;iso_group&quot;] in used_groups:
+                    continue
+                picked.append(i); used_groups.add(M.at[i, &quot;iso_group&quot;]); break
+            if len(picked) &gt;= n_A:
+                break
+        if all(not q for q in queues.values()):
+            break
+    M.loc[picked, &quot;tier&quot;] = &quot;A&quot;
+    rest = M[M[&quot;tier&quot;] == &quot;-&quot;].index.to_numpy()
+    M.loc[rng.permutation(rest)[:n_B], &quot;tier&quot;] = &quot;B&quot;
+    return M</code></pre></details>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> How the list is split into parts: _shard()</summary><div class="xp-src"><code>notebooks/v6/MOF_v6_RadhaKrishna.ipynb</code>, the cell that begins <code>%%writefile /content/mofscale.py</code>, lines 784&ndash;786 of that cell &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/notebooks/v6/MOF_v6_RadhaKrishna.ipynb">open the notebook on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>def _shard(rows, shard, n_shards):
+    rows = rows.sort_values(&quot;id&quot;)
+    return rows.iloc[shard::n_shards] if n_shards &gt; 1 else rows</code></pre></details>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> One part is run, MOF by MOF, resumable: run_shard() (excerpt)</summary><div class="xp-src"><code>notebooks/v6/MOF_v6_RadhaKrishna.ipynb</code>, the cell that begins <code>%%writefile /content/mofscale.py</code>, lines 815&ndash;870 of that cell &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/notebooks/v6/MOF_v6_RadhaKrishna.ipynb">open the notebook on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>def run_shard(manifest, tier, root, data_dir, shard=0, n_shards=1, engine=None, models=None, ckpt=None,
+              cfg=None, max_slab_atoms=2000, time_budget_h=None, spectrum=True, c_max_b=500, log=print):
+    &quot;&quot;&quot;Run one shard of one tier. Resumable: a MOF with a done-marker is skipped.
+    tier &#x27;A&#x27;: mofwulff.run_mof with relaxation (engine) -&gt; slabs, Wulff habit, BFDH, spectrum
+    tier &#x27;B&#x27;: mofgnn.predict_mof (models, no MLIP) -&gt; GNN habit, BFDH, reliability flags
+    tier &#x27;C&#x27;: mofwulff.run_mof static only (engine) -&gt; static gamma for pretraining, for the first c_max_b
+              tier B MOFs (tier A rows already carry static gamma; every static MOF later costs graph-export
+              time and memory)
+    Output: root/scale/tier&lt;T&gt;_summary_s&lt;shard&gt;.csv, tier&lt;T&gt;_slabs_s&lt;shard&gt;.csv, done/&lt;T&gt;/&lt;id&gt;.json&quot;&quot;&quot;
+    cfg = dict(cfg or {})
+    root = Path(root); sdir = root / &quot;scale&quot;; ddir = sdir / &quot;done&quot; / tier
+    ddir.mkdir(parents=True, exist_ok=True); (sdir / &quot;wulff&quot;).mkdir(exist_ok=True)
+    if tier == &quot;C&quot;:
+        sel = manifest[manifest[&quot;tier&quot;] == &quot;B&quot;].sort_values(&quot;id&quot;).head(c_max_b)
+    else:
+        sel = manifest[manifest[&quot;tier&quot;] == tier]
+    mine = _shard(sel, shard, n_shards)
+    todo = [r for r in mine.to_dict(&quot;records&quot;) if not (ddir / f&quot;{_tag(r[&#x27;id&#x27;])}.json&quot;).exists()]
+    log(f&quot;tier {tier} shard {shard + 1}/{n_shards}: {len(mine)} MOFs, {len(mine) - len(todo)} already done, {len(todo)} to run&quot;)
+    t_start = time.time()
+    max_train_atoms = None
+    if tier == &quot;B&quot; and ckpt is not None:
+        max_train_atoms = ckpt.get(&quot;max_train_slab_atoms&quot;)
+    for k, r in enumerate(todo):
+        if time_budget_h and (time.time() - t_start) / 3600 &gt; time_budget_h:
+            log(f&quot;time budget of {time_budget_h} h reached; stopping cleanly (run the cell again to continue)&quot;); break
+        mid = r[&quot;id&quot;]; cif = str(Path(data_dir) / r[&quot;cif&quot;]) if not Path(str(r[&quot;cif&quot;])).is_absolute() else r[&quot;cif&quot;]
+        t = time.time()
+        base = dict(id=mid, name=r.get(&quot;name&quot;), source=r.get(&quot;source&quot;), metals=r.get(&quot;metals&quot;),
+                    crystal_system=r.get(&quot;crystal_system&quot;), sg_number=r.get(&quot;sg_number&quot;), natoms=r.get(&quot;natoms&quot;),
+                    iso_group=r.get(&quot;iso_group&quot;), tier=tier)
+        try:
+            if tier in (&quot;A&quot;, &quot;C&quot;):
+                meta0, rows0 = G.slabs_only(mid, cif, symprec=cfg.get(&quot;symprec&quot;, 0.1), disorder=cfg.get(&quot;disorder&quot;, &quot;majority&quot;),
+                                            max_index=cfg.get(&quot;max_index&quot;, 1), n_families=cfg.get(&quot;n_families&quot;, 4),
+                                            thickness=cfg.get(&quot;thickness&quot;, 15.0), vacuum=cfg.get(&quot;vacuum&quot;, 15.0),
+                                            max_terms=cfg.get(&quot;max_terms&quot;, 8))
+                big = max((x[&quot;n_atoms&quot;] for x in rows0), default=0)
+                if not rows0:
+                    raise RuntimeError(&quot;no slab could be cut and healed&quot;)
+                if big &gt; max_slab_atoms:
+                    raise RuntimeError(f&quot;largest slab has {big} atoms (&gt; {max_slab_atoms})&quot;)
+                run_cfg = dict(cfg, relax_steps=0, relax_top_k=0) if tier == &quot;C&quot; else cfg
+                meta, fams, recs, bulk = mw.run_mof(engine, mid, cif, str(root), **run_cfg)
+                for x in recs:
+                    x[&quot;tier&quot;] = tier
+                _append(sdir / f&quot;tier{tier}_slabs_s{shard}.csv&quot;, recs)
+                summ = dict(base, n_slabs=len(recs), max_slab_atoms=big, crystal_system=meta[&quot;crystal_system&quot;],
+                            space_group=meta[&quot;space_group&quot;])
+                if tier == &quot;C&quot;:
+                    G.bfdh_for_mof(str(root), mid)     # cache d_eff now (cross-validation needs it later)
+                if tier == &quot;A&quot;:
+                    row, w = mw.wulff_report(meta, fams, recs, str(sdir / &quot;wulff&quot;), &quot;water&quot;, need_relaxed=True)
+                    summ.update({k: row.get(k) for k in (&quot;habit&quot;, &quot;dominant_face&quot;, &quot;area_fractions&quot;, &quot;aspect_e1_e2&quot;,
+                                                          &quot;aspect_e2_e3&quot;, &quot;n_families_with_gamma&quot;)})
+                    summ[&quot;n_unconverged&quot;] = sum(1 for x in recs if x.get(&quot;converged&quot;) is False)</code></pre></details>
+<div class="table-wrap"><table class="data-table "><thead><tr><td>Result of the first run</td><td>MOFs</td></tr></thead><tbody><tr><td class="dt-note">In the results table</td><td class="dt-note">199</td></tr><tr><td class="dt-note">Finished</td><td class="dt-note">194</td></tr><tr><td class="dt-note">Failed (no slab could be cut, or out of GPU memory)</td><td class="dt-note">5</td></tr><tr><td class="dt-note">Named shape: lath / needle or rod / plate / block or prism</td><td class="dt-note">40 / 35 / 31 / 30</td></tr><tr><td class="dt-note">Undefined (a face costs zero or less in water)</td><td class="dt-note">37</td></tr><tr><td class="dt-note">Open (the crystal does not close)</td><td class="dt-note">18</td></tr><tr><td class="dt-note">Other (mixed, too few faces)</td><td class="dt-note">3</td></tr></tbody></table></div>
+<p class="sd">Crystal systems: triclinic 77, monoclinic 79, orthorhombic 25, others 18. The QMOF counts come from the notebook output and <code>scale/manifest.csv</code> in the team result zips. The 200th MOF, qmof-e8e4dc5 (Co+Na), has no result row: its run relaxed some slabs (they are in the result zip) and stopped before the MOF finished; the notebook log shows relaxations that had not settled after 800 steps. Source: <code>data/qmof_screen/QMOF200_results_all.csv</code>.</p>
+<h2 class="section-title" id="xp-found" data-toc="What the check found"><span class="stitle-num">0</span>What the Check of the Screen Found</h2>
+<p class="pc-point">We checked every finished MOF before writing the results up. Four faults in the code and one missing label explain the 18 open shapes and 32 of the 37 undefined ones. Each is fixed and tested.</p>
+<div class="xp-say"><p class="xp-lab">Say</p><p>We did not accept 18 open crystals and 37 undefined ones as the result. We traced each one to its cause.</p></div>
+<h3>1. The kept faces all pointed in one plane</h3>
+<div class="xp-say"><p class="xp-lab">Say</p><p>The screen keeps the 4 face families with the widest layer spacing. In 14 low-symmetry MOFs all 4 had their normals in one plane, so nothing could close the crystal in the third direction, whatever the energies. The same fault hit 5 MOFs labelled undefined: 19 in all.</p><p>Fix: if the kept faces lie in one plane, add the widest-spacing face outside it. With the fix, the geometric shape of all 18 MOFs that could be re-checked is closed. Face lists that already close are unchanged.</p></div>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> Before: the first 4 families were kept, whatever their directions</summary><div class="xp-src"><code>code/morphology/screen_check_2026_12/mofwulff_v6_original.py</code>, lines 290&ndash;290 &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/code/morphology/screen_check_2026_12/mofwulff_v6_original.py#L290-L290">open these lines on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>    return fams if faces else fams[:n_keep]</code></pre></details>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> After: add a face outside the plane when needed</summary><div class="xp-src"><code>code/morphology/pipeline_walkthrough/mofwulff.py</code>, lines 356&ndash;365 &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/code/morphology/pipeline_walkthrough/mofwulff.py#L356-L365">open these lines on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>    # 2026-12: the kept faces must be able to close the crystal. If all their plane normals lie in one
+    # plane (seen in 19 low-symmetry MOFs of the QMOF-200 screen, which then came out &#x27;open&#x27;), add the
+    # largest-spacing family outside that plane. Kept lists that already span 3D are returned unchanged.
+    kept = fams[:n_keep]
+    if not _spans_3d(conv, kept):
+        for f in fams[n_keep:]:
+            if _spans_3d(conv, kept + [f]):
+                kept = kept + [f]
+                break
+    return kept</code></pre></details>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> The test: do the face normals point in all three directions?</summary><div class="xp-src"><code>code/morphology/pipeline_walkthrough/mofwulff.py</code>, lines 368&ndash;372 &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/code/morphology/pipeline_walkthrough/mofwulff.py#L368-L372">open these lines on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>def _spans_3d(conv, fams):
+    &quot;&quot;&quot;True if the plane normals of the given families point in all three directions.&quot;&quot;&quot;
+    R = conv.lattice.reciprocal_lattice_crystallographic
+    N = np.array([R.get_cartesian_coords(h) for f in fams for h in f[&quot;members&quot;]])
+    return len(N) &gt; 0 and np.linalg.matrix_rank(N, tol=1e-6 * np.abs(N).max()) == 3</code></pre></details>
+<h3>2. Some bonds were not recognised</h3>
+<div class="xp-say"><p class="xp-lab">Say</p><p>Metal bonds to carbon (cyanide, aryl), phosphorus, selenium, tellurium, bromine and iodine were not in the bond rules. Those ligands were removed as if they were loose solvent, or the metal was left with no bond.</p><p>Fix: these atoms are now donors, with a cut-off of the two covalent radii plus 0.40 &Aring; (Cordero 2008). After the fix every metal in all 32 MOFs that had an unbonded metal is connected <a class="ev" href="evidence.html#E34">E34</a>.</p></div>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> Before: five donor elements, one cut-off</summary><div class="xp-src"><code>code/morphology/screen_check_2026_12/mofwulff_v6_original.py</code>, lines 33&ndash;34 &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/code/morphology/screen_check_2026_12/mofwulff_v6_original.py#L33-L34">open these lines on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>DONORS = {&quot;O&quot;, &quot;N&quot;, &quot;S&quot;, &quot;F&quot;, &quot;Cl&quot;}       # atoms that can bind a metal
+M_X = 2.55                                # metal-donor bond cutoff, A</code></pre></details>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> After: six more donor elements</summary><div class="xp-src"><code>code/morphology/pipeline_walkthrough/mofwulff.py</code>, lines 36&ndash;40 &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/code/morphology/pipeline_walkthrough/mofwulff.py#L36-L40">open these lines on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>DONORS = {&quot;O&quot;, &quot;N&quot;, &quot;S&quot;, &quot;F&quot;, &quot;Cl&quot;}       # atoms that can bind a metal (cutoff never below M_X)
+DONORS_EXTRA = {&quot;C&quot;, &quot;P&quot;, &quot;Se&quot;, &quot;Te&quot;, &quot;Br&quot;, &quot;I&quot;}   # added 2026-12: cyanide/aryl C, phosphine P, heavier halides
+M_X = 2.55                                # metal-donor bond cutoff, A (O, N, S, F, Cl)
+X_TOL = 0.40                              # tolerance on the sum of covalent radii (Cordero et al. 2008)
+C_MAX = 2.60                              # 2026-12: longest metal-C bond accepted (cyanide, carbonyl, aryl are 1.8-2.5 A)</code></pre></details>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> The cut-off for each metal-donor pair</summary><div class="xp-src"><code>code/morphology/pipeline_walkthrough/mofwulff.py</code>, lines 58&ndash;64 &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/code/morphology/pipeline_walkthrough/mofwulff.py#L58-L64">open these lines on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>def mx_cutoff(m, x):
+    &quot;&quot;&quot;Metal-donor bond cutoff. O, N, S, F, Cl: M_X as before. C, P, Se, Te, Br, I (added 2026-12): sum of
+    covalent radii + X_TOL, at most C_MAX for C and the neighbour search radius for the others.&quot;&quot;&quot;
+    if x in DONORS:
+        return M_X
+    c = _CR.radius.get(m, 1.5) + _CR.radius.get(x, 0.75) + X_TOL
+    return min(c, C_MAX) if x == &quot;C&quot; else min(c, BOND_REACH - 0.05)</code></pre></details>
+<h3>3. Parts of the framework were removed as "guests"</h3>
+<div class="xp-say"><p class="xp-lab">Say</p><p>Cleaning removes guest molecules that are not bonded to a metal. Because of fault 2, it also removed real parts: in 57 of the 194 finished MOFs something that is not a solvent was removed, and in 16 of them more than half of the atoms. One went from 84 atoms to 4.</p><p>Fix: only known solvent molecules are removed (water, DMF, THF, methanol and 21 others). Anything else stays: a counter-ion keeps the crystal neutral.</p></div>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> Before: every group with no metal bond was removed</summary><div class="xp-src"><code>code/morphology/screen_check_2026_12/mofwulff_v6_original.py</code>, lines 125&ndash;141 &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/code/morphology/screen_check_2026_12/mofwulff_v6_original.py#L125-L141">open these lines on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>    # free guests
+    if remove_guests:
+        nbs = s.get_all_neighbors(OUT_REACH)
+        lig = ligand_donors(s, nbs)
+        sym = [x.specie.symbol for x in s]
+        G = nx.Graph(); G.add_nodes_from(range(len(s)))
+        for i in range(len(s)):
+            for n in nbs[i]:
+                if bond_kind(sym[i], sym[n.index], n.nn_distance, i in lig, n.index in lig):
+                    G.add_edge(i, n.index)
+        guests = [c for c in nx.connected_components(G) if not any(is_metal(sym[i]) for i in c)]
+        if guests:
+            idx = sorted(i for c in guests for i in c)
+            formulas = Counter(Structure(s.lattice, [sym[i] for i in c], [s[i].frac_coords for i in c])
+                               .composition.reduced_formula for c in guests)
+            s.remove_sites(idx)
+            notes.append(f&quot;guests removed: {dict(formulas)}&quot;)</code></pre></details>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> After: only known solvents are removed</summary><div class="xp-src"><code>code/morphology/pipeline_walkthrough/mofwulff.py</code>, lines 182&ndash;205 &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/code/morphology/pipeline_walkthrough/mofwulff.py#L182-L205">open these lines on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>    # free guests
+    if remove_guests:
+        nbs = s.get_all_neighbors(BOND_REACH)
+        lig = ligand_donors(s, nbs)
+        sym = [x.specie.symbol for x in s]
+        G = nx.Graph(); G.add_nodes_from(range(len(s)))
+        for i in range(len(s)):
+            for n in nbs[i]:
+                if bond_kind(sym[i], sym[n.index], n.nn_distance, i in lig, n.index in lig, long_contacts=True):
+                    G.add_edge(i, n.index)
+        free = [c for c in nx.connected_components(G) if not any(is_metal(sym[i]) for i in c)]
+        solv = {Composition(f) for f in SOLVENT_FORMULAS}
+        comp = lambda c: Composition(Counter(sym[i] for i in c))
+        rf = lambda c: comp(c).reduced_formula
+        guests = [c for c in free if comp(c) in solv]
+        kept = Counter(rf(c) for c in free if comp(c) not in solv)
+        if kept:
+            notes.append(f&quot;not bonded to a metal but kept (not a solvent): {dict(kept)}&quot;)
+        if guests:
+            idx = sorted(i for c in guests for i in c)
+            formulas = Counter(Structure(s.lattice, [sym[i] for i in c], [s[i].frac_coords for i in c])
+                               .composition.reduced_formula for c in guests)
+            s.remove_sites(idx)
+            notes.append(f&quot;guests removed: {dict(formulas)}&quot;)</code></pre></details>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> The solvent list</summary><div class="xp-src"><code>code/morphology/pipeline_walkthrough/mofwulff.py</code>, lines 43&ndash;48 &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/code/morphology/pipeline_walkthrough/mofwulff.py#L43-L48">open these lines on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>SOLVENT_FORMULAS = [&quot;H2O&quot;, &quot;C4H8O&quot;, &quot;C3H7NO&quot;, &quot;CH4O&quot;, &quot;C2H6O&quot;, &quot;C3H6O&quot;, &quot;C2H3N&quot;, &quot;C4H9NO&quot;, &quot;C4H8O2&quot;, &quot;C2H6OS&quot;,
+                    &quot;C5H5N&quot;, &quot;CH2Cl2&quot;, &quot;CHCl3&quot;, &quot;C6H6&quot;, &quot;C7H8&quot;, &quot;C3H8O&quot;, &quot;C4H10O&quot;, &quot;C2H4O2&quot;, &quot;C6H12&quot;, &quot;NH3&quot;,
+                    &quot;C6H14&quot;, &quot;C5H9NO&quot;, &quot;C2H6O2&quot;, &quot;C5H11NO&quot;, &quot;CH3NO&quot;]   # water, THF, DMF, methanol, ethanol, acetone, acetonitrile, DMA,
+                                                    # dioxane, DMSO, pyridine, DCM, chloroform, benzene, toluene,
+                                                    # propanol, ether, acetic acid, cyclohexane, ammonia, hexane,
+                                                    # NMP, ethylene glycol, DEF, formamide</code></pre></details>
+<h3>4. Large ions held their neighbours by long contacts</h3>
+<div class="xp-say"><p class="xp-lab">Say</p><p>Large ions bind oxygen beyond the 2.55 &Aring; bond cut-off: in these MOFs K&ndash;O is 2.64 to 3.16 &Aring; and Ba&ndash;O 2.65 to 2.83 &Aring;. K, Rb, Cs, Sr and Ba counted as bonded to nothing, and their ligands could be removed.</p><p>Fix: a long contact counts when deciding what belongs to the structure. It is never cut and capped as a bond: we tried that, and it gave 8 to 15 J/m&sup2; on qmof-1c7a916, which is not physical.</p></div>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> The long-contact rule</summary><div class="xp-src"><code>code/morphology/pipeline_walkthrough/mofwulff.py</code>, lines 67&ndash;72 &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/code/morphology/pipeline_walkthrough/mofwulff.py#L67-L72">open these lines on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>def long_contact_cutoff(m, x):
+    &quot;&quot;&quot;2026-12: an O/N/S/F/Cl atom between M_X and the sum of covalent radii + X_TOL from a metal is in contact
+    with it (K-O 2.6-3.2 A, Ba-O 2.6-2.9 A). Such contacts only decide what is kept as part of the structure
+    (standardize); they are never cut-and-capped bonds, because capping each long ionic contact with water
+    gave surface energies of 8-15 J/m^2 in a test (December 2026), which is not physical.&quot;&quot;&quot;
+    return min(_CR.radius.get(m, 1.5) + _CR.radius.get(x, 0.75) + X_TOL, BOND_REACH - 0.05)</code></pre></details>
+<h3>Rods</h3>
+<div class="xp-say"><p class="xp-lab">Say</p><p>In 4 MOFs the faces that would close the crystal cut through an infinite metal&ndash;oxygen chain. Such a crystal grows along the chain as a rod. It is now labelled a rod instead of "open". Two of the four also had linkers that the old rules merged into the node; one of them, qmof-fe2bc2d, re-run in part 1, now gives a closed plate.</p></div>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> The rod label in wulff_report()</summary><div class="xp-src"><code>code/morphology/pipeline_walkthrough/mofwulff.py</code>, lines 1075&ndash;1083 &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/code/morphology/pipeline_walkthrough/mofwulff.py#L1075-L1083">open these lines on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>    uncut = [f for f in fams_m if f[&quot;key&quot;] not in best
+             and [r for r in recs if r.get(&quot;family&quot;) == f[&quot;key&quot;] and r.get(&quot;cap&quot;) == mode]
+             and all(str(r.get(&quot;status&quot;, &quot;&quot;)).startswith(&quot;rejected: organic or metal-metal&quot;)
+                     for r in recs if r.get(&quot;family&quot;) == f[&quot;key&quot;] and r.get(&quot;cap&quot;) == mode)]
+    have = [f for f in fams_m if f[&quot;key&quot;] in best]
+    if uncut and not _spans_3d(conv, have) and _spans_3d(conv, have + uncut):
+        row[&quot;habit&quot;] = (&quot;rod: the &quot; + &quot;, &quot;.join(f[&quot;name&quot;] for f in uncut)
+                        + &quot; end faces cannot be cut without breaking the framework, so they have no surface energy&quot;)
+        return row, None</code></pre></details>
+<h3>The proof that nothing else changed</h3>
+<div class="xp-say"><p class="xp-lab">Say</p><p>A fix must not change what was already right. With the corrected module, ZIF-8, HKUST-1, Mg-MOF-74 and UiO-66 give exactly the same structures, building blocks, faces and slabs as before <a class="ev" href="evidence.html#E33">E33</a>.</p></div>
+<div class="table-wrap"><table class="data-table "><thead><tr><td>Benchmark MOF</td><td>Building blocks</td><td>Faces</td><td>Same as before</td></tr></thead><tbody><tr><td class="dt-note">ZIF-8</td><td class="dt-note">node:Zn1 &times; 12, linker:H5C4N2 &times; 24</td><td class="dt-note">{110}, {100}, {111}</td><td class="dt-note">yes, identical</td></tr><tr><td class="dt-note">HKUST-1</td><td class="dt-note">linker:H3C9O6 &times; 8, node:Cu2 &times; 6</td><td class="dt-note">{111}, {100}, {110}</td><td class="dt-note">yes, identical</td></tr><tr><td class="dt-note">Mg-MOF-74</td><td class="dt-note">linker:H2C8O6 &times; 3, node:Mg3 &times; 2</td><td class="dt-note">{21̅0}, {100}, {101}, {001}, {101̅}, {21̅1̅}</td><td class="dt-note">yes, identical</td></tr><tr><td class="dt-note">UiO-66</td><td class="dt-note">node:Zr6O6 &times; 4, linker:H4C8O4 &times; 24</td><td class="dt-note">{111}, {100}, {110}</td><td class="dt-note">yes, identical</td></tr></tbody></table></div>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> The comparison, old module against new (bench_compare.py)</summary><div class="xp-src"><code>code/morphology/screen_check_2026_12/bench_compare.py</code>, lines 15&ndash;20 &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/code/morphology/screen_check_2026_12/bench_compare.py#L15-L20">open these lines on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>res={}
+for k,c in (cifs.items() if __name__==&#x27;__main__&#x27; else []):
+    a=summary(old,c); b=summary(new,c)
+    res[k]=dict(identical=json.dumps(a,sort_keys=True,default=str)==json.dumps(b,sort_keys=True,default=str), old=a, new=b)
+    print(k, &#x27;IDENTICAL&#x27; if res[k][&#x27;identical&#x27;] else &#x27;DIFFERENT&#x27;, a[&#x27;blocks&#x27;], a[&#x27;fams&#x27;], {f:len(v) if isinstance(v,list) else v for f,v in a[&#x27;slabs&#x27;].items()})
+json.dump(res,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),&#x27;results&#x27;,&#x27;benchmark_compare.json&#x27;),&#x27;w&#x27;),indent=1,default=str)</code></pre></details>
+<p class="sd">Every number above comes from <code>code/morphology/screen_check_2026_12/results/</code>: <code>open_analysis.json</code>, <code>unbonded_compare.json</code>, <code>guest_analysis.json</code>, <code>benchmark_compare.json</code>. The scripts that make them are in the same folder, with a README.</p>
+<h2 class="section-title" id="xp-rerun" data-toc="The re-run"><span class="stitle-num">0</span>The Re-run: 95 MOFs, Part 1 Finished</h2>
+<p class="pc-point">95 of the 200 MOFs are touched by at least one fault; they are re-run with the corrected module. Part 1, 28 MOFs, is finished: no open shapes are left, and named shapes went from 10 to 21.</p>
+<div class="xp-say"><p class="xp-lab">Say</p><p>The other 104 MOFs keep their results: none of the faults touches them.</p><p>The 95 are split into 4 notebooks of similar run time, one per team member, on Kaggle's two GPUs. Part 1 is finished. Parts 2 to 4 are running; their numbers will be added when they finish.</p></div>
+<div class="table-wrap"><table class="data-table "><thead><tr><td>Part</td><td>Run by</td><td>MOFs</td><td>Status</td></tr></thead><tbody><tr><td class="dt-note">1</td><td class="dt-note">Radha Krishna</td><td class="dt-note">28</td><td class="dt-note"><span class="xp-tag-ok">done</span></td></tr><tr><td class="dt-note">2</td><td class="dt-note">Keerthi</td><td class="dt-note">20</td><td class="dt-note"><span class="xp-tag-run">running</span></td></tr><tr><td class="dt-note">3</td><td class="dt-note">Kshitij</td><td class="dt-note">21</td><td class="dt-note"><span class="xp-tag-run">running</span></td></tr><tr><td class="dt-note">4</td><td class="dt-note">Rohith</td><td class="dt-note">26</td><td class="dt-note"><span class="xp-tag-run">running</span></td></tr></tbody></table></div>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> The re-run rebuilds the same list and stops if it differs from the team&#x27;s</summary><div class="xp-src"><code>notebooks/v6_fix/MOF_v6_rerun_RadhaKrishna_part1of4_Kaggle.ipynb</code>, the cell that begins <code># 3. Rebuild the same MOF list as everyone else and pick thi</code>, lines 10&ndash;15 of that cell &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/notebooks/v6_fix/MOF_v6_rerun_RadhaKrishna_part1of4_Kaggle.ipynb">open the notebook on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code># Check: MOFs the others already finished must fall in the same parts here. If not, the list differs.
+KNOWN = {&quot;2&quot;: [&quot;qmof-01816cf&quot;, &quot;qmof-0e83e58&quot;, &quot;qmof-154f4dd&quot;, &quot;qmof-1c23440&quot;, &quot;qmof-2408284&quot;, &quot;qmof-2ae67fa&quot;, &quot;qmof-34facea&quot;, &quot;qmof-41e78d0&quot;, &quot;qmof-4930668&quot;, &quot;qmof-4e25873&quot;, &quot;qmof-5c218b6&quot;, &quot;qmof-6250e1f&quot;, &quot;qmof-6977d9d&quot;, &quot;qmof-6f5ab21&quot;, &quot;qmof-7c56a75&quot;, &quot;qmof-859646d&quot;, &quot;qmof-8c5c19b&quot;, &quot;qmof-93444eb&quot;, &quot;qmof-9dfbfd1&quot;, &quot;qmof-a5d6bc4&quot;, &quot;qmof-b3e0651&quot;, &quot;qmof-bd899c1&quot;, &quot;qmof-c304ffc&quot;, &quot;qmof-cee6232&quot;, &quot;qmof-d4dc82f&quot;, &quot;qmof-dda6765&quot;, &quot;qmof-e97bef9&quot;, &quot;qmof-f9117e4&quot;, &quot;qmof-fe4a7b4&quot;], &quot;3&quot;: [&quot;qmof-02c648a&quot;, &quot;qmof-0ee370f&quot;, &quot;qmof-1647128&quot;, &quot;qmof-1c6ad32&quot;, &quot;qmof-25bf9fa&quot;, &quot;qmof-2c111ae&quot;, &quot;qmof-36b3041&quot;, &quot;qmof-4481da3&quot;, &quot;qmof-4a4c8d7&quot;, &quot;qmof-4efa4ac&quot;, &quot;qmof-5c4e179&quot;, &quot;qmof-62f1dcc&quot;, &quot;qmof-6af5d3b&quot;, &quot;qmof-6fd2462&quot;, &quot;qmof-7c88828&quot;, &quot;qmof-871da53&quot;, &quot;qmof-8e45bb8&quot;, &quot;qmof-963616d&quot;, &quot;qmof-9fa4d8b&quot;, &quot;qmof-ac29f9c&quot;, &quot;qmof-b454284&quot;, &quot;qmof-bdde1f9&quot;, &quot;qmof-c4b5b05&quot;, &quot;qmof-cf1fc30&quot;, &quot;qmof-d724ac4&quot;, &quot;qmof-de7acda&quot;, &quot;qmof-e9aa117&quot;, &quot;qmof-f9b8307&quot;, &quot;qmof-fec1478&quot;], &quot;4&quot;: [&quot;qmof-041a99d&quot;, &quot;qmof-10df8cd&quot;, &quot;qmof-1801a47&quot;, &quot;qmof-1c7a916&quot;, &quot;qmof-26d7235&quot;, &quot;qmof-2c1dcb9&quot;, &quot;qmof-3ad57ad&quot;, &quot;qmof-469075b&quot;, &quot;qmof-4b3dce4&quot;, &quot;qmof-51d44f0&quot;, &quot;qmof-5d36d6c&quot;, &quot;qmof-631229e&quot;, &quot;qmof-6b02bb3&quot;, &quot;qmof-70585b5&quot;, &quot;qmof-803cdbb&quot;, &quot;qmof-872b235&quot;, &quot;qmof-8f88adf&quot;, &quot;qmof-98440a2&quot;, &quot;qmof-a00d7e9&quot;, &quot;qmof-adc0e78&quot;, &quot;qmof-b46dc41&quot;, &quot;qmof-be02dba&quot;, &quot;qmof-c59d8b8&quot;, &quot;qmof-d135d88&quot;, &quot;qmof-d73f9b2&quot;, &quot;qmof-def2d98&quot;, &quot;qmof-eb80ee4&quot;, &quot;qmof-fa02d60&quot;], &quot;1&quot;: [&quot;qmof-00a989b&quot;, &quot;qmof-0b54781&quot;, &quot;qmof-13ec2a4&quot;, &quot;qmof-1b4e871&quot;, &quot;qmof-222fb1a&quot;, &quot;qmof-2ad6ccc&quot;, &quot;qmof-34988a2&quot;, &quot;qmof-3e7238d&quot;, &quot;qmof-486f508&quot;, &quot;qmof-4dab847&quot;, &quot;qmof-5c15ba0&quot;, &quot;qmof-6203b43&quot;, &quot;qmof-691b73e&quot;, &quot;qmof-6d7fa4e&quot;, &quot;qmof-7983067&quot;, &quot;qmof-8372ff0&quot;, &quot;qmof-8c44268&quot;, &quot;qmof-9174c13&quot;, &quot;qmof-9b31c46&quot;, &quot;qmof-a4f16de&quot;, &quot;qmof-b2c2ca4&quot;, &quot;qmof-baebcf8&quot;, &quot;qmof-c178c2f&quot;, &quot;qmof-ccded81&quot;, &quot;qmof-d390079&quot;, &quot;qmof-dc83d41&quot;, &quot;qmof-f67379e&quot;, &quot;qmof-fe2bc2d&quot;], &quot;5&quot;: [&quot;qmof-05dadc1&quot;, &quot;qmof-1182ebe&quot;, &quot;qmof-18e6c5c&quot;, &quot;qmof-1dacdd7&quot;, &quot;qmof-275dcce&quot;, &quot;qmof-2f35f0d&quot;, &quot;qmof-3b2f138&quot;, &quot;qmof-46a3716&quot;, &quot;qmof-4c113e7&quot;]}
+part_of = {i: s for s in range(N_SHARDS) for i in SC._shard(A, s, N_SHARDS)[&quot;id&quot;]}
+wrong = [(i, int(s)) for s, ids in KNOWN.items() for i in ids if part_of.get(i) != int(s)]
+if len(A) != 200 or wrong:
+    raise SystemExit(f&quot;The MOF list does not match the team&#x27;s list ({len(A)} tier-A MOFs, {len(wrong)} &quot;</code></pre></details>
+<div class="table-wrap"><table class="data-table "><thead><tr><td>Part 1, 28 MOFs</td><td>First run</td><td>Re-run</td></tr></thead><tbody><tr><td class="dt-note">Named shape</td><td class="dt-note">10</td><td class="dt-note">21</td></tr><tr><td class="dt-note">Open</td><td class="dt-note">5</td><td class="dt-note">0</td></tr><tr><td class="dt-note">Undefined</td><td class="dt-note">11</td><td class="dt-note">5</td></tr><tr><td class="dt-note">Failed</td><td class="dt-note">2</td><td class="dt-note">2</td></tr></tbody></table></div>
+<div class="xp-say"><p class="xp-lab">Say</p><p>Every one of the 5 open crystals now closes <a class="ev" href="evidence.html#E35">E35</a>. Of the 11 undefined, 7 now have a named shape.</p><p>Of the 10 MOFs that had a named shape, 4 keep it, 5 get a different shape and 1 becomes undefined. They are on the re-run list because the corrected rules change their structure, building blocks or faces; the first run computed the energies of a different structure.</p><p>Two still fail: qmof-db61142 ran out of GPU memory, and qmof-51d44f0 gives no slab that can be cut. Both are mixed frameworks with a lanthanide metal.</p></div>
+<div class="table-wrap"><table class="data-table "><thead><tr><td>MOF</td><td>Metals</td><td>Crystal system</td><td>First run</td><td>Re-run</td><td>Re-run detail</td></tr></thead><tbody><tr><td class="dt-note"><code>qmof-7983067</code></td><td class="dt-note">Pt+Zn</td><td class="dt-note">monoclinic</td><td class="dt-note">block/prism</td><td class="dt-note"><b>needle/rod</b></td><td class="dt-note">needle/rod: {111} 82%, {11̅1} 18%</td></tr><tr><td class="dt-note"><code>qmof-c10e1fd</code></td><td class="dt-note">Cu+Pt</td><td class="dt-note">monoclinic</td><td class="dt-note">block/prism</td><td class="dt-note"><b>block/prism</b></td><td class="dt-note">block/prism: {010} 33%, {001} 26%, {11̅1} 24%</td></tr><tr><td class="dt-note"><code>qmof-d17d6a6</code></td><td class="dt-note">K+V</td><td class="dt-note">monoclinic</td><td class="dt-note">block/prism</td><td class="dt-note"><b>block/prism</b></td><td class="dt-note">block/prism: {011} 64%, {100} 36%, {110} 1%</td></tr><tr><td class="dt-note"><code>qmof-51d44f0</code></td><td class="dt-note">Cd+Tb</td><td class="dt-note">none</td><td class="dt-note">failed</td><td class="dt-note"><b>failed</b></td><td class="dt-note">RuntimeError: no slab could be cut and healed</td></tr><tr><td class="dt-note"><code>qmof-db61142</code></td><td class="dt-note">Cu+Nd</td><td class="dt-note">none</td><td class="dt-note">failed</td><td class="dt-note"><b>failed</b></td><td class="dt-note">OutOfMemoryError: CUDA out of memory. Tried to allocate 130.</td></tr><tr><td class="dt-note"><code>qmof-121154f</code></td><td class="dt-note">Au+Cd</td><td class="dt-note">triclinic</td><td class="dt-note">lath</td><td class="dt-note"><b>needle/rod</b></td><td class="dt-note">needle/rod: {001} 28%, {100} 26%, {01̅1} 25%</td></tr><tr><td class="dt-note"><code>qmof-4efa4ac</code></td><td class="dt-note">Cr+Mn</td><td class="dt-note">triclinic</td><td class="dt-note">lath</td><td class="dt-note"><b>needle/rod</b></td><td class="dt-note">needle/rod: {011} 30%, {001} 28%, {100} 24%</td></tr><tr><td class="dt-note"><code>qmof-1801a47</code></td><td class="dt-note">Cu+Hg</td><td class="dt-note">orthorhombic</td><td class="dt-note">needle/rod</td><td class="dt-note"><b>needle/rod</b></td><td class="dt-note">needle/rod: {110} 72%, {101} 24%, {111} 4%</td></tr><tr><td class="dt-note"><code>qmof-6b221a4</code></td><td class="dt-note">Ba+Ni</td><td class="dt-note">monoclinic</td><td class="dt-note">needle/rod</td><td class="dt-note"><b>needle/rod</b></td><td class="dt-note">needle/rod: {11̅1} 53%, {010} 22%, {110} 13%</td></tr><tr><td class="dt-note"><code>qmof-74f41a5</code></td><td class="dt-note">In</td><td class="dt-note">monoclinic</td><td class="dt-note">needle/rod</td><td class="dt-note"><b>undefined</b></td><td class="dt-note">undefined: gamma &lt;= 0 for {001} at water dmu = -0.570 eV (hydrating the cut is downhill</td></tr><tr><td class="dt-note"><code>qmof-2f35f0d</code></td><td class="dt-note">K+Mn</td><td class="dt-note">triclinic</td><td class="dt-note">open</td><td class="dt-note"><b>needle/rod</b></td><td class="dt-note">needle/rod: {100} 38%, {001} 37%, {010} 19%</td></tr><tr><td class="dt-note"><code>qmof-6af5d3b</code></td><td class="dt-note">Cu+Mo</td><td class="dt-note">triclinic</td><td class="dt-note">open</td><td class="dt-note"><b>lath</b></td><td class="dt-note">lath: {001} 47%, {01̅1} 42%, {100} 11%</td></tr><tr><td class="dt-note"><code>qmof-872b235</code></td><td class="dt-note">Cr+K</td><td class="dt-note">triclinic</td><td class="dt-note">open</td><td class="dt-note"><b>plate</b></td><td class="dt-note">plate: {011} 43%, {01̅1} 34%, {100} 23%</td></tr><tr><td class="dt-note"><code>qmof-c9bb6d6</code></td><td class="dt-note">Ag+Mo</td><td class="dt-note">triclinic</td><td class="dt-note">open</td><td class="dt-note"><b>lath</b></td><td class="dt-note">lath: {011} 41%, {010} 30%, {100} 29%</td></tr><tr><td class="dt-note"><code>qmof-fe2bc2d</code></td><td class="dt-note">Na</td><td class="dt-note">orthorhombic</td><td class="dt-note">open</td><td class="dt-note"><b>plate</b></td><td class="dt-note">plate: {001} 36%, {010} 33%, {101} 31%</td></tr><tr><td class="dt-note"><code>qmof-00a989b</code></td><td class="dt-note">Cu+Ho</td><td class="dt-note">triclinic</td><td class="dt-note">plate</td><td class="dt-note"><b>block/prism</b></td><td class="dt-note">block/prism: {001} 36%, {010} 31%, {100} 28%</td></tr><tr><td class="dt-note"><code>qmof-56e9544</code></td><td class="dt-note">Co+K</td><td class="dt-note">monoclinic</td><td class="dt-note">plate</td><td class="dt-note"><b>needle/rod</b></td><td class="dt-note">needle/rod: {100} 46%, {011} 32%, {010} 17%</td></tr><tr><td class="dt-note"><code>qmof-18e6c5c</code></td><td class="dt-note">Hg</td><td class="dt-note">triclinic</td><td class="dt-note">undefined</td><td class="dt-note"><b>undefined</b></td><td class="dt-note">undefined: gamma &lt;= 0 for {01̅1} at water dmu = -0.570 eV (hydrating the cut is downhil</td></tr><tr><td class="dt-note"><code>qmof-1a0cf71</code></td><td class="dt-note">Pb+U</td><td class="dt-note">monoclinic</td><td class="dt-note">undefined</td><td class="dt-note"><b>needle/rod</b></td><td class="dt-note">needle/rod: {111} 49%, {11̅1} 26%, {010} 26%</td></tr><tr><td class="dt-note"><code>qmof-6cb27a7</code></td><td class="dt-note">Au+Tl</td><td class="dt-note">triclinic</td><td class="dt-note">undefined</td><td class="dt-note"><b>needle/rod</b></td><td class="dt-note">needle/rod: {010} 37%, {001} 34%, {1̅10} 28%</td></tr><tr><td class="dt-note"><code>qmof-93444eb</code></td><td class="dt-note">Ba+K</td><td class="dt-note">triclinic</td><td class="dt-note">undefined</td><td class="dt-note"><b>lath</b></td><td class="dt-note">lath: {011} 90%, {001} 9%, {100} 1%</td></tr><tr><td class="dt-note"><code>qmof-ac29f9c</code></td><td class="dt-note">Ba</td><td class="dt-note">monoclinic</td><td class="dt-note">undefined</td><td class="dt-note"><b>lath</b></td><td class="dt-note">lath: {100} 58%, {011} 24%, {01̅1} 11%</td></tr><tr><td class="dt-note"><code>qmof-b454284</code></td><td class="dt-note">Bi</td><td class="dt-note">monoclinic</td><td class="dt-note">undefined</td><td class="dt-note"><b>undefined</b></td><td class="dt-note">undefined: gamma &lt;= 0 for {001},{011} at water dmu = -0.570 eV (hydrating the cut is do</td></tr><tr><td class="dt-note"><code>qmof-ccded81</code></td><td class="dt-note">Cu+Na</td><td class="dt-note">triclinic</td><td class="dt-note">undefined</td><td class="dt-note"><b>undefined</b></td><td class="dt-note">undefined: gamma &lt;= 0 for {001},{010},{011} at water dmu = -0.570 eV (hydrating the cut</td></tr><tr><td class="dt-note"><code>qmof-cf1fc30</code></td><td class="dt-note">Cu+K</td><td class="dt-note">triclinic</td><td class="dt-note">undefined</td><td class="dt-note"><b>plate</b></td><td class="dt-note">plate: {100} 93%, {001} 4%, {010} 3%</td></tr><tr><td class="dt-note"><code>qmof-d73f9b2</code></td><td class="dt-note">Cs</td><td class="dt-note">monoclinic</td><td class="dt-note">undefined</td><td class="dt-note"><b>plate</b></td><td class="dt-note">plate: {110} 65%, {011} 30%, {010} 4%</td></tr><tr><td class="dt-note"><code>qmof-f9117e4</code></td><td class="dt-note">Pb</td><td class="dt-note">triclinic</td><td class="dt-note">undefined</td><td class="dt-note"><b>plate</b></td><td class="dt-note">plate: {011} 49%, {100} 23%, {01̅1} 12%</td></tr><tr><td class="dt-note"><code>qmof-fa3b974</code></td><td class="dt-note">Ag+Au</td><td class="dt-note">monoclinic</td><td class="dt-note">undefined</td><td class="dt-note"><b>undefined</b></td><td class="dt-note">undefined: gamma &lt;= 0 for {110} at water dmu = -0.570 eV (hydrating the cut is downhill</td></tr></tbody></table></div>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> The comparison of old and new results (rerun_compare.py)</summary><div class="xp-src"><code>code/morphology/screen_check_2026_12/rerun_compare.py</code>, lines 35&ndash;53 &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/code/morphology/screen_check_2026_12/rerun_compare.py#L35-L53">open these lines on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>def main(folders):
+    new = load(folders)
+    rows = []
+    for i in sorted(new):
+        o, n = OLD.get(i, {}), new[i]
+        why = CAT[&#x27;categories&#x27;].get(i) or (&#x27;first run failed&#x27; if o.get(&#x27;status&#x27;) == &#x27;failed&#x27; else
+                                           &#x27;faces or building blocks change with the corrected rules&#x27;)
+        rows.append(dict(id=i, metals=o.get(&#x27;metals&#x27;, n.get(&#x27;metals&#x27;, &#x27;&#x27;)), crystal_system=o.get(&#x27;crystal_system&#x27;, &#x27;&#x27;),
+                         old=shape(o.get(&#x27;habit&#x27;)), new=shape(n.get(&#x27;habit&#x27;)) if n.get(&#x27;status&#x27;) != &#x27;failed&#x27; else &#x27;failed&#x27;,
+                         new_habit=n.get(&#x27;habit&#x27;, &#x27;&#x27;), bfdh=n.get(&#x27;bfdh_habit&#x27;, &#x27;&#x27;), why_rerun=why,
+                         fail_reason=n.get(&#x27;reason&#x27;, &#x27;&#x27;)))
+    for r in rows:
+        print(f&quot;{r[&#x27;id&#x27;]:14s} {r[&#x27;metals&#x27;]:8s} {r[&#x27;crystal_system&#x27;]:12s} {r[&#x27;old&#x27;]:12s} -&gt; {r[&#x27;new&#x27;]:12s} | {r[&#x27;why_rerun&#x27;]}&quot;)
+    summary = dict(
+        n=len(rows), in_rerun_list=sum(r[&#x27;id&#x27;] in RERUN for r in rows),
+        old=collections.Counter(r[&#x27;old&#x27;] for r in rows), new=collections.Counter(r[&#x27;new&#x27;] for r in rows),
+        old_to_new=collections.Counter(f&quot;{r[&#x27;old&#x27;]} -&gt; {r[&#x27;new&#x27;]}&quot; for r in rows))
+    print(json.dumps(summary, indent=1))
+    json.dump(dict(summary=summary, rows=rows), open(os.path.join(HERE, &#x27;results&#x27;, &#x27;rerun_compare.json&#x27;), &#x27;w&#x27;),</code></pre></details>
+<p class="sd">Source: <code>data/qmof_screen/rerun/tierA_summary_rerun_part1of4.csv</code> (the summary table of the Kaggle run of 13 December 2026) and <code>code/morphology/screen_check_2026_12/results/rerun_compare.json</code>.</p>
+<h2 class="section-title" id="xp-plan" data-toc="The plan and the goal"><span class="stitle-num">0</span>The Plan, and How It Reaches the Goal</h2>
+<p class="pc-point">The goal: from a MOF's crystal file alone, predict the crystal shape and so which faces, and which pore openings, the crystal shows to a gas. Four steps are left.</p>
+<div class="xp-say"><p class="xp-lab">Say</p><p>Shape matters for gas separation because gas enters through the faces. For ZIF-8, {110} is 30 % open to a CO&#8322;-sized probe, {100} only 3 % <a class="ev" href="evidence.html#E31">E31</a>. A crystal showing the wrong face lets gas in through far less of its surface.</p></div>
+<div class="table-wrap"><table class="data-table "><thead><tr><td>Step</td><td>Why</td><td>Status</td></tr></thead><tbody><tr><td class="dt-note">1. Finish the re-run, merge with the 104 unchanged MOFs, run qmof-e8e4dc5 again, update the paper with the final numbers</td><td class="dt-note">The screen is the main result; it must rest on the corrected code</td><td class="dt-note">Part 1 <span class="xp-tag-ok">done</span>, parts 2&ndash;4 <span class="xp-tag-run">running</span> <a class="ev" href="evidence.html#E36">E36</a></td></tr><tr><td class="dt-note">2. Compare predicted shapes with laboratory crystals on at least 30 MOFs grown without additives, against the geometry-only rule (BFDH)</td><td class="dt-note">Today 3 of 4 benchmark MOFs match <a class="ev" href="evidence.html#E30">E30</a>; four cannot separate a good model from luck</td><td class="dt-note">Sheet of all 199 MOFs ready; team fills it from the free CCDC service</td></tr><tr><td class="dt-note">3. Check CHGNet against DFT on real slabs (CP2K)</td><td class="dt-note">The one claim not yet tested <a class="ev" href="evidence.html#E32">E32</a></td><td class="dt-note">Input ready; needs HPC time. Our guide agreed to continue with CHGNet and MACE meanwhile</td></tr><tr><td class="dt-note">4. Train the GNN on the screen's slabs; look for trends within and between MOF families</td><td class="dt-note">The GNN predicts surface energies from the slab without the slow relaxation, so many more MOFs can be screened; trends across many MOFs are what the guide asked for</td><td class="dt-note">After step 1, when there is enough data</td></tr></tbody></table></div>
+<div class="xp-say"><p class="xp-lab">Say</p><p>What is done: the pipeline runs end to end, its electron count and energies are reproduced, the second model agrees, the benchmark shapes match the laboratory in 3 of 4, and the screen's faults are found, fixed and proven not to disturb the benchmarks.</p><p>What is not done: the DFT check of the surface energies, and the laboratory comparison on many MOFs. Both are planned with a pass test on the <a href="future_plan.html">Future plan</a>.</p></div>
+<h2 class="section-title" id="xp-qa" data-toc="Questions"><span class="stitle-num">0</span>Questions, With Short Answers</h2>
+<details class="xp-q"><summary>How does the program know which atoms are in the file?</summary><div><p class="sd">Each atom line of the CIF begins with its element symbol; pymatgen maps it to the element and its Z. <a href="#xp-dft">Code above</a>.</p></div></details>
+<details class="xp-q"><summary>How many electrons are in a ZIF-8 cell?</summary><div><p class="sd">1392 in all; 888 valence electrons are treated by DFT, the other 504 are in the pseudopotentials. <a href="#xp-dft">Code above</a>.</p></div></details>
+<details class="xp-q"><summary>Does CHGNet count electrons?</summary><div><p class="sd">No. It uses Z only to pick a learned vector. Its knowledge of electrons comes from the DFT data it was trained on. <a href="#xp-chgnet">Code above</a>.</p></div></details>
+<details class="xp-q"><summary>Then why trust CHGNet?</summary><div><p class="sd">It reproduces our bulk energy to every digit, agrees with MACE (r = 0.998 on forces, rank correlation 0.94&ndash;1.00 on faces) and gives the laboratory shape for 3 of 4 benchmarks. It is not yet compared with DFT on our slabs; that is step 3 of the plan.</p></div></details>
+<details class="xp-q"><summary>Why not run DFT on every slab?</summary><div><p class="sd">DFT cost grows roughly with the cube of the number of electrons. One 564-atom slab needs a supercomputer for hours; the first run of the screen relaxed more than 2,500 slabs.</p></div></details>
+<details class="xp-q"><summary>Why liquid water as the reference?</summary><div><p class="sd">The cut bonds are mended with water, so the water must be given a price. Liquid water at 25 &deg;C is a real, tabulated condition (NIST-JANAF, CODATA). Pricing it as a free molecule at 0 K, the cheapest water there can be, gave impossible negative surface energies. The pipeline page shows every condition from &minus;1 to +0.1 eV.</p></div></details>
+<details class="xp-q"><summary>Why 200 MOFs and not all of QMOF?</summary><div><p class="sd">Each MOF takes minutes to an hour on a GPU. The 200 are spread over the metal sets and crystal systems by the selection rule; the GNN is meant to reach the rest.</p></div></details>
+<details class="xp-q"><summary>Why did 18 crystals come out open?</summary><div><p class="sd">14 because all 4 kept faces pointed in one plane, 4 because the closing faces cut an infinite chain (rods). Both are fixed. <a href="#xp-found">Code above</a>.</p></div></details>
+<details class="xp-q"><summary>Did the fix change the benchmark results?</summary><div><p class="sd">No. ZIF-8, HKUST-1, Mg-MOF-74 and UiO-66 give identical structures, faces and slabs. <a href="#xp-found">Comparison above</a>.</p></div></details>
+<details class="xp-q"><summary>Why do some shapes change in the re-run?</summary><div><p class="sd">Those MOFs are on the re-run list because the corrected rules change their structure, building blocks or faces. The first run computed the energies of a different structure.</p></div></details>
+<details class="xp-q"><summary>What does "undefined" mean?</summary><div><p class="sd">A face costs zero or less in water at the chosen condition. The program does not guess a shape then. The causes are listed per MOF in the check.</p></div></details>
+<details class="xp-q"><summary>Is the shape proven?</summary><div><p class="sd">For ZIF-8 it matches the laboratory. In general it is a model prediction; the laboratory comparison on 30 or more MOFs is step 2 of the plan.</p></div></details>
+<details class="xp-q"><summary>What does the shape have to do with gas separation?</summary><div><p class="sd">Gas enters a crystal through its faces, and faces differ in how open they are. For ZIF-8, {110} is 30 % open to CO&#8322;, {100} 3 %.</p></div></details>
+<script>
+document.querySelectorAll('.xp-copy').forEach(function(b){b.addEventListener('click',function(ev){
+  ev.preventDefault();var t=b.closest('.xp-code').querySelector('pre code').textContent;
+  try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})}catch(e){}
+});});
+</script>

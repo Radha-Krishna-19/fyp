@@ -17,7 +17,7 @@ a.ev{font-family:var(--sans);font-size:12px;font-weight:700;text-decoration:none
 <tr><td class="dt-note">Do CHGNet and MACE rank faces the same way? <a class="ev" href="evidence.html#E26">E26</a></td><td class="dt-note">Yes on 4 MOFs (rank correlation 0.94 to 1.00). <b>Items 1, 2.</b></td></tr>
 <tr><td class="dt-note">Why do 37 of the 199 screened MOFs get a surface energy of zero or below in water?</td><td class="dt-note">Their shape is left undefined rather than guessed. <b>Item 3.</b></td></tr>
 <tr><td class="dt-note">Why could 5 MOFs not be cut at all?</td><td class="dt-note">3 mixed-metal frameworks (with Gd, Tb or Cd) gave no slab; 2 ran out of GPU memory. <b>Item 4.</b></td></tr>
-<tr><td class="dt-note">Why do 18 shapes come out open, 14 of them triclinic?</td><td class="dt-note">Not yet known. <b>Item 5.</b></td></tr>
+<tr><td class="dt-note">Why do 18 shapes come out open, 14 of them triclinic?</td><td class="dt-note">Found and fixed (December 2026). Re-run: part 1 of 4 finished, no open shapes left. <b>Item 5.</b></td></tr>
 <tr><td class="dt-note">Does the shape change how fast gas gets in?</td><td class="dt-note">Only geometric indicators so far <a class="ev" href="evidence.html#E31">E31</a>. <b>Item 6.</b></td></tr>
 </tbody></table></div>
 <p class="sd">The numbers for the screen come from <code style="overflow-wrap:anywhere">data/qmof_screen/QMOF200_results_all.csv</code> (199 MOFs, 194 finished). Time estimates below are the team's planning estimates, not measurements; they will be updated as each item runs.</p>
@@ -56,13 +56,13 @@ a.ev{font-family:var(--sans);font-size:12px;font-weight:700;text-decoration:none
 <dt>Needs</dt><dd>A normal computer for the code change; one GPU run.</dd>
 <dt>Estimate</dt><dd>1 week.</dd></dl></div>
 
-<div class="fp-item" id="fp5"><h3><span>5</span>Find why 18 shapes come out open</h3><dl class="fp-dl">
+<div class="fp-item" id="fp5"><h3><span>5</span>Find why 18 shapes come out open: found, fixed, re-run under way</h3><dl class="fp-dl">
 <dt>Goal</dt><dd>Every crystal should come out as a closed solid.</dd>
-<dt>Why</dt><dd>18 predicted shapes are reported as "open": the faces do not close the crystal in one direction. 14 of the 18 are triclinic (almost no symmetry). The cause is not yet known. In 13 of them at least four face families had energies, which should be enough to close a solid, so the fault may be in the shape-building step rather than in the energies. The open part is small: 0.3 to 7 % of the surface.</dd>
-<dt>How</dt><dd>For each of the 18, rebuild the shape from the stored energies, check whether the kept faces can enclose a solid at all, and find where the gap appears. Then fix the cause: more face families if faces are missing, or the construction if it is a numerical problem.</dd>
-<dt>Pass test</dt><dd>The cause is stated, none of the 18 is open any more, and the four benchmark MOFs are unchanged.</dd>
-<dt>Needs</dt><dd>A normal computer; a free GPU only if new faces are needed.</dd>
-<dt>Estimate</dt><dd>1 to 2 weeks.</dd></dl></div>
+<dt>Found</dt><dd>14 of the 18 kept four face families whose normals all lie in one plane, so no face could close the crystal in the third direction. In the other 4, the closing faces cut an infinite metal&ndash;oxygen chain: those crystals are rods. The check also found three faults in the bond and guest rules. <a href="explain.html#xp-found">Details and code</a>.</dd>
+<dt>Fixed</dt><dd>A face outside the plane is added when needed; rods are labelled as rods. The four benchmark MOFs give identical structures, faces and slabs with the corrected code <a class="ev" href="evidence.html#E33">E33</a>.</dd>
+<dt>Pass test</dt><dd>None of the 18 is open any more, and the benchmarks are unchanged. The benchmarks pass. The re-run of the 95 affected MOFs is under way: part 1 (28 MOFs) has no open shape <a class="ev" href="evidence.html#E35">E35</a>; parts 2 to 4 are running.</dd>
+<dt>Needs</dt><dd>Kaggle's free GPUs; about 3 hours per part.</dd>
+<dt>Estimate</dt><dd>Parts 2 to 4 within days.</dd></dl></div>
 
 <div class="fp-item" id="fp6"><h3><span>6</span>From open faces to gas uptake</h3><dl class="fp-dl">
 <dt>Goal</dt><dd>Show whether the shape of a crystal changes how fast it takes up CO₂.</dd>

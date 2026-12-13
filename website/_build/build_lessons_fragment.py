@@ -309,6 +309,38 @@ def entry(x):
             f'      <div class="table-wrap"><table class="data-table lesson"><tbody>{body}</tbody></table></div>\n')
 
 
+DECEMBER = [
+ ('l-plane', 'Four faces that could not close a crystal (QMOF-200 screen)',
+  'The screen kept the four face types with the widest layer spacing. In 14 low-symmetry MOFs all four were tilted around one common direction, like the walls of a tube with no ends, so the crystal could never close.',
+  'The widest-spacing faces are the ones that grow slowest and usually show; four of them is the usual choice and was enough for every benchmark MOF.',
+  'In P-1 and P1 crystals the four widest spacings can all have h = 0, for example {001}, {010}, {011} and {01&#773;1}. Their normals lie in one plane, so the Wulff construction is unbounded in the third direction whatever the energies are. The same fault hit 5 MOFs labelled undefined: 19 in all.',
+  'Found by checking every finished MOF: the rank of the normals of the kept faces was 2 in all 14 open low-symmetry MOFs and 3 in every MOF with a named shape (<code>analyse_open.py</code>).',
+  'If the kept faces do not span three dimensions, the widest-spacing face outside their plane is added (<code>_spans_3d</code> in <code>face_families</code>). Face lists that already close are unchanged.',
+  '<code>code/morphology/screen_check_2026_12/</code>; <a href="explain.html#xp-found">The project explained</a>'),
+ ('l-bonds', 'Bonds the rules did not know (QMOF-200 screen)',
+  'The program recognises bonds by element and distance. It knew metal bonds to oxygen, nitrogen, sulfur, fluorine and chlorine, but not to carbon, phosphorus or the heavier halogens, so cyanide, phosphine and similar ligands looked like loose molecules.',
+  'The five donor elements cover the benchmark MOFs and most MOFs, and one fixed cut-off is easy to check.',
+  'Metal&ndash;C (cyanide, aryl), metal&ndash;P, metal&ndash;Se/Te/Br/I, and P&ndash;C, C&ndash;I, C&ndash;Se, C&ndash;Te bonds were missing. 32 finished MOFs had a metal with no bond at all.',
+  'Found by listing every metal with no bond in the cleaned structures (<code>analyse_bonds.py</code>).',
+  'C, P, Se, Te, Br and I are donors with a cut-off of the two covalent radii + 0.40 &Aring; (Cordero et al. 2008), at most 2.60 &Aring; for C; the missing organic bonds are added. All 32 metals are now bonded.',
+  '<code>mofwulff.py</code>: <code>DONORS_EXTRA</code>, <code>mx_cutoff</code>'),
+ ('l-guests', 'Real parts of the framework removed as "guests" (QMOF-200 screen)',
+  'Before cutting, the program removes solvent molecules left in the pores. It treated anything not bonded to a metal as solvent, so when a bond was missed, real ligands and counter-ions were thrown away.',
+  'In the benchmark MOFs every group not bonded to a metal is solvent, so the simple rule was right there.',
+  'In 57 of the 194 finished MOFs something that is not a solvent was removed; in 16 of them more than half of the atoms (84 atoms to 4 in qmof-b454284). Large ions (K, Rb, Cs, Sr, Ba) bind O at 2.6&ndash;3.2 &Aring;, beyond the 2.55 &Aring; cut-off, so their ligands counted as loose.',
+  'Found by listing every removed group by formula and comparing with known solvents (<code>analyse_guests.py</code>).',
+  'Only known solvent molecules are removed (25 formulas). Long contacts of large ions count when deciding what belongs to the structure, but are never cut and capped: capping them gave 8&ndash;15 J/m&sup2;, which is not physical.',
+  '<code>mofwulff.py</code>: <code>SOLVENT_FORMULAS</code>, <code>long_contact_cutoff</code>'),
+ ('l-rods', 'Rods reported as "open" (QMOF-200 screen)',
+  'In 4 MOFs the faces that would close the crystal cut through an endless metal&ndash;oxygen chain, so they cannot be cut and get no energy. The program then reported an open shape.',
+  'An open shape was a safe signal that something was missing.',
+  'Such a crystal grows along the chain as a rod; its end faces have no surface energy that this method can compute. "Open" hid a meaningful result.',
+  'Found because every slab of the closing faces of these 4 MOFs was rejected with "cuts infinite inorganic unit".',
+  '<code>wulff_report</code> labels such a crystal a rod and names the end faces. Two of the four also had phosphonate or sulfonate linkers that the old rules merged into the node; one of them, qmof-fe2bc2d, re-run in part 1, now gives a closed plate.',
+  '<code>rod_label_test.py</code>, <code>results/rod_label_test.txt</code>'),
+]
+
+
 def main():
     p = []
     p.append('''      <h2 class="section-title" id="ls-intro" data-toc="Why this page exists"><span class="stitle-num">0</span>Why This Page Exists</h2>
@@ -345,6 +377,10 @@ def main():
       <p class="section-sub">Found while answering a teammate's question about negative surface energies in the notebook of 14 November. The full account is on <a href="ml_energies.html">ML energies and water</a>.</p>
 ''')
     p.extend(entry(x) for x in FIFTEEN)
+    p.append('''      <h2 class="section-title" id="ls-december" data-toc="Part G: December 2026"><span class="stitle-num">0</span>Part G: The Check of the 200-MOF Screen (December 2026)</h2>
+      <p class="section-sub">Found by checking every finished MOF of the screen before writing it up. The code of each fault and its fix is on <a href="explain.html#xp-found">The project explained</a>; the re-run of the 95 affected MOFs is under way.</p>
+''')
+    p.extend(entry(x) for x in DECEMBER)
     p.append('''      <h2 class="section-title" id="ls-small" data-toc="Smaller slips"><span class="stitle-num">0</span>Smaller Slips</h2>
       <div class="table-wrap"><table class="data-table"><thead><tr><td>What went wrong</td><td>Why</td><td>Fix</td></tr></thead><tbody>''' +
              ''.join(f'<tr><td class="dt-label">{a}</td><td class="dt-note">{b}</td><td class="dt-note">{c}</td></tr>' for a, b, c in SMALL) +

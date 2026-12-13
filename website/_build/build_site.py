@@ -34,6 +34,10 @@ PAGES = [
          title='Overview',
          desc='What a metal-organic framework is, the question this project asks, and the honest answer so far.'),
 
+    dict(file='explain.html',      nav='Explain the project', sections=[],
+         title='The Project, Explained Step by Step With Its Code',
+         desc='The whole project in the order to present it: the DFT and the electron count, CHGNet and MACE, every notebook, the 200-MOF screen, what its check found and fixed, the re-run, and the plan. Each step has what to say, the result and the code that does it, cut from the repository files.'),
+
     dict(file='journey.html',      nav='How We Got Here', sections=[],
          title='How We Got Here: The Whole Project in Order',
          desc='From the papers we read to where the project is now: what was built from each, which code and notebooks produced which results, every mistake and its correction, and why each method was chosen over the alternatives.'),
@@ -160,6 +164,7 @@ PAGES = [
 # do not have a code browser on them.
 SCRIPTS = {
     'index.html':         ['default_cif_data.js', 'mof_decompose.js', 'mof_network.js', 'overview_page.js'],
+    'explain.html':       [],
     'journey.html':       [],
     'methodology.html':   ['default_cif_data.js', 'mof_decompose.js', 'mof_network.js', 'overview_page.js'],
     'decomposition.html': ['THREE', 'mof_decompose.js', 'mof_render.js', 'mof_stages.js', 'mof_controls.js',
@@ -199,7 +204,7 @@ SCRIPTS = {
 # The contents rail groups the pages into the parts a reader moves through. Each entry is
 # (file, label in the rail). The labels are longer and plainer than the old one-word menu.
 PARTS = [
-    ('Start', [('index.html', 'Overview'), ('journey.html', 'How we got here'),
+    ('Start', [('index.html', 'Overview'), ('explain.html', 'The project explained, with code'), ('journey.html', 'How we got here'),
                ('methodology.html', 'Methodology')]),
     ('Part I. Graphs and the spectrum', [('decomposition.html', 'Decomposition'),
                ('network.html', 'From crystal to network'), ('spectrum.html', 'The multifractal spectrum'),
@@ -471,6 +476,8 @@ def main():
     # before and after.
     import build_evidence           # writes fragments/evidence.before.html; stops on a broken code reference
     build_evidence.write()
+    import build_explain_fragment   # writes fragments/explain.before.html; stops if a result file disagrees with the text
+    build_explain_fragment.main()
     extras = {}
     for p in PAGES:
         stem = p['file'].replace('.html', '')

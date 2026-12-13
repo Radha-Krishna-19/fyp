@@ -1,0 +1,30 @@
+# The one-line result of every MOF, copied from gpu0/run_log.txt and gpu1/run_log.txt of
+# mof_wulff_results_rerun_part1of4_kaggle.zip (Kaggle, 13 December 2026). Full logs stay in the zip.
+[1/1] qmof-00a989b (Cu+Ho, triclinic): block/prism: {001} 36%, {010} 31%, {100} 28% | BFDH needle/rod: {001} 38%, {010} 33%, {110} 28% | 1780 s
+[1/1] qmof-121154f (Au+Cd, triclinic): needle/rod: {001} 28%, {100} 26%, {01̅1} 25% | BFDH lath: {001} 41%, {100} 25%, {010} 23% | 1604 s
+[1/1] qmof-1801a47 (Cu+Hg, orthorhombic): needle/rod: {110} 72%, {101} 24%, {111} 4% | BFDH plate: {001} 35%, {110} 33%, {111} 33% | 1424 s
+[1/1] qmof-18e6c5c (Hg, triclinic): undefined: gamma <= 0 for {01̅1} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference) | BFDH lath: {001} 46%, {010} 33%, {1̅10} 21% | 133 s
+[1/1] qmof-1a0cf71 (Pb+U, monoclinic): needle/rod: {111} 49%, {11̅1} 26%, {010} 26% | BFDH needle/rod: {110} 38%, {11̅1} 34%, {010} 23% | 2110 s
+[1/1] qmof-2f35f0d (K+Mn, triclinic): needle/rod: {100} 38%, {001} 37%, {010} 19% | BFDH needle/rod: {001} 41%, {010} 33%, {100} 23% | 870 s
+[1/1] qmof-4efa4ac (Cr+Mn, triclinic): needle/rod: {011} 30%, {001} 28%, {100} 24% | BFDH block/prism: {001} 33%, {100} 30%, {010} 19% | 1236 s
+[1/1] qmof-51d44f0: FAILED RuntimeError: no slab could be cut and healed
+[1/1] qmof-56e9544 (Co+K, monoclinic): needle/rod: {100} 46%, {011} 32%, {010} 17% | BFDH needle/rod: {011} 74%, {100} 26%, {001} 0% | 2089 s
+[1/1] qmof-6af5d3b (Cu+Mo, triclinic): lath: {001} 47%, {01̅1} 42%, {100} 11% | BFDH needle/rod: {001} 35%, {010} 34%, {100} 25% | 206 s
+[1/1] qmof-6b221a4 (Ba+Ni, monoclinic): needle/rod: {11̅1} 53%, {010} 22%, {110} 13% | BFDH needle/rod: {110} 67%, {11̅1} 28%, {010} 5% | 822 s
+[1/1] qmof-6cb27a7 (Au+Tl, triclinic): needle/rod: {010} 37%, {001} 34%, {1̅10} 28% | BFDH needle/rod: {001} 38%, {010} 23%, {01̅1} 22% | 458 s
+[1/1] qmof-74f41a5 (In, monoclinic): undefined: gamma <= 0 for {001} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference) | BFDH block/prism: {011} 34%, {100} 33%, {001} 31% | 3557 s
+[1/1] qmof-7983067 (Pt+Zn, monoclinic): needle/rod: {111} 82%, {11̅1} 18% | BFDH block/prism: {110} 39%, {11̅1} 32%, {111} 18% | 1171 s
+[1/1] qmof-872b235 (Cr+K, triclinic): plate: {011} 43%, {01̅1} 34%, {100} 23% | BFDH lath: {001} 43%, {010} 23%, {100} 22% | 326 s
+[1/1] qmof-93444eb (Ba+K, triclinic): lath: {011} 90%, {001} 9%, {100} 1% | BFDH lath: {001} 54%, {010} 23%, {100} 22% | 958 s
+[1/1] qmof-ac29f9c (Ba, triclinic): lath: {100} 58%, {011} 24%, {01̅1} 11% | BFDH lath: {001} 41%, {100} 22%, {010} 18% | 520 s
+[1/1] qmof-b454284 (Bi, monoclinic): undefined: gamma <= 0 for {001},{011} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference) | BFDH needle/rod: {011} 31%, {001} 30%, {010} 20% | 228 s
+[1/1] qmof-c10e1fd (Cu+Pt, monoclinic): block/prism: {010} 33%, {001} 26%, {11̅1} 24% | BFDH block/prism: {010} 35%, {110} 28%, {001} 24% | 1153 s
+[1/1] qmof-c9bb6d6 (Ag+Mo, triclinic): lath: {011} 41%, {010} 30%, {100} 29% | BFDH needle/rod: {001} 35%, {010} 32%, {100} 24% | 401 s
+[1/1] qmof-ccded81 (Cu+Na, triclinic): undefined: gamma <= 0 for {001},{010},{011} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference) | BFDH block/prism: {001} 32%, {010} 32%, {100} 26% | 901 s
+[1/1] qmof-cf1fc30 (Cu+K, triclinic): plate: {100} 93%, {001} 4%, {010} 3% | BFDH needle/rod: {001} 38%, {010} 36%, {1̅10} 27% | 3167 s
+[1/1] qmof-d17d6a6 (K+V, monoclinic): block/prism: {011} 64%, {100} 36%, {110} 1% | BFDH lath: {11̅1} 34%, {110} 30%, {100} 26% | 1376 s
+[1/1] qmof-d73f9b2 (Cs, monoclinic): plate: {110} 65%, {011} 30%, {010} 4% | BFDH block/prism: {011} 42%, {110} 35%, {010} 23% | 475 s
+[1/1] qmof-db61142: FAILED OutOfMemoryError: CUDA out of memory. Tried to allocate 130.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 26.81 MiB is free. Including non-PyTorch memory, this process has 14.53 GiB memory in use. Of the allocated memory 13.47 GiB is allocated by PyTorch, and 956.38 MiB is reserved by PyT
+[1/1] qmof-f9117e4 (Pb, triclinic): plate: {011} 49%, {100} 23%, {01̅1} 12% | BFDH needle/rod: {001} 38%, {010} 24%, {01̅1} 20% | 65 s
+[1/1] qmof-fa3b974 (Ag+Au, monoclinic): undefined: gamma <= 0 for {110} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference) | BFDH plate: {100} 34%, {110} 27%, {001} 27% | 1113 s
+[1/1] qmof-fe2bc2d (Na, orthorhombic): plate: {001} 36%, {010} 33%, {101} 31% | BFDH block/prism: {011} 62%, {101} 34%, {001} 3% | 590 s
