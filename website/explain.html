@@ -93,7 +93,7 @@
   <div class="page-col">
 <div class="masthead">
   <div class="container">
-<div class="place">Start. Chapter 2 of 19. <span class="read-time">About 29 min to read.</span></div>
+<div class="place">Start. Chapter 2 of 19. <span class="read-time">About 32 min to read.</span></div>
     <h1>The Project, Explained Step by Step With Its Code</h1>
     <p class="lead">The whole project in the order to present it: the DFT and the electron count, CHGNet and MACE, every notebook, the 200-MOF screen, what its check found and fixed, the re-run, and the plan. Each step has what to say, the result and the code that does it, cut from the repository files.</p>
 <dl class="bridge reading-guide"><dt>In plain words</dt><dd>The whole project in the order to present it. Each step says what to say, shows the result and opens the code that produced it, so any statement can be checked on the spot.</dd><dt>Known before us (background)</dt><dd>DFT, the Wulff construction and the QMOF database are established; their sources are on the pipeline page and in the Evidence register.</dd><dt>Our work here (foreground)</dt><dd>The pipeline, the 200-MOF screen, the check that found four faults in it, the fixes, the re-run (part 1 of 4 finished) and the plan.</dd><dt>Written as</dt><dd>the team, presenting the project to the guide</dd></dl>
@@ -159,6 +159,22 @@ a.ev{font-family:var(--sans);font-size:12px;font-weight:700;text-decoration:none
 .xp-deep{font-family:var(--sans);font-size:14px;margin:6px 0 18px}
 .xp-deep a{display:inline-block;border:1px solid var(--brand-line);border-radius:999px;padding:3px 12px;margin:3px 6px 3px 0;text-decoration:none;background:var(--surface-0)}
 @media(max-width:600px){.xp-bar{grid-template-columns:7.5em minmax(0,1fr) 2.8em}}
+.xp-chosen td{background:var(--good-soft)}
+.xp-stepcard{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-0);padding:12px 14px;margin:12px 0;max-width:calc(var(--measure) + 120px)}
+.xp-stepcard > h4{font-family:var(--sans);font-size:16px;margin:0 0 8px;display:flex;gap:10px;align-items:center}
+.xp-stepcard > h4 span{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--brand);color:var(--on-brand);font-size:13px;align-items:center;justify-content:center;flex:none}
+.xp-step4{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.xp-step4{grid-template-columns:minmax(0,1fr)}}
+.xp-step4 .xp-mol-view{aspect-ratio:1/1}
+.xp-ratio{max-width:520px;margin:6px 0 12px;font-family:var(--sans);font-size:14.5px}.xp-ratio p{margin:0 0 4px}
+.xp-ratio-track{position:relative;height:14px;background:var(--surface-1);border-radius:4px}
+.xp-ratio-fill{position:absolute;left:0;top:0;bottom:0;background:var(--brand);border-radius:4px}
+.xp-ratio-track i{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--text);font-style:normal}
+.xp-ratio-track i::after{content:"2/3";position:absolute;top:18px;left:-8px;font-size:11px;color:var(--text-2)}
+.xp-rule{max-width:420px;margin-top:14px}.xp-rule td.on{background:var(--brand);color:var(--on-brand);font-weight:700}
+.xp-verdict{font-family:var(--sans);font-size:17px;margin:10px 0 0}
+.xp-pick{font-family:var(--sans);font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 4px}
+.xp-pick select{font-size:14px;padding:5px 7px;border-radius:6px;border:1px solid var(--border-strong);background:var(--page);color:var(--text);max-width:100%}
 .xp-mol{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-0);padding:10px;margin:10px 0 4px;max-width:calc(var(--measure) + 80px)}
 .xp-mol-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--sans);font-size:13.5px;margin:0 0 6px}
 .xp-mol-bar button{font-family:var(--sans);font-size:13px;border:1px solid var(--border-strong);background:var(--page);color:var(--text);border-radius:999px;padding:3px 12px;cursor:pointer}
@@ -1205,7 +1221,95 @@ if len(A) != 200 or wrong:
     print(json.dumps(summary, indent=1))
     json.dump(dict(summary=summary, rows=rows), open(os.path.join(HERE, &#x27;results&#x27;, &#x27;rerun_compare.json&#x27;), &#x27;w&#x27;),</code></pre></details>
 <p class="sd">Source: <code>data/qmof_screen/rerun/tierA_summary_rerun_part1of4.csv</code> (Kaggle run of 13 December 2026) and <code>code/morphology/screen_check_2026_12/results/rerun_compare.json</code>.</p>
-<h2 class="section-title" id="xp-plan" data-toc="The plan and the goal"><span class="stitle-num">12</span>The Plan, and How It Reaches the Goal</h2>
+<h2 class="section-title" id="xp-shape" data-toc="From result to 3D shape"><span class="stitle-num">12</span>How a Result Becomes a 3D Shape</h2>
+<p class="pc-point">No shape on this site is drawn by hand. Each one is built from the surface energies of the run in five steps, shown here for any of the 21 MOFs of re-run part 1 that have a named shape.</p>
+<p class="xp-plain"><b>In plain words.</b> The run gives an energy for every cut slab. We keep the lowest per face family, put each face at a distance equal to its energy, keep what lies inside all the faces, and name the shape from its three main lengths.</p>
+<div class="xp-eg"><p class="xp-lab">Everyday example</p><p style="margin:0">Press flat boards towards a lump of clay from every side, each board stopping at a distance set by its price. The shape left in the middle is the crystal. Cheap faces stop close and end up large; costly ones stop far out and may never touch it.</p></div>
+<div class="no-gloss" data-xp-steps><p class="xp-pick"><label for="xp-mof">MOF</label><select id="xp-mof" data-mof></select></p><div class="xp-stepcard"><h4><span>1</span>The run's slab energies</h4><div data-s="1"></div></div><div class="xp-stepcard"><h4><span>2</span>One surface energy per face family</h4><div data-s="2"></div></div><div class="xp-stepcard"><h4><span>3</span>Each face placed at its energy</h4><div data-s="3"></div></div><div class="xp-stepcard"><h4><span>4</span>The shape and its three main directions</h4><div data-s="4"></div></div><div class="xp-stepcard"><h4><span>5</span>The name, from two ratios</h4><div data-s="5"></div></div></div>
+<div class="xp-say"><p class="xp-lab">Say</p><p>This is how we get from numbers to a shape. Take qmof-6af5d3b. The run computed 6 slabs. For each of its 5 face families we keep the lowest settled surface energy: {001} 0.0497, {01̅1} 0.0546, {010} 0.1540, {011} 0.1541, {100} 0.2110 J/m&sup2; <a class="ev" href="evidence.html#E37">E37</a>.</p><p>Each face sits at a distance equal to its energy, and the crystal is what stays inside all of them. {001}, {01̅1}, {100} end up on the crystal; {010} and {011} are too costly and never touch it.</p><p>Its corners give three main directions. The middle spread over the largest is 0.40, below 2/3, so it is long; the smallest over the middle is 0.45, below 2/3, so it is flat. That makes it a lath, which is what the run reported.</p></div>
+<p class="xp-cap">The 2/3 rule is the Zingg (1935) shape classification. All 21 MOFs rebuild to the name their run reported; the script stops if one does not. Script: <code>code/morphology/screen_check_2026_12/shape_steps.py</code>, data: <code>website/shape_steps.js</code>.</p>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> Step 2: the lowest settled surface energy per family, choose_gamma()</summary><div class="xp-src"><code>code/morphology/pipeline_walkthrough/mofwulff.py</code>, lines 1030&ndash;1048 &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/code/morphology/pipeline_walkthrough/mofwulff.py#L1030-L1048">open these lines on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>def choose_gamma(recs, mode, need_relaxed=True, dmu=0.0):
+    &quot;&quot;&quot;Lowest gamma per family at water chemical potential dmu: relaxed + converged if available
+    (required when need_relaxed), otherwise static (flagged). The lowest termination can change with dmu,
+    because terminations differ in water per area.&quot;&quot;&quot;
+    best = {}
+    for r in recs:
+        if r.get(&quot;cap&quot;) != mode or r.get(&quot;gamma_static_J_m2&quot;) is None:
+            continue
+        d = dmu if mode == &quot;water&quot; else 0.0
+        if r.get(&quot;gamma_relaxed_J_m2&quot;) is not None and r.get(&quot;converged&quot;):
+            g, src = gamma_at_mu(r, &quot;gamma_relaxed_J_m2&quot;, d), &quot;relaxed&quot;
+        elif need_relaxed:
+            continue
+        else:
+            g, src = gamma_at_mu(r, &quot;gamma_static_J_m2&quot;, d), &quot;static&quot;
+        k = r[&quot;family&quot;]
+        if k not in best or g &lt; best[k][&quot;gamma&quot;]:
+            best[k] = dict(gamma=g, source=src, termination=r[&quot;termination&quot;], face=r[&quot;face&quot;])
+    return best</code></pre></details>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> Steps 3 and 4: the faces as planes, the shape inside them and its three main directions, wulff()</summary><div class="xp-src"><code>code/morphology/pipeline_walkthrough/mofwulff.py</code>, lines 672&ndash;727 &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/code/morphology/pipeline_walkthrough/mofwulff.py#L672-L727">open these lines on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>def wulff(conv, families, gammas, rotations, bounded=None):
+    &quot;&quot;&quot;Wulff polyhedron from the true point group (not the lattice symmetry).
+
+    families: list of family dicts (members include every symmetry-equivalent hkl and -hkl)
+    gammas:   {family key: gamma}. Each member plane: n.x &lt;= gamma, n = unit reciprocal vector.
+    Returns dict with vertices, faces [(polygon, family key)], area fractions, volume,
+    principal extents, bounded flag (False -&gt; open along a direction: needle/rod limit).
+    &quot;&quot;&quot;
+    from scipy.optimize import linprog
+    from scipy.spatial import ConvexHull, HalfspaceIntersection
+    R = conv.lattice.reciprocal_lattice_crystallographic
+    planes = []
+    for f in families:
+        if f[&quot;key&quot;] not in gammas or not np.isfinite(gammas[f[&quot;key&quot;]]):
+            continue
+        g = gammas[f[&quot;key&quot;]]
+        for h in f[&quot;members&quot;]:
+            n = R.get_cartesian_coords(h); n = n / np.linalg.norm(n)
+            planes.append((n, g, f[&quot;key&quot;]))
+    if not planes:
+        return None
+    gmax = max(p[1] for p in planes)
+    A = np.array([p[0] for p in planes]); bvec = np.array([p[1] for p in planes])
+    open_dirs = []
+    if bounded is not True:
+        for d in DIRS[::4]:
+            res = linprog(-d, A_ub=A, b_ub=bvec, bounds=[(None, None)] * 3, method=&quot;highs&quot;)
+            if res.status == 3:
+                open_dirs.append(d)
+    bounded = not open_dirs
+    if not bounded:   # clip with a box so it can be drawn; clipped faces are labelled &#x27;open&#x27;
+        L = 6 * gmax
+        for n in np.eye(3):
+            for s in (1, -1):
+                planes.append((s * n, L, &quot;open&quot;))
+    hs = np.array([[*n, -g] for n, g, _ in planes])
+    V = HalfspaceIntersection(hs, np.zeros(3)).intersections
+    V = np.unique(np.round(V, 8), axis=0)
+    hull = ConvexHull(V)
+    faces, area = [], Counter()
+    for n, g, key in planes:
+        on = V[np.abs(V @ n - g) &lt; 1e-5 * max(1, g)]
+        if len(on) &lt; 3:
+            continue
+        ctr = on.mean(0); u = on[0] - ctr; u /= np.linalg.norm(u); w = np.cross(n, u)
+        poly = on[np.argsort(np.arctan2((on - ctr) @ w, (on - ctr) @ u))]
+        a = 0.5 * np.linalg.norm(sum(np.cross(poly[i], poly[(i + 1) % len(poly)]) for i in range(len(poly))))
+        if a &lt; 1e-9:
+            continue
+        faces.append((poly, key)); area[key] += a
+    tot = sum(v for k, v in area.items() if k != &quot;open&quot;)
+    frac = {k: v / sum(area.values()) for k, v in area.items()}
+    ext = np.linalg.svd(V - V.mean(0), compute_uv=False)
+    axes = np.linalg.svd(V - V.mean(0))[2]
+    return dict(vertices=V, faces=faces, area_fractions=frac, volume=hull.volume, extents=ext, axes=axes,
+                bounded=bounded, open_dirs=[d.tolist() for d in open_dirs])</code></pre></details>
+<details class="xp-code"><summary><span class="xp-tag">Code</span> Step 5: the name from the two ratios (name_habit)</summary><div class="xp-src"><code>code/morphology/pipeline_walkthrough/mofwulff.py</code>, lines 759&ndash;764 &middot; <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/code/morphology/pipeline_walkthrough/mofwulff.py#L759-L764">open these lines on GitHub</a> <button class="xp-copy" type="button">Copy</button></div><pre><code>    # Zingg (1935) classes, as in the project note (Part B, Step 10): b/a &lt; 2/3 -&gt; elongated, c/b &lt; 2/3 -&gt; flat
+    e1, e2, e3 = w[&quot;extents&quot;]
+    long_, flat = e2 / e1 &lt; 2 / 3, e3 / e2 &lt; 2 / 3
+    habit = &quot;lath&quot; if long_ and flat else &quot;needle/rod&quot; if long_ else &quot;plate&quot; if flat else &quot;block/prism&quot;
+    top = sorted(fr.items(), key=lambda kv: -kv[1])[:3]
+    return f&quot;{habit}: &quot; + &quot;, &quot;.join(f&quot;{k} {v:.0%}&quot; for k, v in top)</code></pre></details>
+<h2 class="section-title" id="xp-plan" data-toc="The plan and the goal"><span class="stitle-num">13</span>The Plan, and How It Reaches the Goal</h2>
 <p class="pc-point">The goal: from a MOF's crystal file alone, predict its crystal shape, and so which faces, and which pore openings, the crystal shows to a gas. Four steps are left.</p>
 <div class="xp-bars no-gloss" role="img" aria-label="{110} face: 30; {111} face: 19; {100} face: 3"><div class="xp-bar"><span class="l">{110} face</span><span class="track"><span class="fill good" style="width:85.7%"></span></span><span class="xv">30 %</span></div><div class="xp-bar"><span class="l">{111} face</span><span class="track"><span class="fill " style="width:54.3%"></span></span><span class="xv">19 %</span></div><div class="xp-bar"><span class="l">{100} face</span><span class="track"><span class="fill bad" style="width:8.6%"></span></span><span class="xv">3 %</span></div></div>
 <p class="xp-cap">How much of each ZIF-8 face a CO&#8322;-sized probe can enter <a class="ev" href="evidence.html#E31">E31</a>. The face the crystal actually shows, {110}, is also the most open: shape decides how much of the surface lets gas in.</p>
@@ -1214,7 +1318,7 @@ if len(A) != 200 or wrong:
 <div class="table-wrap"><table class="data-table "><thead><tr><td>Step</td><td>Why</td><td>Status</td></tr></thead><tbody><tr><td class="dt-note">1. Finish the re-run, merge with the 104 unchanged MOFs, run qmof-e8e4dc5 again, update the paper</td><td class="dt-note">The screen is the main result; it must rest on the corrected code</td><td class="dt-note">Part 1 <span class="xp-tag-ok">done</span>, parts 2&ndash;4 <span class="xp-tag-run">running</span> <a class="ev" href="evidence.html#E36">E36</a></td></tr><tr><td class="dt-note">2. Compare predicted shapes with laboratory crystals on at least 30 MOFs grown without additives, against the geometry-only rule (BFDH)</td><td class="dt-note">Today 3 of 4 benchmark MOFs match <a class="ev" href="evidence.html#E30">E30</a>; four cannot separate a good model from luck</td><td class="dt-note">Sheet of all 199 MOFs ready; filled from the free CCDC service</td></tr><tr><td class="dt-note">3. Check CHGNet against DFT on real slabs (CP2K)</td><td class="dt-note">The one claim not yet tested <a class="ev" href="evidence.html#E32">E32</a></td><td class="dt-note">Input ready; needs HPC time. Our guide agreed to continue with CHGNet and MACE meanwhile</td></tr><tr><td class="dt-note">4. Train the GNN on the screen's slabs; look for trends within and between MOF families</td><td class="dt-note">The GNN skips the slow relaxation, so many more MOFs can be screened; trends are what the guide asked for</td><td class="dt-note">After step 1</td></tr></tbody></table></div>
 <div class="xp-say"><p class="xp-lab">Say</p><p>Done: the pipeline runs end to end, the electron count and energies are reproduced, a second model agrees, 3 of 4 benchmark shapes match the laboratory, and the screen's faults are found, fixed and proven not to disturb the benchmarks.</p><p>Not done: the DFT check of the surface energies, and the laboratory comparison on many MOFs. Both have a written pass test.</p></div>
 <p class="xp-deep">Go deeper: <a href="future_plan.html">Future plan: each item with its pass test</a><a href="evidence.html">Evidence register: what backs each claim</a></p>
-<h2 class="section-title" id="xp-qa" data-toc="Questions"><span class="stitle-num">13</span>Questions, With Short Answers</h2>
+<h2 class="section-title" id="xp-qa" data-toc="Questions"><span class="stitle-num">14</span>Questions, With Short Answers</h2>
 <details class="xp-q"><summary>How does the program know which atoms are in the file?</summary><div><p class="sd">Each atom line of the CIF begins with its element symbol; pymatgen maps it to the element and its Z. <a href="#xp-dft">Code above</a>.</p></div></details>
 <details class="xp-q"><summary>How many electrons are in a ZIF-8 cell?</summary><div><p class="sd">1392 in all. With pseudopotentials, 888 valence electrons are treated explicitly; the other 504 are in the cores. <a href="#xp-dft">Code above</a>.</p></div></details>
 <details class="xp-q"><summary>Does DFT count electrons?</summary><div><p class="sd">Yes. N is fixed before the calculation and the density must add up to N. It does not track electrons one by one; it solves for the density. Our DFT program prints the integral of the density, equal to N, for each atom.</p></div></details>
@@ -1226,6 +1330,7 @@ if len(A) != 200 or wrong:
 <details class="xp-q"><summary>Why did 18 crystals come out open?</summary><div><p class="sd">14 because the 4 kept faces lay around one direction, 4 because the closing faces cut an infinite chain (rods). Both are fixed. <a href="#xp-found">Code above</a>.</p></div></details>
 <details class="xp-q"><summary>Did the fix change the benchmark results?</summary><div><p class="sd">No. All four give identical structures, faces and slabs. <a href="#xp-found">Comparison above</a>.</p></div></details>
 <details class="xp-q"><summary>Why do some shapes change in the re-run?</summary><div><p class="sd">For those MOFs the corrected rules change the structure, building blocks or faces, so the first run computed a different structure.</p></div></details>
+<details class="xp-q"><summary>How do you get the 3D shape and its name?</summary><div><p class="sd">The Wulff construction: each face sits at a distance equal to its surface energy and the crystal is what lies inside all of them. The name comes from the three main spreads of the shape with the Zingg rule (2/3). <a href="#xp-shape">All five steps, for any MOF of part 1</a>.</p></div></details>
 <details class="xp-q"><summary>What does "undefined" mean?</summary><div><p class="sd">A face costs zero or less in water at the chosen condition, so the program does not guess a shape.</p></div></details>
 <details class="xp-q"><summary>Is the shape proven?</summary><div><p class="sd">For ZIF-8 it matches the laboratory. In general it is a prediction; the laboratory comparison on 30 or more MOFs is step 2 of the plan.</p></div></details>
 <details class="xp-q"><summary>What does shape have to do with gas separation?</summary><div><p class="sd">Gas enters through the faces, and faces differ in how open they are: for ZIF-8, {110} is 30 % open to CO&#8322;, {100} 3 %.</p></div></details>

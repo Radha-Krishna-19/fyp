@@ -153,6 +153,12 @@
         el('polygon', { points: pts, 'data-face': i, style: 'fill:#fff;fill-opacity:' + (0.28 * lam * lam).toFixed(3) + ';stroke:' + (open ? 'var(--bad)' : 'var(--text)') +
           ';stroke-width:' + (opts.thin ? 0.02 : 0.012) + (open ? ';stroke-dasharray:0.05 0.04' : '') + ';stroke-linejoin:round;cursor:pointer' }, svg);
       });
+      (opts.lines || []).forEach(function (L) {
+        var a = ap(st.Q, L.a), b = ap(st.Q, L.b);
+        el('line', { x1: a[0].toFixed(4), y1: (-a[2]).toFixed(4), x2: b[0].toFixed(4), y2: (-b[2]).toFixed(4), style: 'stroke:' + L.c + ';stroke-width:0.03;stroke-linecap:round' }, svg);
+        var t = el('text', { x: (b[0] + 0.04).toFixed(4), y: (-b[2] - 0.03).toFixed(4), style: 'fill:' + L.c + ';font:700 0.13px var(--sans,sans-serif);paint-order:stroke;stroke:var(--page);stroke-width:0.03' }, svg);
+        t.textContent = L.t;
+      });
     }
     draw();
     if (opts.static) return { draw: draw };
@@ -389,6 +395,80 @@
     ex.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
   }
 
+
+  // ------------------------------------------------------------------ 8. from a result to a 3D shape, step by step
+  function shapeSteps(box) {
+    var sel = box.querySelector('[data-mof]'), L = null;
+    var FC = ['var(--good)', 'var(--node)', 'var(--linker)', 'var(--brand)', 'var(--warn)', 'var(--accent2)'];
+    function fmt(v) { return v === null || v === undefined ? '&ndash;' : (+v).toFixed(4); }
+    function render() {
+      var m = L.filter(function (x) { return x.id === sel.value; })[0]; if (!m) return;
+      var fams = Object.keys(m.gamma).sort(function (a, b) { return m.gamma[a] - m.gamma[b]; }), col = {};
+      fams.forEach(function (f, i) { col[f] = FC[i % FC.length]; });
+      // 1. slab energies
+      box.querySelector('[data-s="1"]').innerHTML = '<div class="table-wrap"><table class="data-table no-stack"><thead><tr><td>Face family</td><td>Termination</td><td>\u03b3 before relaxing</td><td>\u03b3 after relaxing</td></tr></thead><tbody>' +
+        m.slabs.map(function (r) { return '<tr' + (r.chosen ? ' class="xp-chosen"' : '') + '><td class="dt-note"><b style="color:' + (col[r.f] || 'var(--text-3)') + '">' + r.f + '</b></td><td class="dt-note">' + r.t + '</td><td class="dt-note">' + fmt(r.g0) + '</td><td class="dt-note">' +
+          fmt(r.g) + (r.ok ? '' : ' <i>(not settled)</i>') + (r.chosen ? ' <b>\u2713 used</b>' : '') + '</td></tr>'; }).join('') +
+        '</tbody></table></div><p class="xp-cap">' + m.slabs.length + ' slabs computed by CHGNet in the run, surface energies in J/m\u00b2 at liquid water (\u0394\u03bc = ' + m.dmu + ' eV). A family can end in several ways (terminations); for each family the lowest settled value, marked \u2713, is used.</p>';
+      // 2. one gamma per family
+      var gmax = Math.max.apply(null, fams.map(function (f) { return m.gamma[f]; }));
+      box.querySelector('[data-s="2"]').innerHTML = '<div class="xp-bars">' + fams.map(function (f) { return '<div class="xp-bar"><span class="l"><b style="color:' + col[f] + '">' + f + '</b></span><span class="track"><span class="fill" style="width:' + (100 * m.gamma[f] / gmax).toFixed(1) + '%;background:' + col[f] + '"></span></span><span class="xv">' + m.gamma[f].toFixed(4) + '</span></div>'; }).join('') + '</div>' +
+        '<p class="xp-cap">One surface energy per face family, J/m²: the lowest settled value of step 1. The smallest is the cheapest face to make.</p>';
+      // 3. planes, one at a time
+      var planes = m.planes.map(function (p) { return { n: p.n, d: p.d, tag: p.f }; });
+      var big = 3 * Math.max.apply(null, planes.map(function (p) { return p.d; }));
+      var box0 = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].map(function (n) { return { n: n, d: big, tag: 'box' }; });
+      var k = 0, timer = null, s3 = box.querySelector('[data-s="3"]'), Q = mmul(rotX(0.4), rotZ(0.5));
+      s3.innerHTML = '<div class="xp-grow"><div class="xp-grow-model" tabindex="0" aria-label="The shape forming plane by plane"></div><div class="xp-grow-side"><p class="xp-grow-step" aria-live="polite"></p>' +
+        '<p><button type="button" class="xp-run" data-play>Play</button> <button type="button" class="xp-reset" data-one>One plane</button> <button type="button" class="xp-reset" data-again>Start again</button></p>' +
+        '<p class="sd">Every face of a family is a plane at a distance from the centre equal to the family\'s surface energy (step 2). The crystal is what stays inside all of them. Planes are placed from the cheapest outwards.</p></div></div>';
+      var host = s3.querySelector('.xp-grow-model'), msg = s3.querySelector('.xp-grow-step');
+      function show() {
+        var S = M.polytope(box0.concat(planes.slice(0, k))), R = 0;
+        S.V.forEach(function (v) { R = Math.max(R, Math.hypot(v[0], v[1], v[2])); });
+        var faces = S.faces.map(function (f) { return { k: f.tag, n: f.n, p: f.poly.map(function (p) { return [p[0] / R, p[1] / R, p[2] / R]; }) }; });
+        viewer(host, faces, { colour: function (t) { return t === 'box' ? 'var(--surface-2)' : col[t]; }, Q: Q, label: 'shape after ' + k + ' planes' });
+        if (!k) msg.textContent = 'Start: a box around the crystal. ' + planes.length + ' planes to place.';
+        else if (k < planes.length) msg.innerHTML = 'Plane ' + k + ' of ' + planes.length + ': <b style="color:' + col[planes[k - 1].tag] + '">' + planes[k - 1].tag + '</b>';
+        else msg.innerHTML = 'All ' + planes.length + ' planes placed: this is the crystal.';
+      }
+      function step() { if (k < planes.length) { k++; show(); } else { clearInterval(timer); timer = null; } }
+      s3.querySelector('[data-play]').addEventListener('click', function () { clearInterval(timer); if (k >= planes.length) k = 0; if (REDUCED) { k = planes.length; show(); return; } timer = setInterval(step, 450); });
+      s3.querySelector('[data-one]').addEventListener('click', function () { clearInterval(timer); timer = null; step(); });
+      s3.querySelector('[data-again]').addEventListener('click', function () { clearInterval(timer); timer = null; k = 0; show(); });
+      show();
+      // 4. the shape with its three main directions
+      var s4 = box.querySelector('[data-s="4"]'), names = ['a', 'b', 'c'], lc = ['var(--bad)', 'var(--warn-ink)', 'var(--brand)'];
+      s4.innerHTML = '<div class="xp-step4"><div class="xp-mol-view" tabindex="0" aria-label="The final shape with its three main directions"></div><div><p class="sd">The finished shape. The three lines are its main directions, found from the positions of its corners (a singular value decomposition): <b style="color:' + lc[0] + '">a</b> the direction it spreads most, <b style="color:' + lc[2] + '">c</b> the least.</p>' +
+        '<table class="data-table no-stack"><thead><tr><td>Direction</td><td>Spread</td></tr></thead><tbody>' + m.spread.map(function (v, i) { return '<tr><td class="dt-note"><b style="color:' + lc[i] + '">' + names[i] + '</b></td><td class="dt-note">' + v.toFixed(4) + '</td></tr>'; }).join('') + '</tbody></table>' +
+        '<p class="xs-dl" style="display:block">' + Object.keys(m.frac).sort(function (a, b) { return m.frac[b] - m.frac[a]; }).map(function (f) { return '<span class="xp-chip" style="background:color-mix(in srgb, ' + (col[f] || 'var(--text-3)') + ' 28%, transparent)">' + f + ' ' + Math.round(m.frac[f] * 100) + '%</span>'; }).join('') + '</p></div></div>';
+      var lines = m.axes.map(function (ax, i) { var h = m.span[i] / 2 * 1.08; return { a: [-ax[0] * h, -ax[1] * h, -ax[2] * h], b: [ax[0] * h, ax[1] * h, ax[2] * h], c: lc[i], t: names[i] }; });
+      viewer(s4.querySelector('.xp-mol-view'), m.faces.map(function (f) { var P = f.p, n = (function () { var u = [P[1][0] - P[0][0], P[1][1] - P[0][1], P[1][2] - P[0][2]], v = [P[2][0] - P[0][0], P[2][1] - P[0][1], P[2][2] - P[0][2]];
+        var x = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(x[0], x[1], x[2]) || 1, c = P.reduce(function (s, p) { return [s[0] + p[0], s[1] + p[1], s[2] + p[2]]; }, [0, 0, 0]);
+        x = [x[0] / l, x[1] / l, x[2] / l]; if (x[0] * c[0] + x[1] * c[1] + x[2] * c[2] < 0) x = [-x[0], -x[1], -x[2]]; return x; })(); return { k: f.f, n: n, p: P }; }),
+        { colour: function (t) { return col[t] || 'var(--text-3)'; }, lines: lines, label: m.id + ' crystal shape with its main directions',
+          tip: function (f) { return '<b>' + f.k + '</b> &middot; γ = ' + (m.gamma[f.k] != null ? m.gamma[f.k].toFixed(4) : '') + ' J/m² &middot; ' + Math.round((m.frac[f.k] || 0) * 100) + '% of the surface'; } });
+      // 5. the rule
+      var long_ = m.ratio_ba < 2 / 3, flat = m.ratio_cb < 2 / 3;
+      var name = long_ && flat ? 'lath' : long_ ? 'needle/rod' : flat ? 'plate' : 'block/prism';
+      function ratioBar(lab, v, yes, what) {
+        return '<div class="xp-ratio"><p><b>' + lab + ' = ' + v.toFixed(3) + '</b> &rarr; ' + (yes ? '<b>' + what + '</b> (below 2/3)' : 'not ' + what + ' (2/3 or more)') + '</p>' +
+          '<div class="xp-ratio-track"><span class="xp-ratio-fill" style="width:' + (100 * Math.min(1, v)).toFixed(1) + '%"></span><i style="left:66.67%"></i></div></div>';
+      }
+      box.querySelector('[data-s="5"]').innerHTML = ratioBar('b / a', m.ratio_ba, long_, 'long') + ratioBar('c / b', m.ratio_cb, flat, 'flat') +
+        '<table class="data-table no-stack xp-rule"><thead><tr><td></td><td>not flat</td><td>flat</td></tr></thead><tbody>' +
+        '<tr><td class="dt-note"><b>not long</b></td><td class="dt-note' + (!long_ && !flat ? ' on' : '') + '">block / prism</td><td class="dt-note' + (!long_ && flat ? ' on' : '') + '">plate</td></tr>' +
+        '<tr><td class="dt-note"><b>long</b></td><td class="dt-note' + (long_ && !flat ? ' on' : '') + '">needle / rod</td><td class="dt-note' + (long_ && flat ? ' on' : '') + '">lath</td></tr></tbody></table>' +
+        '<p class="xp-verdict">Shape: <b>' + name + '</b>. The run reported: <b>' + m.habit.split(':')[0] + '</b>' + (name === m.habit.split(':')[0] ? ' &#10003;' : '') + '</p>';
+    }
+    function load() {
+      if (window.SHAPE_STEPS) { L = window.SHAPE_STEPS; if (!sel.options.length) { L.forEach(function (m) { var o = document.createElement('option'); o.value = m.id; o.textContent = m.id + ' (' + m.metals + ', ' + m.habit.split(':')[0] + ')'; sel.appendChild(o); }); sel.value = 'qmof-6af5d3b'; } render(); return; }
+      var s = document.createElement('script'); s.src = 'shape_steps.js'; s.onload = load; document.head.appendChild(s);
+    }
+    sel.addEventListener('change', render);
+    if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '600px' }); io.observe(box); } else load();
+  }
+
   // ------------------------------------------------------------------ 2. DFT replay
   function dft(box) {
     var sel = box.querySelector('[data-el]'), run = box.querySelector('[data-run]'), out = box.querySelector('.xp-dftrun-out');
@@ -486,6 +566,7 @@
       box.querySelectorAll('[data-xp-mol]').forEach(molecule);
       box.querySelectorAll('[data-xp-grow]').forEach(grow);
       box.querySelectorAll('[data-xp-maps]').forEach(maps);
+      box.querySelectorAll('[data-xp-steps]').forEach(function (b) { b.querySelector('[data-mof]').innerHTML = ''; shapeSteps(b); });
       box.querySelectorAll('[data-xp-present]').forEach(function (b) { b.closest('.xp-present-cta').remove(); });
       deck.querySelector('.n').textContent = (cur + 1) + ' / ' + slides.length;
       deck.querySelector('.bar i').style.width = ((cur + 1) / slides.length * 100) + '%';
@@ -533,6 +614,7 @@
     document.querySelectorAll('#main [data-xp-mol]').forEach(function (b) { try { molecule(b); } catch (e) { if (window.console) console.warn('xp mol', e); } });
     document.querySelectorAll('#main [data-xp-grow]').forEach(function (b) { try { grow(b); } catch (e) { if (window.console) console.warn('xp grow', e); } });
     document.querySelectorAll('#main [data-xp-maps]').forEach(function (b) { try { maps(b); } catch (e) { if (window.console) console.warn('xp maps', e); } });
+    document.querySelectorAll('#main [data-xp-steps]').forEach(function (b) { try { shapeSteps(b); } catch (e) { if (window.console) console.warn('xp steps', e); } });
     document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-xp-show]'); if (b) showInExplorer(b.getAttribute('data-xp-show')); });
     try { presenter(); } catch (e) { if (window.console) console.warn('xp presenter', e); }
   }

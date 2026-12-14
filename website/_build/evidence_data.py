@@ -249,4 +249,10 @@ ENTRIES = [
          sources=[], code=[("notebooks/v6_fix/MOF_v6_rerun_Rohith_part4of4_Kaggle.ipynb", "RERUN")],
          run="Parts 2 to 4 are running on Kaggle (December 2026).",
          check="Planned: added when the parts finish; then this entry becomes proven."),
+    dict(id="E37", status="proven",
+         claim="Every named crystal shape of re-run part 1 (21 MOFs) is rebuilt step by step from the run's own slab energies: lowest settled surface energy per face family, Wulff construction, three main spreads, Zingg 2/3 rule. All 21 give the shape name the run reported.",
+         sources=[("T. Zingg, Beitrag zur Schotteranalyse, Schweizerische Mineralogische und Petrographische Mitteilungen 15 (1935), from p. 39 (the shape classes)", "https://www.literature.wolkersdorfer.info/literature/Beitrag%20zur%20Schotteranalyse%20Die%20Schotteranalyse%20und%20ihre%20Anwendung%20auf%20die%20Glattalschotter.pdf")],
+         code=[("code/morphology/screen_check_2026_12/shape_steps.py", "def steps("), (MW, "def choose_gamma("), (MW, "def wulff(")],
+         run="shape_steps.py on the re-run part 1 results (Kaggle, 13 December 2026): 21 of 21 rebuild to the reported name; the script stops otherwise. Data in website/shape_steps.js.",
+         check="The page build compares every rebuilt name with the part-1 comparison and stops if one differs (build_explain_fragment.py); an automated test repeats the check (test_evidence.js)."),
 ]

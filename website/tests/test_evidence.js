@@ -77,5 +77,11 @@ ok(rc.length === 28 && cnt('open') === 0 && cold('open') === 5 && named(cnt) ===
 const X = doc('explain.html');
 ok(/no open shapes are left, and named shapes went from 10 to 21/.test(X.body.textContent), 'explain.html states the part-1 result as stored');
 
+// E37: every named shape of re-run part 1 rebuilds, step by step, to the name the run reported
+const STEPS = (() => { const t = fs.readFileSync(path.join(REPO, 'website/shape_steps.js'), 'utf8'); return JSON.parse(t.slice(t.indexOf('['), t.lastIndexOf(']') + 1)); })();
+const zingg = m => (m.ratio_ba < 2 / 3 ? (m.ratio_cb < 2 / 3 ? 'lath' : 'needle/rod') : (m.ratio_cb < 2 / 3 ? 'plate' : 'block/prism'));
+ok(STEPS.length === 21 && STEPS.every(m => zingg(m) === m.habit.split(':')[0] && rc.find(r => r.id === m.id).new === zingg(m)),
+   `E37: ${STEPS.length} shapes, the 2/3 rule on their spreads gives the reported name for every one`);
+
 console.log(fails ? `\n${fails} FAILURES` : '\nALL EVIDENCE CHECKS PASSED');
 process.exit(fails ? 1 : 0);

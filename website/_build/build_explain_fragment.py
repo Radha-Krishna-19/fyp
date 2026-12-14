@@ -217,6 +217,22 @@ CSS2 = """<style>
 .xp-deep{font-family:var(--sans);font-size:14px;margin:6px 0 18px}
 .xp-deep a{display:inline-block;border:1px solid var(--brand-line);border-radius:999px;padding:3px 12px;margin:3px 6px 3px 0;text-decoration:none;background:var(--surface-0)}
 @media(max-width:600px){.xp-bar{grid-template-columns:7.5em minmax(0,1fr) 2.8em}}
+.xp-chosen td{background:var(--good-soft)}
+.xp-stepcard{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-0);padding:12px 14px;margin:12px 0;max-width:calc(var(--measure) + 120px)}
+.xp-stepcard > h4{font-family:var(--sans);font-size:16px;margin:0 0 8px;display:flex;gap:10px;align-items:center}
+.xp-stepcard > h4 span{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--brand);color:var(--on-brand);font-size:13px;align-items:center;justify-content:center;flex:none}
+.xp-step4{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.xp-step4{grid-template-columns:minmax(0,1fr)}}
+.xp-step4 .xp-mol-view{aspect-ratio:1/1}
+.xp-ratio{max-width:520px;margin:6px 0 12px;font-family:var(--sans);font-size:14.5px}.xp-ratio p{margin:0 0 4px}
+.xp-ratio-track{position:relative;height:14px;background:var(--surface-1);border-radius:4px}
+.xp-ratio-fill{position:absolute;left:0;top:0;bottom:0;background:var(--brand);border-radius:4px}
+.xp-ratio-track i{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--text);font-style:normal}
+.xp-ratio-track i::after{content:"2/3";position:absolute;top:18px;left:-8px;font-size:11px;color:var(--text-2)}
+.xp-rule{max-width:420px;margin-top:14px}.xp-rule td.on{background:var(--brand);color:var(--on-brand);font-weight:700}
+.xp-verdict{font-family:var(--sans);font-size:17px;margin:10px 0 0}
+.xp-pick{font-family:var(--sans);font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 4px}
+.xp-pick select{font-size:14px;padding:5px 7px;border-radius:6px;border:1px solid var(--border-strong);background:var(--page);color:var(--text);max-width:100%}
 .xp-mol{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-0);padding:10px;margin:10px 0 4px;max-width:calc(var(--measure) + 80px)}
 .xp-mol-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--sans);font-size:13.5px;margin:0 0 6px}
 .xp-mol-bar button{font-family:var(--sans);font-size:13px;border:1px solid var(--border-strong);background:var(--page);color:var(--text);border-radius:999px;padding:3px 12px;cursor:pointer}
@@ -667,6 +683,35 @@ def main():
     P.append(p('Source: <code>data/qmof_screen/rerun/tierA_summary_rerun_part1of4.csv</code> (Kaggle run of 13 December 2026) and '
                '<code>code/morphology/screen_check_2026_12/results/rerun_compare.json</code>.'))
 
+    # ---------------------------------------------------------------- from a result to a 3D shape
+    STEPS = json.loads((lambda t: t[t.index('['):t.rindex(']') + 1])(open(os.path.join(REPO, 'website', 'shape_steps.js'), encoding='utf-8').read()))
+    need(len(STEPS) == 21 and all(x['habit'].split(':')[0] == next(r for r in R1 if r['id'] == x['id'])['new'] for x in STEPS), 'shape steps disagree with part 1')
+    P.append(h2('xp-shape', 'From result to 3D shape', 'How a Result Becomes a 3D Shape'))
+    P.append('<p class="pc-point">No shape on this site is drawn by hand. Each one is built from the surface energies of the run in five steps, shown here for any of the 21 MOFs of re-run part 1 that have a named shape.</p>\n')
+    P.append(plain('The run gives an energy for every cut slab. We keep the lowest per face family, put each face at a distance equal to its energy, keep what lies inside all the faces, and name the shape from its three main lengths.'))
+    P.append(eg('Press flat boards towards a lump of clay from every side, each board stopping at a distance set by its price. The shape left in the middle is the crystal. Cheap faces stop close and end up large; costly ones stop far out and may never touch it.'))
+    P.append('<div class="no-gloss" data-xp-steps><p class="xp-pick"><label for="xp-mof">MOF</label><select id="xp-mof" data-mof></select></p>'
+             '<div class="xp-stepcard"><h4><span>1</span>The run\'s slab energies</h4><div data-s="1"></div></div>'
+             '<div class="xp-stepcard"><h4><span>2</span>One surface energy per face family</h4><div data-s="2"></div></div>'
+             '<div class="xp-stepcard"><h4><span>3</span>Each face placed at its energy</h4><div data-s="3"></div></div>'
+             '<div class="xp-stepcard"><h4><span>4</span>The shape and its three main directions</h4><div data-s="4"></div></div>'
+             '<div class="xp-stepcard"><h4><span>5</span>The name, from two ratios</h4><div data-s="5"></div></div></div>\n')
+    EX = next(x for x in STEPS if x['id'] == 'qmof-6af5d3b')
+    on = sorted([f for f in EX['gamma'] if EX['frac'].get(f, 0) > 0], key=lambda f: EX['gamma'][f])
+    off = sorted([f for f in EX['gamma'] if EX['frac'].get(f, 0) == 0], key=lambda f: EX['gamma'][f])
+    P.append(say(f'This is how we get from numbers to a shape. Take qmof-6af5d3b. The run computed {len(EX["slabs"])} slabs. For each of its {len(EX["gamma"])} face families we keep the lowest settled surface energy: '
+                 + ', '.join(f'{f} {EX["gamma"][f]:.4f}' for f in sorted(EX['gamma'], key=lambda f: EX['gamma'][f])) + ' J/m&sup2; ' + ev('E37') + '.',
+                 'Each face sits at a distance equal to its energy, and the crystal is what stays inside all of them. ' + ', '.join(on) + ' end up on the crystal; '
+                 + ' and '.join(off) + (' are' if len(off) > 1 else ' is') + ' too costly and never touch it.',
+                 f'Its corners give three main directions. The middle spread over the largest is {EX["ratio_ba"]:.2f}, ' + ('below' if EX['ratio_ba'] < 2 / 3 else 'not below') + ' 2/3, so it is ' + ('long' if EX['ratio_ba'] < 2 / 3 else 'not long')
+                 + f'; the smallest over the middle is {EX["ratio_cb"]:.2f}, ' + ('below' if EX['ratio_cb'] < 2 / 3 else 'not below') + ' 2/3, so it is ' + ('flat' if EX['ratio_cb'] < 2 / 3 else 'not flat')
+                 + f'. That makes it a {EX["habit"].split(":")[0]}, which is what the run reported.'))
+    P.append('<p class="xp-cap">The 2/3 rule is the Zingg (1935) shape classification. All 21 MOFs rebuild to the name their run reported; the script stops if one does not. '
+             'Script: <code>code/morphology/screen_check_2026_12/shape_steps.py</code>, data: <code>website/shape_steps.js</code>.</p>\n')
+    P.append(code(cut(MW, 'def choose_gamma('), 'Step 2: the lowest settled surface energy per family, choose_gamma()'))
+    P.append(code(cut(MW, 'def wulff('), 'Steps 3 and 4: the faces as planes, the shape inside them and its three main directions, wulff()'))
+    P.append(code(cut(MW, '# Zingg (1935) classes', 'return f"{habit}: "'), 'Step 5: the name from the two ratios (name_habit)'))
+
     # ---------------------------------------------------------------- plan
     P.append(h2('xp-plan', 'The plan and the goal', 'The Plan, and How It Reaches the Goal'))
     P.append('<p class="pc-point">The goal: from a MOF\'s crystal file alone, predict its crystal shape, and so which faces, and which pore openings, the crystal shows to a gas. Four steps are left.</p>\n')
@@ -697,6 +742,7 @@ def main():
         ('Why did 18 crystals come out open?', '14 because the 4 kept faces lay around one direction, 4 because the closing faces cut an infinite chain (rods). Both are fixed. <a href="#xp-found">Code above</a>.'),
         ('Did the fix change the benchmark results?', 'No. All four give identical structures, faces and slabs. <a href="#xp-found">Comparison above</a>.'),
         ('Why do some shapes change in the re-run?', 'For those MOFs the corrected rules change the structure, building blocks or faces, so the first run computed a different structure.'),
+        ('How do you get the 3D shape and its name?', 'The Wulff construction: each face sits at a distance equal to its surface energy and the crystal is what lies inside all of them. The name comes from the three main spreads of the shape with the Zingg rule (2/3). <a href="#xp-shape">All five steps, for any MOF of part 1</a>.'),
         ('What does "undefined" mean?', 'A face costs zero or less in water at the chosen condition, so the program does not guess a shape.'),
         ('Is the shape proven?', 'For ZIF-8 it matches the laboratory. In general it is a prediction; the laboratory comparison on 30 or more MOFs is step 2 of the plan.'),
         ('What does shape have to do with gas separation?', 'Gas enters through the faces, and faces differ in how open they are: for ZIF-8, {110} is 30 % open to CO&#8322;, {100} 3 %.'),
