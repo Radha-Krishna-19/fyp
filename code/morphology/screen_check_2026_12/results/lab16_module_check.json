@@ -1,0 +1,1373 @@
+{
+ "Cd3BTB2": {
+  "identical": true,
+  "old": {
+   "sg": "P-1",
+   "n_conv": 99,
+   "n_prim": 99,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "node:Cd3": 1,
+     "linker:H15C27O6": 2
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "001",
+    "010",
+    "01m1",
+    "100",
+    "10m1",
+    "011"
+   ],
+   "slabs": {
+    "001": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "010": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "01m1": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "10m1": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "011": [
+     "<class 'dict'>"
+    ]
+   }
+  },
+  "new": {
+   "sg": "P-1",
+   "n_conv": 99,
+   "n_prim": 99,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "node:Cd3": 1,
+     "linker:H15C27O6": 2
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "001",
+    "010",
+    "01m1",
+    "100",
+    "10m1",
+    "011"
+   ],
+   "slabs": {
+    "001": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "010": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "01m1": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "10m1": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "011": [
+     "<class 'dict'>"
+    ]
+   }
+  }
+ },
+ "CoBDP": {
+  "identical": true,
+  "old": {
+   "sg": "P1",
+   "n_conv": 100,
+   "n_prim": 100,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "node:Co1": 4,
+     "linker:H8C12N4": 4
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "001",
+    "100",
+    "010",
+    "101",
+    "10m1",
+    "011"
+   ],
+   "slabs": {
+    "001": [
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "010": [
+     "<class 'dict'>"
+    ],
+    "101": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "10m1": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "011": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ]
+   }
+  },
+  "new": {
+   "sg": "P1",
+   "n_conv": 100,
+   "n_prim": 100,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "node:Co1": 4,
+     "linker:H8C12N4": 4
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "001",
+    "100",
+    "010",
+    "101",
+    "10m1",
+    "011"
+   ],
+   "slabs": {
+    "001": [
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "010": [
+     "<class 'dict'>"
+    ],
+    "101": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "10m1": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "011": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ]
+   }
+  }
+ },
+ "HKUST-1": {
+  "identical": true,
+  "old": {
+   "sg": "Fm-3m",
+   "n_conv": 624,
+   "n_prim": 156,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "linker:H3C9O6": 8,
+     "node:Cu2": 6
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "111",
+    "100",
+    "110"
+   ],
+   "slabs": {
+    "111": [
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "110": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ]
+   }
+  },
+  "new": {
+   "sg": "Fm-3m",
+   "n_conv": 624,
+   "n_prim": 156,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "linker:H3C9O6": 8,
+     "node:Cu2": 6
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "111",
+    "100",
+    "110"
+   ],
+   "slabs": {
+    "111": [
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "110": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ]
+   }
+  }
+ },
+ "IRMOF-1": {
+  "identical": true,
+  "old": {
+   "sg": "Fm-3m",
+   "n_conv": 424,
+   "n_prim": 106,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "linker:H4C8O4": 6,
+     "node:Zn4O1": 2
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "111",
+    "100",
+    "110"
+   ],
+   "slabs": {
+    "111": [
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>"
+    ],
+    "110": [
+     "<class 'dict'>"
+    ]
+   }
+  },
+  "new": {
+   "sg": "Fm-3m",
+   "n_conv": 424,
+   "n_prim": 106,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "linker:H4C8O4": 6,
+     "node:Zn4O1": 2
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "111",
+    "100",
+    "110"
+   ],
+   "slabs": {
+    "111": [
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>"
+    ],
+    "110": [
+     "<class 'dict'>"
+    ]
+   }
+  }
+ },
+ "IRMOF-15": {
+  "identical": true,
+  "old": {
+   "sg": "I222",
+   "n_conv": 226,
+   "n_prim": 113,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "linker:H12C20O4": 3,
+     "node:Zn4O1": 1
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "110",
+    "101",
+    "011",
+    "100",
+    "010",
+    "001"
+   ],
+   "slabs": {
+    "110": [
+     "<class 'dict'>"
+    ],
+    "101": [
+     "<class 'dict'>"
+    ],
+    "011": [
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>"
+    ],
+    "010": [
+     "<class 'dict'>"
+    ],
+    "001": [
+     "<class 'dict'>"
+    ]
+   }
+  },
+  "new": {
+   "sg": "I222",
+   "n_conv": 226,
+   "n_prim": 113,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "linker:H12C20O4": 3,
+     "node:Zn4O1": 1
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "110",
+    "101",
+    "011",
+    "100",
+    "010",
+    "001"
+   ],
+   "slabs": {
+    "110": [
+     "<class 'dict'>"
+    ],
+    "101": [
+     "<class 'dict'>"
+    ],
+    "011": [
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>"
+    ],
+    "010": [
+     "<class 'dict'>"
+    ],
+    "001": [
+     "<class 'dict'>"
+    ]
+   }
+  }
+ },
+ "MIL-140A-DFT": {
+  "identical": false,
+  "old": {
+   "sg": "C2/c",
+   "n_conv": 144,
+   "n_prim": 72,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "linker:H4C8O4": 4,
+     "node:Zr4O4": 1
+    },
+    "infinite_inorganic_unit": true
+   },
+   "fams": [
+    "100",
+    "110",
+    "11m1",
+    "111",
+    "010",
+    "10m1"
+   ],
+   "slabs": {
+    "100": [
+     "<class 'dict'>"
+    ],
+    "110": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "11m1": [
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "111": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "010": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "10m1": [
+     "<class 'dict'>"
+    ]
+   }
+  },
+  "new": {
+   "sg": "C2/c",
+   "n_conv": 144,
+   "n_prim": 72,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "linker:H4C8O4": 4,
+     "node:Zr4O4": 1
+    },
+    "infinite_inorganic_unit": true
+   },
+   "fams": [
+    "100",
+    "110",
+    "11m1",
+    "111",
+    "010",
+    "10m1"
+   ],
+   "slabs": {
+    "100": [
+     "<class 'dict'>"
+    ],
+    "110": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "11m1": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "111": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "010": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "10m1": [
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ]
+   }
+  }
+ },
+ "MIL-47": {
+  "identical": true,
+  "old": {
+   "sg": "Pnma",
+   "n_conv": 72,
+   "n_prim": 72,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "node:V2O2": 2,
+     "linker:H4C8O4": 4
+    },
+    "infinite_inorganic_unit": true
+   },
+   "fams": [
+    "011",
+    "001",
+    "010",
+    "110",
+    "111",
+    "100"
+   ],
+   "slabs": {
+    "011": [
+     "<class 'dict'>"
+    ],
+    "001": [
+     "<class 'dict'>"
+    ],
+    "010": [
+     "<class 'dict'>"
+    ],
+    "110": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "111": [
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ]
+   }
+  },
+  "new": {
+   "sg": "Pnma",
+   "n_conv": 72,
+   "n_prim": 72,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "node:V2O2": 2,
+     "linker:H4C8O4": 4
+    },
+    "infinite_inorganic_unit": true
+   },
+   "fams": [
+    "011",
+    "001",
+    "010",
+    "110",
+    "111",
+    "100"
+   ],
+   "slabs": {
+    "011": [
+     "<class 'dict'>"
+    ],
+    "001": [
+     "<class 'dict'>"
+    ],
+    "010": [
+     "<class 'dict'>"
+    ],
+    "110": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "111": [
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ]
+   }
+  }
+ },
+ "MIL-88A-open": {
+  "identical": true,
+  "old": {
+   "sg": "P6_3/mmc",
+   "n_conv": 74,
+   "n_prim": 74,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "node:Fe3O4": 2,
+     "linker:H2C4O4": 6
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "100",
+    "101",
+    "2m10",
+    "001",
+    "2m11"
+   ],
+   "slabs": {
+    "100": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "101": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "2m10": [
+     "<class 'dict'>"
+    ],
+    "001": [
+     "<class 'dict'>"
+    ],
+    "2m11": [
+     "<class 'dict'>"
+    ]
+   }
+  },
+  "new": {
+   "sg": "P6_3/mmc",
+   "n_conv": 74,
+   "n_prim": 74,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "node:Fe3O4": 2,
+     "linker:H2C4O4": 6
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "100",
+    "101",
+    "2m10",
+    "001",
+    "2m11"
+   ],
+   "slabs": {
+    "100": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "101": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "2m10": [
+     "<class 'dict'>"
+    ],
+    "001": [
+     "<class 'dict'>"
+    ],
+    "2m11": [
+     "<class 'dict'>"
+    ]
+   }
+  }
+ },
+ "MIL-88B-open": {
+  "identical": true,
+  "old": {
+   "sg": "P6_3/mmc",
+   "n_conv": 110,
+   "n_prim": 110,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "node:Cr3O4": 2,
+     "linker:H4C8O4": 6
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "100",
+    "101",
+    "001",
+    "2m10",
+    "2m11"
+   ],
+   "slabs": {
+    "100": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "101": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "001": [
+     "<class 'dict'>"
+    ],
+    "2m10": [
+     "<class 'dict'>"
+    ],
+    "2m11": [
+     "<class 'dict'>"
+    ]
+   }
+  },
+  "new": {
+   "sg": "P6_3/mmc",
+   "n_conv": 110,
+   "n_prim": 110,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "node:Cr3O4": 2,
+     "linker:H4C8O4": 6
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "100",
+    "101",
+    "001",
+    "2m10",
+    "2m11"
+   ],
+   "slabs": {
+    "100": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "101": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "001": [
+     "<class 'dict'>"
+    ],
+    "2m10": [
+     "<class 'dict'>"
+    ],
+    "2m11": [
+     "<class 'dict'>"
+    ]
+   }
+  }
+ },
+ "MOF-1-Dybtsev-dmol": {
+  "identical": true,
+  "old": {
+   "sg": "Pm",
+   "n_conv": 54,
+   "n_prim": 54,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "node:Zn1": 2,
+     "linker:H12C6N2": 1,
+     "linker:H4C8O4": 2
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "100",
+    "001",
+    "010",
+    "101",
+    "10m1",
+    "110"
+   ],
+   "slabs": {
+    "100": [
+     "<class 'dict'>"
+    ],
+    "001": [
+     "<class 'dict'>"
+    ],
+    "010": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "101": [
+     "<class 'dict'>"
+    ],
+    "10m1": [
+     "<class 'dict'>"
+    ],
+    "110": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ]
+   }
+  },
+  "new": {
+   "sg": "Pm",
+   "n_conv": 54,
+   "n_prim": 54,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "node:Zn1": 2,
+     "linker:H12C6N2": 1,
+     "linker:H4C8O4": 2
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "100",
+    "001",
+    "010",
+    "101",
+    "10m1",
+    "110"
+   ],
+   "slabs": {
+    "100": [
+     "<class 'dict'>"
+    ],
+    "001": [
+     "<class 'dict'>"
+    ],
+    "010": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "101": [
+     "<class 'dict'>"
+    ],
+    "10m1": [
+     "<class 'dict'>"
+    ],
+    "110": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ]
+   }
+  }
+ },
+ "MOF-70": {
+  "identical": true,
+  "old": {
+   "sg": "P2_1/c",
+   "n_conv": 68,
+   "n_prim": 68,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "linker:H4C8O4": 4,
+     "node:Pb1": 4
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "010",
+    "011",
+    "11m1",
+    "100",
+    "110",
+    "001"
+   ],
+   "slabs": {
+    "010": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "011": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "11m1": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>"
+    ],
+    "110": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "001": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ]
+   }
+  },
+  "new": {
+   "sg": "P2_1/c",
+   "n_conv": 68,
+   "n_prim": 68,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "linker:H4C8O4": 4,
+     "node:Pb1": 4
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "010",
+    "011",
+    "11m1",
+    "100",
+    "110",
+    "001"
+   ],
+   "slabs": {
+    "010": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "011": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "11m1": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>"
+    ],
+    "110": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "001": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ]
+   }
+  }
+ },
+ "Mg-MOF-74": {
+  "identical": true,
+  "old": {
+   "sg": "R-3",
+   "n_conv": 162,
+   "n_prim": 54,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "linker:H2C8O6": 3,
+     "node:Mg3": 2
+    },
+    "infinite_inorganic_unit": true
+   },
+   "fams": [
+    "2m10",
+    "100",
+    "101",
+    "001",
+    "10m1",
+    "2m1m1"
+   ],
+   "slabs": {
+    "2m10": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>"
+    ],
+    "101": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "001": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "10m1": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "2m1m1": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ]
+   }
+  },
+  "new": {
+   "sg": "R-3",
+   "n_conv": 162,
+   "n_prim": 54,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "linker:H2C8O6": 3,
+     "node:Mg3": 2
+    },
+    "infinite_inorganic_unit": true
+   },
+   "fams": [
+    "2m10",
+    "100",
+    "101",
+    "001",
+    "10m1",
+    "2m1m1"
+   ],
+   "slabs": {
+    "2m10": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>"
+    ],
+    "101": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "001": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "10m1": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "2m1m1": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ]
+   }
+  }
+ },
+ "Ni-DOBDC": {
+  "identical": true,
+  "old": {
+   "sg": "R-3",
+   "n_conv": 162,
+   "n_prim": 54,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "linker:H2C8O6": 3,
+     "node:Ni3": 2
+    },
+    "infinite_inorganic_unit": true
+   },
+   "fams": [
+    "2m10",
+    "100",
+    "101",
+    "001",
+    "10m1",
+    "2m1m1"
+   ],
+   "slabs": {
+    "2m10": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>"
+    ],
+    "101": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "001": [
+     "<class 'dict'>"
+    ],
+    "10m1": [
+     "<class 'dict'>"
+    ],
+    "2m1m1": [
+     "<class 'dict'>"
+    ]
+   }
+  },
+  "new": {
+   "sg": "R-3",
+   "n_conv": 162,
+   "n_prim": 54,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "linker:H2C8O6": 3,
+     "node:Ni3": 2
+    },
+    "infinite_inorganic_unit": true
+   },
+   "fams": [
+    "2m10",
+    "100",
+    "101",
+    "001",
+    "10m1",
+    "2m1m1"
+   ],
+   "slabs": {
+    "2m10": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>"
+    ],
+    "101": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "001": [
+     "<class 'dict'>"
+    ],
+    "10m1": [
+     "<class 'dict'>"
+    ],
+    "2m1m1": [
+     "<class 'dict'>"
+    ]
+   }
+  }
+ },
+ "UiO-66": {
+  "identical": true,
+  "old": {
+   "sg": "F-43m",
+   "n_conv": 456,
+   "n_prim": 114,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "linker:H4C8O4": 6,
+     "node:Zr6H4O8": 1
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "111",
+    "100",
+    "110"
+   ],
+   "slabs": {
+    "111": [
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "110": [
+     "<class 'dict'>"
+    ]
+   }
+  },
+  "new": {
+   "sg": "F-43m",
+   "n_conv": 456,
+   "n_prim": 114,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "linker:H4C8O4": 6,
+     "node:Zr6H4O8": 1
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "111",
+    "100",
+    "110"
+   ],
+   "slabs": {
+    "111": [
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "110": [
+     "<class 'dict'>"
+    ]
+   }
+  }
+ },
+ "ZIF-8": {
+  "identical": true,
+  "old": {
+   "sg": "I-43m",
+   "n_conv": 276,
+   "n_prim": 276,
+   "notes": [
+    "symmetry: full structure is SG 1; skeleton 'no_H' is I-43m; input cell used, skeleton point group used for face families"
+   ],
+   "blocks": {
+    "blocks": {
+     "node:Zn1": 12,
+     "linker:H5C4N2": 24
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "110",
+    "100",
+    "111"
+   ],
+   "slabs": {
+    "110": [
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "111": [
+     "<class 'dict'>"
+    ]
+   }
+  },
+  "new": {
+   "sg": "I-43m",
+   "n_conv": 276,
+   "n_prim": 276,
+   "notes": [
+    "symmetry: full structure is SG 1; skeleton 'no_H' is I-43m; input cell used, skeleton point group used for face families"
+   ],
+   "blocks": {
+    "blocks": {
+     "node:Zn1": 12,
+     "linker:H5C4N2": 24
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "110",
+    "100",
+    "111"
+   ],
+   "slabs": {
+    "110": [
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "111": [
+     "<class 'dict'>"
+    ]
+   }
+  }
+ },
+ "ZnBDC": {
+  "identical": true,
+  "old": {
+   "sg": "P2_1/c",
+   "n_conv": 68,
+   "n_prim": 68,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "node:Zn1": 4,
+     "linker:H4C8O4": 4
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "011",
+    "010",
+    "100",
+    "001",
+    "11m1",
+    "110"
+   ],
+   "slabs": {
+    "011": [
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "010": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "001": [
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "11m1": [
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "110": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ]
+   }
+  },
+  "new": {
+   "sg": "P2_1/c",
+   "n_conv": 68,
+   "n_prim": 68,
+   "notes": [],
+   "blocks": {
+    "blocks": {
+     "node:Zn1": 4,
+     "linker:H4C8O4": 4
+    },
+    "infinite_inorganic_unit": false
+   },
+   "fams": [
+    "011",
+    "010",
+    "100",
+    "001",
+    "11m1",
+    "110"
+   ],
+   "slabs": {
+    "011": [
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "010": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "100": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "001": [
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "11m1": [
+     "<class 'dict'>",
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ],
+    "110": [
+     "<class 'dict'>",
+     "<class 'dict'>"
+    ]
+   }
+  }
+ }
+}

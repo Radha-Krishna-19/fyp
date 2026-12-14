@@ -17,4 +17,5 @@ for k,c in (cifs.items() if __name__=='__main__' else []):
     a=summary(old,c); b=summary(new,c)
     res[k]=dict(identical=json.dumps(a,sort_keys=True,default=str)==json.dumps(b,sort_keys=True,default=str), old=a, new=b)
     print(k, 'IDENTICAL' if res[k]['identical'] else 'DIFFERENT', a['blocks'], a['fams'], {f:len(v) if isinstance(v,list) else v for f,v in a['slabs'].items()})
-json.dump(res,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'results','benchmark_compare.json'),'w'),indent=1,default=str)
+if __name__=='__main__':   # only when run as a script; importing summary() elsewhere must not touch the stored result
+    json.dump(res,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'results','benchmark_compare.json'),'w'),indent=1,default=str)

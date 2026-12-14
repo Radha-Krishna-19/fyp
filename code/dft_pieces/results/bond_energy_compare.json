@@ -1,0 +1,90 @@
+{
+ "piece": "1 Zn, 4 linkers (0 bridging, 2 left as imidazolate, 2 capped with H), 47 atoms, charge +0",
+ "formulas": {
+  "Zn(mIm)2(HmIm)2": "C16H22N8Zn",
+  "Zn(mIm)2(HmIm)": "C12H16N6Zn",
+  "HmIm": "C4H6N2"
+ },
+ "methods": {
+  "CHGNet 0.3.0": {
+   "energies": {
+    "Zn(mIm)2(HmIm)2": {
+     "energy_eV": -283.5317687988281
+    },
+    "Zn(mIm)2(HmIm)": {
+     "energy_eV": -210.6888885498047
+    },
+    "HmIm": {
+     "energy_eV": -72.15241241455078
+    }
+   },
+   "bond_eV": 0.6905,
+   "bond_kJ_mol": 66.6
+  },
+  "MACE-MP-0 medium": {
+   "energies": {
+    "Zn(mIm)2(HmIm)2": {
+     "energy_eV": -281.7196839227264
+    },
+    "Zn(mIm)2(HmIm)": {
+     "energy_eV": -209.29924350166283
+    },
+    "HmIm": {
+     "energy_eV": -71.65543328794509
+    }
+   },
+   "bond_eV": 0.765,
+   "bond_kJ_mol": 73.8
+  },
+  "DFT PBE/def2-svp": {
+   "energies": {
+    "Zn(mIm)2(HmIm)2": {
+     "energy_eV": -77210.92578350204,
+     "converged": true,
+     "seconds": 190.2,
+     "basis_functions": 477
+    },
+    "Zn(mIm)2(HmIm)": {
+     "energy_eV": -70000.6308778109,
+     "converged": true,
+     "seconds": 184.1,
+     "basis_functions": 363
+    },
+    "HmIm": {
+     "energy_eV": -7208.702061787991,
+     "converged": true,
+     "seconds": 6.0,
+     "basis_functions": 114
+    }
+   },
+   "bond_eV": 1.5928,
+   "bond_kJ_mol": 153.7,
+   "all_converged": true
+  },
+  "DFT PBE/def2-tzvp": {
+   "energies": {
+    "Zn(mIm)2(HmIm)2": {
+     "energy_eV": -77250.4394884602,
+     "converged": true,
+     "seconds": 526.4,
+     "basis_functions": 924
+    },
+    "Zn(mIm)2(HmIm)": {
+     "energy_eV": -70032.14354840115,
+     "converged": true,
+     "seconds": 329.0,
+     "basis_functions": 702
+    },
+    "HmIm": {
+     "energy_eV": -7216.972308490354,
+     "converged": true,
+     "seconds": 13.2,
+     "basis_functions": 222
+    }
+   },
+   "bond_eV": 1.3236,
+   "bond_kJ_mol": 127.7,
+   "all_converged": true
+  }
+ }
+}

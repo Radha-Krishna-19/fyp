@@ -25,6 +25,7 @@ Charges: Zn is +2. A linker bridging two Zn inside the piece is imidazolate (-1)
 linker carries the extra H, so it is neutral 2-methylimidazole (HmIm). All pieces are closed
 shell (Zn2+ is d10), so spin = 0.
 """
+import collections
 import numpy as np
 from ase import Atoms
 from ase.io import read
@@ -75,10 +76,13 @@ def _whole_linker(crystal, nl, labels, start, image):
     return found
 
 
-def build_piece(crystal, nl, labels, centre_zn, shells=1):
+def build_piece(crystal, nl, labels, centre_zn, shells=1, uncapped=0):
     """
     Build a capped piece around `centre_zn`.
     shells=1: the Zn and its 4 linkers. shells=2: also the 4 next Zn and their linkers.
+    uncapped: how many of the outer linkers to leave without their capping H, as imidazolate (-1). With
+    shells=1 and uncapped=2 the piece Zn(mIm)2(HmIm)2 is neutral, which is needed to compare with models such
+    as CHGNet and MACE that cannot be told a total charge.
     Returns (ase.Atoms, charge, description).
     """
     zns = {(centre_zn, (0, 0, 0))}   # Zn atoms inside the piece, with their image
@@ -116,8 +120,14 @@ def build_piece(crystal, nl, labels, centre_zn, shells=1):
         positions.append(_pos(crystal, z, im))
     n_caps = 0
     n_bridging = 0
+    left_open = 0
     for atoms in linkers.values():
         caps_here = 0
+        skip_caps = left_open < uncapped and any(
+            crystal[z].symbol == 'Zn' and not any(np.linalg.norm(_pos(crystal, z, np.asarray(im) + off) - q) < 1e-3 for q in zn_pos)
+            for i, im in atoms.items() if crystal[i].symbol == 'N' for z, off in zip(*nl.get_neighbors(i)))
+        if skip_caps:
+            left_open += 1
         for i, im in atoms.items():
             symbols.append(crystal[i].symbol)
             p = _pos(crystal, i, im)
@@ -131,22 +141,24 @@ def build_piece(crystal, nl, labels, centre_zn, shells=1):
                     continue
                 zp = _pos(crystal, z, np.asarray(im) + off)
                 if not any(np.linalg.norm(zp - q) < 1e-3 for q in zn_pos):
+                    if skip_caps:
+                        continue
                     symbols.append('H')
                     positions.append(p + N_H_BOND * (zp - p) / np.linalg.norm(zp - p))
                     caps_here += 1
         n_caps += caps_here
-        if caps_here == 0:
+        if caps_here == 0 and not skip_caps:
             n_bridging += 1
-    # charge: Zn2+ each; a bridging linker is imidazolate (-1); a capped linker is neutral
-    charge = 2 * len(zns) - n_bridging
+    # charge: Zn2+ each; a bridging or uncapped linker is imidazolate (-1); a capped linker is neutral
+    charge = 2 * len(zns) - n_bridging - left_open
     piece = Atoms(symbols, positions)
     piece.center()
-    desc = (f'{len(zns)} Zn, {len(linkers)} linkers ({n_bridging} bridging, '
-            f'{len(linkers) - n_bridging} capped with H), {len(piece)} atoms, charge {charge:+d}')
+    desc = (f'{len(zns)} Zn, {len(linkers)} linkers ({n_bridging} bridging, {left_open} left as imidazolate, '
+            f'{len(linkers) - n_bridging - left_open} capped with H), {len(piece)} atoms, charge {charge:+d}')
     return piece, charge, desc
 
 
-def remove_one_linker(piece, centre_index=0):
+def remove_one_linker(piece, centre_index=0, capped=False):
     """
     Shell 1 piece Zn(HmIm)4 -> Zn(HmIm)3 + HmIm: take away the linker nearest to atom 0
     (the centre Zn) by bonds. Returns (complex_without_linker, free_linker).
@@ -161,7 +173,12 @@ def remove_one_linker(piece, centre_index=0):
         m[centre_index, j] = 0
         m[j, centre_index] = 0
     _, lab = connected_components(m.tocsr(), directed=False)
-    first_linker = lab[[j for j in range(len(piece)) if j != centre_index][0]]
+    others = [j for j in range(len(piece)) if j != centre_index]
+    if capped:   # take a neutral 2-methylimidazole (12 atoms), so both parts stay neutral
+        sizes = collections.Counter(lab[j] for j in others)
+        first_linker = next(lab[j] for j in others if sizes[lab[j]] == 12)
+    else:
+        first_linker = lab[others[0]]
     keep = [j for j in range(len(piece)) if lab[j] != first_linker]
     take = [j for j in range(len(piece)) if lab[j] == first_linker]
     return piece[keep], piece[take]

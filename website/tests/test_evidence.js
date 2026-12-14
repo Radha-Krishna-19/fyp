@@ -93,5 +93,18 @@ ok(WU.every(r => r.dimensionality < 3) && WR.dimensionality_named['3'] === 17 &&
 const TM = JSON.parse(fs.readFileSync(path.join(REPO, 'code/dft_pieces/results/cpu_2core_2026-12-14/dft_timing_results.json'), 'utf8'));
 ok(TM.jobs.length === 3 && TM.jobs.every(j => j.converged) && TM.jobs.find(j => j.name === 'shell1_ZnHmIm4').atoms === 49, 'E39: three DFT jobs converged, shell 1 has 49 atoms');
 
+// E40-E42: dispersion, the first DFT-against-CHGNet bond test, and three more laboratory MOFs
+const DISP = CHKR('dispersion_check.json'), cls = h => h.split(':')[0].trim();
+const DU = Object.values(DISP).filter(v => v.table.startsWith('undefined')), DN = Object.values(DISP).filter(v => !v.table.startsWith('undefined'));
+ok(Object.values(DISP).every(v => cls(v.chgnet.habit) === cls(v.table)) && DU.filter(v => !cls(v.chgnet_d3.habit).startsWith('undefined')).length === 8 && DN.filter(v => cls(v.chgnet_d3.habit) === cls(v.table)).length === 21,
+   'E40: rebuild without D3 reproduces the run; with D3 8 of 9 undefined get a shape and 21 of 36 keep their class');
+const DB = CHKR('dispersion_benchmarks.json'), top = f => Object.entries(f).sort((a, b) => b[1] - a[1])[0][0];
+ok(['ZIF-8', 'HKUST-1', 'Mg-MOF-74', 'UiO-66'].every(m => top(DB[m].chgnet.frac) === top(DB[m].chgnet_d3.frac)) && cls(DB['IRMOF-1'].chgnet.habit) === 'cube' && cls(DB['MIL-88B-open'].chgnet.habit) === 'needle/rod' && cls(DB['MIL-47'].chgnet.habit) === 'block/prism',
+   'E40/E42: benchmark main faces unchanged by D3; MOF-5 cube, MIL-88B rod, MIL-47 block');
+const L16 = CHKR('lab16_module_check.json');
+ok(Object.values(L16).filter(v => v.identical === true).length === 15 && L16['MIL-140A-DFT'].identical === false, 'E42: 15 of 16 laboratory MOFs identical under the corrected module');
+const BOND = JSON.parse(fs.readFileSync(path.join(REPO, 'code/dft_pieces/results/bond_energy_compare.json'), 'utf8')).methods;
+ok(BOND['DFT PBE/def2-tzvp'].all_converged && Math.round(BOND['DFT PBE/def2-tzvp'].bond_kJ_mol) === 128 && Math.round(BOND['CHGNet 0.3.0'].bond_kJ_mol) === 67, 'E41: DFT 128 kJ/mol, CHGNet 67 kJ/mol');
+
 console.log(fails ? `\n${fails} FAILURES` : '\nALL EVIDENCE CHECKS PASSED');
 process.exit(fails ? 1 : 0);
