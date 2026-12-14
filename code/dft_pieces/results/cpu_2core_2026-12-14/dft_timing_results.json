@@ -1,0 +1,70 @@
+{
+  "hardware": {
+    "device": "CPU",
+    "gpu": null,
+    "cuda": null,
+    "cpu_cores": 2,
+    "python": "3.13.18",
+    "pyscf": "2.15.1"
+  },
+  "method": {
+    "xc": "PBE",
+    "basis": "def2-svp",
+    "density_fitting": true,
+    "grid_level": 2,
+    "conv_tol": 1e-07,
+    "dispersion": null,
+    "geometry": "as cut from ZIF-8.cif, not relaxed"
+  },
+  "pieces": {
+    "shell1": "1 Zn, 4 linkers (0 bridging, 4 capped with H), 49 atoms, charge +2",
+    "shell2": "5 Zn, 16 linkers (4 bridging, 12 capped with H), 193 atoms, charge +6"
+  },
+  "jobs": [
+    {
+      "name": "free_linker_HmIm",
+      "atoms": 12,
+      "formula": "C4H6N2",
+      "charge": 0,
+      "basis_functions": 114,
+      "energy_hartree": -264.9145598256914,
+      "converged": true,
+      "scf_cycles": 9,
+      "newton_used": false,
+      "seconds": 4.2,
+      "gpu_memory_gb": null
+    },
+    {
+      "name": "ZnHmIm3_one_linker_removed",
+      "atoms": 37,
+      "formula": "C12H18N6Zn",
+      "charge": 2,
+      "basis_functions": 373,
+      "energy_hartree": -2573.2282598072766,
+      "converged": true,
+      "scf_cycles": 10,
+      "newton_used": false,
+      "seconds": 69.2,
+      "gpu_memory_gb": null
+    },
+    {
+      "name": "shell1_ZnHmIm4",
+      "atoms": 49,
+      "formula": "C16H24N8Zn",
+      "charge": 2,
+      "basis_functions": 487,
+      "energy_hartree": -2838.2441950553152,
+      "converged": true,
+      "scf_cycles": 10,
+      "newton_used": false,
+      "seconds": 140.3,
+      "gpu_memory_gb": null
+    }
+  ],
+  "zn_linker_bond_energy_kjmol": 266.2,
+  "all_small_jobs_converged": true,
+  "time_scaling_exponent": 2.65,
+  "shell2_basis_functions": 1959,
+  "shell2_estimated_minutes": 93.5,
+  "notes": "Timing test. No dispersion, no relaxation, gas-phase capped pieces, small basis."
+}

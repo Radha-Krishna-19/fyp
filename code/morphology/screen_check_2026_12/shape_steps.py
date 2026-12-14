@@ -1,4 +1,4 @@
-"""Every step from stored slab energies to a named 3D crystal shape, for the MOFs of re-run part 1 that have a
+"""Every step from stored slab energies to a named 3D crystal shape, for the MOFs of the re-run parts that have a
 named shape. Written for the "How a result becomes a 3D shape" section of the website.
 
 For each MOF it keeps: every slab record of the run (face family, termination, surface energy before and after
@@ -8,7 +8,7 @@ chosen surface energy, family), the resulting shape from mofwulff.wulff, its thr
 of the corner coordinates), the two ratios of the Zingg rule and the shape name from mofwulff.name_habit.
 The script stops if the shape name differs from the one in the run's own summary table.
 
-Usage:  python shape_steps.py <unzipped re-run part 1 folder>
+Usage:  python shape_steps.py <unzipped re-run folder> [<more folders> ...]
 Writes: website/shape_steps.js (window.SHAPE_STEPS)
 """
 import json, os, sys, warnings
@@ -68,9 +68,9 @@ def steps(m, rows, table_habit):
                 ratio_ba=round(e[1] / e[0], 4), ratio_cb=round(e[2] / e[1], 4))
 
 
-def main(folder):
+def main(folders):
     os.makedirs('/tmp/shape_steps', exist_ok=True)
-    meta, slabs, summ = load_rerun([folder])
+    meta, slabs, summ = load_rerun(folders)
     out = []
     for i in sorted(summ):
         s = summ[i]
@@ -88,4 +88,4 @@ def main(folder):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    main(sys.argv[1:])

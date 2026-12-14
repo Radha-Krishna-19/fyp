@@ -12,9 +12,6 @@
                       and never when the reader's system asks for reduced motion.
    2. DFT replay      Replays the real convergence history of our DFT program (dft_atom.py) round by
                       round, lighting the step of the loop diagram and drawing |dE| on a log scale.
-   3. Presenter mode  Press P (or the button): every section becomes one full-screen slide with its
-                      heading, point, pictures and lines to say; the code boxes stay one click away.
-                      Arrow keys, Page Up/Down or the buttons move; Esc returns to the same place.
    No data here is typed in: every number comes from XP_DATA, written at build time.
    ===================================================================== */
 (function () {
@@ -512,98 +509,6 @@
     sel.addEventListener('change', show); run.addEventListener('click', go); show();
   }
 
-  // ------------------------------------------------------------------ 3. presenter mode
-  function presenter() {
-    var main = document.getElementById('main'); if (!main) return;
-    var heads = Array.prototype.slice.call(main.querySelectorAll('h2.section-title'));
-    if (!heads.length) return;
-    var deck = null, cur = 0, slides = [], back = 0;
-    function collect() {
-      slides = [{ title: 'The Project, Explained', nodes: [document.querySelector('.xp-hero')] }];
-      heads.forEach(function (h, k) {
-        var nodes = [], n = h.nextElementSibling;
-        while (n && n !== heads[k + 1] && !(n.tagName === 'NAV' && n.classList.contains('page-nav'))) { nodes.push(n); n = n.nextElementSibling; }
-        var hc = h.cloneNode(true);
-        hc.querySelectorAll('.stitle-num, a, .anchor, button').forEach(function (x) { x.remove(); });
-        slides.push({ title: hc.textContent.replace(/#\s*$/, '').trim(), nodes: nodes });
-      });
-    }
-    function build() {
-      deck = document.createElement('div'); deck.className = 'xp-deck'; deck.hidden = true;
-      deck.setAttribute('role', 'dialog'); deck.setAttribute('aria-modal', 'true'); deck.setAttribute('aria-label', 'Presenter mode');
-      deck.innerHTML = '<div class="xp-deck-top"><span class="n"></span><span class="bar"><i></i></span>' +
-        '<button type="button" data-prev>&larr; Previous</button><button type="button" data-next>Next &rarr;</button><button type="button" data-close>Close (Esc)</button></div>' +
-        '<div class="xp-slide" tabindex="-1"></div>';
-      document.body.appendChild(deck);
-      deck.querySelector('[data-prev]').addEventListener('click', function () { go(cur - 1); });
-      deck.querySelector('[data-next]').addEventListener('click', function () { go(cur + 1); });
-      deck.querySelector('[data-close]').addEventListener('click', close);
-    }
-    function go(i) {
-      cur = Math.max(0, Math.min(slides.length - 1, i));
-      var S = slides[cur], box = deck.querySelector('.xp-slide');
-      box.innerHTML = '';
-      var h = document.createElement('h2'); h.textContent = S.title; box.appendChild(h);
-      var codes = [];
-      S.nodes.forEach(function (n) {
-        if (!n) return;
-        if (n.classList && n.classList.contains('xp-code')) { codes.push(n.cloneNode(true)); return; }
-        var c = n.cloneNode(true);
-        c.querySelectorAll('[id]').forEach(function (x) { x.removeAttribute('id'); });
-        if (c.removeAttribute) c.removeAttribute('id');
-        box.appendChild(c);
-      });
-      if (codes.length) {
-        var d = document.createElement('details'); d.className = 'xp-q xp-code-list';
-        d.innerHTML = '<summary>The code for this part (' + codes.length + ')</summary><div></div>';
-        codes.forEach(function (c) { d.querySelector('div').appendChild(c); });
-        box.appendChild(d);
-      }
-      // live parts in the slide get their own instances
-      box.querySelectorAll('[data-xp3d]').forEach(function (m) { m.innerHTML = ''; var ctl = m.closest('.xp-hero') && m.closest('.xp-hero').querySelector('[data-xp3d-controls]'); if (ctl) ctl.innerHTML = ''; crystal(m, ctl); });
-      box.querySelectorAll('[data-xp-dft]').forEach(dft);
-      box.querySelectorAll('[data-xp-explorer]').forEach(explorer);
-      box.querySelectorAll('[data-xp-mol]').forEach(molecule);
-      box.querySelectorAll('[data-xp-grow]').forEach(grow);
-      box.querySelectorAll('[data-xp-maps]').forEach(maps);
-      box.querySelectorAll('[data-xp-steps]').forEach(function (b) { b.querySelector('[data-mof]').innerHTML = ''; shapeSteps(b); });
-      box.querySelectorAll('[data-xp-present]').forEach(function (b) { b.closest('.xp-present-cta').remove(); });
-      deck.querySelector('.n').textContent = (cur + 1) + ' / ' + slides.length;
-      deck.querySelector('.bar i').style.width = ((cur + 1) / slides.length * 100) + '%';
-      box.scrollTop = 0; box.focus({ preventScroll: true });
-    }
-    function open(at) {
-      if (!deck) { collect(); build(); }
-      back = window.scrollY;
-      deck.hidden = false; document.body.classList.add('search-open');
-      go(at || 0);
-    }
-    function close() {
-      if (!deck || deck.hidden) return;
-      deck.hidden = true; document.body.classList.remove('search-open');
-      var h = cur > 0 ? heads[cur - 1] : null;
-      if (h) h.scrollIntoView(); else window.scrollTo(0, back);
-    }
-    document.querySelectorAll('[data-xp-present]').forEach(function (b) { b.addEventListener('click', function () { open(0); }); });
-    document.addEventListener('keydown', function (e) {
-      var tag = (e.target.tagName || '').toLowerCase();
-      if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
-      if (deck && !deck.hidden) {
-        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(cur + 1); }
-        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
-        else if (e.key === 'Escape') { e.preventDefault(); close(); }
-        else if (e.key === 'Home') { go(0); } else if (e.key === 'End') { go(slides.length - 1); }
-        return;
-      }
-      if ((e.key === 'p' || e.key === 'P') && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        e.preventDefault();
-        // start at the section the reader is looking at
-        var at = 0; heads.forEach(function (h, k) { if (h.getBoundingClientRect().top < window.innerHeight * 0.4) at = k + 1; });
-        open(at);
-      }
-    });
-  }
-
   function boot() {
     document.querySelectorAll('#main [data-xp3d]').forEach(function (m) {
       var ctl = document.querySelector('[data-xp3d-controls="' + m.getAttribute('data-xp3d') + '"]');
@@ -616,7 +521,6 @@
     document.querySelectorAll('#main [data-xp-maps]').forEach(function (b) { try { maps(b); } catch (e) { if (window.console) console.warn('xp maps', e); } });
     document.querySelectorAll('#main [data-xp-steps]').forEach(function (b) { try { shapeSteps(b); } catch (e) { if (window.console) console.warn('xp steps', e); } });
     document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-xp-show]'); if (b) showInExplorer(b.getAttribute('data-xp-show')); });
-    try { presenter(); } catch (e) { if (window.console) console.warn('xp presenter', e); }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

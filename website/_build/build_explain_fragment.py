@@ -94,14 +94,14 @@ CS = collections.Counter(r['crystal_system'] for r in SCREEN)
 
 RC = json.load(open(os.path.join(REPO, CHK, 'results/rerun_compare.json'), encoding='utf-8'))
 R1 = RC['rows']; s1 = RC['summary']
-need(s1['n'] == 28, 'part-1 comparison changed')
+need(s1['n'] == 48, 'parts-1-and-2 comparison changed')
 old1, new1 = collections.Counter(s1['old']), collections.Counter(s1['new'])
 named = lambda c: sum(c[k] for k in ('lath', 'needle/rod', 'plate', 'block/prism'))
-need((named(old1), old1['open'], old1['undefined'], old1['failed']) == (10, 5, 11, 2), f'part-1 old counts {old1}')
-need((named(new1), new1.get('open', 0), new1['undefined'], new1['failed']) == (21, 0, 5, 2), f'part-1 new counts {new1}')
+need((named(old1), old1['open'], old1['undefined'], old1['failed']) == (21, 8, 15, 3), f'parts 1-2 old counts {old1}')
+need((named(new1), new1.get('open', 0), new1['undefined'], new1['failed']) == (36, 0, 9, 3), f'parts 1-2 new counts {new1}')
 same = [r for r in R1 if r['old'] == r['new'] and r['old'] in ('lath', 'needle/rod', 'plate', 'block/prism')]
 changed = [r for r in R1 if r['old'] in ('lath', 'needle/rod', 'plate', 'block/prism') and r['new'] != r['old']]
-need(len(same) == 4 and len(changed) == 6, 'part-1 same/changed counts')
+need(len(same) == 8 and len(changed) == 13, 'parts 1-2 same/changed counts')
 
 BENCH = json.load(open(os.path.join(REPO, CHK, 'results/benchmark_compare.json'), encoding='utf-8'))
 need(sorted(BENCH) == ['HKUST-1', 'Mg-MOF-74', 'UiO-66', 'ZIF-8'] and all(v['identical'] for v in BENCH.values()), 'benchmarks not identical')
@@ -117,6 +117,16 @@ CAT = json.load(open(os.path.join(REPO, CHK, 'results/categories.json'), encodin
 SHCHK = json.load(open(os.path.join(REPO, CHK, 'results/screen_shapes_check.json'), encoding='utf-8'))
 need(len(SHCHK) == 194 and sum(c['same'] for c in SHCHK) == 191 and all(c['rebuilt'] == 'rod' for c in SHCHK if not c['same']), 'screen shapes check changed')
 need(len(CAT['rerun']) == 95, 'rerun list changed')
+WR = json.load(open(os.path.join(REPO, CHK, 'results/wrong_results.json'), encoding='utf-8'))
+WU = [r for r in WR['rows'] if r['result'] == 'undefined']
+WF = [r for r in WR['rows'] if r['result'] == 'failed']
+need(len(WU) == 9 and len(WF) == 3, 'wrong results changed')
+need(sum(r['water_on_those_faces'] == 0 and r['bonds_broken_on_those_faces'] == 0 for r in WU) == 8, 'no-water no-bond count changed')
+need(WR['dimensionality_undefined'] == {'0': 2, '1': 6, '2': 1, '3': 0} and WR['dimensionality_named'] == {'0': 0, '1': 8, '2': 11, '3': 17}, 'dimensionality changed')
+need(sorted(r['cause'] for r in WF) == ['GPU out of memory', 'GPU out of memory', 'no slab could be cut and healed'], 'failure causes changed')
+TIMING = json.load(open(os.path.join(REPO, 'code/dft_pieces/results/cpu_2core_2026-12-14/dft_timing_results.json'), encoding='utf-8'))
+TJ = {j['name']: j for j in TIMING['jobs']}
+need(all(j['converged'] for j in TIMING['jobs']) and TJ['shell1_ZnHmIm4']['atoms'] == 49, 'DFT timing changed')
 
 
 # ------------------------------------------------------------------ page pieces
@@ -287,9 +297,8 @@ CSS2 = """<style>
 .xp-shape-out{font-family:var(--sans);font-size:14px;color:var(--text-2);margin:2px 0 0}
 .xp-chip{display:inline-block;border-radius:999px;padding:1px 9px;margin:0 4px 4px 0;font-size:12.5px;font-weight:650;color:var(--text);border:1px solid var(--border-strong)}
 .xp-reset{font-family:var(--sans);font-size:13px;border:1px solid var(--border-strong);background:var(--surface-0);color:var(--text);border-radius:6px;padding:3px 10px;cursor:pointer;margin-right:6px}
-.xp-present-btn,.xp-run{font-family:var(--sans);font-size:14.5px;font-weight:650;background:var(--brand);color:var(--on-brand);border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
-.xp-present-btn:hover,.xp-run:hover{background:var(--brand-strong)}
-.xp-present-cta{font-family:var(--sans);font-size:13px;color:var(--text-3);margin:8px 0 0}
+.xp-run{font-family:var(--sans);font-size:14.5px;font-weight:650;background:var(--brand);color:var(--on-brand);border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+.xp-run:hover{background:var(--brand-strong)}
 kbd{font-family:var(--sans);font-size:11.5px;border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--surface-0)}
 .xp-dftrun{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-0);padding:12px 14px;margin:12px 0 16px;max-width:calc(var(--measure) + 80px)}
 .xp-dftrun-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-family:var(--sans);font-size:14px}
@@ -298,18 +307,6 @@ kbd{font-family:var(--sans);font-size:11.5px;border:1px solid var(--border-stron
 .xp-scf .scf-box{transition:fill .15s}.xp-scf .scf-box.on{fill:var(--warn-soft)!important;stroke:var(--warn)!important;stroke-width:2.5!important}
 .xp-conv svg{width:100%;height:auto;display:block}
 @media (prefers-reduced-motion: reduce){.xp-scf .scf-box{transition:none}}
-/* presenter mode */
-.xp-deck{position:fixed;inset:0;z-index:2000;background:var(--page);display:flex;flex-direction:column}
-.xp-deck[hidden]{display:none}
-.xp-deck-top{display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:1px solid var(--border);font-family:var(--sans);font-size:14px;color:var(--text-2)}
-.xp-deck-top .bar{flex:1;height:4px;background:var(--surface-1);border-radius:2px;overflow:hidden}.xp-deck-top .bar i{display:block;height:100%;background:var(--brand)}
-.xp-deck-top button{font-family:var(--sans);font-size:13px;border:1px solid var(--border-strong);background:var(--surface-0);color:var(--text);border-radius:6px;padding:4px 10px;cursor:pointer}
-.xp-slide{flex:1;overflow:auto;padding:28px max(24px,6vw) 18px}
-.xp-slide h2{font-size:clamp(26px,3.2vw,40px);margin:0 0 10px;border:0}
-.xp-slide .pc-point{font-size:clamp(17px,1.7vw,22px);max-width:62ch}
-.xp-slide .xp-svg,.xp-slide .xp-bars,.xp-slide .xp-flow,.xp-slide .xp-time,.xp-slide .xp-eg,.xp-slide .xp-plain{max-width:980px}
-.xp-slide .xp-say{max-width:980px}.xp-slide .xp-say p{font-size:clamp(16px,1.35vw,19px)}
-.xp-slide .xp-code-list{margin-top:14px}
 </style>
 """
 
@@ -434,7 +431,6 @@ def main():
              '<p class="sd">Built from our CHGNet surface energies in liquid water. Drag to turn it; point at a face for its energy. '
              'Move the sliders to make a face cheaper and watch it appear: {100} appears below &radic;2 = 1.414 times the {110} energy, {111} below &radic;(3/2) = 1.225.</p>'
              '<div class="xp-sliders" data-xp3d-controls="zif8"></div>'
-             '<p class="xp-present-cta"><button type="button" class="xp-present-btn" data-xp-present>Present this page</button> <span>or press <kbd>P</kbd>. Arrow keys move, <kbd>Esc</kbd> returns.</span></p>'
              '</div></div>\n')
 
     # ---------------------------------------------------------------- how to use
@@ -574,7 +570,7 @@ def main():
            ('Corrected', 'Water priced as liquid water; capping rule fixed', 'No negative value in 109 relaxed slabs'),
            ('v4 &rarr; v5', 'Team version with the morphology spectrum; the corrections merged in', 'Base of v6'),
            ('v6', 'The 200-MOF screen, one notebook per team member', 'Run, November 2026'),
-           ('v6_fix', 'Re-run of the 95 MOFs affected by the faults, on Kaggle', 'Part 1 ' + OK + ', parts 2&ndash;4 ' + RUN)]
+           ('v6_fix', 'Re-run of the 95 MOFs affected by the faults, on Kaggle', 'Parts 1&ndash;2 ' + OK + ', parts 3&ndash;4 ' + RUN)]
     HL = ' class="xp-hl"'
     P.append('<ol class="xp-flow">' + ''.join(f'<li{HL if i >= 4 else ""}><b>{a}</b><small>{b}</small><small><i>{c}</i></small></li>' for i, (a, b, c) in enumerate(nbs)) + '</ol>\n')
     P.append(p('Files: <code>code/morphology/steps1_8_check/</code> (steps 1&ndash;8, the 14 November notebook and its correction, v4), <code>notebooks/v6/</code>, <code>notebooks/v6_fix/</code>. '
@@ -603,11 +599,11 @@ def main():
     P.append('<h3>Explore all 199 MOFs</h3>\n<div class="xs no-gloss" data-xp-explorer><div class="xs-bar">'
              '<label>Shape<select data-f="cls"><option value="">all</option><option value="named">named shape</option><option>lath</option><option>needle/rod</option><option>plate</option><option>block/prism</option><option>undefined</option><option>open</option><option>failed</option></select></label>'
              '<label>Crystal system<select data-f="cs"><option value="">all</option>' + ''.join(f'<option>{c}</option>' for c in systems) + '</select></label>'
-             '<label>Run<select data-f="re"><option value="">all</option><option value="re">re-run (part 1)</option><option value="changed">changed in the re-run</option></select></label>'
+             '<label>Run<select data-f="re"><option value="">all</option><option value="re">re-run (parts 1&ndash;2)</option><option value="changed">changed in the re-run</option></select></label>'
              '<label>Metal or id<input data-f="q" type="search" placeholder="for example Zn, qmof-2f35f0d"></label><span class="xs-count" aria-live="polite"></span></div>'
              '<div class="xs-body"><div class="xs-grid" role="group" aria-label="MOFs of the screen"></div><div class="xs-info"></div></div></div>\n')
     P.append('<p class="xp-cap">Every shape is rebuilt in Python from the stored slab energies with the screen\'s own <code>wulff_report</code>; 191 of 194 rebuild to the class in the results table, '
-             'and the other 3 now read "rod" because of the corrected label. MOFs of re-run part 1 (marked &bull;) show the corrected result. '
+             'and the other 3 now read "rod" because of the corrected label. MOFs of re-run parts 1 and 2 (marked &bull;) show the corrected result. '
              'Script: <code>code/morphology/screen_check_2026_12/screen_shapes.py</code>; check: <code>results/screen_shapes_check.json</code>.</p>\n')
     P.append(code(cut(NB_V6, 'def build_manifest(', cell=7), 'Which QMOF structures are kept: build_manifest()'))
     P.append(code(cut(NB_V6, 'def pick_tiers(', cell=7), 'How the 200 are picked: pick_tiers()'))
@@ -659,35 +655,35 @@ def main():
     P.append(deep(('lessons.html#ls-december', 'The four faults as lessons'), ('evidence.html#E33', 'Evidence E33 to E36')))
 
     # ---------------------------------------------------------------- re-run
-    P.append(h2('xp-rerun', 'The re-run', 'The Re-run: 95 MOFs, Part 1 Finished'))
-    P.append(f'<p class="pc-point">95 of the 200 MOFs are touched by a fault and are re-run with the corrected code. Part 1, 28 MOFs, is finished: no open shapes are left, and named shapes went from {named(old1)} to {named(new1)}.</p>\n')
+    P.append(h2('xp-rerun', 'The re-run', 'The Re-run: 95 MOFs, Parts 1 and 2 Finished'))
+    P.append(f'<p class="pc-point">95 of the 200 MOFs are touched by a fault and are re-run with the corrected code. Parts 1 and 2, {s1["n"]} MOFs, are finished: no open shapes are left, and named shapes went from {named(old1)} to {named(new1)}.</p>\n')
     P.append(table(['Part', 'Run by', 'MOFs', 'Status'],
-                   [['1', 'Radha Krishna', '28', OK], ['2', 'Keerthi', '20', RUN], ['3', 'Kshitij', '21', RUN], ['4', 'Rohith', '26', RUN]]))
+                   [['1', 'Radha Krishna', '28', OK], ['2', 'Keerthi', '20', OK], ['3', 'Kshitij', '21', RUN], ['4', 'Rohith', '26', RUN]]))
     P.append(pair_bars([('named shape', named(old1), named(new1)), ('open', old1['open'], new1.get('open', 0)),
                         ('undefined', old1['undefined'], new1['undefined']), ('failed', old1['failed'], new1['failed'])]))
     u2n = sum(1 for r in R1 if r['old'] == 'undefined' and r['new'] in ('lath', 'needle/rod', 'plate', 'block/prism'))
     to_other = sum(1 for r in changed if r['new'] in ('lath', 'needle/rod', 'plate', 'block/prism'))
     P.append(say('The other 104 MOFs keep their results: the corrected rules do not change their structure, faces or slabs. The 95 are split into 4 notebooks of similar run time, one per team member, on Kaggle\'s two GPUs.',
-                 f'Part 1: every one of the {old1["open"]} open crystals now closes ' + ev('E35') + f'. Of the {old1["undefined"]} undefined, {u2n} now have a named shape.',
-                 f'Of the {named(old1)} MOFs that had a named shape, {len(same)} keep it, {to_other} get a different shape and {len(changed) - to_other} becomes undefined. '
+                 f'Parts 1 and 2: every one of the {old1["open"]} open crystals now closes ' + ev('E35') + f'. Of the {old1["undefined"]} undefined, {u2n} now have a named shape.',
+                 f'Of the {named(old1)} MOFs that had a named shape, {len(same)} keep it, {to_other} get a different shape, {sum(r['new'] == 'undefined' for r in changed)} become undefined and {sum(r['new'] == 'failed' for r in changed)} fails. '
                  'For them the corrected rules change the structure, building blocks or faces, so the first run computed a different structure.',
-                 'Two still fail: qmof-db61142 ran out of GPU memory, and qmof-51d44f0 gives no slab that can be cut. Both are mixed frameworks with a lanthanide metal.'))
+                 f'{len(WU)} are still undefined and {len(WF)} fail. The next section shows the cause of each, read from the run itself.'))
     rows = []
     for r in sorted(R1, key=lambda r: (r['old'], r['id'])):
         nh = r['new_habit'] if r['new'] != 'failed' else r['fail_reason'][:60]
         rows.append([f'<code>{r["id"]}</code>', e(r['metals']), r['crystal_system'], r['old'], f'<b>{r["new"]}</b>', e(nh.split('|')[0].strip())[:90]])
-    P.append('<details class="xp-q"><summary>All 28 MOFs of part 1, first run against re-run</summary><div>'
+    P.append(f'<details class="xp-q"><summary>All {s1["n"]} MOFs of parts 1 and 2, first run against re-run</summary><div>'
              + table(['MOF', 'Metals', 'Crystal system', 'First run', 'Re-run', 'Re-run detail'], rows) + '</div></details>\n')
     P.append(code(cut(NB_FIX, '# Check: MOFs the others already finished', 'raise SystemExit(f"The MOF list does not match', cell=9), 'The re-run rebuilds the same list and stops if it differs from the team\'s'))
     P.append(code(cut(CHK + 'rerun_compare.py', 'def main(', 'json.dump(dict(summary'), 'The comparison of old and new results (rerun_compare.py)'))
-    P.append(p('Source: <code>data/qmof_screen/rerun/tierA_summary_rerun_part1of4.csv</code> (Kaggle run of 13 December 2026) and '
+    P.append(p('Source: <code>data/qmof_screen/rerun/tierA_summary_rerun_part1of4.csv</code> and <code>tierA_summary_rerun_part2of4.csv</code> (Kaggle runs of 13 and 14 December 2026) and '
                '<code>code/morphology/screen_check_2026_12/results/rerun_compare.json</code>.'))
 
     # ---------------------------------------------------------------- from a result to a 3D shape
     STEPS = json.loads((lambda t: t[t.index('['):t.rindex(']') + 1])(open(os.path.join(REPO, 'website', 'shape_steps.js'), encoding='utf-8').read()))
-    need(len(STEPS) == 21 and all(x['habit'].split(':')[0] == next(r for r in R1 if r['id'] == x['id'])['new'] for x in STEPS), 'shape steps disagree with part 1')
+    need(len(STEPS) == named(new1) == 36 and all(x['habit'].split(':')[0] == next(r for r in R1 if r['id'] == x['id'])['new'] for x in STEPS), 'shape steps disagree with the re-run')
     P.append(h2('xp-shape', 'From result to 3D shape', 'How a Result Becomes a 3D Shape'))
-    P.append('<p class="pc-point">No shape on this site is drawn by hand. Each one is built from the surface energies of the run in five steps, shown here for any of the 21 MOFs of re-run part 1 that have a named shape.</p>\n')
+    P.append('<p class="pc-point">No shape on this site is drawn by hand. Each one is built from the surface energies of the run in five steps, shown here for any of the 36 MOFs of re-run parts 1 and 2 that have a named shape.</p>\n')
     P.append(plain('The run gives an energy for every cut slab. We keep the lowest per face family, put each face at a distance equal to its energy, keep what lies inside all the faces, and name the shape from its three main lengths.'))
     P.append(eg('Press flat boards towards a lump of clay from every side, each board stopping at a distance set by its price. The shape left in the middle is the crystal. Cheap faces stop close and end up large; costly ones stop far out and may never touch it.'))
     P.append('<div class="no-gloss" data-xp-steps><p class="xp-pick"><label for="xp-mof">MOF</label><select id="xp-mof" data-mof></select></p>'
@@ -706,11 +702,62 @@ def main():
                  f'Its corners give three main directions. The middle spread over the largest is {EX["ratio_ba"]:.2f}, ' + ('below' if EX['ratio_ba'] < 2 / 3 else 'not below') + ' 2/3, so it is ' + ('long' if EX['ratio_ba'] < 2 / 3 else 'not long')
                  + f'; the smallest over the middle is {EX["ratio_cb"]:.2f}, ' + ('below' if EX['ratio_cb'] < 2 / 3 else 'not below') + ' 2/3, so it is ' + ('flat' if EX['ratio_cb'] < 2 / 3 else 'not flat')
                  + f'. That makes it a {EX["habit"].split(":")[0]}, which is what the run reported.'))
-    P.append('<p class="xp-cap">The 2/3 rule is the Zingg (1935) shape classification. All 21 MOFs rebuild to the name their run reported; the script stops if one does not. '
+    P.append('<p class="xp-cap">The 2/3 rule is the Zingg (1935) shape classification. All 36 MOFs rebuild to the name their run reported; the script stops if one does not. '
              'Script: <code>code/morphology/screen_check_2026_12/shape_steps.py</code>, data: <code>website/shape_steps.js</code>.</p>\n')
     P.append(code(cut(MW, 'def choose_gamma('), 'Step 2: the lowest settled surface energy per family, choose_gamma()'))
     P.append(code(cut(MW, 'def wulff('), 'Steps 3 and 4: the faces as planes, the shape inside them and its three main directions, wulff()'))
     P.append(code(cut(MW, '# Zingg (1935) classes', 'return f"{habit}: "'), 'Step 5: the name from the two ratios (name_habit)'))
+
+
+    # ---------------------------------------------------------------- why some MOFs have no shape
+    P.append(h2('xp-noshape', 'Why some have no shape', 'Why 12 MOFs Have No Shape'))
+    P.append(f'<p class="pc-point">Of the {s1["n"]} re-run MOFs, {len(WU)} are undefined and {len(WF)} fail. Each case has a cause we can show from the run\'s own records, and for the undefined ones the cause is not the one the run\'s message gives.</p>\n')
+    P.append(plain('A shape needs every face to cost something. In these 9 MOFs one face costs nothing: the cut slips between separate chains, layers or molecules without breaking a single bond, so there is nothing to pay. With a cost of zero the shape cannot be built, so the program reports "undefined" instead of guessing.'))
+    P.append(eg('Cutting a loaf of bread costs effort because you cut through it. Lifting the top card off a deck costs almost nothing: you only separate cards that were lying on each other. These 9 MOFs are like the deck in at least one direction.'))
+    zero = [v for r in WU for v in r['families_at_or_below_zero'].values()]
+    S36 = [g for x in STEPS for f, g in x['gamma'].items() if x['frac'].get(f, 0) > 0]
+    P.append(say(f'{len(WU)} MOFs are undefined. The run says a face costs zero or less "because hydrating the cut is downhill", meaning water makes the cut pay for itself. The stored slab records say otherwise for {sum(r["water_on_those_faces"] == 0 for r in WU)} of them: '
+                 f'the face that costs zero carries no water at all, and its cut breaks no bond ' + ev('E38') + '.',
+                 f'Those faces cost between {min(v["gamma_J_m2"] for v in zero):.3f} and {max(v["gamma_J_m2"] for v in zero):.3f} J/m&sup2; after relaxing. The faces that do appear on the 36 named shapes have a median of {sorted(S36)[len(S36) // 2]:.3f} J/m&sup2;. So these are faces that cost essentially nothing, and whether CHGNet puts them just above or just below zero decides whether a shape exists.',
+                 'If a face breaks no bond, the crystal must be made of pieces that are not bonded to each other in that direction. We tested that with a method that does not use our bond rules: none of the 9 is connected in all three directions. Two are separate molecules or clusters, six are chains and one is layers.',
+                 'As a control, the same test on the 36 MOFs that got a shape: 17 are connected in 3D, 11 are layers and 8 are chains. So chains or layers alone do not make a MOF undefined; the cause is a face that cuts between them at almost zero cost.',
+                 'One MOF, qmof-fa3b974, is the exception: its zero-cost face does carry water and does break bonds. It gets a lath shape as soon as the surroundings are slightly drier than liquid water, 0.06 eV lower in water chemical potential.'))
+    dim_rows = [[{'0': '0: separate molecules or clusters', '1': '1: chains', '2': '2: layers', '3': '3: framework connected in 3D'}[k], str(WR['dimensionality_undefined'][k]), str(WR['dimensionality_named'][k])] for k in ('0', '1', '2', '3')]
+    P.append(table(['Connected in', f'Undefined ({len(WU)})', 'Named shape (36)'], dim_rows))
+    P.append('<p class="xp-cap">Connectivity of the relaxed bulk crystal: bonds from pymatgen CrystalNN, connected parts counted with the Larsen et al. (2019) method ' + ev('E38') + '. Source: <code>code/morphology/screen_check_2026_12/results/wrong_results.json</code>.</p>\n')
+    rows = []
+    for r in WU:
+        fz = ', '.join('{' + re.sub(r'm(\d)', lambda m_: m_.group(1) + '&#773;', f.strip('{}')) + '}' + f' {v["gamma_J_m2"]:+.3f}' for f, v in r['families_at_or_below_zero'].items())
+        rows.append([f'<code>{r["id"]}</code>', e(r['metals']), fz, str(r['water_on_those_faces']), str(r['bonds_broken_on_those_faces']), str(r['dimensionality'])])
+    P.append('<details class="xp-q"><summary>The 9 undefined MOFs, face by face</summary><div>'
+             + table(['MOF', 'Metals', 'Face(s) at or below zero, J/m&sup2;', 'Water on it', 'Bonds broken', 'Connected in'], rows) + '</div></details>\n')
+    P.append(say(f'The {len(WF)} failures are not chemistry. Two ran out of GPU memory: the log line reads "CUDA out of memory" on a 14.56 GiB card. They need a larger GPU or a smaller working cell. '
+                 'The third, qmof-51d44f0, stopped before any energy was computed: no slab could be cut and mended. Why the cutting step found no slab is not traced yet, because the structure file is not in the result zip; it is the next thing to check.'))
+    P.append(table(['MOF', 'Metals', 'What the log says'],
+                   [[f'<code>{r["id"]}</code>', e(r.get('metals', '')), e(r['log'].split(' GPU 0 has')[0])] for r in WF]))
+    P.append(code(cut(CHK + 'wrong_results.py', 'def undefined_detail(', 'def dimensionality('), 'For each undefined MOF: the zero-cost faces, their water and broken bonds, and how much drier it must be (wrong_results.py)'))
+    P.append(code(cut(CHK + 'wrong_results.py', 'def dimensionality(', 'def failed_lines('), 'The connectivity test, independent of our bond rules'))
+
+    # ---------------------------------------------------------------- DFT only where it matters
+    sh1, l3, lig = TJ['shell1_ZnHmIm4'], TJ['ZnHmIm3_one_linker_removed'], TJ['free_linker_HmIm']
+    P.append(h2('xp-pieces', 'DFT on small pieces', 'Checking CHGNet With DFT on Small Pieces'))
+    P.append('<p class="pc-point">DFT on a whole slab needs a computing cluster. DFT on a small piece cut from the crystal does not. The plan is to run DFT only on the pieces that decide the result and use them to check CHGNet, and to correct it only where it is wrong.</p>\n')
+    P.append(plain('CHGNet was trained on inorganic crystals, not on MOF surfaces, so nobody knows how well it prices the bonds broken at a MOF surface. We cut out just the part of the crystal around such a bond, close the loose ends, and compute that small piece with DFT and with CHGNet. If they agree, CHGNet can be trusted there; if not, we know by how much.'))
+    P.append(eg('To check a kitchen scale you do not re-weigh the whole shop on a better scale. You put a few known weights on it and see how far off it is.'))
+    P.append(say('Why a small piece is enough: CHGNet itself never looks further than 6 &Aring; from an atom (its atom-graph cut-off). The energy it gives a crystal is a sum over these neighbourhoods. A piece that holds the whole neighbourhood of a bond holds everything CHGNet uses to price that bond.',
+                 'The piece is cut by a fixed rule in code, not by hand: one zinc with its four linkers, each linker kept whole, and each loose end closed with a hydrogen atom where the next zinc used to be. The charge follows from the parts: Zn&sup2;&#8314; with four neutral linkers, +2.',
+                 f'We timed it. On an ordinary 2-core processor, DFT on that {sh1["atoms"]}-atom piece took {sh1["seconds"]:.0f} s, the piece with one linker removed {l3["seconds"]:.0f} s and the free linker {lig["seconds"]:.0f} s; all converged ' + ev('E39') + '. '
+                 f'From those three we get a first Zn&ndash;linker bond energy of {TIMING["zn_linker_bond_energy_kjmol"]:.0f} kJ/mol. It is only for comparing with CHGNet, not a final value: no dispersion correction, no relaxation, a small basis set.',
+                 f'A bigger piece, five zinc atoms and {TJ.get("shell2", {}).get("atoms", 193)} atoms, is estimated at {TIMING["shell2_estimated_minutes"]:.0f} minutes on that processor. Timing it on Kaggle\'s GPUs is the next run. Comparing the small and the big piece tells us whether the small one is big enough.'))
+    P.append(table(['Piece', 'Atoms', 'Charge', 'Time on 2 CPU cores', 'Converged'],
+                   [['Free linker, 2-methylimidazole', str(lig['atoms']), '0', f'{lig["seconds"]:.0f} s', 'yes'],
+                    ['Zn with 3 linkers', str(l3['atoms']), '+2', f'{l3["seconds"]:.0f} s', 'yes'],
+                    ['Zn with 4 linkers (one zinc and its neighbourhood)', str(sh1['atoms']), '+2', f'{sh1["seconds"]:.0f} s', 'yes'],
+                    ['Five zinc atoms and their linkers', '193', '+6', f'about {TIMING["shell2_estimated_minutes"]:.0f} min (estimate)', 'not run yet']]))
+    P.append('<p class="xp-cap">PBE functional, def2-SVP basis, density fitting, single point, with PySCF. Source: <code>code/dft_pieces/results/cpu_2core_2026-12-14/dft_timing_results.json</code>, from the notebook <code>code/dft_pieces/dft_piece_timing_zif8.ipynb</code>.</p>\n')
+    P.append(say('The same idea answers the undefined MOFs above. Their zero-cost faces cut between chains or layers held together only by weak attraction. One DFT calculation on two neighbouring chains, pulled apart, tells us whether CHGNet prices that attraction correctly, and so whether those faces really cost nothing.',
+                 'Two limits are stated now, not later. A cut-out piece misses forces from beyond its edge, and the hydrogen caps add a small error of their own. So we claim to check and correct CHGNet with DFT on pieces; we do not claim to compute the crystal with DFT.'))
+    P.append(code(cut('code/dft_pieces/zif8_pieces.py', 'def build_piece(', 'def remove_one_linker('), 'The fixed rule that cuts the piece: build_piece() (zif8_pieces.py)'))
 
     # ---------------------------------------------------------------- plan
     P.append(h2('xp-plan', 'The plan and the goal', 'The Plan, and How It Reaches the Goal'))
@@ -720,12 +767,12 @@ def main():
     P.append('<div class="xp-maps" data-xp-maps></div>\n<p class="xp-cap">Where a CO&#8322;-sized probe (radius 1.65 &Aring;) can enter each ZIF-8 face, over one surface cell at the termination the crystal most likely ends on. '
              'Blue: open; grey: blocked by atoms. Several surface cells of each face are shown, each with its true shape. Computed by <code>code/morphology/face_maps.py</code> with the sampling of <code>run_shape_adsorption.py</code>; the build checks the open fractions against <code>shape_adsorption.json</code>.</p>\n')
     P.append(table(['Step', 'Why', 'Status'],
-                   [['1. Finish the re-run, merge with the 104 unchanged MOFs, run qmof-e8e4dc5 again, update the paper', 'The screen is the main result; it must rest on the corrected code', 'Part 1 ' + OK + ', parts 2&ndash;4 ' + RUN + ' ' + ev('E36')],
+                   [['1. Finish the re-run, merge with the 104 unchanged MOFs, run qmof-e8e4dc5 again, update the paper', 'The screen is the main result; it must rest on the corrected code', 'Parts 1&ndash;2 ' + OK + ', parts 3&ndash;4 ' + RUN + ' ' + ev('E36')],
                     ['2. Compare predicted shapes with laboratory crystals on at least 30 MOFs grown without additives, against the geometry-only rule (BFDH)', 'Today 3 of 4 benchmark MOFs match ' + ev('E30') + '; four cannot separate a good model from luck', 'Sheet of all 199 MOFs ready; filled from the free CCDC service'],
-                    ['3. Check CHGNet against DFT on real slabs (CP2K)', 'The one claim not yet tested ' + ev('E32'), 'Input ready; needs HPC time. Our guide agreed to continue with CHGNet and MACE meanwhile'],
+                    ['3. Check CHGNet against DFT on small pieces cut from the crystal: the bond broken at each face, and the contact between chains or layers', 'The one claim not yet tested ' + ev('E32') + '; small pieces need no computing cluster', 'Piece rule and timing done ' + ev('E39') + '; GPU timing, then DFT against CHGNet on ZIF-8'],
                     ['4. Train the GNN on the screen\'s slabs; look for trends within and between MOF families', 'The GNN skips the slow relaxation, so many more MOFs can be screened; trends are what the guide asked for', 'After step 1']]))
     P.append(say('Done: the pipeline runs end to end, the electron count and energies are reproduced, a second model agrees, 3 of 4 benchmark shapes match the laboratory, and the screen\'s faults are found, fixed and proven not to disturb the benchmarks.',
-                 'Not done: the DFT check of the surface energies, and the laboratory comparison on many MOFs. Both have a written pass test.'))
+                 'Not done: the DFT check of the surface energies, and the laboratory comparison on many MOFs. Both have a written pass test. The DFT check no longer waits for a computing cluster: small pieces run on our own hardware.'))
     P.append(deep(('future_plan.html', 'Future plan: each item with its pass test'), ('evidence.html', 'Evidence register: what backs each claim')))
 
     # ---------------------------------------------------------------- questions (the only question list on the site for this material)
@@ -742,8 +789,8 @@ def main():
         ('Why did 18 crystals come out open?', '14 because the 4 kept faces lay around one direction, 4 because the closing faces cut an infinite chain (rods). Both are fixed. <a href="#xp-found">Code above</a>.'),
         ('Did the fix change the benchmark results?', 'No. All four give identical structures, faces and slabs. <a href="#xp-found">Comparison above</a>.'),
         ('Why do some shapes change in the re-run?', 'For those MOFs the corrected rules change the structure, building blocks or faces, so the first run computed a different structure.'),
-        ('How do you get the 3D shape and its name?', 'The Wulff construction: each face sits at a distance equal to its surface energy and the crystal is what lies inside all of them. The name comes from the three main spreads of the shape with the Zingg rule (2/3). <a href="#xp-shape">All five steps, for any MOF of part 1</a>.'),
-        ('What does "undefined" mean?', 'A face costs zero or less in water at the chosen condition, so the program does not guess a shape.'),
+        ('How do you get the 3D shape and its name?', 'The Wulff construction: each face sits at a distance equal to its surface energy and the crystal is what lies inside all of them. The name comes from the three main spreads of the shape with the Zingg rule (2/3). <a href="#xp-shape">All five steps, for any MOF of parts 1 and 2</a>.'),
+        ('What does "undefined" mean?', 'One face costs zero or less, so no shape can be built and the program does not guess one. In the re-run this happens on faces that cut between chains, layers or molecules without breaking a bond. <a href="#xp-noshape">Each case above</a>.'),
         ('Is the shape proven?', 'For ZIF-8 it matches the laboratory. In general it is a prediction; the laboratory comparison on 30 or more MOFs is step 2 of the plan.'),
         ('What does shape have to do with gas separation?', 'Gas enters through the faces, and faces differ in how open they are: for ZIF-8, {110} is 30 % open to CO&#8322;, {100} 3 %.'),
     ]

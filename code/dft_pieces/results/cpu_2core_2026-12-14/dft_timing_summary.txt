@@ -1,0 +1,7 @@
+Device: CPU 
+Method: PBE/def2-svp, density fitting, single point
+free_linker_HmIm: 12 atoms, 114 basis functions, 4.2 s, 9 cycles, converged=True
+ZnHmIm3_one_linker_removed: 37 atoms, 373 basis functions, 69.2 s, 10 cycles, converged=True
+shell1_ZnHmIm4: 49 atoms, 487 basis functions, 140.3 s, 10 cycles, converged=True
+Zn-linker bond energy (first number): 266.2 kJ/mol
+Shell 2 estimate: 94 min (1959 basis functions)

@@ -1,0 +1,422 @@
+{
+ "n": 12,
+ "dmu_liquid_water_eV": -0.5695,
+ "rows": [
+  {
+   "id": "qmof-18e6c5c",
+   "metals": "Hg",
+   "crystal_system": "triclinic",
+   "result": "undefined",
+   "cause": "surface energy <= 0 at liquid water",
+   "summary": "undefined: gamma <= 0 for {01̅1} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
+   "dimensionality": 0,
+   "families_at_or_below_zero": {
+    "{01̅1}": {
+     "gamma_J_m2": -0.0008,
+     "gamma_static_J_m2": 0.004,
+     "n_water": 0,
+     "broken_bonds": {}
+    }
+   },
+   "families_with_gamma": 5,
+   "water_on_those_faces": 0,
+   "bonds_broken_on_those_faces": 0,
+   "dmu_all_positive_eV": null,
+   "note": "some face stays at or below zero down to dmu = -3 eV"
+  },
+  {
+   "id": "qmof-2c1dcb9",
+   "metals": "Rb+U",
+   "crystal_system": "triclinic",
+   "result": "undefined",
+   "cause": "surface energy <= 0 at liquid water",
+   "summary": "undefined: gamma <= 0 for {010},{011} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
+   "dimensionality": 2,
+   "families_at_or_below_zero": {
+    "{010}": {
+     "gamma_J_m2": -0.041,
+     "gamma_static_J_m2": -0.0283,
+     "n_water": 0,
+     "broken_bonds": {}
+    },
+    "{011}": {
+     "gamma_J_m2": -0.0425,
+     "gamma_static_J_m2": -0.0,
+     "n_water": 0,
+     "broken_bonds": {}
+    }
+   },
+   "families_with_gamma": 4,
+   "water_on_those_faces": 0,
+   "bonds_broken_on_those_faces": 0,
+   "dmu_all_positive_eV": null,
+   "note": "some face stays at or below zero down to dmu = -3 eV"
+  },
+  {
+   "id": "qmof-51d44f0",
+   "metals": "Cd+Tb",
+   "result": "failed",
+   "cause": "no slab could be cut and healed",
+   "log": "RuntimeError: no slab could be cut and healed"
+  },
+  {
+   "id": "qmof-6810890",
+   "metals": "Sb",
+   "crystal_system": "monoclinic",
+   "result": "undefined",
+   "cause": "surface energy <= 0 at liquid water",
+   "summary": "undefined: gamma <= 0 for {001},{011},{010} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
+   "dimensionality": 1,
+   "families_at_or_below_zero": {
+    "{001}": {
+     "gamma_J_m2": -0.0482,
+     "gamma_static_J_m2": -0.0144,
+     "n_water": 0,
+     "broken_bonds": {}
+    },
+    "{011}": {
+     "gamma_J_m2": -0.0364,
+     "gamma_static_J_m2": 0.0159,
+     "n_water": 0,
+     "broken_bonds": {}
+    },
+    "{010}": {
+     "gamma_J_m2": -0.0119,
+     "gamma_static_J_m2": 0.0295,
+     "n_water": 0,
+     "broken_bonds": {}
+    }
+   },
+   "families_with_gamma": 4,
+   "water_on_those_faces": 0,
+   "bonds_broken_on_those_faces": 0,
+   "dmu_all_positive_eV": null,
+   "note": "some face stays at or below zero down to dmu = -3 eV"
+  },
+  {
+   "id": "qmof-74f41a5",
+   "metals": "In",
+   "crystal_system": "monoclinic",
+   "result": "undefined",
+   "cause": "surface energy <= 0 at liquid water",
+   "summary": "undefined: gamma <= 0 for {001} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
+   "dimensionality": 1,
+   "families_at_or_below_zero": {
+    "{001}": {
+     "gamma_J_m2": -0.0396,
+     "gamma_static_J_m2": -0.0301,
+     "n_water": 0,
+     "broken_bonds": {}
+    }
+   },
+   "families_with_gamma": 4,
+   "water_on_those_faces": 0,
+   "bonds_broken_on_those_faces": 0,
+   "dmu_all_positive_eV": null,
+   "note": "some face stays at or below zero down to dmu = -3 eV"
+  },
+  {
+   "id": "qmof-80a1d61",
+   "metals": "Dy+Na",
+   "crystal_system": "triclinic",
+   "result": "undefined",
+   "cause": "surface energy <= 0 at liquid water",
+   "summary": "undefined: gamma <= 0 for {01̅1} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
+   "dimensionality": 1,
+   "families_at_or_below_zero": {
+    "{01̅1}": {
+     "gamma_J_m2": -0.0067,
+     "gamma_static_J_m2": -0.0018,
+     "n_water": 0,
+     "broken_bonds": {}
+    }
+   },
+   "families_with_gamma": 4,
+   "water_on_those_faces": 0,
+   "bonds_broken_on_those_faces": 0,
+   "dmu_all_positive_eV": null,
+   "note": "some face stays at or below zero down to dmu = -3 eV"
+  },
+  {
+   "id": "qmof-905ce17",
+   "metals": "Ag+Co",
+   "crystal_system": "triclinic",
+   "result": "undefined",
+   "cause": "surface energy <= 0 at liquid water",
+   "summary": "undefined: gamma <= 0 for {001} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
+   "dimensionality": 1,
+   "families_at_or_below_zero": {
+    "{001}": {
+     "gamma_J_m2": -0.0182,
+     "gamma_static_J_m2": 0.0073,
+     "n_water": 0,
+     "broken_bonds": {}
+    }
+   },
+   "families_with_gamma": 4,
+   "water_on_those_faces": 0,
+   "bonds_broken_on_those_faces": 0,
+   "dmu_all_positive_eV": null,
+   "note": "some face stays at or below zero down to dmu = -3 eV"
+  },
+  {
+   "id": "qmof-b454284",
+   "metals": "Bi",
+   "crystal_system": "monoclinic",
+   "result": "undefined",
+   "cause": "surface energy <= 0 at liquid water",
+   "summary": "undefined: gamma <= 0 for {001},{011} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
+   "dimensionality": 1,
+   "families_at_or_below_zero": {
+    "{001}": {
+     "gamma_J_m2": -0.0038,
+     "gamma_static_J_m2": 0.0056,
+     "n_water": 0,
+     "broken_bonds": {}
+    },
+    "{011}": {
+     "gamma_J_m2": -0.0014,
+     "gamma_static_J_m2": 0.0061,
+     "n_water": 0,
+     "broken_bonds": {}
+    }
+   },
+   "families_with_gamma": 4,
+   "water_on_those_faces": 0,
+   "bonds_broken_on_those_faces": 0,
+   "dmu_all_positive_eV": null,
+   "note": "some face stays at or below zero down to dmu = -3 eV"
+  },
+  {
+   "id": "qmof-ccded81",
+   "metals": "Cu+Na",
+   "crystal_system": "triclinic",
+   "result": "undefined",
+   "cause": "surface energy <= 0 at liquid water",
+   "summary": "undefined: gamma <= 0 for {001},{010},{011} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
+   "dimensionality": 1,
+   "families_at_or_below_zero": {
+    "{001}": {
+     "gamma_J_m2": -0.1594,
+     "gamma_static_J_m2": 0.3188,
+     "n_water": 0,
+     "broken_bonds": {}
+    },
+    "{010}": {
+     "gamma_J_m2": -0.0182,
+     "gamma_static_J_m2": -0.0059,
+     "n_water": 0,
+     "broken_bonds": {}
+    },
+    "{011}": {
+     "gamma_J_m2": -0.1068,
+     "gamma_static_J_m2": 0.3986,
+     "n_water": 0,
+     "broken_bonds": {}
+    }
+   },
+   "families_with_gamma": 4,
+   "water_on_those_faces": 0,
+   "bonds_broken_on_those_faces": 0,
+   "dmu_all_positive_eV": null,
+   "note": "some face stays at or below zero down to dmu = -3 eV"
+  },
+  {
+   "id": "qmof-d390079",
+   "metals": "Ba+Cu",
+   "result": "failed",
+   "cause": "GPU out of memory",
+   "log": "OutOfMemoryError: CUDA out of memory. Tried to allocate 62.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 26.81 MiB is free. Including non-PyTorch mem"
+  },
+  {
+   "id": "qmof-db61142",
+   "metals": "Cu+Nd",
+   "result": "failed",
+   "cause": "GPU out of memory",
+   "log": "OutOfMemoryError: CUDA out of memory. Tried to allocate 130.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 26.81 MiB is free. Including non-PyTorch me"
+  },
+  {
+   "id": "qmof-fa3b974",
+   "metals": "Ag+Au",
+   "crystal_system": "monoclinic",
+   "result": "undefined",
+   "cause": "surface energy <= 0 at liquid water",
+   "summary": "undefined: gamma <= 0 for {110} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
+   "dimensionality": 0,
+   "families_at_or_below_zero": {
+    "{110}": {
+     "gamma_J_m2": -0.0016,
+     "gamma_static_J_m2": 0.0947,
+     "n_water": 1,
+     "broken_bonds": {
+      "ML": 2
+     }
+    }
+   },
+   "families_with_gamma": 5,
+   "water_on_those_faces": 1,
+   "bonds_broken_on_those_faces": 2,
+   "dmu_all_positive_eV": -0.6295,
+   "shift_from_liquid_water_eV": -0.06,
+   "shape_there": "lath: {110} 100%, {101} 0%"
+  }
+ ],
+ "dimensionality_undefined": {
+  "0": 2,
+  "1": 6,
+  "2": 1,
+  "3": 0
+ },
+ "dimensionality_named": {
+  "0": 0,
+  "1": 8,
+  "2": 11,
+  "3": 17
+ },
+ "named_control": {
+  "qmof-00a989b": {
+   "shape": "block/prism",
+   "dimensionality": 3
+  },
+  "qmof-121154f": {
+   "shape": "needle/rod",
+   "dimensionality": 1
+  },
+  "qmof-1368332": {
+   "shape": "block/prism",
+   "dimensionality": 3
+  },
+  "qmof-1801a47": {
+   "shape": "needle/rod",
+   "dimensionality": 3
+  },
+  "qmof-1a0cf71": {
+   "shape": "needle/rod",
+   "dimensionality": 2
+  },
+  "qmof-1dacdd7": {
+   "shape": "lath",
+   "dimensionality": 3
+  },
+  "qmof-275dcce": {
+   "shape": "needle/rod",
+   "dimensionality": 3
+  },
+  "qmof-2ae67fa": {
+   "shape": "plate",
+   "dimensionality": 3
+  },
+  "qmof-2f35f0d": {
+   "shape": "needle/rod",
+   "dimensionality": 2
+  },
+  "qmof-4b3dce4": {
+   "shape": "lath",
+   "dimensionality": 2
+  },
+  "qmof-4efa4ac": {
+   "shape": "needle/rod",
+   "dimensionality": 1
+  },
+  "qmof-56e9544": {
+   "shape": "needle/rod",
+   "dimensionality": 3
+  },
+  "qmof-614fa01": {
+   "shape": "plate",
+   "dimensionality": 3
+  },
+  "qmof-6af5d3b": {
+   "shape": "lath",
+   "dimensionality": 2
+  },
+  "qmof-6b02bb3": {
+   "shape": "plate",
+   "dimensionality": 2
+  },
+  "qmof-6b221a4": {
+   "shape": "needle/rod",
+   "dimensionality": 3
+  },
+  "qmof-6cb27a7": {
+   "shape": "needle/rod",
+   "dimensionality": 1
+  },
+  "qmof-7983067": {
+   "shape": "needle/rod",
+   "dimensionality": 3
+  },
+  "qmof-803cdbb": {
+   "shape": "needle/rod",
+   "dimensionality": 2
+  },
+  "qmof-872b235": {
+   "shape": "plate",
+   "dimensionality": 2
+  },
+  "qmof-8c44268": {
+   "shape": "plate",
+   "dimensionality": 2
+  },
+  "qmof-8e45bb8": {
+   "shape": "plate",
+   "dimensionality": 3
+  },
+  "qmof-93444eb": {
+   "shape": "lath",
+   "dimensionality": 1
+  },
+  "qmof-9b31c46": {
+   "shape": "plate",
+   "dimensionality": 1
+  },
+  "qmof-ac29f9c": {
+   "shape": "lath",
+   "dimensionality": 1
+  },
+  "qmof-adc0e78": {
+   "shape": "lath",
+   "dimensionality": 3
+  },
+  "qmof-b46dc41": {
+   "shape": "lath",
+   "dimensionality": 1
+  },
+  "qmof-c10e1fd": {
+   "shape": "block/prism",
+   "dimensionality": 2
+  },
+  "qmof-c9bb6d6": {
+   "shape": "lath",
+   "dimensionality": 3
+  },
+  "qmof-cf1fc30": {
+   "shape": "plate",
+   "dimensionality": 2
+  },
+  "qmof-d17d6a6": {
+   "shape": "block/prism",
+   "dimensionality": 3
+  },
+  "qmof-d73f9b2": {
+   "shape": "plate",
+   "dimensionality": 3
+  },
+  "qmof-eb80ee4": {
+   "shape": "needle/rod",
+   "dimensionality": 1
+  },
+  "qmof-f16edf9": {
+   "shape": "plate",
+   "dimensionality": 3
+  },
+  "qmof-f9117e4": {
+   "shape": "plate",
+   "dimensionality": 2
+  },
+  "qmof-fe2bc2d": {
+   "shape": "plate",
+   "dimensionality": 3
+  }
+ }
+}
