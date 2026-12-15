@@ -5,7 +5,8 @@ metal–organic frameworks from periodic framework graphs and surface energies: 
 a MOF-trained potential*, same authors. It replaces the screen results of version 4
 ([`G070_paper_4_QMOF200.pdf`](G070_paper_4_QMOF200.pdf), first run only) with the final table after the December audit
 and re-run (171 named shapes of 200), the cause of every undefined and failed result, the 12 missing-metal MOFs, and the
-second-model check (uMOF-MH and MACE-MP-0 against CHGNet, and against uMOF's DFT on 188 of our MOFs).
+second-model check (uMOF-MH and MACE-MP-0 against CHGNet, against uMOF's DFT on 189 of our MOFs, and on the seven
+laboratory MOFs), with a table of every result without a confident shape and its cause.
 
 * LaTeX source and figures, ready to upload to Overleaf: [`sources/G070_paper_5_latex_for_Overleaf.zip`](sources/G070_paper_5_latex_for_Overleaf.zip).
 * The new figures (screen outcome, crystal systems, BFDH comparison, second-model check) and every number the new
