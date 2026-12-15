@@ -1,0 +1,231 @@
+{
+ "source": "data/second_model_check/g070_rescoring_results_2026-12-15.zip",
+ "mofs": 194,
+ "partA": {
+  "all_frames": {
+   "CHGNet 0.3.0": {
+    "frames": 576,
+    "force_MAE_eV_A": 0.3194,
+    "force_R_median": 0.9801,
+    "energy_difference_MAE_meV_atom": 17.03,
+    "pairs": 633
+   },
+   "MACE-MP-0": {
+    "frames": 576,
+    "force_MAE_eV_A": 0.2843,
+    "force_R_median": 0.9852,
+    "energy_difference_MAE_meV_atom": 14.0,
+    "pairs": 633
+   },
+   "uMOF-MH": {
+    "frames": 576,
+    "force_MAE_eV_A": 0.0378,
+    "force_R_median": 0.9998,
+    "energy_difference_MAE_meV_atom": 2.58,
+    "pairs": 633
+   },
+   "CHGNet 0.3.0 + D3": {
+    "frames": 576,
+    "force_MAE_eV_A": 0.3216,
+    "force_R_median": 0.9799,
+    "energy_difference_MAE_meV_atom": 17.03,
+    "pairs": 633
+   }
+  },
+  "not_trained_on_by_uMOF_MH": {
+   "CHGNet 0.3.0": {
+    "frames": 117,
+    "force_MAE_eV_A": 0.3022,
+    "force_R_median": 0.9786,
+    "energy_difference_MAE_meV_atom": 14.32,
+    "pairs": 23
+   },
+   "MACE-MP-0": {
+    "frames": 117,
+    "force_MAE_eV_A": 0.2717,
+    "force_R_median": 0.9842,
+    "energy_difference_MAE_meV_atom": 11.16,
+    "pairs": 23
+   },
+   "uMOF-MH": {
+    "frames": 117,
+    "force_MAE_eV_A": 0.0396,
+    "force_R_median": 0.9997,
+    "energy_difference_MAE_meV_atom": 2.22,
+    "pairs": 23
+   },
+   "CHGNet 0.3.0 + D3": {
+    "frames": 117,
+    "force_MAE_eV_A": 0.3035,
+    "force_R_median": 0.9785,
+    "energy_difference_MAE_meV_atom": 14.24,
+    "pairs": 23
+   }
+  },
+  "mofs": 188,
+  "frames": 576
+ },
+ "control": {
+  "chosen_gamma_identical": 194,
+  "mofs_with_any_slab_off_by_more_than_0_001": 7,
+  "same_class": 194
+ },
+ "uMOF-MH": {
+  "named_in_table": 170,
+  "same_class": 98,
+  "changed_to_neighbour_class": 59,
+  "changed_to_opposite_class": 10,
+  "named_became_undefined": [
+   "qmof-70585b5",
+   "qmof-f9117e4"
+  ],
+  "same_cheapest_face_all": 153,
+  "same_cheapest_face_named": 132,
+  "undefined_in_table": 21,
+  "undefined_now_named": [
+   "qmof-08e91e8",
+   "qmof-1182ebe",
+   "qmof-13ec2a4",
+   "qmof-18e6c5c",
+   "qmof-26d7235",
+   "qmof-2c1dcb9",
+   "qmof-46a3716",
+   "qmof-6810890",
+   "qmof-74f41a5",
+   "qmof-80a1d61",
+   "qmof-871da53",
+   "qmof-905ce17",
+   "qmof-b454284",
+   "qmof-bf537e0",
+   "qmof-c4b5b05",
+   "qmof-ccded81",
+   "qmof-d22ccb0",
+   "qmof-d724ac4",
+   "qmof-fa3b974",
+   "qmof-fade50b"
+  ],
+  "undefined_still": [
+   "qmof-36b3041"
+  ],
+  "class_counts": {
+   "plate": 49,
+   "block/prism": 51,
+   "lath": 42,
+   "mixed_dominant_{100}": 1,
+   "needle/rod": 45,
+   "undefined": 3,
+   "not enough faces": 1,
+   "rod": 1,
+   "truncated_rhombic_dodecahedron": 1
+  }
+ },
+ "MACE-MP-0": {
+  "named_in_table": 170,
+  "same_class": 109,
+  "changed_to_neighbour_class": 42,
+  "changed_to_opposite_class": 5,
+  "named_became_undefined": [
+   "qmof-0e83e58",
+   "qmof-486f508",
+   "qmof-4d6534c",
+   "qmof-4dab847",
+   "qmof-6cb27a7",
+   "qmof-8ba1416",
+   "qmof-93444eb",
+   "qmof-a00d7e9",
+   "qmof-b46dc41",
+   "qmof-d1c9be5",
+   "qmof-d8f2c2d",
+   "qmof-e9aa117",
+   "qmof-f9b8307"
+  ],
+  "same_cheapest_face_all": 168,
+  "same_cheapest_face_named": 146,
+  "undefined_in_table": 21,
+  "undefined_now_named": [
+   "qmof-08e91e8",
+   "qmof-905ce17",
+   "qmof-d22ccb0",
+   "qmof-fa3b974",
+   "qmof-fade50b"
+  ],
+  "undefined_still": [
+   "qmof-1182ebe",
+   "qmof-13ec2a4",
+   "qmof-18e6c5c",
+   "qmof-26d7235",
+   "qmof-2c1dcb9",
+   "qmof-36b3041",
+   "qmof-46a3716",
+   "qmof-6810890",
+   "qmof-74f41a5",
+   "qmof-80a1d61",
+   "qmof-871da53",
+   "qmof-b454284",
+   "qmof-bf537e0",
+   "qmof-c4b5b05",
+   "qmof-ccded81",
+   "qmof-d724ac4"
+  ],
+  "class_counts": {
+   "block/prism": 43,
+   "lath": 41,
+   "plate": 38,
+   "undefined": 29,
+   "cube": 1,
+   "needle/rod": 39,
+   "not enough faces": 1,
+   "rod": 1,
+   "truncated_rhombic_dodecahedron": 1
+  }
+ },
+ "all_three_same_class_named": 74,
+ "priority_for_DFT": {
+  "cheapest_face_differs_uMOF_MH": [
+   "qmof-00a989b",
+   "qmof-0b54781",
+   "qmof-1647128",
+   "qmof-1a0cf71",
+   "qmof-1c6ad32",
+   "qmof-3336366",
+   "qmof-34facea",
+   "qmof-3ad57ad",
+   "qmof-3bba393",
+   "qmof-4481da3",
+   "qmof-469075b",
+   "qmof-4b3dce4",
+   "qmof-4c113e7",
+   "qmof-4d6534c",
+   "qmof-4dab847",
+   "qmof-4efa4ac",
+   "qmof-5c218b6",
+   "qmof-6af5d3b",
+   "qmof-6b221a4",
+   "qmof-6cb27a7",
+   "qmof-70585b5",
+   "qmof-7c56a75",
+   "qmof-8287615",
+   "qmof-8c5c19b",
+   "qmof-93444eb",
+   "qmof-9fa4d8b",
+   "qmof-addd68a",
+   "qmof-b454284",
+   "qmof-b68a0ad",
+   "qmof-be02dba",
+   "qmof-bf537e0",
+   "qmof-c10e1fd",
+   "qmof-c93d7b2",
+   "qmof-d17d6a6",
+   "qmof-d8f2c2d",
+   "qmof-dc83d41",
+   "qmof-de7acda",
+   "qmof-eb80ee4",
+   "qmof-f9117e4",
+   "qmof-fa3b974",
+   "qmof-fe4a7b4"
+  ],
+  "undefined_in_all_models": [
+   "qmof-36b3041"
+  ]
+ }
+}
