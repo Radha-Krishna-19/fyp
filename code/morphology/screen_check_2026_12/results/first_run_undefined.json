@@ -1,0 +1,249 @@
+{
+ "summary": {
+  "n": 5,
+  "dimensionality": {
+   "0": 3,
+   "1": 1,
+   "2": 1,
+   "3": 0
+  },
+  "no_water_no_broken_bond": 3,
+  "d3_gives_shape": 5
+ },
+ "mofs": {
+  "qmof-13ec2a4": {
+   "table": "undefined: gamma <= 0 for {100} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
+   "result_from": "first run (not affected by the December faults)",
+   "metals": "Ti",
+   "dimensionality": 0,
+   "families_at_or_below_zero": {
+    "{100}": {
+     "gamma_J_m2": -0.0192,
+     "gamma_static_J_m2": 0.0227,
+     "n_water": 2,
+     "broken_bonds": {
+      "ML": 4
+     }
+    }
+   },
+   "families_with_gamma": 4,
+   "water_on_those_faces": 2,
+   "bonds_broken_on_those_faces": 4,
+   "dmu_all_positive_eV": -0.7295,
+   "shift_from_liquid_water_eV": -0.16,
+   "shape_there": "lath: {100} 94%, {011} 5%, {110} 0%",
+   "d3": {
+    "chgnet": {
+     "habit": "undefined: gamma <= 0 for {100}",
+     "gamma": {
+      "{100}": -0.0192,
+      "{001}": 0.0583,
+      "{011}": 0.0155,
+      "{110}": 0.0123
+     }
+    },
+    "chgnet_d3": {
+     "habit": "block/prism: {011} 41%, {100} 34%, {001} 15%",
+     "gamma": {
+      "{100}": 0.1097,
+      "{001}": 0.1646,
+      "{011}": 0.1285,
+      "{110}": 0.1404
+     }
+    },
+    "slabs_corrected": 14,
+    "d3_min_J_m2": 0.1051,
+    "d3_max_J_m2": 0.1596
+   },
+   "seconds": 14.6
+  },
+  "qmof-c4b5b05": {
+   "table": "undefined: gamma <= 0 for {001} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
+   "result_from": "first run (not affected by the December faults)",
+   "metals": "Ag+Pt",
+   "dimensionality": 0,
+   "families_at_or_below_zero": {
+    "{001}": {
+     "gamma_J_m2": -0.0109,
+     "gamma_static_J_m2": -0.009,
+     "n_water": 0,
+     "broken_bonds": {}
+    }
+   },
+   "families_with_gamma": 4,
+   "water_on_those_faces": 0,
+   "bonds_broken_on_those_faces": 0,
+   "dmu_all_positive_eV": null,
+   "note": "some face stays at or below zero down to dmu = -3 eV",
+   "d3": {
+    "chgnet": {
+     "habit": "undefined: gamma <= 0 for {001}",
+     "gamma": {
+      "{101}": 0.1601,
+      "{001}": -0.0109,
+      "{110}": 0.155,
+      "{111}": 0.1745
+     }
+    },
+    "chgnet_d3": {
+     "habit": "plate: {001} 66%, {110} 27%, {101} 7%",
+     "gamma": {
+      "{101}": 0.2384,
+      "{001}": 0.0593,
+      "{110}": 0.2462,
+      "{111}": 0.2617
+     }
+    },
+    "slabs_corrected": 17,
+    "d3_min_J_m2": 0.0702,
+    "d3_max_J_m2": 0.0975
+   },
+   "seconds": 32.5
+  },
+  "qmof-1182ebe": {
+   "table": "undefined: gamma <= 0 for {010} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
+   "result_from": "first run (not affected by the December faults)",
+   "metals": "Co+Tb",
+   "dimensionality": 1,
+   "families_at_or_below_zero": {
+    "{010}": {
+     "gamma_J_m2": -0.0058,
+     "gamma_static_J_m2": -0.001,
+     "n_water": 0,
+     "broken_bonds": {}
+    }
+   },
+   "families_with_gamma": 4,
+   "water_on_those_faces": 0,
+   "bonds_broken_on_those_faces": 0,
+   "dmu_all_positive_eV": null,
+   "note": "some face stays at or below zero down to dmu = -3 eV",
+   "d3": {
+    "chgnet": {
+     "habit": "undefined: gamma <= 0 for {010}",
+     "gamma": {
+      "{001}": 0.2216,
+      "{010}": -0.0058,
+      "{01̅1}": 0.1367,
+      "{100}": 0.0545
+     }
+    },
+    "chgnet_d3": {
+     "habit": "lath: {010} 64%, {100} 23%, {01̅1} 12%",
+     "gamma": {
+      "{001}": 0.3037,
+      "{010}": 0.0469,
+      "{01̅1}": 0.2263,
+      "{100}": 0.1358
+     }
+    },
+    "slabs_corrected": 16,
+    "d3_min_J_m2": 0.018,
+    "d3_max_J_m2": 0.0971
+   },
+   "seconds": 3.4
+  },
+  "qmof-fade50b": {
+   "table": "undefined: gamma <= 0 for {100} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
+   "result_from": "first run (not affected by the December faults)",
+   "metals": "Cd+Fe",
+   "dimensionality": 0,
+   "families_at_or_below_zero": {
+    "{100}": {
+     "gamma_J_m2": -0.0034,
+     "gamma_static_J_m2": 0.0061,
+     "n_water": 0,
+     "broken_bonds": {}
+    }
+   },
+   "families_with_gamma": 4,
+   "water_on_those_faces": 0,
+   "bonds_broken_on_those_faces": 0,
+   "dmu_all_positive_eV": null,
+   "note": "some face stays at or below zero down to dmu = -3 eV",
+   "d3": {
+    "chgnet": {
+     "habit": "undefined: gamma <= 0 for {100}",
+     "gamma": {
+      "{100}": -0.0034,
+      "{011}": 0.0393,
+      "{11̅1}": 0.0972,
+      "{110}": 0.0968
+     }
+    },
+    "chgnet_d3": {
+     "habit": "plate: {100} 54%, {011} 46%",
+     "gamma": {
+      "{100}": 0.0582,
+      "{011}": 0.1374,
+      "{11̅1}": 0.192,
+      "{110}": 0.1775
+     }
+    },
+    "slabs_corrected": 23,
+    "d3_min_J_m2": 0.0607,
+    "d3_max_J_m2": 0.0985
+   },
+   "seconds": 36.8
+  },
+  "qmof-08e91e8": {
+   "table": "undefined: gamma <= 0 for {010},{01̅1},{100} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
+   "result_from": "first run (not affected by the December faults)",
+   "metals": "Ag+Cd",
+   "dimensionality": 2,
+   "families_at_or_below_zero": {
+    "{010}": {
+     "gamma_J_m2": -0.0559,
+     "gamma_static_J_m2": 0.3401,
+     "n_water": 2,
+     "broken_bonds": {
+      "ML": 4
+     }
+    },
+    "{01̅1}": {
+     "gamma_J_m2": -0.0266,
+     "gamma_static_J_m2": 1.3478,
+     "n_water": 4,
+     "broken_bonds": {
+      "ML": 8
+     }
+    },
+    "{100}": {
+     "gamma_J_m2": -0.0695,
+     "gamma_static_J_m2": 0.0109,
+     "n_water": 0,
+     "broken_bonds": {}
+    }
+   },
+   "families_with_gamma": 4,
+   "water_on_those_faces": 6,
+   "bonds_broken_on_those_faces": 12,
+   "dmu_all_positive_eV": null,
+   "note": "some face stays at or below zero down to dmu = -3 eV",
+   "d3": {
+    "chgnet": {
+     "habit": "undefined: gamma <= 0 for {010},{01̅1},{100}",
+     "gamma": {
+      "{001}": 0.0896,
+      "{010}": -0.0559,
+      "{01̅1}": -0.0266,
+      "{100}": -0.0695
+     }
+    },
+    "chgnet_d3": {
+     "habit": "needle/rod: {100} 42%, {01̅1} 28%, {010} 18%",
+     "gamma": {
+      "{001}": 0.2108,
+      "{010}": 0.1541,
+      "{01̅1}": 0.1175,
+      "{100}": 0.1018
+     }
+    },
+    "slabs_corrected": 15,
+    "d3_min_J_m2": 0.0966,
+    "d3_max_J_m2": 0.2426
+   },
+   "seconds": 2.2
+  }
+ }
+}
