@@ -1,0 +1,251 @@
+--- start qmof-8676659 on GPU 0 (Ir+Zn, 120 atoms)
+CHGNet v0.3.0 initialized with 412,525 parameters
+tier A shard 1/1: 1 MOFs, 0 already done, 1 to run
+14:51:06 qmof-8676659: ZnH24IrC20(N4F3)2  SG P4_2/n (full)  conv 120 / working 120 atoms
+14:51:06    step2 blocks: {'node:Zn1Ir1F6': 2, 'linker:H6C5N2': 8} | infinite inorganic unit
+14:51:06    step3 families: {110}(d=8.8), {101}(d=6.9), {100}(d=12.4), {111}(d=6.0)
+CHGNet will run on cuda
+14:51:12    step6 bulk: -6.1605 eV/atom, converged True
+CHGNet will run on cuda
+14:51:13    {110}: 3 distinct terminations, kept 3
+CHGNet will run on cuda
+14:51:21       {110} t0 water: 240 atoms, gamma static 0.038, relaxed 0.024 (36 steps)
+CHGNet will run on cuda
+14:51:44       {110} t1 water: 246 atoms, gamma static 0.219, relaxed 0.108 (97 steps)
+CHGNet will run on cuda
+14:53:23       {110} t2 water: 252 atoms, gamma static 0.560, relaxed 0.250 (417 steps)
+14:53:24    {101}: 7 distinct terminations, kept 7 (cuts infinite inorganic unit)
+CHGNet will run on cuda
+14:55:02       {101} t0 water: 366 atoms, gamma static 0.237, relaxed 0.079 (288 steps)
+CHGNet will run on cuda
+14:56:36       {101} t1 water: 369 atoms, gamma static 0.258, relaxed 0.027 (273 steps)
+CHGNet will run on cuda
+14:57:44       {101} t3 water: 372 atoms, gamma static 0.280, relaxed -0.010 (196 steps)
+CHGNet will run on cuda
+15:00:05       {101} t2 water: 369 atoms, gamma static 0.336, relaxed 0.117 (423 steps)
+CHGNet will run on cuda
+15:03:08       {101} t4 water: 375 atoms, gamma static 0.369, relaxed -0.004 (527 steps)
+CHGNet will run on cuda
+15:07:12       {101} t5 water: 381 atoms, gamma static 0.596, relaxed 0.052 (688 steps)
+CHGNet will run on cuda
+15:11:58       NOT converged: {101} t6 water fmax 0.074
+15:11:58       {101} t6 water: 384 atoms, gamma static 0.688, relaxed 0.102 (802 steps)
+15:11:59    {100}: 3 distinct terminations, kept 3
+CHGNet will run on cuda
+15:12:27       {100} t0 water: 243 atoms, gamma static 0.201, relaxed 0.109 (114 steps)
+CHGNet will run on cuda
+15:12:53       {100} t2 water: 246 atoms, gamma static 0.318, relaxed 0.162 (105 steps)
+CHGNet will run on cuda
+15:13:24       {100} t1 water: 246 atoms, gamma static 0.374, relaxed 0.192 (126 steps)
+15:13:25    {111}: 6 distinct terminations, kept 6 (cuts infinite inorganic unit)
+CHGNet will run on cuda
+15:15:36       {111} t0 water: 372 atoms, gamma static 0.312, relaxed 0.063 (387 steps)
+CHGNet will run on cuda
+15:17:19       {111} t1 water: 372 atoms, gamma static 0.324, relaxed 0.063 (304 steps)
+CHGNet will run on cuda
+15:19:27       {111} t2 water: 375 atoms, gamma static 0.351, relaxed 0.021 (366 steps)
+CHGNet will run on cuda
+15:21:40       {111} t3 water: 375 atoms, gamma static 0.383, relaxed 0.083 (386 steps)
+CHGNet will run on cuda
+15:26:24       NOT converged: {111} t4 water fmax 0.091
+15:26:24       {111} t4 water: 378 atoms, gamma static 0.420, relaxed 0.019 (802 steps)
+CHGNet will run on cuda
+15:28:45       {111} t5 water: 378 atoms, gamma static 0.447, relaxed 0.053 (413 steps)
+[1/1] qmof-8676659 (Ir+Zn, tetragonal): needle/rod: {110} 86%, {101} 14% | BFDH block/prism: {110} 58%, {101} 42%, {100} 0% | 2277 s
+--- start qmof-c237471 on GPU 0 (Be+Cd, 108 atoms)
+CHGNet v0.3.0 initialized with 412,525 parameters
+tier A shard 1/1: 1 MOFs, 0 already done, 1 to run
+15:29:08 qmof-c237471: BeCdH20C22S2(NO)4  SG P-1 (full)  conv 108 / working 108 atoms
+15:29:08    step2 blocks: {'node:Be1': 2, 'node:Cd1': 2, 'linker:H10C10N1O2': 4, 'linker:C1S1N1': 4} 
+15:29:08    step3 families: {001}(d=15.4), {010}(d=11.4), {011}(d=9.9), {01̅1}(d=8.5), {100}(d=6.9)
+CHGNet will run on cuda
+15:29:11    step6 bulk: -6.5452 eV/atom, converged True
+CHGNet will run on cuda
+15:29:12    {001}: 5 distinct terminations, kept 5
+CHGNet will run on cuda
+15:29:30       {001} t0 water: 114 atoms, gamma static 0.383, relaxed 0.182 (158 steps)
+CHGNet will run on cuda
+15:30:25       {001} t3 water: 120 atoms, gamma static 0.682, relaxed 0.251 (466 steps)
+CHGNet will run on cuda
+15:30:49       {001} t1 water: 117 atoms, gamma static 0.836, relaxed 0.237 (223 steps)
+CHGNet will run on cuda
+15:31:09       {001} t4 water: 120 atoms, gamma static 1.339, relaxed 0.364 (174 steps)
+CHGNet will run on cuda
+15:32:44       NOT converged: {001} t2 water fmax 0.202
+15:32:44       {001} t2 water: 120 atoms, gamma static 3.776, relaxed 1.165 (802 steps)
+15:32:44    {010}: 3 distinct terminations, kept 3
+CHGNet will run on cuda
+15:33:03       {010} t0 water: 216 atoms, gamma static 0.050, relaxed 0.031 (84 steps)
+CHGNet will run on cuda
+15:33:25       {010} t2 water: 219 atoms, gamma static 0.148, relaxed 0.079 (111 steps)
+CHGNet will run on cuda
+15:34:23       {010} t1 water: 219 atoms, gamma static 1.488, relaxed 0.072 (275 steps)
+15:34:23    {011}: 4 distinct terminations, kept 4
+CHGNet will run on cuda
+15:35:57       {011} t3 water: 228 atoms, gamma static 0.730, relaxed 0.211 (442 steps)
+CHGNet will run on cuda
+15:38:48       NOT converged: {011} t1 water fmax 0.711
+15:38:48       {011} t1 water: 228 atoms, gamma static 3.078, relaxed 0.470 (802 steps)
+CHGNet will run on cuda
+15:41:39       NOT converged: {011} t2 water fmax 0.716
+15:41:39       {011} t2 water: 228 atoms, gamma static 3.166, relaxed 0.495 (802 steps)
+CHGNet will run on cuda
+15:44:29       NOT converged: {011} t0 water fmax 9.502
+15:44:29       {011} t0 water: 228 atoms, gamma static 3.301, relaxed 0.447 (802 steps)
+15:44:30    {01̅1}: 4 distinct terminations, kept 4
+CHGNet will run on cuda
+15:45:29       {01̅1} t1 water: 222 atoms, gamma static 0.202, relaxed 0.112 (283 steps)
+CHGNet will run on cuda
+15:48:12       NOT converged: {01̅1} t0 water fmax 0.295
+15:48:12       {01̅1} t0 water: 222 atoms, gamma static 2.421, relaxed 0.555 (802 steps)
+CHGNet will run on cuda
+15:51:00       NOT converged: {01̅1} t2 water fmax 0.532
+15:51:00       {01̅1} t2 water: 225 atoms, gamma static 2.662, relaxed 0.596 (802 steps)
+CHGNet will run on cuda
+15:53:51       NOT converged: {01̅1} t3 water fmax 0.127
+15:53:51       {01̅1} t3 water: 228 atoms, gamma static 2.745, relaxed 0.633 (802 steps)
+15:53:52    {100}: 5 distinct terminations, kept 5
+CHGNet will run on cuda
+15:55:43       {100} t2 water: 348 atoms, gamma static 0.861, relaxed 0.282 (353 steps)
+CHGNet will run on cuda
+15:59:18       {100} t3 water: 348 atoms, gamma static 0.865, relaxed 0.138 (681 steps)
+CHGNet will run on cuda
+16:03:18       NOT converged: {100} t0 water fmax 0.083
+16:03:18       {100} t0 water: 339 atoms, gamma static 2.282, relaxed 0.586 (802 steps)
+CHGNet will run on cuda
+16:07:25       NOT converged: {100} t1 water fmax 0.326
+16:07:25       {100} t1 water: 342 atoms, gamma static 2.404, relaxed 0.644 (802 steps)
+CHGNet will run on cuda
+16:10:52       {100} t4 water: 348 atoms, gamma static 2.812, relaxed 0.097 (651 steps)
+[1/1] qmof-c237471 (Be+Cd, triclinic): plate: {010} 81%, {100} 9%, {001} 7% | BFDH needle/rod: {001} 46%, {010} 34%, {100} 20% | 2517 s
+--- start qmof-7538884 on GPU 0 (Li+Pu, 41 atoms)
+CHGNet v0.3.0 initialized with 412,525 parameters
+tier A shard 1/1: 1 MOFs, 0 already done, 1 to run
+16:11:08 qmof-7538884: Li2PuH10C14(NO6)2  SG P-1 (full)  conv 41 / working 41 atoms
+16:11:08    step2 blocks: {'node:Li2Pu1H4O4': 1, 'linker:H3C7N1O4': 2} 
+16:11:08    step3 families: {001}(d=8.1), {010}(d=7.7), {100}(d=6.2), {10̅1}(d=6.0)
+CHGNet will run on cuda
+16:11:11    step6 bulk: -7.2870 eV/atom, converged True
+CHGNet will run on cuda
+16:11:11    {001}: 2 distinct terminations, kept 2
+CHGNet will run on cuda
+16:11:27       {001} t0 water: 88 atoms, gamma static 1.005, relaxed 0.047 (186 steps)
+CHGNet will run on cuda
+16:12:03       {001} t1 water: 97 atoms, gamma static 1.819, relaxed 0.318 (395 steps)
+16:12:03    {010}: 2 distinct terminations, kept 2
+CHGNet will run on cuda
+16:12:07       {010} t0 water: 82 atoms, gamma static 0.125, relaxed 0.104 (36 steps)
+CHGNet will run on cuda
+16:12:41       {010} t1 water: 97 atoms, gamma static 1.434, relaxed 0.026 (347 steps)
+16:12:41    {100}: 2 distinct terminations, kept 2
+CHGNet will run on cuda
+16:13:02       {100} t0 water: 129 atoms, gamma static 0.683, relaxed -0.078 (164 steps)
+CHGNet will run on cuda
+16:13:48       {100} t1 water: 138 atoms, gamma static 1.719, relaxed 0.079 (363 steps)
+16:13:49    {10̅1}: 2 distinct terminations, kept 2
+CHGNet will run on cuda
+16:13:55       {10̅1} t0 water: 123 atoms, gamma static 0.122, relaxed 0.098 (54 steps)
+CHGNet will run on cuda
+16:14:22       {10̅1} t1 water: 138 atoms, gamma static 1.335, relaxed 0.184 (199 steps)
+[1/1] qmof-7538884 (Li+Pu, triclinic): plate: {100} 49%, {10̅1} 26%, {010} 25% | BFDH block/prism: {010} 36%, {001} 31%, {100} 17% | 200 s
+--- start qmof-c6e619f on GPU 0 (Li+Np, 41 atoms)
+CHGNet v0.3.0 initialized with 412,525 parameters
+tier A shard 1/1: 1 MOFs, 0 already done, 1 to run
+16:14:34 qmof-c6e619f: Li2NpH10C14(NO6)2  SG P-1 (full)  conv 41 / working 41 atoms
+16:14:34    step2 blocks: {'node:Li2Np1H4O4': 1, 'linker:H3C7N1O4': 2} 
+16:14:34    step3 families: {001}(d=8.0), {010}(d=7.8), {100}(d=6.3), {101}(d=5.9)
+CHGNet will run on cuda
+16:14:37    step6 bulk: -7.2734 eV/atom, converged True
+CHGNet will run on cuda
+16:14:37    {001}: 2 distinct terminations, kept 2
+CHGNet will run on cuda
+16:14:59       {001} t0 water: 88 atoms, gamma static 1.008, relaxed 0.056 (244 steps)
+CHGNet will run on cuda
+16:15:28       {001} t1 water: 97 atoms, gamma static 1.754, relaxed 0.182 (303 steps)
+16:15:28    {010}: 2 distinct terminations, kept 2
+CHGNet will run on cuda
+16:15:34       {010} t0 water: 82 atoms, gamma static 0.127, relaxed 0.106 (72 steps)
+CHGNet will run on cuda
+16:16:27       {010} t1 water: 97 atoms, gamma static 3.618, relaxed 0.005 (537 steps)
+16:16:27    {100}: 2 distinct terminations, kept 2
+CHGNet will run on cuda
+16:17:34       {100} t0 water: 129 atoms, gamma static 0.688, relaxed -0.082 (554 steps)
+CHGNet will run on cuda
+16:19:00       {100} t1 water: 138 atoms, gamma static 1.293, relaxed -0.016 (662 steps)
+16:19:00    {101}: 2 distinct terminations, kept 2
+CHGNet will run on cuda
+16:19:07       {101} t0 water: 123 atoms, gamma static 0.124, relaxed 0.107 (57 steps)
+CHGNet will run on cuda
+16:20:40       {101} t1 water: 138 atoms, gamma static 4.215, relaxed -0.035 (704 steps)
+[1/1] qmof-c6e619f (Li+Np, triclinic): plate: {100} 52%, {010} 24%, {101} 24% | BFDH block/prism: {010} 36%, {001} 31%, {100} 20% | 374 s
+--- start qmof-20541f6 on GPU 0 (Np, 36 atoms)
+CHGNet v0.3.0 initialized with 412,525 parameters
+tier A shard 1/1: 1 MOFs, 0 already done, 1 to run
+16:20:54 qmof-20541f6: NpH8C4Cl2O3  SG C2/c (full)  conv 72 / working 36 atoms
+16:20:54    step2 blocks: {'linker:H8C4O1': 2, 'linker:Cl1': 4, 'node:Np1O2': 2} 
+16:20:54    step3 families: {110}(d=7.1), {11̅1}(d=6.1), {010}(d=10.0), {100}(d=10.0)
+CHGNet will run on cuda
+16:20:57    step6 bulk: -6.2665 eV/atom, converged True
+CHGNet will run on cuda
+16:20:57    {110}: 4 distinct terminations, kept 4
+CHGNet will run on cuda
+16:20:59       {110} t0 water: 108 atoms, gamma static 0.060, relaxed 0.057 (12 steps)
+CHGNet will run on cuda
+16:21:05       {110} t1 water: 108 atoms, gamma static 0.298, relaxed 0.176 (60 steps)
+CHGNet will run on cuda
+16:21:38       {110} t3 water: 111 atoms, gamma static 0.542, relaxed 0.169 (305 steps)
+CHGNet will run on cuda
+16:21:48       {110} t2 water: 111 atoms, gamma static 0.905, relaxed 0.239 (93 steps)
+16:21:48    {11̅1}: 2 distinct terminations, kept 2
+CHGNet will run on cuda
+16:21:58       {11̅1} t0 water: 108 atoms, gamma static 0.089, relaxed 0.036 (96 steps)
+CHGNet will run on cuda
+16:22:04       {11̅1} t1 water: 108 atoms, gamma static 0.200, relaxed 0.130 (57 steps)
+16:22:04    {010}: 3 distinct terminations, kept 3
+CHGNet will run on cuda
+16:22:11       {010} t0 water: 108 atoms, gamma static 0.219, relaxed 0.125 (63 steps)
+CHGNet will run on cuda
+16:22:21       {010} t2 water: 114 atoms, gamma static 0.749, relaxed 0.206 (87 steps)
+CHGNet will run on cuda
+16:22:31       {010} t1 water: 114 atoms, gamma static 1.000, relaxed 0.363 (88 steps)
+16:22:31    {100}: 1 distinct terminations, kept 1
+CHGNet will run on cuda
+16:22:33       {100} t0 water: 144 atoms, gamma static 0.058, relaxed 0.056 (21 steps)
+[1/1] qmof-20541f6 (Np, monoclinic): needle/rod: {11̅1} 69%, {100} 18%, {110} 13% | BFDH plate: {110} 59%, {11̅1} 41%, {010} 0% | 110 s
+--- start qmof-24053e1 on GPU 0 (Tc, 31 atoms)
+CHGNet v0.3.0 initialized with 412,525 parameters
+tier A shard 1/1: 1 MOFs, 0 already done, 1 to run
+16:22:49 qmof-24053e1: Tc2H12C8IO8  SG C2/m (full)  conv 62 / working 31 atoms
+16:22:49    step2 blocks: {'linker:H3C2O2': 4, 'node:Tc2I1': 1} | infinite inorganic unit
+16:22:49    step3 families: {010}(d=14.4), {001}(d=6.7), {110}(d=6.1), {11̅1}(d=5.6)
+CHGNet will run on cuda
+16:22:51    step6 bulk: -6.4808 eV/atom, converged True
+CHGNet will run on cuda
+16:22:52    {010}: 2 distinct terminations, kept 2
+CHGNet will run on cuda
+16:22:52       {010} t0 water: 93 atoms, gamma static 0.015, relaxed 0.014 (6 steps)
+CHGNet will run on cuda
+16:24:17       NOT converged: {010} t1 water fmax 6.936
+16:24:17       {010} t1 water: 105 atoms, gamma static 5.366, relaxed 1.278 (802 steps)
+16:24:17    {001}: 3 distinct terminations, kept 3 (cuts infinite inorganic unit)
+CHGNet will run on cuda
+16:24:26       {001} t0 water: 96 atoms, gamma static 1.753, relaxed 0.212 (82 steps)
+CHGNet will run on cuda
+16:24:48       {001} t1 water: 108 atoms, gamma static 3.260, relaxed 0.379 (211 steps)
+CHGNet will run on cuda
+16:25:19       {001} t2 water: 108 atoms, gamma static 9.570, relaxed 0.439 (288 steps)
+16:25:20    {110}: 3 distinct terminations, kept 3 (cuts infinite inorganic unit)
+CHGNet will run on cuda
+16:25:28       {110} t0 water: 96 atoms, gamma static 1.624, relaxed 0.209 (83 steps)
+CHGNet will run on cuda
+16:25:50       {110} t1 water: 102 atoms, gamma static 1.966, relaxed 0.238 (212 steps)
+CHGNet will run on cuda
+16:26:16       {110} t2 water: 114 atoms, gamma static 3.007, relaxed 0.357 (238 steps)
+16:26:17    {11̅1}: 3 distinct terminations, kept 3
+CHGNet will run on cuda
+16:26:30       {11̅1} t0 water: 99 atoms, gamma static 0.337, relaxed 0.055 (140 steps)
+CHGNet will run on cuda
+16:26:47       {11̅1} t1 water: 105 atoms, gamma static 0.684, relaxed 0.086 (164 steps)
+CHGNet will run on cuda
+16:27:06       {11̅1} t2 water: 105 atoms, gamma static 6.151, relaxed 0.164 (176 steps)
+[1/1] qmof-24053e1 (Tc, monoclinic): lath: {010} 90%, {11̅1} 5%, {001} 3% | BFDH block/prism: {110} 28%, {010} 28%, {001} 25% | 268 s
