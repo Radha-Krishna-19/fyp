@@ -1,0 +1,51 @@
+{
+ "formula": "DyH9C3SeNO8",
+ "atoms": 92,
+ "crystalnn_bonds": {
+  "C-H": {
+   "n": 16,
+   "min_A": 1.09,
+   "max_A": 1.1
+  },
+  "C-N": {
+   "n": 8,
+   "min_A": 1.45,
+   "max_A": 1.45
+  },
+  "C-O": {
+   "n": 8,
+   "min_A": 1.27,
+   "max_A": 1.28
+  },
+  "Dy-O": {
+   "n": 28,
+   "min_A": 2.21,
+   "max_A": 2.55
+  },
+  "H-N": {
+   "n": 4,
+   "min_A": 1.02,
+   "max_A": 1.02
+  },
+  "H-O": {
+   "n": 24,
+   "min_A": 0.99,
+   "max_A": 1.67
+  },
+  "O-Se": {
+   "n": 16,
+   "min_A": 1.64,
+   "max_A": 1.73
+  }
+ },
+ "hydrogen_bonds_counted_by_crystalnn": {
+  "n": 8,
+  "distances_A": [
+   1.65,
+   1.67
+  ]
+ },
+ "dimensionality_crystalnn": 3,
+ "dimensionality_without_hydrogen_bonds": 2,
+ "conclusion": "CrystalNN joins the Dy selenite layers through O-H...O hydrogen bonds (1.65-1.67 A). Without them the framework is 2D (layers), which is what our bond rules see: the {100} cut separates hydrogen-bonded layers and breaks no framework bond. The disagreement is a definition of \"bond\", not a code error."
+}

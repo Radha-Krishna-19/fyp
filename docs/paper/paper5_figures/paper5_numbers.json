@@ -1,0 +1,65 @@
+{
+ "outcome": {
+  "categories": [
+   "lath",
+   "needle/rod",
+   "plate",
+   "block/prism",
+   "undefined",
+   "open",
+   "other",
+   "failed",
+   "not finished"
+  ],
+  "first_run": [
+   40,
+   35,
+   31,
+   30,
+   37,
+   18,
+   3,
+   5,
+   1
+  ],
+  "final": [
+   47,
+   44,
+   44,
+   36,
+   21,
+   1,
+   2,
+   5,
+   0
+  ]
+ },
+ "symmetry": {
+  "low": [
+   129,
+   159
+  ],
+  "high": [
+   6,
+   12
+  ],
+  "fisher_p": 0.02
+ },
+ "bfdh": {
+  "agree": 43,
+  "n": 154,
+  "bfdh_blocks": 69,
+  "energy_blocks": 35
+ },
+ "symmetry_uMOF_MH": {
+  "low": [
+   128,
+   176
+  ],
+  "high": [
+   8,
+   11
+  ],
+  "fisher_p": 1.0
+ }
+}

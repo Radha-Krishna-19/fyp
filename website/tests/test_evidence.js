@@ -109,5 +109,19 @@ ok(Object.values(L16).filter(v => v.identical === true).length === 15 && L16['MI
 const BOND = JSON.parse(fs.readFileSync(path.join(REPO, 'code/dft_pieces/results/bond_energy_compare.json'), 'utf8')).methods;
 ok(BOND['DFT PBE/def2-tzvp'].all_converged && Math.round(BOND['DFT PBE/def2-tzvp'].bond_kJ_mol) === 128 && Math.round(BOND['CHGNet 0.3.0'].bond_kJ_mol) === 67, 'E41: DFT 128 kJ/mol, CHGNet 67 kJ/mol');
 
+// E43-E46: the second-model check, the hydrogen-bonded MOF, the missing metals
+const RSUM = JSON.parse(fs.readFileSync(path.join(REPO, 'code/morphology/rescoring/results/rescoring_summary.json'), 'utf8'));
+const PAa = RSUM.partA.all_frames;
+ok(RSUM.partA.mofs === 188 && PAa['uMOF-MH'].force_MAE_eV_A < PAa['MACE-MP-0'].force_MAE_eV_A && PAa['MACE-MP-0'].force_MAE_eV_A < PAa['CHGNet 0.3.0'].force_MAE_eV_A && Math.round(PAa['uMOF-MH'].energy_difference_MAE_meV_atom * 10) === 26,
+   'E43: uMOF-MH closest to DFT on 188 MOFs (2.6 meV/atom)');
+ok(RSUM.control.same_class === 194 && RSUM['uMOF-MH'].undefined_now_named.length === 20 && RSUM['MACE-MP-0'].undefined_now_named.length === 5 && RSUM['uMOF-MH'].undefined_still.join() === 'qmof-36b3041',
+   'E44: control 194 of 194; uMOF-MH 20 of 21 undefined get a shape, MACE 5; 36b3041 left');
+const C36 = CHKR('check_36b3041.json');
+ok(C36.dimensionality_crystalnn === 3 && C36.dimensionality_without_hydrogen_bonds === 2, 'E44: 36b3041 is 3D only through hydrogen bonds');
+ok(RSUM['uMOF-MH'].same_class === 98 && RSUM['MACE-MP-0'].same_class === 109 && RSUM.all_three_same_class_named === 74 && RSUM['uMOF-MH'].same_cheapest_face_named === 132 && RSUM.priority_for_DFT.cheapest_face_differs_uMOF_MH.length === 41,
+   'E45: 98 / 109 same class, 74 all three, 132 same main face, 41 flagged');
+const MMr = ['gpu0', 'gpu1'].flatMap(g => fs.readFileSync(path.join(REPO, `data/qmof_screen/missing_metals/tierA_summary_${g}.csv`), 'utf8').trim().split('\n').slice(1));
+ok(MMr.length === 12, `E46: ${MMr.length} missing-metal MOFs in the run`);
+
 console.log(fails ? `\n${fails} FAILURES` : '\nALL EVIDENCE CHECKS PASSED');
 process.exit(fails ? 1 : 0);
