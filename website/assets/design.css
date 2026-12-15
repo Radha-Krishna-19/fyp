@@ -581,7 +581,6 @@ footer.site-footer .container { padding-bottom: 0; }
   h2.section-title, h2.st { font-size: 21px; margin-top: 48px; }
   .container { padding: 0 18px 64px; }
   .site-header { padding: 0 16px; gap: 14px; }
-  .site-header .brand span { display: none; }   /* mark only on small screens */
   .masthead .lead { font-size: 16.5px; }
   thead td, thead th { position: static; }      /* sticky headers fight a small viewport */
 }
@@ -1208,3 +1207,42 @@ main > .part-divider:first-child, #main > .part-divider:first-child { margin-top
 .mm-leg { margin: 4px 0 0; font-family: var(--sans); font-size: 12px; color: var(--text-3); }
 .mm-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 4px 0 6px; vertical-align: -1px; }
 @media print { .sc-panel, .xp-morph { display: none !important; } .sc-on .sc-still { display: block; } }
+
+/* At a glance: the five results of the project, each a link to its section */
+.xp-glance { list-style: none; margin: 18px 0 10px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; max-width: 880px; }
+.xp-glance li { margin: 0; }
+.xp-glance a { display: flex; flex-direction: column; gap: 4px; height: 100%; box-sizing: border-box; padding: 14px 16px 15px;
+  border: 1px solid var(--border); border-left: 3px solid var(--brand); border-radius: var(--r-sm); background: var(--surface-0);
+  color: var(--text); text-decoration: none; transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease); }
+.xp-glance a:hover { background: var(--surface-1); border-color: var(--border-strong); border-left-color: var(--brand-strong); text-decoration: none; }
+.xp-glance a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.xp-glance .g-n { font-family: Georgia, "Times New Roman", serif; font-size: 30px; line-height: 1.1; color: var(--brand-strong); font-variant-numeric: lining-nums; }
+.xp-glance .g-l { font-family: var(--sans); font-size: 15px; font-weight: 700; line-height: 1.35; }
+.xp-glance .g-d { font-family: var(--sans); font-size: 13.5px; line-height: 1.5; color: var(--text-2); }
+.xp-glance .g-next a { border-left-color: var(--warn); background: var(--warn-soft); }
+.xp-glance .g-next a:hover { background: var(--warn-soft); border-color: var(--warn); }
+@media print { .xp-glance { grid-template-columns: 1fr 1fr; } .xp-glance a { border-color: #bbb; } }
+
+/* Long tables folded by site.js: rows past the sixth are hidden until the button is pressed */
+main table tr.fold-hide { display: none; }
+.fold-btn { display: block; margin: 8px 0 22px; padding: 7px 14px; font-family: var(--sans); font-size: 14px; font-weight: 600;
+  color: var(--brand-strong); background: var(--surface-0); border: 1px solid var(--brand-line); border-radius: var(--r-sm); cursor: pointer; }
+.fold-btn:hover { background: var(--brand-soft); }
+.fold-btn:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+@media print { main table tr.fold-hide { display: table-row !important; } .fold-btn { display: none; } }
+
+/* Face-share bar under shape cells (site.js faceBars): one segment per face, largest first */
+.fbar { display: flex; height: 5px; margin-top: 5px; max-width: 220px; border-radius: 3px; overflow: hidden; background: var(--surface-2); }
+.fbar i { display: block; height: 100%; }
+.fbar i + i { box-shadow: inset 2px 0 0 var(--surface-0); }
+.fbar-0 { background: var(--brand); }
+.fbar-1 { background: color-mix(in srgb, var(--brand) 55%, var(--surface-0)); }
+.fbar-2, .fbar-3 { background: color-mix(in srgb, var(--brand) 30%, var(--surface-0)); }
+@media print { .fbar { border: 1px solid #999; } }
+
+/* Site title: the full name, or a short one where the full name would be cut off */
+.site-header .brand .b-short { display: none; }
+@media (max-width: 520px) {
+  .site-header .brand .b-full { display: none; }
+  .site-header .brand .b-short { display: inline; }
+}

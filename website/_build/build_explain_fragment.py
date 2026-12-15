@@ -477,13 +477,35 @@ def main():
              '<div class="xp-sliders" data-xp3d-controls="zif8"></div>'
              '</div></div>\n')
 
-    # ---------------------------------------------------------------- how to use
-    P.append(h2('xp-use', 'How to use this page', 'How to Use This Page'))
-    P.append('<p class="pc-point">The whole project in the order to present it. Each section has the point in plain words, an everyday example, a picture, the lines to say, and the code that does it.</p>\n')
-    P.append(p('A <b>Code</b> box opens the code with its file name and line numbers, and links to the same lines on GitHub. '
-               'A <b>Go deeper</b> link opens the page where that step is worked out in full, with live models. '
-               'Every number here is read from a result file when the site is built; if a file changes, the build stops until the text agrees. '
-               'What is not yet tested is marked ' + OPENT + '.'))
+    # ---------------------------------------------------------------- at a glance (every number read from the result files above)
+    AF = PA['all_frames']
+    fx = AF['CHGNet 0.3.0']['force_MAE_eV_A'] / AF['uMOF-MH']['force_MAE_eV_A']
+    need(7.5 < fx < 9.5, 'force-error ratio changed: the "about eight times" wording must follow')
+    n_und = LG['counts']['undefined']
+    glance = [
+        ('#xp-rerun', f'{FINAL["named_final"]} of {FINAL["n"]}', 'MOFs have a named crystal shape',
+         f'Up from {FINAL["named_first"]} in the first run, after four code faults were found, fixed and re-run on 95 MOFs.'),
+        ('#xp-found', '4 faults', 'found in our own code, and fixed',
+         f'With one missing label, they explained all {len(flat)} open shapes of the first run and most undefined ones. The four benchmark MOFs came out identical after the fix.'),
+        ('#xp-second', f'{fx:.0f}&times;', 'closer to DFT with uMOF-MH than with CHGNet',
+         f'Force error {AF["uMOF-MH"]["force_MAE_eV_A"]:.3f} against {AF["CHGNet 0.3.0"]["force_MAE_eV_A"]:.3f} eV/&Aring; on {PA["mofs"]} of our MOFs. Against the laboratory the two models tie.'),
+        ('#xp-ledger', f'{len(UM["undefined_now_named"])} of {n_und}', 'undefined shapes get one with uMOF-MH, a model that includes dispersion',
+         'The cause was the energy model we chose, not the MOFs: every one of them was grown in a laboratory.'),
+        ('#xp-pieces', str(len(LG['dft_targets'])), 'MOFs go to DFT on small pieces next',
+         'Where the models disagree on the lowest-energy face, a small DFT calculation decides which is right.'),
+    ]
+    P.append(h2('xp-glance', 'At a glance', 'At a Glance'))
+    P.append('<p class="pc-point">From a crystal file alone, our pipeline predicts the shape a MOF crystal grows into. '
+             'It is tested on 200 MOFs, every gap has a traced cause, and the energy model behind it has been checked three ways.</p>\n')
+    P.append('<ul class="xp-glance">' + ''.join(
+        f'<li><a href="{h}"><span class="g-n">{n}</span><span class="g-l">{l}</span><span class="g-d">{d}</span></a></li>' for h, n, l, d in glance) +
+        '<li class="g-next"><a href="#xp-plan"><span class="g-l">Waiting on one decision</span>'
+        '<span class="g-d">Whether uMOF-MH replaces CHGNet as the main energy model. It is the guide\'s call, because it changes the headline numbers.</span></a></li></ul>\n')
+    P.append('<p class="xp-cap">Each card opens its section. How to read a section: the first line is the result; '
+             '<b>In plain words</b> and <b>Everyday example</b> explain it; <b>Say</b> is what to tell the panel; '
+             'a <b>Code</b> box opens the exact lines on GitHub; <b>Go deeper</b> opens the page where the step is worked out in full. '
+             'Every number is read from a result file when the site is built, and the build stops if the text and the file disagree. '
+             'What is not yet tested is marked ' + OPENT + '.</p>\n')
 
     # ---------------------------------------------------------------- story so far (generated from the history page)
     P.append(h2('xp-story', 'The story so far', 'The Story So Far'))
@@ -576,7 +598,7 @@ def main():
 
     # ---------------------------------------------------------------- MACE
     P.append(h2('xp-mace', 'MACE', 'MACE: a Second Model as a Check'))
-    P.append('<p class="pc-point">MACE is built differently from CHGNet but trained on the same kind of data. On our test MOFs the two agree, so the result does not hinge on which model we picked.</p>\n')
+    P.append(f'<p class="pc-point">MACE is built differently from CHGNet but trained on the same kind of data. On the four benchmark MOFs the two put the faces in nearly the same order. Across all 195 finished MOFs they keep the same lowest-energy face for {MC["same_cheapest_face_named"]} of the 171 named shapes, but the same shape class for only {MC["same_class"]}.</p>\n')
     P.append(eg('A second examiner, trained differently, marks the same answers. If both give the same ranking, the ranking does not depend on the examiner. It still does not prove both are right; that needs the full calculation.'))
     P.append(bars([('ZIF-8', 1.00, ''), ('HKUST-1', 0.94, ''), ('Mg-MOF-74', 1.00, ''), ('UiO-66', 1.00, '')], maxv=1.0))
     P.append('<p class="xp-cap">Rank correlation between the CHGNet and MACE order of faces, per benchmark MOF (1.00 = the same order) ' + ev('E26') + '.</p>\n')
@@ -629,7 +651,7 @@ def main():
 
     # ---------------------------------------------------------------- first run
     P.append(h2('xp-run1', 'The 200-MOF screen', 'The 200-MOF Screen: the First Run'))
-    P.append(f'<p class="pc-point">200 MOFs were chosen from the QMOF database by a fixed rule and split into 7 parts that the team ran on GPUs. {status["ok"]} finished.</p>\n')
+    P.append(f'<p class="pc-point">200 MOFs were chosen from the QMOF database by a fixed rule and split into 7 parts that the team ran on GPUs. {status["ok"]} finished in that run; the 200th finished later on its own.</p>\n')
     P.append(svg_funnel([('24,519', 'structures in QMOF'), ('16,229', 'synthesised, ≤ 500 atoms, with a metal, no duplicates'), ('200', 'chosen: ≤ 300 atoms, spread over metals and crystal systems'), (f'{status["ok"]}', 'finished on the team\'s GPUs')]))
     P.append(eg('Five people shuffle five decks of cards with the same seed: every deck comes out in the same order. The fixed random seed makes every team member rebuild exactly the same list of 200.'))
     P.append(say('QMOF provides 24,519 DFT-relaxed structure files. We kept those actually synthesised, at most 500 atoms, containing a metal and not duplicated: 16,229. From those, 200 with at most 300 atoms, chosen round-robin over metal sets so rare metals are included, different crystal systems first.',
@@ -744,7 +766,7 @@ def main():
     STEPS = json.loads((lambda t: t[t.index('['):t.rindex(']') + 1])(open(os.path.join(REPO, 'website', 'shape_steps.js'), encoding='utf-8').read()))
     need(len(STEPS) == named(new1) == 74 and all(x['habit'].split(':')[0] == next(r for r in R1 if r['id'] == x['id'])['new'] for x in STEPS), 'shape steps disagree with the re-run')
     P.append(h2('xp-shape', 'From result to 3D shape', 'How a Result Becomes a 3D Shape'))
-    P.append('<p class="pc-point">No shape on this site is drawn by hand. Each one is built from the surface energies of the run in five steps, shown here for any of the {len(STEPS)} re-run MOFs that have a named shape.</p>\n')
+    P.append(f'<p class="pc-point">No shape on this site is drawn by hand. Each one is built from the surface energies of the run in five steps, shown here for any of the {len(STEPS)} re-run MOFs that have a named shape.</p>\n')
     P.append(plain('The run gives an energy for every cut slab. We keep the lowest per face family, put each face at a distance equal to its energy, keep what lies inside all the faces, and name the shape from its three main lengths.'))
     P.append(eg('Press flat boards towards a lump of clay from every side, each board stopping at a distance set by its price. The shape left in the middle is the crystal. Cheap faces stop close and end up large; costly ones stop far out and may never touch it.'))
     P.append('<div class="no-gloss" data-xp-steps><p class="xp-pick"><label for="xp-mof">MOF</label><select id="xp-mof" data-mof></select></p>'
@@ -763,7 +785,7 @@ def main():
                  f'Its corners give three main directions. The middle spread over the largest is {EX["ratio_ba"]:.2f}, ' + ('below' if EX['ratio_ba'] < 2 / 3 else 'not below') + ' 2/3, so it is ' + ('long' if EX['ratio_ba'] < 2 / 3 else 'not long')
                  + f'; the smallest over the middle is {EX["ratio_cb"]:.2f}, ' + ('below' if EX['ratio_cb'] < 2 / 3 else 'not below') + ' 2/3, so it is ' + ('flat' if EX['ratio_cb'] < 2 / 3 else 'not flat')
                  + f'. That makes it a {EX["habit"].split(":")[0]}, which is what the run reported.'))
-    P.append('<p class="xp-cap">The 2/3 rule is the Zingg (1935) shape classification. All {len(STEPS)} MOFs rebuild to the name their run reported; the script stops if one does not. '
+    P.append(f'<p class="xp-cap">The 2/3 rule is the Zingg (1935) shape classification. All {len(STEPS)} MOFs rebuild to the name their run reported; the script stops if one does not. '
              'Script: <code>code/morphology/screen_check_2026_12/shape_steps.py</code>, data: <code>website/shape_steps.js</code>.</p>\n')
     P.append(code(cut(MW, 'def choose_gamma('), 'Step 2: the lowest settled surface energy per family, choose_gamma()'))
     P.append(code(cut(MW, 'def wulff('), 'Steps 3 and 4: the faces as planes, the shape inside them and its three main directions, wulff()'))
@@ -970,7 +992,7 @@ def main():
 
     # ---------------------------------------------------------------- plan
     P.append(h2('xp-plan', 'The plan and the goal', 'The Plan, and How It Reaches the Goal'))
-    P.append('<p class="pc-point">The goal: from a MOF\'s crystal file alone, predict its crystal shape, and so which faces, and which pore openings, the crystal shows to a gas. Four steps are left.</p>\n')
+    P.append('<p class="pc-point">The goal: from a MOF\'s crystal file alone, predict its crystal shape, and so which faces, and which pore openings, the crystal shows to a gas. Five steps are left, and the first is a decision for the guide.</p>\n')
     P.append(bars([('{110} face', 30, 'good'), ('{111} face', 19, ''), ('{100} face', 3, 'bad')], maxv=35, unit=' %'))
     P.append('<p class="xp-cap">How much of each ZIF-8 face a CO&#8322;-sized probe can enter ' + ev('E31') + '. The face the crystal actually shows, {110}, is also the most open: shape decides how much of the surface lets gas in.</p>\n')
     P.append('<div class="xp-maps" data-xp-maps></div>\n<p class="xp-cap">Where a CO&#8322;-sized probe (radius 1.65 &Aring;) can enter each ZIF-8 face, over one surface cell at the termination the crystal most likely ends on. '

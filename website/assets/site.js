@@ -205,7 +205,12 @@
       // every row into a small card on narrow screens (design.css, "stacked tables").
       var head = t.querySelector('thead tr');
       if (!head || t.classList.contains('no-stack')) return;
-      var names = Array.prototype.map.call(head.children, function (c) { return c.textContent.trim(); });
+      // A glossary term in a header carries its tooltip text inside it; leave that out of the label.
+      var names = Array.prototype.map.call(head.children, function (c) {
+        var k = c.cloneNode(true);
+        k.querySelectorAll('[role="tooltip"]').forEach(function (x) { x.remove(); });
+        return k.textContent.replace(/\s+/g, ' ').trim();
+      });
       if (names.length < 3) return;
       t.classList.add('stackable');
       t.querySelectorAll('tbody tr').forEach(function (tr) {
@@ -244,6 +249,70 @@
     side.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
   }
 
+  /* Long tables: a table with more than FOLD_MAX body rows shows its first FOLD_SHOW rows (tables inside a closed Code or detail box are left whole) and a
+     button for the rest, so a reader sees the pattern without scrolling past every row. Nothing is
+     removed: without JavaScript, in print and for a link to a hidden row, every row is shown.
+     A table opts out with data-nofold. */
+  var FOLD_MAX = 10, FOLD_SHOW = 6;
+  function fold() {
+    document.querySelectorAll('main table').forEach(function (t) {
+      if (t.hasAttribute('data-folded') || t.hasAttribute('data-nofold') || t.closest('[data-nofold], details')) return;
+      var body = t.tBodies[0];
+      if (!body) return;
+      var rows = Array.prototype.filter.call(body.rows, function (r) { return r.parentNode === body; });
+      if (rows.length <= FOLD_MAX) return;
+      t.setAttribute('data-folded', 'true');
+      var wrap = t.closest('.table-wrap') || t;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'fold-btn';
+      var n = rows.length;
+      function set(open) {
+        rows.forEach(function (r, i) { if (i >= FOLD_SHOW) r.classList.toggle('fold-hide', !open); });
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.textContent = open ? 'Show the first ' + FOLD_SHOW + ' rows only' : 'Show all ' + n + ' rows';
+      }
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        set(open);
+        if (!open) wrap.scrollIntoView({ block: 'nearest' });
+      });
+      set(false);
+      wrap.parentNode.insertBefore(btn, wrap.nextSibling);
+      // A link to something inside a hidden row opens the table first.
+      var h = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (h && t.contains(h) && h.closest('tr.fold-hide')) { set(true); h.scrollIntoView(); }
+    });
+  }
+
+  /* Shape cells such as "plate: {010} 81%, {100} 9%, {001} 7%" get a thin bar under the text, one
+     segment per face in the order given, so the largest face reads at a glance. The text stays as it
+     is; the bar is drawn from the same numbers and hidden from screen readers. */
+  var SHAPE_CELL = /^\s*(lath|needle\/rod|plate|block\/prism|cube|octahedron|rhombic dodecahedron|[a-z /-]{2,40}):\s*((?:\{[^}]+\}\s*\d+(?:\.\d+)?\s*%[,;]?\s*)+)$/;
+  function faceBars() {
+    document.querySelectorAll('main td').forEach(function (td) {
+      if (td.querySelector('.fbar') || td.children.length) return;
+      var m = SHAPE_CELL.exec(td.textContent);
+      if (!m) return;
+      var parts = [], re = /\{([^}]+)\}\s*(\d+(?:\.\d+)?)\s*%/g, x;
+      while ((x = re.exec(m[2]))) parts.push([x[1], parseFloat(x[2])]);
+      var total = parts.reduce(function (a, p) { return a + p[1]; }, 0);
+      if (parts.length < 1 || total <= 0 || total > 101) return;
+      var bar = document.createElement('span');
+      bar.className = 'fbar';
+      bar.setAttribute('aria-hidden', 'true');
+      parts.forEach(function (p, i) {
+        if (p[1] <= 0) return;
+        var seg = document.createElement('i');
+        seg.className = 'fbar-' + Math.min(i, 3);
+        seg.style.width = p[1] + '%';
+        seg.title = '{' + p[0] + '} ' + p[1] + ' %';
+        bar.appendChild(seg);
+      });
+      td.appendChild(bar);
+    });
+  }
+
   /* Scrollable regions (wide tables, long code) must be reachable by keyboard: a region that
      scrolls sideways gets a tab stop and a name, so arrow keys can scroll it (WCAG 2.1.1). Run
      again after the page's own scripts have drawn their tables. */
@@ -260,7 +329,7 @@
 
   function boot() {
     // reveal() is no longer called: the pages read as notes, with nothing fading in.
-    [theme, tables, toc, progress, rail, anchors, scrollables].forEach(function (fn) {
+    [theme, tables, fold, faceBars, toc, progress, rail, anchors, scrollables].forEach(function (fn) {
       try { fn(); } catch (e) {
         // Chrome is presentation. A failure here must never take down the
         // computational parts of the page below it.
@@ -269,7 +338,7 @@
     });
   }
 
-  window.addEventListener('load', function () { setTimeout(function () { try { tables(); scrollables(); } catch (e) {} }, 300); });
+  window.addEventListener('load', function () { setTimeout(function () { try { tables(); fold(); faceBars(); scrollables(); } catch (e) {} }, 300); });
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);
   } else {

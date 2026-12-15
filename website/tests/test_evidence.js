@@ -153,5 +153,24 @@ ok(MMJ.mofs.length === 4 && MMJ.mofs.every(m => m.frames.length === 11 && m.fram
    FINC.some(l => l.startsWith(m.id + ',') && l.includes(',' + m.chgnet.cls + ','))),
    'model slider: ends are the CHGNet (final table) and uMOF-MH classes; lowest-energy face unchanged');
 
+// ---- Readability pass (16 Dec 2026): At a glance numbers, no unfilled placeholders in prose
+(() => {
+  const D = new JSDOM(fs.readFileSync(path.join(SITE, 'explain.html'), 'utf8')).window.document;
+  const ROOTDIR = path.join(SITE, '..');
+  const FC = JSON.parse(fs.readFileSync(path.join(ROOTDIR, 'code/morphology/screen_check_2026_12/results/final_counts.json'), 'utf8'));
+  const RSX = JSON.parse(fs.readFileSync(path.join(ROOTDIR, 'code/morphology/rescoring/results/rescoring_summary.json'), 'utf8'));
+  const LGX = JSON.parse(fs.readFileSync(path.join(ROOTDIR, 'code/morphology/screen_check_2026_12/results/wrong_results_ledger.json'), 'utf8'));
+  const cards = [...D.querySelectorAll('.xp-glance li')].map(li => li.textContent.replace(/\s+/g, ' '));
+  const t = (s, m) => { const c = cards.some(x => x.includes(s)); console.log((c ? 'PASS  ' : 'FAIL  ') + m); if (!c) fails++; };
+  t(`${FC.named_final} of ${FC.n}`, 'at a glance: named shapes from final_counts.json');
+  const AF = RSX.partA.all_frames;
+  t(`${Math.round(AF['CHGNet 0.3.0'].force_MAE_eV_A / AF['uMOF-MH'].force_MAE_eV_A)}×`, 'at a glance: force-error ratio from rescoring_summary.json');
+  t(`${RSX['uMOF-MH'].undefined_now_named.length} of ${LGX.counts.undefined}`, 'at a glance: undefined that get a shape');
+  t(`${LGX.dft_targets.length}MOFs go to DFT`, 'at a glance: DFT targets from the ledger');
+  const prose = [...D.querySelectorAll('main p, main td, main li, main h2, main h3')].filter(el => !el.closest('pre, code, details.xp-code')).map(el => el.textContent).join('\n');
+  const bad = prose.match(/\{(len\(|[A-Z]{1,4}\[|status\[)[^}]*\}/g);
+  const c2 = !bad; console.log((c2 ? 'PASS  ' : 'FAIL  ') + 'explain: no unfilled {…} placeholders in the text' + (bad ? ' ' + bad.slice(0, 3) : '')); if (!c2) fails++;
+})();
+
 console.log(fails ? `\n${fails} FAILURES` : '\nALL EVIDENCE CHECKS PASSED');
 process.exit(fails ? 1 : 0);

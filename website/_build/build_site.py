@@ -36,7 +36,7 @@ PAGES = [
 
     dict(file='explain.html',      nav='Explain the project', sections=[],
          title='The Project, Explained Step by Step With Its Code',
-         desc='The whole project in the order to present it: the DFT and the electron count, CHGNet and MACE, every notebook, the 200-MOF screen, what its check found and fixed, the re-run, and the plan. Each step has what to say, the result and the code that does it, cut from the repository files.'),
+         desc='The whole project in the order to present it: from one crystal file to the 200-MOF screen, what its check found and fixed, the test of the energy model behind it, and the plan. Each step has the result, what to say and the code that produced it.'),
 
     dict(file='journey.html',      nav='How We Got Here', sections=[],
          title='How We Got Here: The Whole Project in Order',
@@ -363,7 +363,7 @@ def shell(page, idx, body_html, masthead_html):
     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
     <span>Contents</span>
   </button>
-  <a class="brand" href="index.html">MOF Graphs and Crystal Morphology</a>
+  <a class="brand" href="index.html" aria-label="MOF Graphs and Crystal Morphology: home"><span class="b-full" aria-hidden="true">MOF Graphs and Crystal Morphology</span><span class="b-short" aria-hidden="true">MOF Crystal Morphology</span></a>
   <div class="header-tools">
     <button id="search-btn" class="search-btn" type="button" aria-label="Search every page (shortcut: /)">
       <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>

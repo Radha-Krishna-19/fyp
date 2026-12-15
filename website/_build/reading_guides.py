@@ -22,11 +22,10 @@ GUIDES = {
              "Part I is a documented negative result."),
     "explain.html": dict(
         voice="the team, presenting the project to the guide",
-        plain="The whole project in the order to present it. Each step says what to say, shows the result and opens the "
-              "code that produced it, so any statement can be checked on the spot.",
+        plain="Start with \"At a glance\": the five results that matter, each linked to its section. Every section also stands on its own: the first line is the result, the boxes below are the proof, and a Code box opens the exact lines that produced it.",
         background="DFT, the Wulff construction and the QMOF database are established; their sources are on the pipeline page and in the Evidence register.",
-        ours="The pipeline, the 200-MOF screen, the check that found four faults in it, the fixes, the re-run (part 1 of 4 "
-             "finished) and the plan."),
+        ours="The pipeline, the 200-MOF screen, the check that found four faults in it, the fixes, the complete re-run, the "
+             "test of the energy model against two other models, DFT and the laboratory, and the plan."),
     "journey.html": dict(
         voice="a research supervisor writing the project's history",
         plain="The order in which things were done, what each step was built on, which mistakes were made and how "
@@ -85,8 +84,7 @@ GUIDES = {
         ours="Only the figures and the selection of what is needed for this project."),
     "morph_math.html": dict(
         voice="a mathematician",
-        plain="Every rule the shape program uses, written as a statement and proved, so that nobody has to take "
-              "the program's word for it. Each statement is also checked by a calculation in your browser.",
+        plain="Read it like a geometry textbook: a statement, then why it must be true, then a number your browser computes to confirm it. Nobody has to take the program's word for any rule.",
         background="Most of the facts are classical crystallography; the page cites them.",
         ours="The 16 propositions in this form, their proofs, and the numerical checks. The proofs have not yet "
              "been checked by a second team member."),
@@ -140,8 +138,7 @@ GUIDES = {
              "(CHGNet) surface energies."),
     "morphology_map.html": dict(
         voice="a mathematician and crystallographer",
-        plain="One map on which every shape a cubic crystal can take has its own region. Each model of the project "
-              "is a point on it, and laboratory series can be checked against it.",
+        plain="Think of a country map where each region is one crystal shape. Two energy ratios give a position; the region you land in is the shape. Moving a model or a laboratory result shows which border it crosses.",
         background="The cube–octahedron–dodecahedron family of cubic shapes is classical.",
         ours="The exact boundaries of the map, every project model placed on it, and six laboratory series "
              "tested against it."),
@@ -166,20 +163,17 @@ GUIDES = {
              "checked against NIST; the electron counts, graphs, relaxations and figures, all computed from the CIF."),
     "evidence.html": dict(
         voice="the team, for a reader who wants to check every claim",
-        plain="Each claim on the pipeline page has a tag such as E5. Here every tag is listed with the publication "
-              "behind it, the line of our code that does it, the number our run produced, and the test that checks it.",
+        plain="Click any tag such as E5 elsewhere on the site and you land on its entry here. The label on each entry says how far the evidence goes: \"Proven here\", \"Established in the literature\", \"Shown on benchmarks\" or \"Not yet tested\".",
         background="The original publications, each linked by its DOI or the publisher's page.",
         ours="The code references, the run numbers and the automated checks."),
     "future_plan.html": dict(
         voice="the team",
-        plain="What is still open in our work, and how the team will test each point: the method, what counts as a pass, "
-              "what it needs and how long it should take.",
+        plain="Each item is a promise with a test attached. When it is done, the claim it settles changes its label in the Evidence register: to \"Proven here\" if it passed, or to a stated limit if it did not.",
         background="Methods named here (DFT with CP2K, crystal records, GCMC) are standard and cited in the Evidence register.",
         ours="The six items, their pass tests and the time estimates, which are planning estimates."),
     "advisor.html": dict(
         voice="a materials scientist advising a synthesis chemist",
-        plain="For ten MOFs: the shape the structure tends to give, how hard it would be to push it to another "
-              "shape, and how open each shape's surface is to CO₂ and N₂.",
+        plain="Pick a MOF and read three answers: which shape it grows into on its own, how much a face must be helped before the shape changes, and how much of that shape's surface a CO₂ or N₂ molecule can enter.",
         background="The laboratory shapes come from published papers; the gas sizes are standard.",
         ours="The predictions, the steering numbers and the access indicators. No adsorption is calculated; "
              "these are geometric indicators only."),
@@ -191,7 +185,7 @@ GUIDES = {
         ours="The four tests and their result: what looks like a relation is driven by graph size."),
     "lessons.html": dict(
         voice="the team, reviewing its own mistakes",
-        plain="Every mistake made in the project, what it was, why it happened and how it was fixed.",
+        plain="Each row is one mistake, written twice: once in everyday words and once in technical terms. Read the first column to see what went wrong; read across for why it happened and what changed.",
         background="—",
         ours="All of it. Nothing on this page is deleted when a mistake is fixed."),
     "team.html": dict(
