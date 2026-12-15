@@ -146,7 +146,7 @@ PAGES = [
 # do not have a code browser on them.
 SCRIPTS = {
     'index.html':         ['default_cif_data.js', 'mof_decompose.js', 'mof_network.js', 'overview_page.js'],
-    'explain.html':       ['mof_morphology.js', 'xp_page.js'],
+    'explain.html':       ['mof_morphology.js', 'xp_page.js', 'model_morph_data.js', 'crystal_views.js'],
     'journey.html':       [],
     'methodology.html':   ['default_cif_data.js', 'mof_decompose.js', 'mof_network.js', 'overview_page.js'],
     'decomposition.html': ['THREE', 'mof_decompose.js', 'mof_render.js', 'mof_stages.js', 'mof_controls.js',
@@ -164,7 +164,7 @@ SCRIPTS = {
     'experiment.html':    [],
     'morphology_map.html': [],
     'ml_energies.html':   [],
-    'pipeline_code.html': ['pipeline_code_data.js', 'pipeline_code_page.js'],
+    'pipeline_code.html': ['pipeline_code_data.js', 'pipeline_code_page.js', 'scroll_crystal_data.js', 'crystal_views.js'],
     'advisor.html':       ['face_card.js', 'mof_morphology.js', 'mof_cif_shape.js', 'mof_general_shape.js', 'advisor_data.js', 'advisor_page.js'],
     'bridge.html':        [],
     'relation.html':      [],

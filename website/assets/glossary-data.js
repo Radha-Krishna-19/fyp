@@ -351,7 +351,47 @@ window.GLOSSARY = [
 { term: 'CHGNet', aka: [],
   group: 'Crystal shape', needs: ['slab'],
   short: 'A machine-learned interatomic potential that predicts energies and forces from atomic positions, trained on DFT calculations of inorganic materials.',
-  long: 'It is much faster than DFT, so whole MOF slabs of 300&ndash;900 atoms can be relaxed on a GPU in minutes. It has not been validated for MOF surfaces, which is why a DFT check of a few faces is planned.' },
+  long: 'It is much faster than DFT, so whole MOF slabs of 300&ndash;900 atoms can be relaxed on a GPU in minutes. It was trained without dispersion and not on MOF surfaces; on bulk crystals of our MOFs its forces are about eight times further from DFT than those of uMOF-MH.' },
+
+{ term: 'dispersion', aka: ['van der Waals attraction', 'London dispersion'],
+  group: 'Crystal shape', needs: ['CHGNet'],
+  short: 'The weak attraction between atoms that are not bonded to each other, from the motion of their electrons. It holds molecules, chains and layers of a crystal together.',
+  long: 'Many DFT calculations and CHGNet leave it out. In a MOF made of separate chains or layers, a cut between them breaks no bond, so without dispersion it costs almost nothing, and the surface energy can come out zero or below. That is why 20 of our 21 undefined shapes get a shape once dispersion is included.' },
+
+{ term: 'D3 correction', aka: ['D3', 'DFT-D3', 'D3 add-on'],
+  group: 'Crystal shape', needs: ['dispersion'],
+  short: 'A standard formula (Grimme and co-workers) that adds dispersion to an energy that lacks it, from the distances between atoms.',
+  long: 'We added it to the stored CHGNet energies of every slab, with Becke&ndash;Johnson damping and pairs up to 20 &Aring; apart. It gives 19 of the 21 undefined MOFs a shape.' },
+
+{ term: 'hydrogen bond', aka: ['hydrogen bonds', 'O–H···O'],
+  group: 'Crystal shape', needs: ['dispersion'],
+  short: 'An attraction between a hydrogen atom bonded to oxygen (or nitrogen) and a second oxygen nearby, about 1.6&ndash;2.0 &Aring; away; weaker than a bond, stronger than dispersion.',
+  long: 'qmof-36b3041 is made of layers held together only by hydrogen bonds. One bond finder counts them as bonds, ours does not, which is why the two disagreed on whether it is a 3D framework.' },
+
+{ term: 'MACE-MP-0', aka: ['MACE'],
+  group: 'Crystal shape', needs: ['CHGNet'],
+  short: 'A second machine-learned potential, built differently from CHGNet but trained on the same kind of data (Materials Project, no dispersion).',
+  long: 'We use it as a check: if it agrees with CHGNet, a result does not depend on how one network was built. It cannot test the shared training data.' },
+
+{ term: 'uMOF', aka: ['uMOF data set'],
+  group: 'Crystal shape', needs: ['dispersion'],
+  short: 'A 2026 data set of about 20,000 MOFs from QMOF, computed with a newer DFT method that includes dispersion (r&sup2;SCAN-D4).',
+  long: '189 of our MOFs are in it, as slightly shaken copies with DFT energies and forces, so we can test any model against DFT on our own MOFs without running DFT ourselves.' },
+
+{ term: 'uMOF-MH', aka: [],
+  group: 'Crystal shape', needs: ['uMOF', 'CHGNet'],
+  short: 'The machine-learned potential the uMOF authors trained on their MOF data, with dispersion.',
+  long: 'On our MOFs it is about eight times closer to DFT than CHGNet, matches the laboratory crystals as often, and gives 20 of the 21 undefined MOFs a shape. Making it our main energy model is proposed to the guide.' },
+
+{ term: 'lowest-energy face', aka: ['lowest-energy faces'],
+  group: 'Crystal shape', needs: ['surface energy'],
+  short: 'The face family with the smallest surface energy. It usually becomes the largest face of the crystal.',
+  long: 'For 152 of the 171 named CHGNet shapes it is also the largest face. Across three energy models it is far more stable than the shape class, so it is what we claim.' },
+
+{ term: 'Zingg class', aka: ['Zingg classes', 'shape class', 'Zingg rule'],
+  group: 'Crystal shape', needs: [],
+  short: 'A name for a crystal from two ratios of its three sizes a ≥ b ≥ c: long if b/a &lt; 2/3, flat if c/b &lt; 2/3. Long and flat: lath; long: needle or rod; flat: plate; neither: block or prism.',
+  long: 'Because the cut at 2/3 is fixed, a crystal with a ratio near 2/3 can change name with a small change in energy; that is why the class is less stable across models than the largest face.' },
 
 { term: 'chemical potential', aka: ['water chemical potential', 'Δμ'],
   group: 'Crystal shape', needs: ['surface energy'],

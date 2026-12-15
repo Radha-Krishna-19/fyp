@@ -178,18 +178,25 @@ STAGES = [
   fix='A face outside the plane is added when needed; six more donor elements; only known solvents are removed; long contacts of large ions keep their ligands; rods are labelled. The benchmarks give identical structures, faces and slabs.',
   why=[('Why check before publishing instead of reporting the 18 open shapes?', 'An open crystal is not a physical result. A screen whose failures are unexplained cannot support any trend.'),
        ('Why re-run only 95 MOFs?', 'Only those are touched by a fault; the other 104 have the same structure, faces and slabs with the corrected code.')]),
+ dict(id='j17', purpose="After the re-run, 21 MOFs still had no shape, and a first DFT test gave CHGNet half the DFT bond energy. The energy of the whole screen came from one model, so that model had to be tested.", title='Stage 17. Testing the energy model', when='December 2026',
+  read='uMOF (preprint arXiv 2608.28100, August 2026): DFT with dispersion (r&sup2;SCAN-D4) on about 20,000 QMOF MOFs, and the model uMOF-MH trained on it; Grimme et al. 2011 for the D3 correction; Larsen et al. 2019 and Pan et al. 2021 for the connectivity test.',
+  did='Traced every undefined MOF (water, broken bonds, connectivity, D3), then had the team re-score every slab of the screen on Kaggle with uMOF-MH and MACE-MP-0, compare all models with uMOF\'s DFT on 189 of our MOFs, and re-score the 7 laboratory MOFs and 12 MOFs with the five metals the 200 had missed.',
+  code='<code>code/morphology/screen_check_2026_12/</code> (causes, ledger), <code>code/morphology/rescoring/</code> (the second-model notebooks and summaries), <code>data/second_model_check/</code> (the Kaggle results).',
+  out='Missing dispersion explains the undefined shapes (uMOF-MH gives 20 of 21 a shape); the lowest-energy face is stable across models, the shape class is not; uMOF-MH is about eight times closer to DFT and matches the laboratory as often as CHGNet (<a href="explain.html#xp-second">The project explained</a>).',
+  mistakes=[],
+  fix='',
+  why=[('Why test the model instead of switching to the newer one?', 'A newer model is not automatically right for our MOFs; it had to be compared with DFT and with laboratory crystals first.'),
+       ('Why keep CHGNet results at all?', 'They are the first pass the other models are checked against, and they match the laboratory as often as uMOF-MH.')]),
 ]
 
 OPEN = [
- ('DFT check of six CHGNet slabs: MOF-5 and UiO-66, where UFF and CHGNet disagree, and HKUST-1 as a control', 'Team (HPC time through the guide)', 'The only discriminating case between the force field and the machine-learned energies; relaxed water-capped energies are close to zero, so no face order is safe without it.'),
- ('Fix K1, K2 and K4 in the steps 1&ndash;8 module and rerun it relaxed on a Colab GPU', 'Team', 'Relaxed energies for every face of the four MOFs; K2 decides whether the Mg-MOF-74 rod can appear at all.'),
- ('One dose unit for every additive in the dataset; mark each controlled series', 'Team', 'Without it no model of conditions can be compared across papers.'),
- ('Model of conditions on the map: additive binding energy per face and dose, scored leave one paper out against the structure-only model', 'Team', 'The only route to additive-grown shapes; it must beat the structure alone on records with additives.'),
- ('More MOFs with known crystal shapes (IRMOF-3, IRMOF-8, SNU-70 and others in the dataset), and the structure-only pipeline on all 138 CIFs as unvalidated predictions', 'Team', 'Four MOFs cannot rank methods.'),
- ('Choose the hybrid weight on some MOFs and test it on others', 'Radha', 'Only then can the blend be called better or worse than either method.'),
- ('r&frac12;/D with five seeds and on each MOF\'s own net; non-cubic map for Mg-MOF-74 after K2', 'Radha, team', 'Tests whether the graph read-out generalises beyond the MOF-5 net.'),
- ('One computed link to adsorption: exposed pore windows or diffusion length per predicted shape', 'Team', 'Connects the shape work to the original aim of selectivity and capacity.'),
- ('Final paper on the morphology work and the spectrum&ndash;shape link', 'Team', 'The project\'s main written output.'),
+ ('Decide with the guide whether uMOF-MH becomes the main energy model', 'Team, with the guide', 'It is equal to CHGNet against the laboratory and far closer to DFT; the decision changes the headline numbers.'),
+ ('Timing test of relaxing slabs with uMOF-MH on the benchmarks, then the full relaxation', 'Team', 'The second models have only re-scored CHGNet geometries.'),
+ ('DFT on small pieces for the 42 MOFs where the models disagree on the lowest-energy face, starting with qmof-36b3041', 'Team', 'Only DFT can settle which model is right where they differ.'),
+ ('More MOFs with known crystal shapes, toward 30 grown without additives', 'Team', 'Seven MOFs cannot separate a good model from luck.'),
+ ('One dose unit for every additive in the dataset, and a model of conditions scored leave one paper out', 'Team', 'The only route to additive-grown shapes.'),
+ ('Train the GNN on the screen\'s slabs and look for trends within and between MOF families', 'Team', 'Screens many more MOFs; trends are what the guide asked for.'),
+ ('One computed link to adsorption: exposed pore windows per predicted shape', 'Team', 'Connects the shape work to the original aim of selectivity and capacity.'),
 ]
 
 UNUSED = [

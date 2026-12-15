@@ -110,6 +110,13 @@ FIGURE_SOURCES = {
     'figures/map/fig_map_regions.png': (MP + 'morphology_map/figures.py', MP + 'morphology_map/phase_grid.npz (phase_grid.py)'),
     'figures/map/fig_map_models.png': (MP + 'morphology_map/figures.py', MP + 'morphology_map/model_points.json (model_points.py)'),
     'figures/map/fig_conditions.png': (MP + 'morphology_map/figures.py', MP + 'morphology_map/series_results.json and dimension_along_map.json'),
+    'figures/scroll_crystal/stage_1.png': ('code/morphology/pipeline_walkthrough/build_scroll_crystal.py', 'website/pipeline_code_data.js (build_page_data.py: ZIF-8 CIF, pipeline bonds, blocks, slab, CHGNet surface energies)'),
+    'figures/scroll_crystal/stage_2.png': ('code/morphology/pipeline_walkthrough/build_scroll_crystal.py', 'website/pipeline_code_data.js (build_page_data.py: ZIF-8 CIF, pipeline bonds, blocks, slab, CHGNet surface energies)'),
+    'figures/scroll_crystal/stage_3.png': ('code/morphology/pipeline_walkthrough/build_scroll_crystal.py', 'website/pipeline_code_data.js (build_page_data.py: ZIF-8 CIF, pipeline bonds, blocks, slab, CHGNet surface energies)'),
+    'figures/scroll_crystal/stage_4.png': ('code/morphology/pipeline_walkthrough/build_scroll_crystal.py', 'website/pipeline_code_data.js (build_page_data.py: ZIF-8 CIF, pipeline bonds, blocks, slab, CHGNet surface energies)'),
+    'figures/scroll_crystal/stage_5.png': ('code/morphology/pipeline_walkthrough/build_scroll_crystal.py', 'website/pipeline_code_data.js (build_page_data.py: ZIF-8 CIF, pipeline bonds, blocks, slab, CHGNet surface energies)'),
+    'figures/scroll_crystal/stage_6.png': ('code/morphology/pipeline_walkthrough/build_scroll_crystal.py', 'website/pipeline_code_data.js (build_page_data.py: ZIF-8 CIF, pipeline bonds, blocks, slab, CHGNet surface energies)'),
+    'figures/scroll_crystal/stage_7.png': ('code/morphology/pipeline_walkthrough/build_scroll_crystal.py', 'website/pipeline_code_data.js (build_page_data.py: ZIF-8 CIF, pipeline bonds, blocks, slab, CHGNet surface energies)'),
 }
 
 GITHUB = 'https://github.com/Radha-Krishna-19/fyp/blob/main/'

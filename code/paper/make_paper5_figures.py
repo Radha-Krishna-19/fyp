@@ -3,7 +3,7 @@ make_paper5_figures.py - the new figures of paper 5 (docs/paper/G070_paper_5_fin
 project's own result files:
 
   data/qmof_screen/QMOF200_results_all.csv, QMOF200_results_final.csv     first run and final table
-  data/second_model_check/g070_rescoring_results_2026-12-15.zip          second-model check (team Kaggle run)
+  data/second_model_check/g070_rescoring_results_195_2026-12-16.zip          second-model check (team Kaggle run)
   code/morphology/rescoring/results/rescoring_summary.json               its summary
 
 Output: docs/paper/paper5_figures/*.png and paper5_numbers.json (every number the new text quotes)
@@ -76,7 +76,7 @@ def main():
     fig.tight_layout(); fig.savefig(os.path.join(OUT, 'fig_bfdh_vs_energy.png')); plt.close(fig)
     # 4. second-model check
     RS = json.load(open(os.path.join(REPO, 'code/morphology/rescoring/results/rescoring_summary.json'), encoding='utf-8'))
-    z = zipfile.ZipFile(os.path.join(REPO, 'data/second_model_check/g070_rescoring_results_2026-12-15.zip'))
+    z = zipfile.ZipFile(os.path.join(REPO, 'data/second_model_check/g070_rescoring_results_195_2026-12-16.zip'))
     PB = {json.loads(z.read(n))['mof']: json.loads(z.read(n)) for n in z.namelist() if '/partB/' in n and n.endswith('.json')}
     cs = {r['id']: r['crystal_system'] for r in final}
     um = [v for v in PB.values() if v['uMOF-MH']['class'] in NAMED]

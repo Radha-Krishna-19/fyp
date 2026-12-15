@@ -132,11 +132,20 @@ need(all(j['converged'] for j in TIMING['jobs']) and TJ['shell1_ZnHmIm4']['atoms
 shape_cls = lambda h: h.split(':')[0].strip()
 RS = json.load(open(os.path.join(REPO, 'code/morphology/rescoring/results/rescoring_summary.json'), encoding='utf-8'))
 UM, MC, PA = RS['uMOF-MH'], RS['MACE-MP-0'], RS['partA']
-need(RS['mofs'] == 194 and RS['control']['chosen_gamma_identical'] == 194 and RS['control']['same_class'] == 194, 'second-model control changed')
-need((UM['same_class'], UM['changed_to_neighbour_class'], UM['changed_to_opposite_class'], UM['same_cheapest_face_named']) == (98, 59, 10, 132), 'uMOF-MH named counts changed')
-need((MC['same_class'], MC['changed_to_neighbour_class'], MC['changed_to_opposite_class'], MC['same_cheapest_face_named']) == (109, 42, 5, 146), 'MACE named counts changed')
+need(RS['mofs'] == 195 and RS['control']['chosen_gamma_identical'] == 195 and RS['control']['same_class'] == 195, 'second-model control changed')
+need(RS['partA']['mofs'] == 189 and RS['partA']['all_frames']['uMOF-MH']['frames'] == 579, 'second-model DFT comparison changed')
+need((UM['same_class'], UM['changed_to_neighbour_class'], UM['changed_to_opposite_class'], UM['same_cheapest_face_named'], UM['same_largest_area_face_named']) == (99, 59, 10, 133, 138), 'uMOF-MH named counts changed')
+need((MC['same_class'], MC['changed_to_neighbour_class'], MC['changed_to_opposite_class'], MC['same_cheapest_face_named'], MC['same_largest_area_face_named']) == (110, 42, 5, 147, 146), 'MACE named counts changed')
 need(len(UM['undefined_now_named']) == 20 and UM['undefined_still'] == ['qmof-36b3041'] and len(MC['undefined_now_named']) == 5, 'second-model undefined counts changed')
-need(len(RS['priority_for_DFT']['cheapest_face_differs_uMOF_MH']) == 41 and RS['all_three_same_class_named'] == 74, 'second-model DFT list changed')
+need(len(RS['priority_for_DFT']['cheapest_face_differs_uMOF_MH']) == 41 and RS['all_three_same_class_named'] == 75 and RS['chgnet_lowest_energy_face_is_largest'] == 152, 'second-model DFT list changed')
+RX = json.load(open(os.path.join(REPO, 'code/morphology/rescoring/results/rescoring_extra_summary.json'), encoding='utf-8'))
+need(RX['mofs'] == 28 and RX['control_same_class'] == 28 and RX['lab_same_lowest_energy_face_uMOF_MH_as_CHGNet'] == 7 and RX['lab_same_largest_face_uMOF_MH_as_CHGNet'] == 7, 'laboratory re-scoring changed')
+need((RX['missing_metals']['uMOF_MH_same_class'], RX['missing_metals']['MACE_same_class'], RX['missing_metals']['uMOF_MH_same_largest_face']) == (9, 6, 11), 'missing-metal re-scoring changed')
+SYM = json.load(open(os.path.join(REPO, 'docs/paper/paper5_figures/paper5_numbers.json'), encoding='utf-8'))
+need(SYM['symmetry'] == {'low': [129, 159], 'high': [6, 12], 'fisher_p': 0.02} and SYM['symmetry_uMOF_MH']['low'] == [129, 177] and SYM['symmetry_uMOF_MH']['high'] == [8, 11], 'symmetry trend changed')
+LG = json.load(open(os.path.join(REPO, CHK, 'results/wrong_results_ledger.json'), encoding='utf-8'))
+need(LG['n'] == 31 and LG['counts'] == {'undefined': 21, 'failed': 5, 'too few faces': 1, 'open': 1, 'mixed': 1, 'laboratory miss': 2}, 'ledger changed')
+need(LG['class_change_test']['uMOF-MH']['mann_whitney_p'] < 0.01 and len(LG['dft_targets']) == 42, 'ledger test changed')
 C36 = json.load(open(os.path.join(REPO, CHK, 'results/check_36b3041.json'), encoding='utf-8'))
 need(C36['dimensionality_crystalnn'] == 3 and C36['dimensionality_without_hydrogen_bonds'] == 2, '36b3041 check changed')
 FU = json.load(open(os.path.join(REPO, CHK, 'results/first_run_undefined.json'), encoding='utf-8'))
@@ -478,7 +487,7 @@ def main():
 
     # ---------------------------------------------------------------- story so far (generated from the history page)
     P.append(h2('xp-story', 'The story so far', 'The Story So Far'))
-    P.append('<p class="pc-point">Sixteen steps took the project from a graph measurement for MOFs to a pipeline that predicts crystal shape, and then to a 200-MOF screen. Each step below opens its full account.</p>\n')
+    P.append(f'<p class="pc-point">{len(J.STAGES)} steps took the project from a graph measurement for MOFs to a pipeline that predicts crystal shape, then to a 200-MOF screen, and then to a test of the energy model behind it. Each step below opens its full account.</p>\n')
     first = lambda t: re.split(r'(?<=[.;])\s', re.sub(r'\s*\(<a.*$', '', t), maxsplit=1)[0].rstrip(';')
     items = []
     for st in J.STAGES:
@@ -489,7 +498,7 @@ def main():
     P.append('<ol class="xp-time">' + ''.join(items) + '</ol>\n')
     P.append(say('We started by asking whether one graph number could pick out promising MOFs. We checked it honestly: the number depended on the size of the graph, so we withdrew it.',
                  'The panel then asked a new question: from one unit cell, which crystal shapes can a MOF grow into? Everything since answers that question. Today I start from the energy step, which you asked about.'))
-    P.append(deep(('journey.html', 'How we got here: all 16 stages'), ('lessons.html', 'Every mistake and its fix')))
+    P.append(deep(('journey.html', f'How we got here: all {len(J.STAGES)} stages'), ('lessons.html', 'Every mistake and its fix')))
 
     # ---------------------------------------------------------------- pipeline
     P.append(h2('xp-pipe', 'Where the pipeline stands', 'The Pipeline: From a Crystal File to a Shape'))
@@ -558,6 +567,7 @@ def main():
     P.append(say('CHGNet was trained on Materials Project data: energies, forces and stresses from PBE calculations ' + ev('E21') + '. It has 412,525 fitted numbers.',
                  'It does not count electrons. The element enters in one line: Z picks row Z &minus; 1 of a learned table ' + ev('E22') + '.',
                  'Relaxing the ZIF-8 cell with CHGNet ends at &minus;6.2795401 eV per atom, the same bulk energy the team\'s GPU run used, to every digit ' + ev('E23') + '.'))
+    P.append(say('Why CHGNet: it was chosen on 25 October 2026, when it entered the pipeline (commit 061910c). It is a published universal model that runs on a free GPU, while DFT on a slab needs a computing cluster the team does not have. MACE was added on 12 November as a check (next section). At the review of 25 November the guide agreed: continue with CHGNet and MACE, and accept their accuracy limits. The record of these decisions, with dates, is <code>docs/project_notes.md</code>, section "Energy-model decisions".'))
     P.append(code(lib('chgnet_embed', 'chgnet/model/encoders.py, class AtomEmbedding', 'https://github.com/CederGroupHub/chgnet'), 'CHGNet source: the element becomes a learned vector'))
     P.append(code(lib('chgnet_forward', 'chgnet/model/model.py, CHGNet.forward (excerpt)', 'https://github.com/CederGroupHub/chgnet'), 'CHGNet source: from graph to energy and forces'))
     P.append(code(cut(MW, 'class Engine:'), 'How our pipeline calls CHGNet: class Engine'))
@@ -571,7 +581,7 @@ def main():
     P.append(bars([('ZIF-8', 1.00, ''), ('HKUST-1', 0.94, ''), ('Mg-MOF-74', 1.00, ''), ('UiO-66', 1.00, '')], maxv=1.0))
     P.append('<p class="xp-cap">Rank correlation between the CHGNet and MACE order of faces, per benchmark MOF (1.00 = the same order) ' + ev('E26') + '.</p>\n')
     P.append(say('On ZIF-8 the forces from CHGNet and MACE agree: correlation 0.998 over all 828 force components ' + ev('E25') + '. MACE re-scored all 20 slabs of the four benchmark MOFs, and the order of the faces is nearly the same.',
-                 'Two models agreeing is a consistency check, not a proof that either equals DFT. That is the CP2K run, ' + OPENT + '.'))
+                 'Two models agreeing is a consistency check, not a proof that either equals DFT. The comparison with DFT, on 189 of our own MOFs, is in <a href="#xp-second">the second-model section</a>.'))
     P.append(code(lib('mace_forward', 'mace/modules/models.py, ScaleShiftMACE.forward (excerpt)', 'https://github.com/ACEsuit/mace'), 'MACE source: the forward pass (excerpt)'))
     P.append(code(cut(WALK + 's3_ml.py', '# MACE', 'print("force corr"'), 'MACE on ZIF-8 and the force comparison (s3_ml.py)'))
     P.append(code(cut(NB_V6, 'def make_calculator(', cell=7), 'In the screen notebook any of these models can replace CHGNet: make_calculator()'))
@@ -623,7 +633,7 @@ def main():
     P.append(svg_funnel([('24,519', 'structures in QMOF'), ('16,229', 'synthesised, ≤ 500 atoms, with a metal, no duplicates'), ('200', 'chosen: ≤ 300 atoms, spread over metals and crystal systems'), (f'{status["ok"]}', 'finished on the team\'s GPUs')]))
     P.append(eg('Five people shuffle five decks of cards with the same seed: every deck comes out in the same order. The fixed random seed makes every team member rebuild exactly the same list of 200.'))
     P.append(say('QMOF provides 24,519 DFT-relaxed structure files. We kept those actually synthesised, at most 500 atoms, containing a metal and not duplicated: 16,229. From those, 200 with at most 300 atoms, chosen round-robin over metal sets so rare metals are included, different crystal systems first.',
-                 f'The team ran the 200 in 7 parts: Rohith {who["Rohith"]}, Isha {who["Isha"]}, Kshitij {who["Kshitij"]}, Keerthi {who["Keerthi"]} and Radha Krishna {who["RadhaKrishna"]} MOFs.'))
+                 f'The team ran the 200 in 7 parts, one or two per team member, on free Colab and Kaggle GPUs.'))
     P.append(bars([('lath', cls['lath'], ''), ('needle or rod', cls['needle/rod'], ''), ('plate', cls['plate'], ''), ('block or prism', cls['block/prism'], ''),
                    ('undefined', cls['undefined'], 'warn'), ('open', cls['open'], 'bad'), ('failed', status['failed'], 'dim'), ('other', cls['mixed'] + cls['too few faces'], 'dim')]))
     P.append(f'<p class="xp-cap">Shapes of the {len(SCREEN)} MOFs in the first run. Blue: a named shape. Undefined: a face costs zero or less in water. Open: the crystal does not close. '
@@ -693,8 +703,8 @@ def main():
     P.append(h2('xp-rerun', 'The re-run', 'The Re-run: All 95 MOFs Finished'))
     P.append(f'<p class="pc-point">95 of the 200 MOFs are touched by a fault and were re-run with the corrected code. All {s1["n"]} are finished: no open shape is left, and named shapes went from {named(old1)} to {named(new1)}. '
              f'With the 104 untouched MOFs, {FINAL["named_final"]} of the {FINAL["n"]} finished MOFs now have a named shape ({FINAL["named_first"]} before).</p>\n')
-    P.append(table(['Part', 'Run by', 'MOFs', 'Status'],
-                   [['1', 'Radha Krishna', '28', OK], ['2', 'Keerthi', '20', OK], ['3', 'Kshitij', '21', OK], ['4', 'Rohith', '26', OK]]))
+    P.append(table(['Part', 'MOFs', 'Status'],
+                   [['1', '28', OK], ['2', '20', OK], ['3', '21', OK], ['4', '26', OK]]))
     P.append(pair_bars([('named shape', named(old1), named(new1)), ('open', old1['open'], new1.get('open', 0)),
                         ('undefined', old1['undefined'], new1['undefined']), ('failed', old1['failed'], new1['failed'])]))
     u2n = sum(1 for r in R1 if r['old'] == 'undefined' and r['new'] in ('lath', 'needle/rod', 'plate', 'block/prism'))
@@ -796,12 +806,12 @@ def main():
     P.append(plain('Atoms that are not bonded still attract each other weakly (dispersion, or van der Waals attraction). It is what holds separate chains and layers together. CHGNet was trained on calculations that leave it out, so for a face that cuts between chains it has almost nothing left to charge. That is why these faces came out at zero.'))
     P.append(say('CHGNet learned from PBE calculations of the Materials Project, and PBE does not include dispersion. The QMOF structures we start from were relaxed with PBE plus a dispersion correction, D3. So our structures include this attraction and our energies do not ' + ev('E40') + '.',
                  f'D3 is an add-on: it can be added to energies computed without it. We added it to every slab the run already relaxed, with no new GPU run, and rebuilt every shape the same way as before. Without the add-on the rebuild gives back all {len(DISP)} results of the run, so the method itself changes nothing.',
-                 f'With it, {nU} of the {len(DU)} undefined MOFs get a shape. On the 4 benchmark MOFs, whose laboratory shape we know, the main face stays the same for all four. On 15 laboratory MOFs from an earlier run, {nL} keep their shape class.',
+                 f'With it, {nU} of the {len(DU)} undefined MOFs get a shape. On the 4 benchmark MOFs, whose laboratory shape we know, the largest face stays the same for all four. On 15 laboratory MOFs from an earlier run, {nL} keep their shape class.',
                  f'But {len(DN) - nN} of the {len(DN)} named shapes of the re-run change class too, mostly towards a block. The add-on changes the surface energies by {min(d3s):+.2f} to {max(d3s):+.2f} J/m&sup2;, almost always upwards, about as much as the surface energies themselves, so for chain- and layer-like MOFs it decides the shape. Which version is right for those {len(DN) - nN} can only be settled by laboratory crystals.'))
     P.append(table(['Group', 'Without the add-on (the run)', 'With the D3 add-on'],
                    [[f'{len(DU)} undefined MOFs of the re-run', f'{len(DU)} undefined', f'{nU} get a shape, {len(DU) - nU} stay undefined'],
                     [f'{len(DN)} named shapes of the re-run', f'{len(DN)} named', f'{nN} keep their class, {len(DN) - nN} change'],
-                    ['4 benchmark MOFs (laboratory shape known)', 'ZIF-8, HKUST-1, Mg-MOF-74 match; UiO-66 misses', 'Same main face for all four'],
+                    ['4 benchmark MOFs (laboratory shape known)', 'ZIF-8, HKUST-1, Mg-MOF-74 match; UiO-66 misses', 'Same largest face for all four'],
                     ['15 laboratory MOFs of the 15 November run', f'{len(DB)} shapes', f'{nL} keep their class']]))
     P.append('<p class="xp-cap">D3 with Becke&ndash;Johnson damping, PBE parameters, pairs to 20 &Aring; (checked: within 0.001 J/m&sup2; of 25 &Aring;), added as a single point on the CHGNet geometry. '
              'Sources: <code>code/morphology/screen_check_2026_12/results/dispersion_check.json</code> and <code>dispersion_benchmarks.json</code>.</p>\n')
@@ -814,37 +824,115 @@ def main():
     P.append(code(cut(CHK + 'wrong_results.py', 'def dimensionality(', 'def failed_lines('), 'The connectivity test, independent of our bond rules'))
 
     # ---------------------------------------------------------------- second model
-    P.append(h2('xp-second', 'A second, MOF-trained model', 'A Second Model, Trained on MOFs'))
-    P.append('<p class="pc-point">Every surface energy of the screen came from one model, CHGNet. We gave the same slabs to two more models and asked: do the shapes change? The answer: the main face mostly stays, the exact shape class often does not, and the undefined shapes are explained.</p>\n')
+    P.append(h2('xp-second', 'Checking the energy model', 'Checking the Energy Model: CHGNet, MACE and uMOF-MH'))
+    P.append('<p class="pc-point">Every surface energy of the screen came from one model, CHGNet. We tested that model against DFT on our own MOFs and against two other models, on every slab of the screen and on the laboratory MOFs. Result: the undefined shapes are explained, the lowest-energy face is robust, the exact shape class is not, and a MOF-trained model is far closer to DFT while matching the laboratory just as well.</p>\n')
+    P.append('<h3>Why a second model, and why these two</h3>\n')
+    P.append(say('Why check at all: the undefined MOFs pointed at something CHGNet leaves out (the attraction between parts that are not bonded), and the ZIF-8 bond test showed CHGNet giving about half the DFT bond energy ' + ev('E41') + '. One model\'s numbers could no longer carry the screen alone.',
+                 'Why MACE-MP-0: it was trained on the same kind of data as CHGNet (Materials Project, PBE, no dispersion) but is built differently. If it agrees with CHGNet, the result does not depend on how one network was built. It cannot test the training data, because it shares them.',
+                 'Why uMOF-MH: uMOF is a 2026 data set of about 20,000 QMOF MOFs computed with a newer DFT method, r&sup2;SCAN-D4, which includes dispersion. uMOF-MH is the model its authors trained on it ' + ev('E43') + '. It differs from CHGNet in what matters here: it learned from MOFs, and from DFT with dispersion. And 189 of our MOFs are in uMOF, so every model can be compared with DFT on our own MOFs without running any DFT ourselves.',
+                 'Why not uMOF-MH from the start: CHGNet was chosen in October 2026. uMOF was posted as a preprint in August 2026, but we only found it on 7 December 2026 (its first appearance in the repository). Once found, it was tested, not adopted blindly.'))
     P.append(eg('One examiner marked all our answer sheets. To check the marking, two more examiners mark the same sheets, and all three are first tested against an answer key. Here the answer sheets are the relaxed slabs, the examiners are the three models, and the answer key is DFT.'))
-    P.append(plain('uMOF is a 2026 data set of about 20,000 QMOF MOFs computed with a newer DFT method (r&sup2;SCAN-D4) that includes dispersion. uMOF-MH is the model its authors trained on it. 188 of our MOFs are in uMOF, so we can test every model against DFT on our own MOFs, without running any DFT ourselves.'))
     a_all, a_new = PA['all_frames'], PA['not_trained_on_by_uMOF_MH']
-    P.append(say(f'First, the answer key. uMOF holds {a_all["CHGNet 0.3.0"]["frames"]} slightly shaken copies of {PA["mofs"]} of our MOFs, each with DFT forces and energy. We compared each model with DFT on the forces, and on the energy differences between copies of the same MOF (each method sets its zero of energy differently, so only differences compare) ' + ev('E43') + '.',
-                 f'uMOF-MH is about {a_all["CHGNet 0.3.0"]["force_MAE_eV_A"] / a_all["uMOF-MH"]["force_MAE_eV_A"]:.0f} times closer to DFT on forces and {a_all["CHGNet 0.3.0"]["energy_difference_MAE_meV_atom"] / a_all["uMOF-MH"]["energy_difference_MAE_meV_atom"]:.0f} times on energies than CHGNet. On the {a_new["uMOF-MH"]["frames"]} copies it was not trained on, the gap is about the same. '
-                 'Limit: uMOF-MH did train on other copies of these same MOFs, so this shows it knows these structures, not that it would do as well on new ones.'))
+    P.append('<h3>Test 1: the models against DFT on our own MOFs</h3>\n')
+    P.append(say(f'uMOF holds {a_all["uMOF-MH"]["frames"]} slightly shaken copies of {PA["mofs"]} of our MOFs, each with DFT forces and energy. We compared each model with DFT on the forces, and on the energy differences between copies of the same MOF (each method sets its zero of energy differently, so only differences compare) ' + ev('E43') + '.',
+                 f'uMOF-MH is about {a_all["CHGNet 0.3.0"]["force_MAE_eV_A"] / a_all["uMOF-MH"]["force_MAE_eV_A"]:.0f} times closer to DFT than CHGNet on forces and {a_all["CHGNet 0.3.0"]["energy_difference_MAE_meV_atom"] / a_all["uMOF-MH"]["energy_difference_MAE_meV_atom"]:.0f} times on energies. On the {a_new["uMOF-MH"]["frames"]} copies it was not trained on, the gap is about the same.',
+                 'Limits: uMOF-MH did train on other copies of these same MOFs, so this shows it knows these structures, not that it would do as well on new ones. The test is on bulk crystals, not surfaces. Adding D3 to CHGNet changes nothing here, because shaking a crystal barely changes dispersion; the slab test below is where D3 matters.'))
     P.append(table(['Model', 'Trained on', 'Force error, eV/&Aring;', 'Energy-difference error, meV/atom'],
                    [['CHGNet 0.3.0 (the screen)', 'Materials Project, PBE, no dispersion', f'{a_all["CHGNet 0.3.0"]["force_MAE_eV_A"]:.3f}', f'{a_all["CHGNet 0.3.0"]["energy_difference_MAE_meV_atom"]:.1f}'],
                     ['MACE-MP-0', 'Materials Project, PBE, no dispersion', f'{a_all["MACE-MP-0"]["force_MAE_eV_A"]:.3f}', f'{a_all["MACE-MP-0"]["energy_difference_MAE_meV_atom"]:.1f}'],
                     ['uMOF-MH', 'uMOF MOFs, r&sup2;SCAN-D4, with dispersion', f'{a_all["uMOF-MH"]["force_MAE_eV_A"]:.3f}', f'{a_all["uMOF-MH"]["energy_difference_MAE_meV_atom"]:.1f}']]))
-    P.append(say(f'Then the slabs. All {RS["mofs"]} finished MOFs were re-scored, unchanged, by each model, with the screen\'s own surface-energy formula and Wulff code. As a control, CHGNet itself was re-scored too: it gives back every surface energy a shape was built from and every class, {RS["control"]["same_class"]} of {RS["mofs"]}, so any difference below comes from the models, not the notebook.',
-                 f'The undefined MOFs: uMOF-MH, which includes dispersion, gives {len(UM["undefined_now_named"])} of the {UM["undefined_in_table"]} a shape. MACE-MP-0, which does not, gives {len(MC["undefined_now_named"])}. Our own D3 add-on gave 19 (14 of the re-run and all 5 of the first run). Two independent ways of adding dispersion fix them, and the model without it does not: the missing attraction is the cause ' + ev('E44') + '.',
-                 'The only MOF still undefined under every model is qmof-36b3041, the hydrogen-bonded layers above: the attraction it lacks is a hydrogen bond, not dispersion. It is the first target for DFT on a small piece.'))
-    P.append(table(['Model', 'Includes dispersion', f'Undefined MOFs that get a shape (of {UM["undefined_in_table"]})'],
+    P.append('<h3>Test 2: the same slabs of all 200 MOFs, re-scored</h3>\n')
+    P.append(say(f'All {RS["mofs"]} MOFs that finished were re-scored, unchanged, by each model, with the screen\'s own surface-energy formula and Wulff code; nothing was relaxed again. As a control, CHGNet itself was re-scored too: it gives back every surface energy a shape was built from and every class, {RS["control"]["same_class"]} of {RS["mofs"]}, so any difference below comes from the models, not the notebook.',
+                 f'The undefined MOFs: uMOF-MH, which includes dispersion, gives {len(UM["undefined_now_named"])} of the {UM["undefined_in_table"]} a shape. MACE-MP-0, which does not, gives {len(MC["undefined_now_named"])}. Our own D3 add-on gave 19. Two independent ways of adding dispersion fix them and the model without it does not: the missing attraction is the cause ' + ev('E44') + '. The one MOF left undefined by every model, qmof-36b3041, is held together by hydrogen bonds, not dispersion (below).'))
+    P.append(table(['Energy', 'Includes dispersion', f'Undefined MOFs that get a shape (of {UM["undefined_in_table"]})'],
                    [['CHGNet (the screen)', 'no', '0'], ['CHGNet + D3 add-on', 'added', '19'], ['MACE-MP-0', 'no', str(len(MC['undefined_now_named']))], ['uMOF-MH', 'yes', str(len(UM['undefined_now_named']))]]))
-    P.append(say(f'The named shapes. Of the {UM["named_in_table"]} MOFs with a named shape, uMOF-MH keeps the class of {UM["same_class"]} and MACE-MP-0 of {MC["same_class"]}; all three agree on {RS["all_three_same_class_named"]}. But the main face, the biggest face of the crystal, stays the same for {UM["same_cheapest_face_named"]} with uMOF-MH and {MC["same_cheapest_face_named"]} with MACE ' + ev('E45') + '.',
-                 f'Most class changes are one step: {UM["changed_to_neighbour_class"]} of the {UM["changed_to_neighbour_class"] + UM["changed_to_opposite_class"]} uMOF-MH changes move to a neighbouring class. The four classes come from two yes/no questions (is it long? is it flat?) with a fixed cut at 2/3, so a crystal near the cut changes name with a modest change in energy. The main face is set by which face is cheapest, and that order mostly survives.',
-                 'So what we claim from the screen is the main face, which three models mostly agree on, and the class only where they agree. Which model is right is a laboratory question: the next run puts uMOF-MH on the seven MOFs whose laboratory shape we know.'))
+    ct = LG['class_change_test']['uMOF-MH']
+    P.append(say(f'The named shapes. Of the {UM["named_in_table"]} MOFs with a named shape, uMOF-MH keeps the shape class of {UM["same_class"]} and MACE-MP-0 of {MC["same_class"]}; all three models agree on {RS["all_three_same_class_named"]} ' + ev('E45') + '.',
+                 f'The face that matters for gas, the one the crystal mostly shows, is far more stable. We compare it two ways. The lowest-energy face (the face with the smallest surface energy) is kept by uMOF-MH for {UM["same_cheapest_face_named"]} and by MACE-MP-0 for {MC["same_cheapest_face_named"]} MOFs. The largest face of the crystal (the biggest share of its surface) is kept for {UM["same_largest_area_face_named"]} and {MC["same_largest_area_face_named"]}. The two are usually the same face: for {RS["chgnet_lowest_energy_face_is_largest"]} of the {UM["named_in_table"]} CHGNet shapes.',
+                 f'Why the class changes but the face does not: the four classes come from two yes/no questions (is it long? is it flat?) cut at a fixed ratio of 2/3. We tested whether the MOFs that change class lie close to that cut. They do: their ratios lie a median {ct["median_distance_changed"]:.2f} from 2/3 (on a log scale), against {ct["median_distance_kept"]:.2f} for those that keep their class (Mann&ndash;Whitney p = {ct["mann_whitney_p"]:.1g}) ' + ev('E48') + '. So a modest change in energy renames a crystal that was near the line, while the order of the faces, and so the lowest-energy face, mostly survives.',
+                 f'Most class changes are one step: {UM["changed_to_neighbour_class"]} of the {UM["changed_to_neighbour_class"] + UM["changed_to_opposite_class"]} uMOF-MH changes move to a neighbouring class.'))
     P.append(table(['Of the ' + str(UM['named_in_table']) + ' named shapes', 'uMOF-MH', 'MACE-MP-0'],
                    [['Same shape class', str(UM['same_class']), str(MC['same_class'])], ['Neighbouring class (one answer flips)', str(UM['changed_to_neighbour_class']), str(MC['changed_to_neighbour_class'])],
                     ['Opposite class (both flip)', str(UM['changed_to_opposite_class']), str(MC['changed_to_opposite_class'])], ['Now undefined', str(len(UM['named_became_undefined'])), str(len(MC['named_became_undefined']))],
-                    ['Same main face', str(UM['same_cheapest_face_named']), str(MC['same_cheapest_face_named'])]]))
+                    ['Same lowest-energy face', str(UM['same_cheapest_face_named']), str(MC['same_cheapest_face_named'])], ['Same largest face', str(UM['same_largest_area_face_named']), str(MC['same_largest_area_face_named'])]]))
     P.append(table(['', 'long (b/a &lt; 2/3)', 'not long'], [['flat (c/b &lt; 2/3)', 'lath', 'plate'], ['not flat', 'needle or rod', 'block or prism']]))
-    P.append('<p class="xp-cap">The Zingg classes. A neighbouring class differs in one row or column, the opposite class in both. Sources: <code>data/second_model_check/g070_rescoring_results_2026-12-15.zip</code> (Kaggle run of 15 December 2026, notebook <code>code/morphology/rescoring/rescoring_kaggle.ipynb</code>), summarised by <code>code/morphology/rescoring/summarise_rescoring.py</code> into <code>results/rescoring_summary.json</code>.</p>\n')
+    P.append('<p class="xp-cap">The Zingg classes. A neighbouring class differs in one row or column, the opposite class in both. Source: <code>data/second_model_check/g070_rescoring_results_195_2026-12-16.zip</code> (team Kaggle runs of 15 December 2026, notebook <code>code/morphology/rescoring/rescoring_kaggle.ipynb</code>), summarised by <code>code/morphology/rescoring/summarise_rescoring.py</code> into <code>results/rescoring_summary.json</code>; the 2/3 test by <code>code/morphology/screen_check_2026_12/wrong_results_ledger.py</code>.</p>\n')
+    MMD = json.loads(open(os.path.join(REPO, 'website/model_morph_data.js'), encoding='utf-8').read().split('window.MODEL_MORPH = ', 1)[1].rstrip().rstrip(';'))
+    need(all(m['frames'][0]['cls'] == m['chgnet']['cls'] and m['frames'][-1]['cls'] == m['umof']['cls'] and m['chgnet']['lowest'] == m['umof']['lowest'] for m in MMD['mofs']), 'model slider data changed')
+    P.append('<p>Try it: the slider below moves the surface energies of one MOF from CHGNet\'s values to uMOF-MH\'s and shows the Wulff shape at each step. Watch the class change while the largest face stays.</p>\n')
+    P.append('<div class="xp-morph" data-xp-morph></div>\n')
+    P.append('<p class="xp-cap">The MOFs are chosen by rule: the first three (by id) whose class changes between the two models while their lowest-energy face stays, and one where nothing changes. The steps between the ends are the Wulff shapes of energies in between, (1 &minus; t) &times; CHGNet + t &times; uMOF-MH. Data: <code>website/model_morph_data.js</code>, written by <code>code/morphology/rescoring/build_model_morph.py</code> from <code>' + MMD['source'] + '</code>; drag the crystal to turn it.</p>\n')
+    P.append('<h3>Test 3: the laboratory MOFs and the missing-metal MOFs</h3>\n')
+    L = RX['laboratory']
+    nice = lambda v: ('mixed shape' if v['shape'].startswith('mixed') else e(v['shape'].replace('_', ' '))) + ', largest face ' + e(v['largest_face'])
+    P.append(say('A model closer to DFT is only better for us if its shapes are closer to real crystals. So the same three models re-scored the seven MOFs whose laboratory shape we know (grown without additives), and the 12 missing-metal MOFs ' + ev('E47') + '.',
+                 f'uMOF-MH gives the same largest face as CHGNet for all {RX["lab_same_largest_face_uMOF_MH_as_CHGNet"]} laboratory MOFs, so it matches the laboratory exactly as often: the three well-documented MOFs (ZIF-8, HKUST-1, MOF-5) and two of the four weaker cases. UiO-66 and MIL-47 are missed by every model, so those two misses come from our method or from the laboratory record, not from the energy model.',
+                 f'The 12 missing-metal MOFs: uMOF-MH keeps the class of {RX["missing_metals"]["uMOF_MH_same_class"]} and the largest face of {RX["missing_metals"]["uMOF_MH_same_largest_face"]}.',
+                 'So this test cannot pick a winner: both models score the same against the laboratory. What separates them is the DFT test, where uMOF-MH is far closer.'))
+    labrows = [['ZIF-8', 'rhombic dodecahedron, {110}', 'strong (3 papers)'], ['HKUST-1', 'octahedron, {111}', 'strong (4 papers)'], ['IRMOF-1', 'cube, {100}', 'strong (3 papers)'],
+               ['MIL-88B-open', 'rods', 'one paper'], ['Mg-MOF-74', 'rod-like particles in aggregates', 'weak'], ['UiO-66', 'cube', 'weak'], ['MIL-47', 'microrods', 'one paper']]
+    P.append(table(['MOF', 'Laboratory (evidence)', 'CHGNet', 'uMOF-MH', 'MACE-MP-0'],
+                   [[m if m != 'IRMOF-1' else 'MOF-5', f'{lab} ({ev_})', nice(L[m]['CHGNet']), nice(L[m]['uMOF_MH']), nice(L[m]['MACE'])] for m, lab, ev_ in labrows]))
+    P.append('<p class="xp-cap">Shape and largest face per model. Laboratory records and their papers: <code>data/experimental_morphology/</code>. Source: <code>data/second_model_check/g070_rescoring_results_extra_2026-12-16.zip</code>, notebook <code>code/morphology/rescoring/rescoring_kaggle_extra.ipynb</code>, summarised into <code>results/rescoring_extra_summary.json</code>.</p>\n')
     flag = RS['priority_for_DFT']['cheapest_face_differs_uMOF_MH']
-    P.append(say(f'This is what makes DFT targeted. DFT on small pieces is needed only where the models disagree on the main face: {len(flag)} MOFs, plus qmof-36b3041. That is {len(flag) + 1} of {RS["mofs"]}, not all of them.',
-                 'Limits, stated now: the second models scored geometries relaxed by CHGNet and did not relax them again, so this tests the energy ranking, not the structure. Relaxing with uMOF-MH is a later, larger run.'))
-    P.append(f'<details class="xp-q"><summary>The {len(flag)} MOFs where uMOF-MH picks a different main face</summary><div><p>' + ', '.join(f'<code>{x}</code>' for x in flag) + '</p></div></details>\n')
+    P.append('<h3>What follows from the three tests</h3>\n')
+    P.append(say('uMOF-MH is the stronger candidate for the main energy: equal to CHGNet against the laboratory, about eight times closer to DFT, and it explains 20 of the 21 undefined shapes. Making it the main model is a decision for the guide, so it is proposed, not done.',
+                 f'And DFT becomes targeted: it is needed only where the models disagree on the lowest-energy face, {len(flag)} MOFs, plus qmof-36b3041. That is {len(flag) + 1} of {RS["mofs"]}, not all of them.',
+                 'Limits: the second models scored geometries relaxed by CHGNet and did not relax them again, so these tests compare energy rankings, not structures. Relaxing with uMOF-MH is a separate, larger run.'))
+    P.append(f'<details class="xp-q"><summary>The {len(flag)} MOFs where uMOF-MH picks a different lowest-energy face</summary><div><p>' + ', '.join(f'<code>{x}</code>' for x in flag) + '</p></div></details>\n')
     P.append(code(cut('code/morphology/rescoring/make_rescoring_notebook.py', "        for name, calc in MODELS.items():", "            habit, gam = shape(m, recs)"), 'Re-scoring one MOF\'s slabs with each model (rescoring_kaggle.ipynb)'))
+
+    # ---------------------------------------------------------------- every result that is not a confident shape
+    P.append(h2('xp-ledger', 'Every result without a confident shape', 'Every Result Without a Confident Shape, Explained'))
+    P.append('<p class="pc-point">Each MOF that did not give a confident shape has one row: what happened, the cause traced from the data, whether it is our method or the energy model, and what would fix it. Where the cause is not known, the row says so.</p>\n')
+    cnt = LG['counts']
+    P.append(say(f'{LG["n"]} rows: {cnt["undefined"]} undefined, {cnt["failed"]} failed, one open, one with too few faces, one mixed, and the {cnt["laboratory miss"]} laboratory misses ' + ev('E48') + '.',
+                 'An undefined shape is not a broken run. It means at least one face costs nothing or less than nothing to make, so the crystal could keep splitting there and no closed shape exists in that model.'))
+    lg = LG['ledger']
+    kinds = collections.Counter(x['kind'] for x in lg if x['outcome'] == 'undefined')
+    dims = collections.Counter(x['dimensionality'] for x in lg if x['outcome'] == 'undefined')
+    P.append(say(f'The 21 undefined fall into four kinds: {kinds["cut between unbonded parts"]} where the zero-cost face separates parts that are not bonded (no water, no broken bond), {kinds["water-driven"]} where wetting the cut is favourable in liquid water (each gets a shape in slightly drier surroundings), one where several faces drop below zero after relaxing, and one held together by hydrogen bonds.',
+                 f'None of the 21 is a framework connected in three dimensions: {dims["molecules or clusters"]} are separate molecules or clusters, {dims["chains"]} chains and {dims["layers"]} layers. For comparison, 33 of the 74 named shapes of the re-run are 3D frameworks. Chains and layers alone do not make a shape undefined; a face that cuts between them at almost no cost does, and that cost is exactly what a model without dispersion gets wrong.'))
+    und = [x for x in lg if x['outcome'] == 'undefined']
+    by_kind = collections.OrderedDict()
+    for x in und:
+        by_kind.setdefault(x['kind'], []).append(x)
+    P.append('<h3>The 21 undefined: four causes</h3>\n')
+    for k, v in by_kind.items():
+        fix = 'An energy with dispersion: CHGNet + D3 or uMOF-MH (table below).' if k == 'cut between unbonded parts' else (v[0]['fix'].split(';')[0] + '.' if k == 'water-driven' else v[0]['fix'])
+        cause_ = v[0]['cause']
+        if k == 'water-driven':
+            sh = sorted(abs(x['drier_by_eV']) for x in v)
+            cause_ = (f'The face at or below zero carries water caps. In surroundings {sh[0]:.2f} to {sh[-1]:.2f} eV drier than liquid water every face costs '
+                      'energy and the crystal has a shape: wetting this cut is favourable in liquid water. MOFs: ' + ', '.join(x['id'] for x in v) + '.')
+        P.append(p(f'<b>{e(k[0].upper() + k[1:])} ({len(v)} MOF{"s" if len(v) > 1 else ""}).</b> {cause_} <i>Caused by:</i> {e(v[0]["caused_by"])}. <i>What fixes it:</i> {fix}'))
+    P.append(table(['MOF', 'Cause', 'Structure', 'Zero-cost face: water, broken bonds', 'With D3 / uMOF-MH / MACE'],
+                   [[f'<code>{e(x["id"])}</code>', e(x['kind']), e(x['dimensionality']), f'{x["water_on_zero_faces"]}, {x["bonds_broken_on_zero_faces"]}', e(f'{x["with_D3"]} / {x["uMOF_MH"]} / {x["MACE_MP_0"]}')] for x in sorted(und, key=lambda x: (x['kind'], x['id']))]))
+    P.append('<h3>The failed, open, too-few-faces and mixed results, and the laboratory misses</h3>\n')
+    for x in [x for x in lg if x['outcome'] != 'undefined']:
+        P.append(p(f'<b><code>{e(x["id"])}</code>, {e(x["outcome"])}' + (f' ({e(x["kind"])})' if x['outcome'] == 'failed' else '') + f'.</b> {x["cause"]} <i>What fixes it:</i> {x["fix"]} <i>Status:</i> {e(x["status"])}.'))
+    P.append('<p class="xp-cap">Generated from <code>code/morphology/screen_check_2026_12/results/wrong_results_ledger.json</code> by <code>wrong_results_ledger.py</code>, which joins <code>wrong_results.json</code>, <code>first_run_undefined.json</code>, <code>dispersion_check.json</code>, <code>check_36b3041.json</code> and the second-model results; nothing in the table is typed by hand.</p>\n')
+    P.append('<h3>What went right, and why</h3>\n')
+    P.append('<ul class="xp-list">' + ''.join(f'<li>{e(g)}</li>' for g in LG['good']) + '</ul>\n')
+    P.append('<h3>The gaps that remain after every run</h3>\n')
+    P.append('<ul class="xp-list">' + ''.join(f'<li>{e(g)}</li>' for g in LG['gaps']) + '</ul>\n')
+
+    # ---------------------------------------------------------------- claims
+    P.append(h2('xp-claims', 'What we claim', 'What We Claim, and What We Do Not'))
+    P.append('<p class="pc-point">Every claim below has its evidence entry; every non-claim says why not.</p>\n')
+    P.append(table(['We claim', 'Evidence'],
+                   [['From a crystal file alone, the pipeline gives a closed crystal shape for 171 of 200 QMOF MOFs and for all 12 missing-metal MOFs', ev('E36') + ' ' + ev('E46')],
+                    ['ZIF-8, HKUST-1 and MOF-5, the three MOFs with well-documented additive-free crystals, are reproduced by every energy model', ev('E42') + ' ' + ev('E47')],
+                    ['Every undefined and failed result has a traced cause, or is stated as open', ev('E48')],
+                    ['The undefined shapes come from missing dispersion (one from a hydrogen bond)', ev('E44')],
+                    ['The lowest-energy face, and the largest face, are stable across three energy models for most MOFs', ev('E45')],
+                    ['uMOF-MH is much closer to DFT than CHGNet on our own MOFs', ev('E43')]]))
+    P.append(table(['We do not claim', 'Why not'],
+                   [['That the exact shape class (lath, needle, plate, block) is certain', 'It changes between models for about 4 in 10 MOFs, mostly near the 2/3 cut ' + ev('E45')],
+                    ['That low symmetry gives longer or flatter crystals', 'It holds with CHGNet energies (81% against 50%) but disappears with uMOF-MH energies (73% in both) ' + ev('E49')],
+                    ['That the method is validated against the laboratory', 'Seven MOFs, three of them well documented, are too few; the QMOF shapes have no laboratory comparison yet ' + ev('E42')],
+                    ['That uMOF-MH would be as accurate on MOFs it has never seen', 'It was trained on other copies of the same MOFs ' + ev('E43')],
+                    ['That any shape is computed with DFT', 'DFT so far covers one bond of one MOF; the models score CHGNet geometries ' + ev('E41')]]))
 
     # ---------------------------------------------------------------- DFT only where it matters
     sh1, l3, lig = TJ['shell1_ZnHmIm4'], TJ['ZnHmIm3_one_linker_removed'], TJ['free_linker_HmIm']
@@ -856,7 +944,7 @@ def main():
                  'The piece is cut by a fixed rule in code, not by hand: one zinc with its four linkers, each linker kept whole, and each loose end closed with a hydrogen atom where the next zinc used to be. The charge follows from the parts: Zn&sup2;&#8314; with four neutral linkers, +2.',
                  f'We timed it. On an ordinary 2-core processor, DFT on that {sh1["atoms"]}-atom piece took {sh1["seconds"]:.0f} s, the piece with one linker removed {l3["seconds"]:.0f} s and the free linker {lig["seconds"]:.0f} s; all converged ' + ev('E39') + '. '
                  f'From those three we get a first Zn&ndash;linker bond energy of {TIMING["zn_linker_bond_energy_kjmol"]:.0f} kJ/mol. It is only for comparing with CHGNet, not a final value: no dispersion correction, no relaxation, a small basis set.',
-                 f'A bigger piece, five zinc atoms and {TJ.get("shell2", {}).get("atoms", 193)} atoms, is estimated at {TIMING["shell2_estimated_minutes"]:.0f} minutes on that processor. Timing it on Kaggle\'s GPUs is the next run. Comparing the small and the big piece tells us whether the small one is big enough.'))
+                 f'A bigger piece, five zinc atoms and {TJ.get("shell2", {}).get("atoms", 193)} atoms, is estimated at {TIMING["shell2_estimated_minutes"]:.0f} minutes on that processor. Comparing the small and the big piece tells us whether the small one is big enough; that run is part of step 3 of the plan.'))
     P.append(table(['Piece', 'Atoms', 'Charge', 'Time on 2 CPU cores', 'Converged'],
                    [['Free linker, 2-methylimidazole', str(lig['atoms']), '0', f'{lig["seconds"]:.0f} s', 'yes'],
                     ['Zn with 3 linkers', str(l3['atoms']), '+2', f'{l3["seconds"]:.0f} s', 'yes'],
@@ -876,7 +964,7 @@ def main():
                     ['CHGNet 0.3.0 (the version the screen used)', f'{b_c:.1f} kJ/mol', f'{100 * b_c / b_t:.0f} %'],
                     ['MACE-MP-0', f'{b_m:.1f} kJ/mol', f'{100 * b_m / b_t:.0f} %']]))
     P.append('<p class="xp-cap">Geometry as cut from the crystal, single points; DFT with PySCF, density fitting; models in a 30 &Aring; box. Source: <code>code/dft_pieces/results/bond_energy_compare.json</code>, script <code>code/dft_pieces/compare_bond_energy.py</code>.</p>\n')
-    P.append(say('For the undefined MOFs above, the D3 add-on already shows that the missing attraction is the likely cause. One DFT calculation with dispersion on two neighbouring chains, pulled apart, would check the add-on itself.',
+    P.append(say('For the undefined MOFs, the D3 add-on and uMOF-MH already show that the missing attraction is the cause. The pieces are now aimed at the 42 MOFs where the models disagree, starting with qmof-36b3041.',
                  'Two limits are stated now, not later. A cut-out piece misses forces from beyond its edge, and the hydrogen caps add a small error of their own. So we claim to check and correct CHGNet with DFT on pieces; we do not claim to compute the crystal with DFT.'))
     P.append(code(cut('code/dft_pieces/zif8_pieces.py', 'def build_piece(', 'def remove_one_linker('), 'The fixed rule that cuts the piece: build_piece() (zif8_pieces.py)'))
 
@@ -888,12 +976,14 @@ def main():
     P.append('<div class="xp-maps" data-xp-maps></div>\n<p class="xp-cap">Where a CO&#8322;-sized probe (radius 1.65 &Aring;) can enter each ZIF-8 face, over one surface cell at the termination the crystal most likely ends on. '
              'Blue: open; grey: blocked by atoms. Several surface cells of each face are shown, each with its true shape. Computed by <code>code/morphology/face_maps.py</code> with the sampling of <code>run_shape_adsorption.py</code>; the build checks the open fractions against <code>shape_adsorption.json</code>.</p>\n')
     P.append(table(['Step', 'Why', 'Status'],
-                   [['1. Finish the re-run, merge with the 104 unchanged MOFs, run qmof-e8e4dc5 again, update the paper', 'The screen is the main result; it must rest on the corrected code', 'Re-run, merge and qmof-e8e4dc5 ' + OK + ' ' + ev('E36') + '; paper to update'],
-                    ['2. Compare predicted shapes with laboratory crystals on at least 30 MOFs grown without additives, against the geometry-only rule (BFDH)', '5 of 7 laboratory MOFs match so far ' + ev('E30') + ' ' + ev('E42') + '; seven cannot separate a good model from luck', 'Sheet of all 200 MOFs ready; the run of uMOF-MH on the 7 laboratory MOFs is next'],
-                    ['3. Check CHGNet against DFT on small pieces cut from the crystal: the bond broken at each face, and the contact between chains or layers', 'The one claim not yet tested ' + ev('E32') + '; small pieces need no computing cluster', 'Piece rule and timing done ' + ev('E39') + '; a second, MOF-trained model narrows DFT to 42 MOFs ' + ev('E45') + '; first bond test done ' + ev('E41')],
-                    ['4. Train the GNN on the screen\'s slabs; look for trends within and between MOF families', 'The GNN skips the slow relaxation, so many more MOFs can be screened; trends are what the guide asked for', 'After step 1']]))
-    P.append(say('Done: the pipeline runs end to end, the electron count and energies are reproduced, 3 of 4 benchmark shapes match the laboratory, the screen\'s faults are found, fixed and proven not to disturb the benchmarks, all 63 metals have a shape, and a second, MOF-trained model explains the undefined shapes and agrees on most main faces.',
-                 'Not done: the DFT check of the surface energies, and the laboratory comparison on many MOFs. Both have a written pass test. The DFT check no longer waits for a computing cluster: small pieces run on our own hardware.'))
+                   [['0. Done: the corrected screen of 200, the 12 missing-metal MOFs, every failure traced, and the energy model checked three ways', 'The screen must rest on corrected code and a tested energy', OK + ' ' + ev('E36') + ' ' + ev('E46') + ' ' + ev('E48') + ' ' + ev('E43')],
+                    ['1. Decide with the guide: uMOF-MH as the main energy model', 'Equal to CHGNet against the laboratory, about eight times closer to DFT, explains 20 of 21 undefined ' + ev('E47') + ' ' + ev('E43'), 'Proposed; waiting for the guide'],
+                    ['2. If yes: a timing test of relaxing slabs with uMOF-MH on the benchmarks, then the full relaxation', 'The second models so far only re-scored CHGNet geometries', 'Not started; needs the decision'],
+                    ['3. DFT on small pieces for the 42 MOFs where the models disagree on the lowest-energy face, starting with qmof-36b3041', 'Decides which model is right where they differ; small pieces need no computing cluster', 'Piece rule, timing and first bond test done ' + ev('E39') + ' ' + ev('E41')],
+                    ['4. Laboratory shapes for more MOFs, toward 30 grown without additives', 'Seven cannot separate a good model from luck', 'Sheet of all 200 MOFs ready'],
+                    ['5. Train the GNN on the screen\'s slabs; look for trends within and between MOF families', 'Screens many more MOFs without the slow relaxation; trends are what the guide asked for', 'After steps 1&ndash;2']]))
+    P.append(say('Done: the pipeline runs end to end, the electron count and energies are reproduced, the screen\'s faults are found, fixed and proven not to disturb the benchmarks, every metal of the QMOF pool has a shape, every failure has a traced cause or is stated as open, and the energy model is checked against DFT, two other models and the laboratory.',
+                 'Not done: relaxation with the better model, DFT on the disputed MOFs, and the laboratory comparison on many MOFs.'))
     P.append(deep(('future_plan.html', 'Future plan: each item with its pass test'), ('evidence.html', 'Evidence register: what backs each claim')))
 
     # ---------------------------------------------------------------- questions (the only question list on the site for this material)
@@ -912,11 +1002,13 @@ def main():
         ('Why do some shapes change in the re-run?', 'For those MOFs the corrected rules change the structure, building blocks or faces, so the first run computed a different structure.'),
         ('How do you get the 3D shape and its name?', 'The Wulff construction: each face sits at a distance equal to its surface energy and the crystal is what lies inside all of them. The name comes from the three main spreads of the shape with the Zingg rule (2/3). <a href="#xp-shape">All five steps, for any re-run MOF with a shape</a>.'),
         ('What does "undefined" mean?', 'One face costs zero or less, so no shape can be built and the program does not guess one. In the re-run this happens on faces that cut between chains, layers or molecules without breaking a bond. <a href="#xp-noshape">Each case above</a>.'),
-        ('Why did you not use uMOF-MH from the start?', 'We chose CHGNet in October 2026: an established general model, which our guide approved together with MACE. uMOF was posted as a preprint in August 2026 and we found it in December. We tested it rather than switching blindly: it is far closer to DFT on our own MOFs and explains 20 of the 21 undefined shapes. <a href="#xp-second">The comparison</a>.'),
-        ('Do the shapes depend on the model?', 'The exact class often does: a different model moves many crystals across the 2/3 line between two neighbouring classes. The main face mostly does not: three models agree on it for most MOFs. So the main face is what we claim. <a href="#xp-second">The numbers</a>.'),
+        ('Why did you not use uMOF-MH from the start?', 'We chose CHGNet in October 2026: a published universal model that runs on a free GPU, which our guide approved together with MACE. uMOF was posted as a preprint in August 2026 and we found it on 7 December. We tested it rather than switching blindly: it is far closer to DFT on our own MOFs, matches the laboratory as often as CHGNet, and explains 20 of the 21 undefined shapes. <a href="#xp-second">The tests</a>.'),
+        ('Do the shapes depend on the model?', 'The exact class often does: a different model renames many crystals whose proportions are close to the 2/3 line between two classes. The lowest-energy face, and the largest face, mostly do not. So the face is what we claim. <a href="#xp-second">The numbers</a>.'),
+        ('Why do 21 MOFs have no shape? Is it a mistake in the code?', 'No. The five code faults were fixed and the 95 affected MOFs run again. The 21 left are molecules, chains or layers where one face costs nothing to make in a model without dispersion. Adding dispersion gives 19 (D3) or 20 (uMOF-MH) of them a shape. Choosing a model without dispersion was our decision, and we have measured its effect. <a href="#xp-ledger">Every case</a>.'),
+        ('Why are there still gaps after all these runs?', 'Three kinds remain: two failed MOFs whose structure files were not saved, so their cutting step cannot be traced; two laboratory misses that every model shares; and 42 MOFs where the models disagree on the lowest-energy face, which only DFT can settle. Each is listed with what would close it. <a href="#xp-ledger">The list</a>.'),
         ('CHGNet gave half the DFT bond energy. Are the shapes wrong?', 'Not by that alone. A shape depends on the ratios of the surface energies, so an error that is the same on every face cancels out. It matters where faces break different bonds and the error differs between them; that is the next test. <a href="#xp-pieces">The test above</a>.'),
         ('Why did 16 MOFs have no shape?', 'Mostly a face that cuts between chains or layers breaks no bond, and CHGNet leaves out the weak attraction that holds them together, so that face costs nothing. Adding that attraction (D3) gives 14 of the 16 a shape. <a href="#xp-noshape">Details above</a>.'),
-        ('Is the shape proven?', 'It matches the laboratory for 5 of 7 MOFs so far: ZIF-8, HKUST-1, Mg-MOF-74, MOF-5 and MIL-88B; UiO-66 and MIL-47 miss. Seven is too few to call it proven; the comparison on 30 or more MOFs is step 2 of the plan.'),
+        ('Is the shape proven?', 'No. It matches the three MOFs with well-documented laboratory crystals (ZIF-8, HKUST-1, MOF-5) and two of four weaker cases (MIL-88B, Mg-MOF-74); UiO-66 and MIL-47 miss, under every energy model. Seven is too few to call it proven; the comparison on 30 or more MOFs is step 4 of the plan.'),
         ('What does shape have to do with gas separation?', 'Gas enters through the faces, and faces differ in how open they are: for ZIF-8, {110} is 30 % open to CO&#8322;, {100} 3 %.'),
     ]
     P.append(''.join(f'<details class="xp-q"><summary>{q}</summary><div><p class="sd">{a}</p></div></details>\n' for q, a in QA))

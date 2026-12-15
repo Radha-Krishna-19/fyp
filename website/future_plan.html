@@ -93,7 +93,7 @@
   <div class="page-col">
 <div class="masthead">
   <div class="container">
-<div class="place ref">Reference. Reference material, outside the reading sequence. <span class="read-time">About 13 min to read.</span></div>
+<div class="place ref">Reference. Reference material, outside the reading sequence. <span class="read-time">About 10 min to read.</span></div>
     <h1>Status and Plan: Where the Project Stands and How the Team Will Close Each Open Question</h1>
     <p class="lead">What is done, what is open and where every deliverable lives, then six items, each with its goal, the reason, the method, what counts as a pass, what it needs and a time estimate. Every item settles a claim in the Evidence register.</p>
 <dl class="bridge reading-guide"><dt>In plain words</dt><dd>What is still open in our work, and how the team will test each point: the method, what counts as a pass, what it needs and how long it should take.</dd><dt>Known before us (background)</dt><dd>Methods named here (DFT with CP2K, crystal records, GCMC) are standard and cited in the Evidence register.</dd><dt>Our work here (foreground)</dt><dd>The six items, their pass tests and the time estimates, which are planning estimates.</dd><dt>Written as</dt><dd>the team</dd></dl>
@@ -115,71 +115,58 @@ a.ev{font-family:var(--sans);font-size:12px;font-weight:700;text-decoration:none
 .pc-point{font-family:var(--sans);font-size:17px;font-weight:600;line-height:1.5;margin:4px 0 14px;max-width:var(--measure)}
 </style>
 <h2 class="section-title" id="fp-stand" data-toc="Where we stand"><span class="stitle-num">1</span>Where We Stand</h2>
-<p class="pc-point">What this page shows: the open questions in our work, and exactly how the team will test each one, with what counts as a pass.</p>
-<p class="sd">The <a href="evidence.html">Evidence register</a> labels every claim of the pipeline. Most are proven by our own runs or established in the literature. Two rest on our four benchmark MOFs only, and one is not yet tested. This plan closes those gaps, and four further weaknesses found in the 200-MOF screen.</p>
-<div class="table-wrap"><table class="data-table"><thead><tr><td>Open point</td><td>What we know now</td></tr></thead><tbody>
-<tr><td class="dt-note">Do CHGNet surface energies equal DFT? <a class="ev" href="evidence.html#E32">E32</a></td><td class="dt-note">Not tested. The DFT input is ready. <b>Item 1.</b></td></tr>
-<tr><td class="dt-note">Do predicted shapes match the laboratory? <a class="ev" href="evidence.html#E30">E30</a></td><td class="dt-note">3 of 4 benchmark MOFs. Four is too few to judge. <b>Item 2.</b></td></tr>
-<tr><td class="dt-note">Do CHGNet and MACE rank faces the same way? <a class="ev" href="evidence.html#E26">E26</a></td><td class="dt-note">Yes on 4 MOFs (rank correlation 0.94 to 1.00). <b>Items 1, 2.</b></td></tr>
-<tr><td class="dt-note">Why do 37 of the 199 screened MOFs get a surface energy of zero or below in water?</td><td class="dt-note">Their shape is left undefined rather than guessed. <b>Item 3.</b></td></tr>
-<tr><td class="dt-note">Why could 5 MOFs not be cut at all?</td><td class="dt-note">3 mixed-metal frameworks (with Gd, Tb or Cd) gave no slab; 2 ran out of GPU memory. <b>Item 4.</b></td></tr>
-<tr><td class="dt-note">Why do 18 shapes come out open, 14 of them triclinic?</td><td class="dt-note">Found and fixed (December 2026). Re-run: part 1 of 4 finished, no open shapes left. <b>Item 5.</b></td></tr>
+<p class="pc-point">What this page shows: the questions still open after the corrected 200-MOF screen and the energy-model tests, and how each will be settled, with what counts as a pass.</p>
+<p class="sd">Every number here is in the <a href="evidence.html">Evidence register</a>; the pills link to it. The full account of what went wrong in the screen and why is on <a href="explain.html#xp-ledger">The project explained</a>.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><td>Question</td><td>What we know now</td></tr></thead><tbody>
+<tr><td class="dt-note">Is CHGNet close to DFT on our MOFs?</td><td class="dt-note">On bulk crystals of our own MOFs, no: uMOF-MH is about eight times closer to DFT <a class="ev" href="evidence.html#E43">E43</a>. Slab energies have not been computed with DFT. <b>Items 1, 3.</b></td></tr>
+<tr><td class="dt-note">Do predicted shapes match the laboratory?</td><td class="dt-note">All 3 well-documented MOFs and 2 of 4 weaker cases, for every energy model <a class="ev" href="evidence.html#E42">E42</a> <a class="ev" href="evidence.html#E47">E47</a>. Seven MOFs are too few to judge. <b>Item 4.</b></td></tr>
+<tr><td class="dt-note">Why do 21 MOFs have no shape?</td><td class="dt-note">Missing dispersion; one MOF is held by hydrogen bonds <a class="ev" href="evidence.html#E44">E44</a> <a class="ev" href="evidence.html#E48">E48</a>. <b>Items 1, 3.</b></td></tr>
+<tr><td class="dt-note">Why did 5 MOFs fail?</td><td class="dt-note">3 ran out of GPU memory; 2 could not be cut, and the cause cannot be traced because their structure files were not saved <a class="ev" href="evidence.html#E48">E48</a>. <b>Item 5.</b></td></tr>
+<tr><td class="dt-note">Which prediction can be trusted?</td><td class="dt-note">The lowest-energy face, which three models mostly agree on; not the exact shape class <a class="ev" href="evidence.html#E45">E45</a>. <b>Item 3.</b></td></tr>
 <tr><td class="dt-note">Does the shape change how fast gas gets in?</td><td class="dt-note">Only geometric indicators so far <a class="ev" href="evidence.html#E31">E31</a>. <b>Item 6.</b></td></tr>
 </tbody></table></div>
-<p class="sd">The numbers for the screen come from <code style="overflow-wrap:anywhere">data/qmof_screen/QMOF200_results_all.csv</code> (199 MOFs, 194 finished). Time estimates below are the team's planning estimates, not measurements; they will be updated as each item runs.</p>
 
 <h2 class="section-title" id="fp-plan" data-toc="The six items"><span class="stitle-num">2</span>The Six Items</h2>
 
-<div class="fp-item" id="fp1"><h3><span>1</span>Check CHGNet against DFT on real slabs</h3><dl class="fp-dl">
-<dt>Goal</dt><dd>Find out whether the surface energies from CHGNet, the learned model, agree with full DFT, the physics it was trained to copy.</dd>
-<dt>Why</dt><dd>It is the one claim marked "not yet tested". Every shape we predict rests on it.</dd>
-<dt>How</dt><dd>Run the CP2K inputs our code already writes <a class="ev" href="evidence.html#E20">E20</a> for the three ZIF-8 faces and the HKUST-1 faces: one energy per slab, same atoms as CHGNet used, no relaxation. Compute the surface energy with the same formula and the same water reference.</dd>
-<dt>Pass test</dt><dd>The faces come out in the same order of energy, and the Wulff shape keeps the same faces. The size of each difference is reported, whatever it is.</dd>
-<dt>Needs</dt><dd>An allocation on a high-performance computing (HPC) cluster. Slabs of 564 atoms are too large for a laptop or a free GPU.</dd>
-<dt>Estimate</dt><dd>4 to 6 weeks after access, most of it waiting in the queue.</dd></dl></div>
+<div class="fp-item" id="fp1"><h3><span>1</span>Decide the main energy model with the guide</h3><dl class="fp-dl">
+<dt>Goal</dt><dd>Agree whether uMOF-MH replaces CHGNet as the main energy model.</dd>
+<dt>Why</dt><dd>uMOF-MH matches the laboratory as often as CHGNet <a class="ev" href="evidence.html#E47">E47</a>, is far closer to DFT <a class="ev" href="evidence.html#E43">E43</a> and explains 20 of the 21 undefined shapes <a class="ev" href="evidence.html#E44">E44</a>. Switching changes the headline numbers, so it is the guide's decision.</dd>
+<dt>Pass test</dt><dd>A recorded decision, with its reason, in <code>docs/project_notes.md</code>.</dd>
+<dt>Needs</dt><dd>One meeting.</dd></dl></div>
 
-<div class="fp-item" id="fp2"><h3><span>2</span>Test the shapes against the laboratory on many more MOFs</h3><dl class="fp-dl">
-<dt>Goal</dt><dd>Measure how often the predicted shape matches real crystals, on enough MOFs to give a reliable rate.</dd>
-<dt>Why</dt><dd>3 of 4 is encouraging but cannot separate a good model from luck <a class="ev" href="evidence.html#E30">E30</a>.</dd>
-<dt>How</dt><dd>For the screened MOFs, collect the crystal shape that the authors recorded. Crystal-structure files often carry a field for it (<code>_exptl_crystal_description</code>, for example "block" or "needle"), and the original papers give images. Use only crystals grown without additives, as in the current benchmark. Compare with our prediction and, separately, with the geometric rule alone (BFDH).</dd>
-<dt>Pass test</dt><dd>Our method matches more crystals than BFDH alone, on at least 30 MOFs, with the match rate and its uncertainty reported.</dd>
-<dt>Needs</dt><dd>Access to the crystal-structure records and the papers; team time to read them. No large computing.</dd>
-<dt>Estimate</dt><dd>3 to 4 weeks.</dd></dl></div>
+<div class="fp-item" id="fp2"><h3><span>2</span>Relax the slabs with the chosen model</h3><dl class="fp-dl">
+<dt>Goal</dt><dd>Surface energies from structures relaxed by the chosen model, not only re-scored.</dd>
+<dt>Why</dt><dd>The second models so far scored geometries that CHGNet relaxed <a class="ev" href="evidence.html#E45">E45</a>.</dd>
+<dt>How</dt><dd>First a timing test on the four benchmark MOFs, then the full run in parts on the team's Kaggle accounts, as for the re-run.</dd>
+<dt>Pass test</dt><dd>The benchmarks keep their laboratory faces; every number is reported against the re-scored values.</dd>
+<dt>Needs</dt><dd>Item 1; free GPU time.</dd></dl></div>
 
-<div class="fp-item" id="fp3"><h3><span>3</span>Understand the negative surface energies in water</h3><dl class="fp-dl">
-<dt>Goal</dt><dd>Explain the 37 MOFs where a face costs nothing, or less than nothing, in liquid water.</dd>
-<dt>Why</dt><dd>A negative cost would mean the crystal gains by breaking up in water. That is either real (some MOFs do dissolve in water) or a sign that one water molecule per broken bond is too simple.</dd>
-<dt>How</dt><dd>For each of the 37, check what is known of its stability in water, and recompute with water vapour instead of liquid water (a different Δμ, already in our code <a class="ev" href="evidence.html#E14">E14</a>). Where the two disagree, test a different way of capping the cut.</dd>
-<dt>Pass test</dt><dd>Each of the 37 gets one of two labels with a reason: "unstable in water, as reported" or "capping model too simple". Nothing is left unexplained.</dd>
-<dt>Needs</dt><dd>The existing slab energies; a free GPU for any recomputed slabs.</dd>
-<dt>Estimate</dt><dd>2 to 3 weeks.</dd></dl></div>
+<div class="fp-item" id="fp3"><h3><span>3</span>DFT on small pieces where the models disagree</h3><dl class="fp-dl">
+<dt>Goal</dt><dd>Settle which model is right for the MOFs where uMOF-MH and CHGNet pick a different lowest-energy face, and for qmof-36b3041.</dd>
+<dt>Why</dt><dd>These 42 MOFs are the only place where the prediction depends on the model <a class="ev" href="evidence.html#E48">E48</a>. Slab DFT needs a computing cluster; a piece cut from the crystal does not <a class="ev" href="evidence.html#E39">E39</a>.</dd>
+<dt>How</dt><dd>Cut the piece around the bond or contact each disputed face breaks, by the fixed rule already used for ZIF-8 <a class="ev" href="evidence.html#E41">E41</a>, and compare DFT with each model.</dd>
+<dt>Pass test</dt><dd>For each MOF, the model whose energy order agrees with DFT; the size of every difference is reported.</dd>
+<dt>Needs</dt><dd>CPU time on the team's computers or Kaggle.</dd></dl></div>
 
-<div class="fp-item" id="fp4"><h3><span>4</span>Cut the five frameworks that failed</h3><dl class="fp-dl">
-<dt>Goal</dt><dd>Get a shape for the 5 MOFs that did not finish.</dd>
-<dt>Why</dt><dd>Three of them contain large metal ions (Gd, Tb) or two kinds of metal. One distance limit for every metal–ligand bond (2.55 Å) does not fit large ions, whose bonds are longer, so the building blocks come out wrong and no slab can be mended.</dd>
-<dt>How</dt><dd>Set the limit for each metal from its own covalent radius <a class="ev" href="evidence.html#E8">E8</a> instead of one value. Run the two memory failures on a GPU with more memory, or in smaller pieces.</dd>
-<dt>Pass test</dt><dd>All 5 finish, and the four benchmark MOFs give exactly the same results as before.</dd>
-<dt>Needs</dt><dd>A normal computer for the code change; one GPU run.</dd>
-<dt>Estimate</dt><dd>1 week.</dd></dl></div>
+<div class="fp-item" id="fp4"><h3><span>4</span>Laboratory shapes for many more MOFs</h3><dl class="fp-dl">
+<dt>Goal</dt><dd>At least 30 MOFs with crystals grown without additives, compared with the prediction and with the geometry-only rule (BFDH).</dd>
+<dt>Why</dt><dd>Seven MOFs cannot separate a good model from luck; the two models tested agree on all seven <a class="ev" href="evidence.html#E47">E47</a>.</dd>
+<dt>Pass test</dt><dd>The share of matching largest faces, with its uncertainty, for each model and for BFDH.</dd>
+<dt>Needs</dt><dd>Literature reading; the sheet of all 200 MOFs is ready.</dd></dl></div>
 
-<div class="fp-item" id="fp5"><h3><span>5</span>Find why 18 shapes come out open: found, fixed, re-run done</h3><dl class="fp-dl">
-<dt>Goal</dt><dd>Every crystal should come out as a closed solid.</dd>
-<dt>Found</dt><dd>14 of the 18 kept four face families whose normals all lie in one plane, so no face could close the crystal in the third direction. In the other 4, the closing faces cut an infinite metal&ndash;oxygen chain: those crystals are rods. The check also found three faults in the bond and guest rules. <a href="explain.html#xp-found">Details and code</a>.</dd>
-<dt>Fixed</dt><dd>A face outside the plane is added when needed; rods are labelled as rods. The four benchmark MOFs give identical structures, faces and slabs with the corrected code <a class="ev" href="evidence.html#E33">E33</a>.</dd>
-<dt>Pass test</dt><dd>None of the 18 is open any more, and the benchmarks are unchanged. Passed: the 17 of them that were re-run all close <a class="ev" href="evidence.html#E35">E35</a>. The 18th, qmof-e33a82c, needed no re-run: rebuilt from its stored energies with the corrected label it reads &ldquo;rod&rdquo;. The benchmarks are unchanged <a class="ev" href="evidence.html#E33">E33</a>.</dd>
-<dt>Needs</dt><dd>Kaggle's free GPUs; about 3 hours per part.</dd>
-<dt>Estimate</dt><dd>Done, December 2026. Only the 200th MOF, qmof-e8e4dc5, is left: it never finished and has its own notebook.</dd></dl></div>
+<div class="fp-item" id="fp5"><h3><span>5</span>Trace the two MOFs that could not be cut</h3><dl class="fp-dl">
+<dt>Goal</dt><dd>Find which rule rejected every slab of qmof-51d44f0 and qmof-05dadc1.</dd>
+<dt>Why</dt><dd>They are the only failures without a traced cause <a class="ev" href="evidence.html#E48">E48</a>.</dd>
+<dt>How</dt><dd>Run the cutting step alone with its structure saved.</dd>
+<dt>Needs</dt><dd>A few minutes of CPU.</dd></dl></div>
 
-<div class="fp-item" id="fp6"><h3><span>6</span>From open faces to gas uptake</h3><dl class="fp-dl">
-<dt>Goal</dt><dd>Show whether the shape of a crystal changes how fast it takes up CO₂.</dd>
-<dt>Why</dt><dd>This is the project's purpose: better adsorption by steering shape. Today we have only how open each face is <a class="ev" href="evidence.html#E31">E31</a>, not an uptake.</dd>
-<dt>How</dt><dd>Use the screen's slab energies (2,548 slabs, 213 of them not converged) to train a fast model that predicts a face's energy without running CHGNet. Then simulate CO₂ entering through each face with grand canonical Monte Carlo (GCMC), the standard simulation for gas inside porous solids.</dd>
-<dt>Pass test</dt><dd>For ZIF-8, the simulation reproduces its known CO₂ uptake inside the crystal, and gives an entry rate per face that can be compared between shapes.</dd>
-<dt>Needs</dt><dd>A free GPU for training; a CPU workstation for the simulations.</dd>
-<dt>Estimate</dt><dd>6 to 8 weeks; starts after items 1 and 2.</dd></dl></div>
+<div class="fp-item" id="fp6"><h3><span>6</span>From open faces to gas uptake, and the GNN</h3><dl class="fp-dl">
+<dt>Goal</dt><dd>Link each predicted shape to how much of its surface lets gas in, and train the graph network on the screen's slabs to screen many more MOFs.</dd>
+<dt>Why</dt><dd>Shape decides how much of the surface is open to gas <a class="ev" href="evidence.html#E31">E31</a>; the guide asked for trends within and between MOF families.</dd>
+<dt>Needs</dt><dd>Items 1 to 3 first, so that the network learns from the right energies.</dd></dl></div>
 
 <h2 class="section-title" id="fp-order" data-toc="Order"><span class="stitle-num">3</span>Order of Work</h2>
-<p class="sd">Items 4 and 5 are code fixes and can start at once. Item 1 starts as soon as HPC access is granted, and item 2 runs alongside it. Item 3 follows item 5, so that it works on the corrected shapes. Item 6 comes last, because it builds on results that items 1 and 2 must first confirm.</p>
+<p class="sd">Item 1 comes first, because item 2 depends on it. Items 3, 4 and 5 need no decision and can start at once. Item 6 comes last, because it builds on the energies the earlier items confirm.</p>
 <div class="callout" data-kind="How this page stays honest">When an item is finished, its result goes into the Evidence register, and the label of the claim it settles changes: to "Proven here" if it passed, or to a stated limit if it did not. Both outcomes are reported.</div>
 
 <div class="part-divider no-gloss" id="team"><span>Part 2</span>Progress and deliverables</div>

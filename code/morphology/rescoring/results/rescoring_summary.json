@@ -1,86 +1,87 @@
 {
- "source": "data/second_model_check/g070_rescoring_results_2026-12-15.zip",
- "mofs": 194,
+ "source": "data/second_model_check/g070_rescoring_results_195_2026-12-16.zip",
+ "mofs": 195,
  "partA": {
   "all_frames": {
    "CHGNet 0.3.0": {
-    "frames": 576,
-    "force_MAE_eV_A": 0.3194,
-    "force_R_median": 0.9801,
-    "energy_difference_MAE_meV_atom": 17.03,
-    "pairs": 633
+    "frames": 579,
+    "force_MAE_eV_A": 0.3189,
+    "force_R_median": 0.9803,
+    "energy_difference_MAE_meV_atom": 17.02,
+    "pairs": 636
    },
    "MACE-MP-0": {
-    "frames": 576,
-    "force_MAE_eV_A": 0.2843,
+    "frames": 579,
+    "force_MAE_eV_A": 0.2842,
     "force_R_median": 0.9852,
     "energy_difference_MAE_meV_atom": 14.0,
-    "pairs": 633
+    "pairs": 636
    },
    "uMOF-MH": {
-    "frames": 576,
-    "force_MAE_eV_A": 0.0378,
+    "frames": 579,
+    "force_MAE_eV_A": 0.0377,
     "force_R_median": 0.9998,
-    "energy_difference_MAE_meV_atom": 2.58,
-    "pairs": 633
+    "energy_difference_MAE_meV_atom": 2.57,
+    "pairs": 636
    },
    "CHGNet 0.3.0 + D3": {
-    "frames": 576,
-    "force_MAE_eV_A": 0.3216,
+    "frames": 579,
+    "force_MAE_eV_A": 0.3212,
     "force_R_median": 0.9799,
-    "energy_difference_MAE_meV_atom": 17.03,
-    "pairs": 633
+    "energy_difference_MAE_meV_atom": 17.02,
+    "pairs": 636
    }
   },
   "not_trained_on_by_uMOF_MH": {
    "CHGNet 0.3.0": {
-    "frames": 117,
+    "frames": 118,
     "force_MAE_eV_A": 0.3022,
-    "force_R_median": 0.9786,
+    "force_R_median": 0.9788,
     "energy_difference_MAE_meV_atom": 14.32,
     "pairs": 23
    },
    "MACE-MP-0": {
-    "frames": 117,
-    "force_MAE_eV_A": 0.2717,
-    "force_R_median": 0.9842,
+    "frames": 118,
+    "force_MAE_eV_A": 0.272,
+    "force_R_median": 0.9843,
     "energy_difference_MAE_meV_atom": 11.16,
     "pairs": 23
    },
    "uMOF-MH": {
-    "frames": 117,
-    "force_MAE_eV_A": 0.0396,
-    "force_R_median": 0.9997,
+    "frames": 118,
+    "force_MAE_eV_A": 0.0395,
+    "force_R_median": 0.9998,
     "energy_difference_MAE_meV_atom": 2.22,
     "pairs": 23
    },
    "CHGNet 0.3.0 + D3": {
-    "frames": 117,
+    "frames": 118,
     "force_MAE_eV_A": 0.3035,
-    "force_R_median": 0.9785,
+    "force_R_median": 0.9787,
     "energy_difference_MAE_meV_atom": 14.24,
     "pairs": 23
    }
   },
-  "mofs": 188,
-  "frames": 576
+  "mofs": 189,
+  "frames": 579
  },
  "control": {
-  "chosen_gamma_identical": 194,
-  "mofs_with_any_slab_off_by_more_than_0_001": 7,
-  "same_class": 194
+  "chosen_gamma_identical": 195,
+  "mofs_with_any_slab_off_by_more_than_0_001": 8,
+  "same_class": 195
  },
  "uMOF-MH": {
-  "named_in_table": 170,
-  "same_class": 98,
+  "named_in_table": 171,
+  "same_class": 99,
   "changed_to_neighbour_class": 59,
   "changed_to_opposite_class": 10,
   "named_became_undefined": [
    "qmof-70585b5",
    "qmof-f9117e4"
   ],
-  "same_cheapest_face_all": 153,
-  "same_cheapest_face_named": 132,
+  "same_cheapest_face_all": 154,
+  "same_cheapest_face_named": 133,
+  "same_largest_area_face_named": 138,
   "undefined_in_table": 21,
   "undefined_now_named": [
    "qmof-08e91e8",
@@ -109,19 +110,19 @@
   ],
   "class_counts": {
    "plate": 49,
+   "lath": 43,
    "block/prism": 51,
-   "lath": 42,
-   "mixed_dominant_{100}": 1,
    "needle/rod": 45,
-   "undefined": 3,
-   "not enough faces": 1,
    "rod": 1,
-   "truncated_rhombic_dodecahedron": 1
+   "truncated_rhombic_dodecahedron": 1,
+   "undefined": 3,
+   "mixed_dominant_{100}": 1,
+   "not enough faces": 1
   }
  },
  "MACE-MP-0": {
-  "named_in_table": 170,
-  "same_class": 109,
+  "named_in_table": 171,
+  "same_class": 110,
   "changed_to_neighbour_class": 42,
   "changed_to_opposite_class": 5,
   "named_became_undefined": [
@@ -139,8 +140,9 @@
    "qmof-e9aa117",
    "qmof-f9b8307"
   ],
-  "same_cheapest_face_all": 168,
-  "same_cheapest_face_named": 146,
+  "same_cheapest_face_all": 169,
+  "same_cheapest_face_named": 147,
+  "same_largest_area_face_named": 146,
   "undefined_in_table": 21,
   "undefined_now_named": [
    "qmof-08e91e8",
@@ -168,18 +170,19 @@
    "qmof-d724ac4"
   ],
   "class_counts": {
-   "block/prism": 43,
-   "lath": 41,
-   "plate": 38,
-   "undefined": 29,
-   "cube": 1,
    "needle/rod": 39,
-   "not enough faces": 1,
+   "undefined": 29,
+   "lath": 42,
+   "block/prism": 43,
+   "plate": 38,
    "rod": 1,
-   "truncated_rhombic_dodecahedron": 1
+   "truncated_rhombic_dodecahedron": 1,
+   "cube": 1,
+   "not enough faces": 1
   }
  },
- "all_three_same_class_named": 74,
+ "all_three_same_class_named": 75,
+ "chgnet_lowest_energy_face_is_largest": 152,
  "priority_for_DFT": {
   "cheapest_face_differs_uMOF_MH": [
    "qmof-00a989b",

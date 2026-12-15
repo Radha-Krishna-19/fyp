@@ -112,16 +112,46 @@ ok(BOND['DFT PBE/def2-tzvp'].all_converged && Math.round(BOND['DFT PBE/def2-tzvp
 // E43-E46: the second-model check, the hydrogen-bonded MOF, the missing metals
 const RSUM = JSON.parse(fs.readFileSync(path.join(REPO, 'code/morphology/rescoring/results/rescoring_summary.json'), 'utf8'));
 const PAa = RSUM.partA.all_frames;
-ok(RSUM.partA.mofs === 188 && PAa['uMOF-MH'].force_MAE_eV_A < PAa['MACE-MP-0'].force_MAE_eV_A && PAa['MACE-MP-0'].force_MAE_eV_A < PAa['CHGNet 0.3.0'].force_MAE_eV_A && Math.round(PAa['uMOF-MH'].energy_difference_MAE_meV_atom * 10) === 26,
-   'E43: uMOF-MH closest to DFT on 188 MOFs (2.6 meV/atom)');
-ok(RSUM.control.same_class === 194 && RSUM['uMOF-MH'].undefined_now_named.length === 20 && RSUM['MACE-MP-0'].undefined_now_named.length === 5 && RSUM['uMOF-MH'].undefined_still.join() === 'qmof-36b3041',
-   'E44: control 194 of 194; uMOF-MH 20 of 21 undefined get a shape, MACE 5; 36b3041 left');
+ok(RSUM.partA.mofs === 189 && PAa['uMOF-MH'].force_MAE_eV_A < PAa['MACE-MP-0'].force_MAE_eV_A && PAa['MACE-MP-0'].force_MAE_eV_A < PAa['CHGNet 0.3.0'].force_MAE_eV_A && Math.round(PAa['uMOF-MH'].energy_difference_MAE_meV_atom * 10) === 26,
+   'E43: uMOF-MH closest to DFT on 189 MOFs (2.6 meV/atom)');
+ok(RSUM.control.same_class === 195 && RSUM['uMOF-MH'].undefined_now_named.length === 20 && RSUM['MACE-MP-0'].undefined_now_named.length === 5 && RSUM['uMOF-MH'].undefined_still.join() === 'qmof-36b3041',
+   'E44: control 195 of 195; uMOF-MH 20 of 21 undefined get a shape, MACE 5; 36b3041 left');
 const C36 = CHKR('check_36b3041.json');
 ok(C36.dimensionality_crystalnn === 3 && C36.dimensionality_without_hydrogen_bonds === 2, 'E44: 36b3041 is 3D only through hydrogen bonds');
-ok(RSUM['uMOF-MH'].same_class === 98 && RSUM['MACE-MP-0'].same_class === 109 && RSUM.all_three_same_class_named === 74 && RSUM['uMOF-MH'].same_cheapest_face_named === 132 && RSUM.priority_for_DFT.cheapest_face_differs_uMOF_MH.length === 41,
-   'E45: 98 / 109 same class, 74 all three, 132 same main face, 41 flagged');
+ok(RSUM['uMOF-MH'].same_class === 99 && RSUM['MACE-MP-0'].same_class === 110 && RSUM.all_three_same_class_named === 75 && RSUM['uMOF-MH'].same_cheapest_face_named === 133 && RSUM['uMOF-MH'].same_largest_area_face_named === 138 && RSUM.priority_for_DFT.cheapest_face_differs_uMOF_MH.length === 41,
+   'E45: 99 / 110 same class, 75 all three, 133 same lowest-energy face, 138 same largest face, 41 flagged');
 const MMr = ['gpu0', 'gpu1'].flatMap(g => fs.readFileSync(path.join(REPO, `data/qmof_screen/missing_metals/tierA_summary_${g}.csv`), 'utf8').trim().split('\n').slice(1));
 ok(MMr.length === 12, `E46: ${MMr.length} missing-metal MOFs in the run`);
+
+// E47-E49: laboratory and missing-metal re-scoring, the ledger, the symmetry trend
+const RXS = JSON.parse(fs.readFileSync(path.join(REPO, 'code/morphology/rescoring/results/rescoring_extra_summary.json'), 'utf8'));
+ok(RXS.control_same_class === 28 && RXS.lab_same_largest_face_uMOF_MH_as_CHGNet === 7 && RXS.missing_metals.uMOF_MH_same_class === 9 && RXS.missing_metals.uMOF_MH_same_largest_face === 11,
+   'E47: 7 of 7 laboratory MOFs keep the largest face with uMOF-MH; missing metals 9 class, 11 face');
+const LGJ = CHKR('wrong_results_ledger.json');
+ok(LGJ.n === 31 && LGJ.counts.undefined === 21 && LGJ.counts.failed === 5 && LGJ.dft_targets.length === 42 && LGJ.class_change_test['uMOF-MH'].mann_whitney_p < 0.01,
+   'E48: ledger of 31 rows; 42 DFT targets; class changes near the 2/3 limits');
+const SYMJ = JSON.parse(fs.readFileSync(path.join(REPO, 'docs/paper/paper5_figures/paper5_numbers.json'), 'utf8'));
+ok(SYMJ.symmetry.low.join() === '129,159' && SYMJ.symmetry.high.join() === '6,12' && SYMJ.symmetry_uMOF_MH.low.join() === '129,177' && SYMJ.symmetry_uMOF_MH.high.join() === '8,11',
+   'E49: the symmetry trend with CHGNet and with uMOF-MH');
+
+// numbers quoted in the glossary must match the result files
+const GLO = fs.readFileSync(path.join(__dirname, '..', 'assets', 'glossary-data.js'), 'utf8');
+ok(GLO.includes(`For ${RSUM.chgnet_lowest_energy_face_is_largest} of the ${RSUM['uMOF-MH'].named_in_table} named CHGNet shapes`) && GLO.includes(`${RSUM.partA.mofs} of our MOFs are in it`) && GLO.includes(`gives ${RSUM['uMOF-MH'].undefined_now_named.length} of the ${RSUM['uMOF-MH'].undefined_in_table} undefined MOFs a shape`),
+   'glossary numbers match the second-model results');
+
+// the 3D views: their data must match the result files they were built from
+const jsData = (f, v) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', f), 'utf8').split(`window.${v} = `)[1].trim().replace(/;$/, ''));
+const SCD = jsData('scroll_crystal_data.js', 'SCROLL_CRYSTAL'), PCD = jsData('pipeline_code_data.js', 'PIPELINE_CODE_DATA');
+ok(SCD.states.length === 7 && SCD.cell.atoms.length === PCD.S.atoms.cart.length && SCD.cell.bonds.length === PCD.S.bonds.length &&
+   ['100', '110', '111'].every(k => SCD.wulff.gamma[k] === PCD.T.g_liq[k]) && SCD.wulff.frac['{110}'] > 0.99 &&
+   SCD.slab.water.length > 0 && SCD.states.every(st => st.source && st.anchor),
+   'scroll crystal: atoms, bonds and surface energies are those of the pipeline data; Wulff shape all {110}');
+const MMJ = jsData('model_morph_data.js', 'MODEL_MORPH');
+const FINC = fs.readFileSync(path.join(REPO, 'data/qmof_screen/QMOF200_results_final.csv'), 'utf8').trim().split('\n');
+const FH = FINC[0].split(','); const clsCol = FH.indexOf('cls');
+ok(MMJ.mofs.length === 4 && MMJ.mofs.every(m => m.frames.length === 11 && m.frames[0].cls === m.chgnet.cls && m.frames[10].cls === m.umof.cls && m.chgnet.lowest === m.umof.lowest &&
+   FINC.some(l => l.startsWith(m.id + ',') && l.includes(',' + m.chgnet.cls + ','))),
+   'model slider: ends are the CHGNet (final table) and uMOF-MH classes; lowest-energy face unchanged');
 
 console.log(fails ? `\n${fails} FAILURES` : '\nALL EVIDENCE CHECKS PASSED');
 process.exit(fails ? 1 : 0);

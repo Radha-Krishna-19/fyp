@@ -474,3 +474,18 @@ Everything is in `code/morphology/steps1_8_check/nb_2026-11-14/` (README there);
 - `morphspec.run_self_tests()`: 20/20 with v4 modules; 22/22 with corrected modules + four CIFs.
 - Spectrum on corrected energies at liquid water: ZIF-8, Mg-MOF-74 distance 0; HKUST-1 octahedron 37.2 %; UiO-66 octahedron 19.7 %, cube 80.4 % (UiO-66 additive-free records: cube ×2, needle ×1).
 - New review deck in the college format: `docs/presentation/review_2026-11-16/` (`presentation.tex`/`.pdf`, `G070_Phase2_Review.pptx` from `make_pptx.js`, `presentation_notes.md`).
+
+## Energy-model decisions (record, December 2026)
+Dates from the repository history (`git log -S`) and from the team's meetings with the guide, Dr. T. Ramraj.
+- 25 Oct 2026 (commit 061910c): CHGNet enters the pipeline as the energy model: a published universal potential
+  (Deng et al. 2023) that runs on a free GPU, where slab DFT needs an HPC cluster the team does not have.
+- 12 Nov 2026 (commit 26e8344): MACE-MP-0 added as a check on the four benchmarks (face order, forces).
+- 25 Nov 2026, meeting with the guide: continue with CHGNet and MACE; DFT needs an HPC lab; the accuracy limits are accepted.
+- Dec 2026, meeting with the guide: DFT is too big to run widely; use AI tools, tune them for the most accurate results
+  possible, and show how far DFT was minimised.
+- 7 Dec 2026 (commit 3d216e9): uMOF (preprint arXiv 2608.28100, August 2026) first appears in the project.
+- 15 Dec 2026: second-model check (uMOF-MH, MACE-MP-0 against CHGNet; all against uMOF's DFT on our MOFs), run by the
+  team on Kaggle: `code/morphology/rescoring/`, results in `data/second_model_check/`.
+- 16 Dec 2026: laboratory MOFs and the 12 missing-metal MOFs re-scored; uMOF-MH matches the laboratory exactly as often as
+  CHGNet (3 of 3 well-documented MOFs, 2 of 4 weaker cases) and is far closer to DFT. Proposed to the guide: make uMOF-MH
+  the main energy model and re-relax with it (decision pending).

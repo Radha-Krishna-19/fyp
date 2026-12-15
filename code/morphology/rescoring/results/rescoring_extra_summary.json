@@ -1,0 +1,157 @@
+{
+ "source": "data/second_model_check/g070_rescoring_results_extra_2026-12-16.zip",
+ "mofs": 28,
+ "control_same_class": 28,
+ "laboratory": {
+  "ZIF-8": {
+   "lab_shape": "rhombic dodecahedron",
+   "lab_face": "{110}",
+   "evidence": "strong",
+   "CHGNet": {
+    "shape": "rhombic_dodecahedron",
+    "lowest_energy_face": "{110}",
+    "largest_face": "{110}"
+   },
+   "uMOF_MH": {
+    "shape": "rhombic_dodecahedron",
+    "lowest_energy_face": "{110}",
+    "largest_face": "{110}"
+   },
+   "MACE": {
+    "shape": "truncated_rhombic_dodecahedron",
+    "lowest_energy_face": "{110}",
+    "largest_face": "{110}"
+   }
+  },
+  "HKUST-1": {
+   "lab_shape": "octahedron",
+   "lab_face": "{111}",
+   "evidence": "strong",
+   "CHGNet": {
+    "shape": "mixed_dominant_{111}",
+    "lowest_energy_face": "{111}",
+    "largest_face": "{111}"
+   },
+   "uMOF_MH": {
+    "shape": "truncated_octahedron",
+    "lowest_energy_face": "{111}",
+    "largest_face": "{111}"
+   },
+   "MACE": {
+    "shape": "truncated_octahedron",
+    "lowest_energy_face": "{111}",
+    "largest_face": "{111}"
+   }
+  },
+  "IRMOF-1": {
+   "lab_shape": "cube",
+   "lab_face": "{100}",
+   "evidence": "strong",
+   "CHGNet": {
+    "shape": "cube",
+    "lowest_energy_face": "{100}",
+    "largest_face": "{100}"
+   },
+   "uMOF_MH": {
+    "shape": "cube",
+    "lowest_energy_face": "{100}",
+    "largest_face": "{100}"
+   },
+   "MACE": {
+    "shape": "mixed_dominant_{100}",
+    "lowest_energy_face": "{100}",
+    "largest_face": "{100}"
+   }
+  },
+  "MIL-88B-open": {
+   "lab_shape": "rods",
+   "lab_face": null,
+   "evidence": "one paper",
+   "CHGNet": {
+    "shape": "needle/rod",
+    "lowest_energy_face": "{100}",
+    "largest_face": "{100}"
+   },
+   "uMOF_MH": {
+    "shape": "needle/rod",
+    "lowest_energy_face": "{100}",
+    "largest_face": "{100}"
+   },
+   "MACE": {
+    "shape": "needle/rod",
+    "lowest_energy_face": "{100}",
+    "largest_face": "{100}"
+   }
+  },
+  "Mg-MOF-74": {
+   "lab_shape": "rod-like particles in aggregates",
+   "lab_face": null,
+   "evidence": "weak",
+   "CHGNet": {
+    "shape": "needle/rod",
+    "lowest_energy_face": "{2\u030510}",
+    "largest_face": "{2\u030510}"
+   },
+   "uMOF_MH": {
+    "shape": "needle/rod",
+    "lowest_energy_face": "{2\u030510}",
+    "largest_face": "{2\u030510}"
+   },
+   "MACE": {
+    "shape": "needle/rod",
+    "lowest_energy_face": "{2\u030510}",
+    "largest_face": "{2\u030510}"
+   }
+  },
+  "UiO-66": {
+   "lab_shape": "cube",
+   "lab_face": "{100}",
+   "evidence": "weak",
+   "CHGNet": {
+    "shape": "mixed_dominant_{111}",
+    "lowest_energy_face": "{111}",
+    "largest_face": "{111}"
+   },
+   "uMOF_MH": {
+    "shape": "truncated_octahedron",
+    "lowest_energy_face": "{111}",
+    "largest_face": "{111}"
+   },
+   "MACE": {
+    "shape": "mixed_dominant_{111}",
+    "lowest_energy_face": "{111}",
+    "largest_face": "{111}"
+   }
+  },
+  "MIL-47": {
+   "lab_shape": "microrods",
+   "lab_face": null,
+   "evidence": "one paper",
+   "CHGNet": {
+    "shape": "block/prism",
+    "lowest_energy_face": "{110}",
+    "largest_face": "{011}"
+   },
+   "uMOF_MH": {
+    "shape": "block/prism",
+    "lowest_energy_face": "{110}",
+    "largest_face": "{011}"
+   },
+   "MACE": {
+    "shape": "block/prism",
+    "lowest_energy_face": "{011}",
+    "largest_face": "{011}"
+   }
+  }
+ },
+ "lab_same_lowest_energy_face_uMOF_MH_as_CHGNet": 7,
+ "lab_same_largest_face_uMOF_MH_as_CHGNet": 7,
+ "lab_same_class_uMOF_MH_as_CHGNet": 5,
+ "missing_metals": {
+  "n": 12,
+  "uMOF_MH_same_class": 9,
+  "MACE_same_class": 6,
+  "uMOF_MH_same_largest_face": 11,
+  "MACE_same_largest_face": 11
+ }
+}

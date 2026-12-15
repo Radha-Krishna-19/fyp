@@ -80,7 +80,7 @@ def main(rerun_folders):
         i = r['id']
         rerun = i in rsumm
         base = dict(id=i, name=r['name'], metals=r['metals'], cs=r['crystal_system'], sg=r['space_group'],
-                    natoms=int(float(r['natoms'] or 0)), who={'RadhaKrishna': 'Radha Krishna'}.get(r['who'].replace('_kaggle', ''), r['who'].replace('_kaggle', '')), rerun=rerun,
+                    natoms=int(float(r['natoms'] or 0)), who='', rerun=rerun,
                     first=shape_class(r['habit']) or r['status'])
         if rerun:
             s = rsumm[i]
