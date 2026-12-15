@@ -91,7 +91,7 @@ ok(WU.filter(r => r.dimensionality === 3).map(r => r.id).join() === 'qmof-36b304
    'E38: only qmof-36b3041 of the undefined is connected in 3D; 33 of the named are; ids agree with the comparison');
 // E36: the final table joins 104 first-run rows and 95 re-run rows
 const FIN = fs.readFileSync(path.join(REPO, 'data/qmof_screen/QMOF200_results_final.csv'), 'utf8').trim().split('\n').slice(1);
-ok(FIN.length === 199 && FIN.filter(l => l.includes('corrected re-run, part')).length === 95, `E36: final table ${FIN.length} rows, 95 from the re-run`);
+ok(FIN.length === 200 && FIN.filter(l => l.includes('corrected re-run, part')).length === 95 && FIN.filter(l => l.includes('separate run of the 200th MOF')).length === 1, `E36: final table ${FIN.length} rows, 95 from the re-run, 1 separate run`);
 // E39: the DFT timing test on a small ZIF-8 piece
 const TM = JSON.parse(fs.readFileSync(path.join(REPO, 'code/dft_pieces/results/cpu_2core_2026-12-14/dft_timing_results.json'), 'utf8'));
 ok(TM.jobs.length === 3 && TM.jobs.every(j => j.converged) && TM.jobs.find(j => j.name === 'shell1_ZnHmIm4').atoms === 49, 'E39: three DFT jobs converged, shell 1 has 49 atoms');

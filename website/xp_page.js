@@ -205,7 +205,7 @@
         '<dl class="xs-dl"><dt>Metals</dt><dd>' + m.metals + '</dd><dt>Space group</dt><dd>' + m.sg + ' (' + m.cs + ')</dd><dt>Atoms in the cell</dt><dd>' + m.natoms + '</dd>' +
         (gam ? '<dt>Surface energy, J/m²</dt><dd>' + gam + '</dd>' : '') +
         '<dt>Geometry only (BFDH)</dt><dd>' + (m.bfdh || '').split(':')[0] + '</dd>' +
-        '<dt>Run</dt><dd>' + (m.rerun ? 're-run with the corrected code, part 1; ' + changed : 'first run (' + m.who + ')') + '</dd></dl>' +
+        '<dt>Run</dt><dd>' + (m.rerun ? 're-run with the corrected code; ' + changed : m.separate ? 'did not finish in the first run; run separately with the corrected code, 15 Dec 2026' : 'first run (' + m.who + ')') + '</dd></dl>' +
         (m.now ? '<p class="xs-note">The corrected code, from the same stored energies, reports: ' + m.now.split(':')[0] + ' (' + m.now.split(':').slice(1).join(':').trim() + '). Its re-run is in parts 2 to 4.</p>' : '') +
         (m.bounded === false ? '<p class="xs-note">Open: the faces do not close the crystal. The dashed red faces are the drawing box, not crystal faces.</p>' : '') + '</div>';
       if (m.faces) viewer(info.querySelector('.xs-model'), m.faces, { colour: function (k) { return cm[k]; }, label: m.id + ' crystal shape', tip: function (f) { return f.k === 'open' ? 'open: not a crystal face' : '<b>' + f.k + '</b>' + (m.gamma && m.gamma[f.k] != null ? ' &middot; γ = ' + (+m.gamma[f.k]).toFixed(4) + ' J/m²' : '') + (m.frac && m.frac[f.k] != null ? ' &middot; ' + Math.round(m.frac[f.k] * 100) + '% of the surface' : ''); } });
@@ -239,7 +239,7 @@
     fQ.addEventListener('input', render);
     function load() {
       if (window.SCREEN_SHAPES) return render();
-      count.textContent = 'Loading the 199 shapes...';
+      count.textContent = 'Loading the 200 shapes...';
       var s = document.createElement('script'); s.src = 'screen_shapes.js'; s.onload = render;
       s.onerror = function () { count.textContent = 'The shapes could not be loaded.'; };
       document.head.appendChild(s);

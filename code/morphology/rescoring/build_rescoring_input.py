@@ -58,7 +58,7 @@ def main():
         i = row['id']
         if row['cls'] in ('failed', ''):
             continue                                   # no slab energies to re-score
-        src, folders = (R, a.rerun) if row['result_from'].startswith('corrected re-run') else (F, a.first)
+        src, folders = (R, a.rerun) if row['result_from'].startswith(('corrected re-run', 'separate run')) else (F, a.first)
         meta, slabs, summ = src
         if i not in meta or i not in slabs:
             problems.append(f'{i}: no meta or slab table in its source run')

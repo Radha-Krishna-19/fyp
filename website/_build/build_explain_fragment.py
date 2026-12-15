@@ -115,7 +115,7 @@ ns = [v for v in GUEST.values() if v['nonsolvent']]
 need(len(GUEST) == 194 and len(ns) == 57 and sum((v['natoms'] - v['kept']) > v['natoms'] / 2 for v in ns) == 16, 'guest analysis changed')
 CAT = json.load(open(os.path.join(REPO, CHK, 'results/categories.json'), encoding='utf-8'))
 SHCHK = json.load(open(os.path.join(REPO, CHK, 'results/screen_shapes_check.json'), encoding='utf-8'))
-need(len(SHCHK) == 194 and sum(c['same'] for c in SHCHK) == 193 and all(c['rebuilt'] == 'rod' for c in SHCHK if not c['same']), 'screen shapes check changed')
+need(len(SHCHK) == 195 and sum(c['same'] for c in SHCHK) == 194 and all(c['rebuilt'] == 'rod' for c in SHCHK if not c['same']), 'screen shapes check changed')
 need(len(CAT['rerun']) == 95, 'rerun list changed')
 WR = json.load(open(os.path.join(REPO, CHK, 'results/wrong_results.json'), encoding='utf-8'))
 WU = [r for r in WR['rows'] if r['result'] == 'undefined']
@@ -125,7 +125,7 @@ need(sum(r['water_on_those_faces'] == 0 and r['bonds_broken_on_those_faces'] == 
 need(WR['dimensionality_undefined'] == {'0': 3, '1': 9, '2': 3, '3': 1} and WR['dimensionality_named'] == {'0': 3, '1': 19, '2': 19, '3': 33}, 'dimensionality changed')
 need(sorted(r['cause'] for r in WF) == ['GPU out of memory'] * 3 + ['no slab could be cut and healed'] * 2, 'failure causes changed')
 FINAL = json.load(open(os.path.join(REPO, CHK, 'results/final_counts.json'), encoding='utf-8'))
-need(FINAL['n'] == 199 and FINAL['from_rerun'] == 95 and FINAL['named_first'] == 136 and FINAL['named_final'] == 170, 'final table changed')
+need(FINAL['n'] == 200 and FINAL['from_rerun'] == 95 and FINAL['from_separate_run'] == 1 and FINAL['named_first'] == 136 and FINAL['named_final'] == 171, 'final table changed')
 TIMING = json.load(open(os.path.join(REPO, 'code/dft_pieces/results/cpu_2core_2026-12-14/dft_timing_results.json'), encoding='utf-8'))
 TJ = {j['name']: j for j in TIMING['jobs']}
 need(all(j['converged'] for j in TIMING['jobs']) and TJ['shell1_ZnHmIm4']['atoms'] == 49, 'DFT timing changed')
@@ -613,15 +613,15 @@ def main():
     P.append(f'<p class="xp-cap">Shapes of the {len(SCREEN)} MOFs in the first run. Blue: a named shape. Undefined: a face costs zero or less in water. Open: the crystal does not close. '
              f'Crystal systems: triclinic {CS["triclinic"]}, monoclinic {CS["monoclinic"]}, orthorhombic {CS["orthorhombic"]}, others {len(SCREEN) - CS["triclinic"] - CS["monoclinic"] - CS["orthorhombic"]}. '
              'Source: <code>data/qmof_screen/QMOF200_results_all.csv</code>; the QMOF counts from <code>scale/manifest.csv</code> in the team result zips. '
-             'The 200th MOF, qmof-e8e4dc5 (Co+Na), stopped before it finished: the notebook log shows relaxations that had not settled after 800 steps.</p>\n')
+             'The 200th MOF, qmof-e8e4dc5 (Co+Na), stopped before it finished: the notebook log shows relaxations that had not settled after 800 steps. It was run separately later (see the re-run section).</p>\n')
     systems = sorted({r['crystal_system'] for r in SCREEN if r['crystal_system'] != 'none'})
-    P.append('<h3>Explore all 199 MOFs</h3>\n<div class="xs no-gloss" data-xp-explorer><div class="xs-bar">'
+    P.append('<h3>Explore all 200 MOFs</h3>\n<div class="xs no-gloss" data-xp-explorer><div class="xs-bar">'
              '<label>Shape<select data-f="cls"><option value="">all</option><option value="named">named shape</option><option>lath</option><option>needle/rod</option><option>plate</option><option>block/prism</option><option>undefined</option><option>open</option><option>failed</option></select></label>'
              '<label>Crystal system<select data-f="cs"><option value="">all</option>' + ''.join(f'<option>{c}</option>' for c in systems) + '</select></label>'
              '<label>Run<select data-f="re"><option value="">all</option><option value="re">re-run (95 MOFs)</option><option value="changed">changed in the re-run</option></select></label>'
              '<label>Metal or id<input data-f="q" type="search" placeholder="for example Zn, qmof-2f35f0d"></label><span class="xs-count" aria-live="polite"></span></div>'
              '<div class="xs-body"><div class="xs-grid" role="group" aria-label="MOFs of the screen"></div><div class="xs-info"></div></div></div>\n')
-    P.append('<p class="xp-cap">Every shape is rebuilt in Python from the stored slab energies with the screen\'s own <code>wulff_report</code>; 193 of 194 rebuild to the class in the results table, '
+    P.append('<p class="xp-cap">Every shape is rebuilt in Python from the stored slab energies with the screen\'s own <code>wulff_report</code>; 194 of 195 rebuild to the class in the results table, '
              'and the other one, qmof-e33a82c, now reads "rod" because of the corrected label. The 95 re-run MOFs (marked &bull;) show the corrected result. '
              'Script: <code>code/morphology/screen_check_2026_12/screen_shapes.py</code>; check: <code>results/screen_shapes_check.json</code>.</p>\n')
     P.append(code(cut(NB_V6, 'def build_manifest(', cell=7), 'Which QMOF structures are kept: build_manifest()'))
@@ -688,11 +688,11 @@ def main():
                  f'Of the {named(old1)} MOFs that had a named shape, {len(same)} keep it, {to_other} get a different shape, {sum(r['new'] == 'undefined' for r in changed)} become undefined and {sum(r['new'] == 'failed' for r in changed)} fails. '
                  'For them the corrected rules change the structure, building blocks or faces, so the first run computed a different structure.',
                  f'{len(WU)} are still undefined and {len(WF)} fail. The next section shows the cause of each, read from the run itself.',
-                 f'The final table joins the two: the first run for the 104 untouched MOFs and the re-run for the 95 ' + ev('E36') + f'. {FINAL["named_final"]} of {FINAL["n"]} have a named shape, {FINAL["final"]["undefined"]} are undefined and {FINAL["final"]["failed"]} failed. '
-                 'The 200th MOF, qmof-e8e4dc5, never finished; it has its own notebook now.'))
+                 f'The final table joins them: the first run for the 104 untouched MOFs, the re-run for the 95, and a separate run of the 200th MOF ' + ev('E36') + f'. {FINAL["named_final"]} of {FINAL["n"]} have a named shape, {FINAL["final"]["undefined"]} are undefined and {FINAL["final"]["failed"]} failed. '
+                 'The 200th MOF, qmof-e8e4dc5, did not finish in the first run. Run alone with the corrected code on 15 December 2026, it is a lath, in 24 minutes. Its {100} face family never settled within 800 steps, so, by the same rule as every MOF, its shape is built from the other 3 families.'))
     fin = FINAL['final']
-    P.append(table(['Shape class', 'First run (199)', 'Final (199)'],
-                   [[k, str(FINAL['first_run'].get(k, 0)), str(fin.get(k, 0))] for k in ('lath', 'needle/rod', 'plate', 'block/prism', 'undefined', 'open', 'too few faces', 'mixed', 'failed')]))
+    P.append(table(['Shape class', 'First run', 'Final'],
+                   [[k, str(FINAL['first_run'].get(k, 0)), str(fin.get(k, 0))] for k in ('lath', 'needle/rod', 'plate', 'block/prism', 'undefined', 'open', 'too few faces', 'mixed', 'failed', 'not finished')]))
     P.append('<p class="xp-cap">Source: <code>data/qmof_screen/QMOF200_results_final.csv</code> (every row says where its result comes from), made by <code>code/morphology/screen_check_2026_12/final_table.py</code>. '
              'The one open shape left, qmof-e33a82c, is one of the 104 untouched MOFs: its closing faces cut an infinite metal&ndash;oxygen chain, so the crystal grows as a rod whose end faces this method cannot price.</p>\n')
     rows = []
@@ -828,8 +828,8 @@ def main():
     P.append('<div class="xp-maps" data-xp-maps></div>\n<p class="xp-cap">Where a CO&#8322;-sized probe (radius 1.65 &Aring;) can enter each ZIF-8 face, over one surface cell at the termination the crystal most likely ends on. '
              'Blue: open; grey: blocked by atoms. Several surface cells of each face are shown, each with its true shape. Computed by <code>code/morphology/face_maps.py</code> with the sampling of <code>run_shape_adsorption.py</code>; the build checks the open fractions against <code>shape_adsorption.json</code>.</p>\n')
     P.append(table(['Step', 'Why', 'Status'],
-                   [['1. Finish the re-run, merge with the 104 unchanged MOFs, run qmof-e8e4dc5 again, update the paper', 'The screen is the main result; it must rest on the corrected code', 'Re-run and merge ' + OK + ' ' + ev('E36') + '; qmof-e8e4dc5 notebook ready; paper to update'],
-                    ['2. Compare predicted shapes with laboratory crystals on at least 30 MOFs grown without additives, against the geometry-only rule (BFDH)', '5 of 7 laboratory MOFs match so far ' + ev('E30') + ' ' + ev('E42') + '; seven cannot separate a good model from luck', 'Sheet of all 199 MOFs ready; uMOF\'s well-known laboratory MOFs to be added'],
+                   [['1. Finish the re-run, merge with the 104 unchanged MOFs, run qmof-e8e4dc5 again, update the paper', 'The screen is the main result; it must rest on the corrected code', 'Re-run, merge and qmof-e8e4dc5 ' + OK + ' ' + ev('E36') + '; paper to update'],
+                    ['2. Compare predicted shapes with laboratory crystals on at least 30 MOFs grown without additives, against the geometry-only rule (BFDH)', '5 of 7 laboratory MOFs match so far ' + ev('E30') + ' ' + ev('E42') + '; seven cannot separate a good model from luck', 'Sheet of all 200 MOFs ready; uMOF\'s well-known laboratory MOFs to be added'],
                     ['3. Check CHGNet against DFT on small pieces cut from the crystal: the bond broken at each face, and the contact between chains or layers', 'The one claim not yet tested ' + ev('E32') + '; small pieces need no computing cluster', 'Piece rule and timing done ' + ev('E39') + '; GPU timing, then DFT against CHGNet on ZIF-8'],
                     ['4. Train the GNN on the screen\'s slabs; look for trends within and between MOF families', 'The GNN skips the slow relaxation, so many more MOFs can be screened; trends are what the guide asked for', 'After step 1']]))
     P.append(say('Done: the pipeline runs end to end, the electron count and energies are reproduced, a second model agrees, 3 of 4 benchmark shapes match the laboratory, and the screen\'s faults are found, fixed and proven not to disturb the benchmarks.',

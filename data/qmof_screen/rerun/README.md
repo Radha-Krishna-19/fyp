@@ -12,3 +12,7 @@
 | `run_log_results_rerun_part4of4.txt` | The one-line result of every MOF of part 4 (26 MOFs), copied from the two run logs of the same zip |
 
 The notebooks that produce these files are in `notebooks/v6_fix/`. The comparison with the first run is `code/morphology/screen_check_2026_12/rerun_compare.py`. All four parts are finished: 95 of 95 MOFs.
+
+## The 200th MOF
+
+qmof-e8e4dc5 did not finish in the first run. It was run alone with `notebooks/v6_fix/MOF_v6_rerun_qmof-e8e4dc5_Kaggle.ipynb` on Kaggle on 15 December 2026 (corrected module, 800-step limit): `tierA_summary_e8e4dc5.csv`, `tierA_slabs_e8e4dc5.csv`, `run_log_e8e4dc5.txt`. Result: lath, 1,459 s. Its {100} family has no settled relaxation, so the shape uses the other 3 families.

@@ -4,7 +4,7 @@ Every surface energy of the screen comes from CHGNet 0.3.0. This folder tests wh
 
 | File | What it is |
 |---|---|
-| `build_rescoring_input.py` | Packs, for the 194 finished MOFs, the relaxed slabs, relaxed bulk, slab table and face families from the run each final result comes from (`data/qmof_screen/QMOF200_results_final.csv`). Output: `g070_rescoring_input.zip` (3,002 relaxed slabs), uploaded to Kaggle as the dataset `g070-rescoring-input`. |
+| `build_rescoring_input.py` | Packs, for the 195 finished MOFs (194 of the first run and re-run, plus qmof-e8e4dc5), the relaxed slabs, relaxed bulk, slab table and face families from the run each final result comes from (`data/qmof_screen/QMOF200_results_final.csv`). Output: `g070_rescoring_input.zip` (3,012 relaxed slabs), uploaded to Kaggle as the dataset `g070-rescoring-input`. |
 | `make_rescoring_notebook.py` | Writes `rescoring_kaggle.ipynb`. |
 | `rescoring_kaggle.ipynb` | The notebook the team runs on Kaggle (GPU T4 x2, Internet on, inputs `umof-for-fyp` and `g070-rescoring-input`). |
 

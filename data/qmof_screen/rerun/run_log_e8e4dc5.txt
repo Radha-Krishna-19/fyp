@@ -1,0 +1,37 @@
+--- start qmof-e8e4dc5 on GPU 0 (Co+Na, 66 atoms)
+CHGNet v0.3.0 initialized with 412,525 parameters
+tier A shard 2/1: 1 MOFs, 0 already done, 1 to run
+13:51:40 qmof-e8e4dc5: Na2CoH12(C5O4)2  SG C2/c (full)  conv 132 / working 66 atoms
+13:51:40    step2 blocks: {'linker:H6C5O4': 4, 'node:Na4Co2': 1} | infinite inorganic unit
+13:51:40    step3 families: {100}(d=16.5), {110}(d=7.0), {11̅1}(d=6.1), {111}(d=5.3)
+CHGNet will run on cuda
+13:51:44    step6 bulk: -6.3898 eV/atom, converged True
+CHGNet will run on cuda
+13:51:44    {100}: 2 distinct terminations, kept 2
+CHGNet will run on cuda
+13:54:28       NOT converged: {100} t1 water fmax 0.890
+13:54:28       {100} t1 water: 180 atoms, gamma static 10.183, relaxed 2.546 (802 steps)
+CHGNet will run on cuda
+13:57:39       NOT converged: {100} t0 water fmax 188.217
+13:57:39       {100} t0 water: 180 atoms, gamma static 13.687, relaxed 4.449 (802 steps)
+13:57:39    {110}: 2 distinct terminations, kept 2 (cuts infinite inorganic unit)
+CHGNet will run on cuda
+14:01:14       NOT converged: {110} t1 water fmax 3.777
+14:01:14       {110} t1 water: 246 atoms, gamma static 5.968, relaxed 1.659 (802 steps)
+CHGNet will run on cuda
+14:03:49       {110} t0 water: 222 atoms, gamma static 6.352, relaxed -0.154 (665 steps)
+14:03:49    {11̅1}: 3 distinct terminations, kept 3 (cuts infinite inorganic unit)
+CHGNet will run on cuda
+14:06:39       {11̅1} t0 water: 225 atoms, gamma static 2.048, relaxed 0.430 (722 steps)
+CHGNet will run on cuda
+14:07:50       {11̅1} t1 water: 237 atoms, gamma static 2.430, relaxed 0.291 (291 steps)
+CHGNet will run on cuda
+14:09:51       {11̅1} t2 water: 249 atoms, gamma static 7.343, relaxed 0.841 (467 steps)
+14:09:51    {111}: 3 distinct terminations, kept 3 (cuts infinite inorganic unit)
+CHGNet will run on cuda
+14:11:04       {111} t1 water: 237 atoms, gamma static 1.842, relaxed 0.056 (299 steps)
+CHGNet will run on cuda
+14:12:48       {111} t0 water: 237 atoms, gamma static 2.303, relaxed 0.028 (438 steps)
+CHGNet will run on cuda
+14:15:39       {111} t2 water: 255 atoms, gamma static 3.640, relaxed 0.466 (656 steps)
+[1/1] qmof-e8e4dc5 (Co+Na, monoclinic): lath: {110} 78%, {111} 20%, {11̅1} 2% | BFDH needle/rod: {11̅1} 38%, {100} 31%, {110} 22% | 1459 s

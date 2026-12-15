@@ -170,7 +170,7 @@ STAGES = [
   read='The QMOF database (Rosen et al. 2021): DFT-relaxed structures with a flag for synthesised MOFs; Cordero et al. 2008 for covalent radii.',
   did='Chose 200 synthesised MOFs from QMOF by a fixed, seeded rule (all metal sets, crystal systems first), split them into 7 parts and ran them on the team\'s GPUs: 194 finished. Then checked every open and undefined shape, traced each to its cause, fixed the code, proved the four benchmarks unchanged, and split the 95 affected MOFs into 4 Kaggle notebooks for a re-run.',
   code='<code>notebooks/v6/</code> (the screen), <code>code/morphology/screen_check_2026_12/</code> (the check, with a README), <code>notebooks/v6_fix/</code> (the re-run), <code>data/qmof_screen/</code> (the results).',
-  out='First run: 136 named shapes, 37 undefined, 18 open, 5 failed. Re-run of the 95 affected MOFs: named shapes 40 &rarr; 74, open 17 &rarr; 0, undefined 32 &rarr; 16. Final, with the 104 untouched MOFs: 170 of 199 named (<a href="explain.html#xp-rerun">The project explained</a>).',
+  out='First run: 136 named shapes, 37 undefined, 18 open, 5 failed. Re-run of the 95 affected MOFs: named shapes 40 &rarr; 74, open 17 &rarr; 0, undefined 32 &rarr; 16. Final, with the 104 untouched MOFs and the 200th MOF run separately: 171 of 200 named (<a href="explain.html#xp-rerun">The project explained</a>).',
   mistakes=[('The four kept faces could all lie in one plane, so 14 crystals could not close.', 'l-plane'),
             ('Metal bonds to C, P, Se, Te, Br and I were not recognised.', 'l-bonds'),
             ('Parts of the framework were removed as guests in 57 MOFs.', 'l-guests'),

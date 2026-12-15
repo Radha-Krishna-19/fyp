@@ -102,6 +102,21 @@ def main(rerun_folders):
         if geo:
             base.update(geo)
         out.append(base)
+    # MOFs with no first-run row: the 200th MOF (qmof-e8e4dc5), run separately after the re-run
+    known = {r['id'] for r in C.ROWS}
+    for i in sorted(set(rsumm) - known):
+        s = rsumm[i]
+        base = dict(id=i, name=s.get('name', ''), metals=s.get('metals', ''), cs=s.get('crystal_system', ''), sg=s.get('space_group', ''),
+                    natoms=int(float(s.get('natoms') or 0)), who='', rerun=False, separate=True, first='not finished',
+                    habit=s.get('habit', ''), bfdh=s.get('bfdh_habit', ''), status=s.get('status', ''))
+        base['cls'] = shape_class(base['habit']) or base['status'] or 'failed'
+        geo = None
+        if rmeta.get(i) and rslabs.get(i) and base['status'] == 'ok':
+            row, geo = geometry(rmeta[i], rslabs[i])
+            check.append(dict(id=i, table=base['cls'], rebuilt=shape_class(row.get('habit')), same=shape_class(row.get('habit')) == base['cls']))
+        if geo:
+            base.update(geo)
+        out.append(base)
     js = ('/* written by code/morphology/screen_check_2026_12/screen_shapes.py; do not edit by hand */\n'
           'window.SCREEN_SHAPES = ' + json.dumps(out, separators=(',', ':'), ensure_ascii=False) + ';\n')
     open(os.path.join(REPO, 'website', 'screen_shapes.js'), 'w', encoding='utf-8').write(js)
