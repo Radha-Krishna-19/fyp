@@ -170,7 +170,7 @@ STAGES = [
   read='The QMOF database (Rosen et al. 2021): DFT-relaxed structures with a flag for synthesised MOFs; Cordero et al. 2008 for covalent radii.',
   did='Chose 200 synthesised MOFs from QMOF by a fixed, seeded rule (all metal sets, crystal systems first), split them into 7 parts and ran them on the team\'s GPUs: 194 finished. Then checked every open and undefined shape, traced each to its cause, fixed the code, proved the four benchmarks unchanged, and split the 95 affected MOFs into 4 Kaggle notebooks for a re-run.',
   code='<code>notebooks/v6/</code> (the screen), <code>code/morphology/screen_check_2026_12/</code> (the check, with a README), <code>notebooks/v6_fix/</code> (the re-run), <code>data/qmof_screen/</code> (the results).',
-  out='First run: 136 named shapes, 37 undefined, 18 open, 5 failed. Re-run part 1 (28 MOFs): named shapes 10 &rarr; 21, open 5 &rarr; 0 (<a href="explain.html#xp-rerun">The project explained</a>). Parts 2 to 4 running.',
+  out='First run: 136 named shapes, 37 undefined, 18 open, 5 failed. Re-run of the 95 affected MOFs: named shapes 40 &rarr; 74, open 17 &rarr; 0, undefined 32 &rarr; 16. Final, with the 104 untouched MOFs: 170 of 199 named (<a href="explain.html#xp-rerun">The project explained</a>).',
   mistakes=[('The four kept faces could all lie in one plane, so 14 crystals could not close.', 'l-plane'),
             ('Metal bonds to C, P, Se, Te, Br and I were not recognised.', 'l-bonds'),
             ('Parts of the framework were removed as guests in 57 MOFs.', 'l-guests'),
@@ -227,7 +227,7 @@ NOTEBOOKS = [
  ('<code>notebooks/morphograph_mof/MorphoGraph_MOF_colab_symmetric_slabs.ipynb</code>', 'Test whether symmetric slabs give individual face energies', 'Kept as an option', 'Prepared for a GPU session; a dry run showed the symmetric slabs are high-energy, so it is optional'),
  ('<code>code/spectrum_shape_relation/Spectrum_Shape_Relation.ipynb</code>', 'Test whether the first-half spectrum is related to the second-half shapes', 'The three results on the Spectrum &harr; Shape page', 'Run in Colab, 15/15 checks passed'),
  ('<code>notebooks/v6/MOF_v6_&lt;name&gt;.ipynb</code>', 'The 200-MOF screen: one notebook per team member, each running its part of the same seeded MOF list', 'The results in <code>data/qmof_screen/</code>', 'Run, November 2026; checked in December'),
- ('<code>notebooks/v6_fix/MOF_v6_rerun_&lt;name&gt;_partNof4_Kaggle.ipynb</code>', 'Re-run of the 95 MOFs affected by the faults found in the check, with the corrected module, on Kaggle', 'Corrected results for those 95 MOFs', 'Part 1 finished; parts 2&ndash;4 running'),
+ ('<code>notebooks/v6_fix/MOF_v6_rerun_&lt;name&gt;_partNof4_Kaggle.ipynb</code>', 'Re-run of the 95 MOFs affected by the faults found in the check, with the corrected module, on Kaggle', 'Corrected results for those 95 MOFs', 'All 4 parts run, December 2026'),
  ('<code>MOF_Wulff_steps1-8.ipynb</code> (Google Colab)', 'CIF to Wulff shape with whole-block slabs, water-capped bonds and a DFT plan', 'Face energies and shapes; checked outside Colab in <code>code/morphology/steps1_8_check/</code>', 'Run and checked; K3 and K11 fixed, K1, K2, K4&ndash;K10 open'),
 ]
 

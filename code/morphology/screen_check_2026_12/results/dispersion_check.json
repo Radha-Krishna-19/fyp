@@ -27,6 +27,32 @@
   "d3_min_J_m2": 0.0548,
   "d3_max_J_m2": 0.1616
  },
+ "qmof-26d7235": {
+  "table": "undefined: gamma <= 0 for {010} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
+  "chgnet": {
+   "habit": "undefined: gamma <= 0 for {010}",
+   "gamma": {
+    "{110}": 0.0807,
+    "{010}": -0.017,
+    "{11̅1}": 0.0797,
+    "{100}": 0.1233
+   }
+  },
+  "chgnet_d3": {
+   "habit": "plate: {010} 42%, {11̅1} 29%, {110} 25%",
+   "gamma": {
+    "{110}": 0.1894,
+    "{010}": 0.0908,
+    "{11̅1}": 0.1864,
+    "{100}": 0.2217
+   }
+  },
+  "slabs_corrected": 19,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0972,
+  "d3_max_J_m2": 0.1282
+ },
  "qmof-2c1dcb9": {
   "table": "undefined: gamma <= 0 for {010},{011} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
   "chgnet": {
@@ -52,6 +78,56 @@
   "all_stoichiometric": true,
   "d3_min_J_m2": 0.1117,
   "d3_max_J_m2": 0.1647
+ },
+ "qmof-36b3041": {
+  "table": "undefined: gamma <= 0 for {100} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
+  "chgnet": {
+   "habit": "undefined: gamma <= 0 for {100}",
+   "gamma": {
+    "{100}": -0.2292,
+    "{011}": 0.0627,
+    "{001}": 0.0747,
+    "{110}": 0.125
+   }
+  },
+  "chgnet_d3": {
+   "habit": "undefined: gamma <= 0 for {100}",
+   "gamma": {
+    "{100}": -0.0358,
+    "{011}": 0.2277,
+    "{001}": 0.231,
+    "{110}": 0.3224
+   }
+  },
+  "slabs_corrected": 15,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.1442,
+  "d3_max_J_m2": 0.1977
+ },
+ "qmof-46a3716": {
+  "table": "undefined: gamma <= 0 for {100} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
+  "chgnet": {
+   "habit": "undefined: gamma <= 0 for {100}",
+   "gamma": {
+    "{100}": -0.0331,
+    "{001}": 0.2956,
+    "{11̅1}": 0.2172
+   }
+  },
+  "chgnet_d3": {
+   "habit": "plate: {100} 50%, {11̅1} 42%, {001} 8%",
+   "gamma": {
+    "{100}": 0.1789,
+    "{001}": 0.4021,
+    "{11̅1}": 0.3561
+   }
+  },
+  "slabs_corrected": 5,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.101,
+  "d3_max_J_m2": 0.212
  },
  "qmof-6810890": {
   "table": "undefined: gamma <= 0 for {001},{011},{010} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
@@ -131,6 +207,34 @@
   "d3_min_J_m2": 0.0358,
   "d3_max_J_m2": 0.1154
  },
+ "qmof-871da53": {
+  "table": "undefined: gamma <= 0 for {001} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
+  "chgnet": {
+   "habit": "undefined: gamma <= 0 for {001}",
+   "gamma": {
+    "{001}": -0.0479,
+    "{100}": 0.1293,
+    "{10̅1}": 0.1771,
+    "{101}": 0.1132,
+    "{011}": 0.1155
+   }
+  },
+  "chgnet_d3": {
+   "habit": "plate: {001} 63%, {011} 18%, {101} 10%",
+   "gamma": {
+    "{001}": 0.0555,
+    "{100}": 0.221,
+    "{10̅1}": 0.2603,
+    "{101}": 0.1965,
+    "{011}": 0.2143
+   }
+  },
+  "slabs_corrected": 11,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0738,
+  "d3_max_J_m2": 0.1034
+ },
  "qmof-905ce17": {
   "table": "undefined: gamma <= 0 for {001} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
   "chgnet": {
@@ -183,6 +287,32 @@
   "d3_min_J_m2": 0.1099,
   "d3_max_J_m2": 0.209
  },
+ "qmof-bf537e0": {
+  "table": "undefined: gamma <= 0 for {010},{100} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
+  "chgnet": {
+   "habit": "undefined: gamma <= 0 for {010},{100}",
+   "gamma": {
+    "{001}": 0.0034,
+    "{010}": -0.0123,
+    "{100}": -0.0168,
+    "{1̅10}": 0.0127
+   }
+  },
+  "chgnet_d3": {
+   "habit": "plate: {100} 39%, {010} 32%, {001} 28%",
+   "gamma": {
+    "{001}": 0.1178,
+    "{010}": 0.0982,
+    "{100}": 0.082,
+    "{1̅10}": 0.1552
+   }
+  },
+  "slabs_corrected": 17,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0778,
+  "d3_max_J_m2": 0.1425
+ },
  "qmof-ccded81": {
   "table": "undefined: gamma <= 0 for {001},{010},{011} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
   "chgnet": {
@@ -208,6 +338,58 @@
   "all_stoichiometric": true,
   "d3_min_J_m2": 0.0997,
   "d3_max_J_m2": 0.1703
+ },
+ "qmof-d22ccb0": {
+  "table": "undefined: gamma <= 0 for {001},{010} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
+  "chgnet": {
+   "habit": "undefined: gamma <= 0 for {001},{010}",
+   "gamma": {
+    "{001}": -0.0209,
+    "{010}": -0.0183,
+    "{1̅10}": 0.0661,
+    "{10̅1}": 0.116
+   }
+  },
+  "chgnet_d3": {
+   "habit": "needle/rod: {001} 43%, {010} 26%, {1̅10} 23%",
+   "gamma": {
+    "{001}": 0.0789,
+    "{010}": 0.1161,
+    "{1̅10}": 0.1266,
+    "{10̅1}": 0.1778
+   }
+  },
+  "slabs_corrected": 23,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0218,
+  "d3_max_J_m2": 0.1474
+ },
+ "qmof-d724ac4": {
+  "table": "undefined: gamma <= 0 for {100} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
+  "chgnet": {
+   "habit": "undefined: gamma <= 0 for {100}",
+   "gamma": {
+    "{011}": 0.0873,
+    "{100}": -0.0005,
+    "{001}": 0.0022,
+    "{11̅1}": 0.1287
+   }
+  },
+  "chgnet_d3": {
+   "habit": "needle/rod: {100} 46%, {001} 30%, {011} 24%",
+   "gamma": {
+    "{011}": 0.1811,
+    "{100}": 0.0803,
+    "{001}": 0.1019,
+    "{11̅1}": 0.2399
+   }
+  },
+  "slabs_corrected": 20,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0808,
+  "d3_max_J_m2": 0.168
  },
  "qmof-fa3b974": {
   "table": "undefined: gamma <= 0 for {110} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
@@ -262,6 +444,60 @@
   "all_stoichiometric": true,
   "d3_min_J_m2": 0.0284,
   "d3_max_J_m2": 0.1272
+ },
+ "qmof-09a1847": {
+  "table": "block/prism: {10̅1} 41%, {01̅1} 23%, {001} 18%",
+  "chgnet": {
+   "habit": "block/prism: {10̅1} 41%, {01̅1} 23%, {001} 18%",
+   "gamma": {
+    "{001}": 0.4095,
+    "{010}": 0.3774,
+    "{01̅1}": 0.3121,
+    "{10̅1}": 0.2587
+   }
+  },
+  "chgnet_d3": {
+   "habit": "block/prism: {10̅1} 37%, {01̅1} 24%, {010} 19%",
+   "gamma": {
+    "{001}": 0.5625,
+    "{010}": 0.5046,
+    "{01̅1}": 0.4273,
+    "{10̅1}": 0.4159
+   }
+  },
+  "slabs_corrected": 12,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.1152,
+  "d3_max_J_m2": 0.1857
+ },
+ "qmof-0ee370f": {
+  "table": "needle/rod: {010} 47%, {001} 32%, {100} 21%",
+  "chgnet": {
+   "habit": "needle/rod: {010} 47%, {001} 32%, {100} 21%",
+   "gamma": {
+    "{001}": 0.1914,
+    "{010}": 0.1293,
+    "{011}": 0.2784,
+    "{01̅1}": 0.2262,
+    "{100}": 0.2866
+   }
+  },
+  "chgnet_d3": {
+   "habit": "needle/rod: {010} 37%, {001} 30%, {100} 26%",
+   "gamma": {
+    "{001}": 0.2957,
+    "{010}": 0.2435,
+    "{011}": 0.3766,
+    "{01̅1}": 0.331,
+    "{100}": 0.3936
+   }
+  },
+  "slabs_corrected": 17,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0631,
+  "d3_max_J_m2": 0.1142
  },
  "qmof-121154f": {
   "table": "needle/rod: {001} 28%, {100} 26%, {01̅1} 25%",
@@ -341,6 +577,34 @@
   "d3_min_J_m2": 0.1314,
   "d3_max_J_m2": 0.1684
  },
+ "qmof-190ac36": {
+  "table": "lath: {01̅1} 50%, {011} 31%, {100} 14%",
+  "chgnet": {
+   "habit": "lath: {01̅1} 50%, {011} 31%, {100} 14%",
+   "gamma": {
+    "{001}": 0.7866,
+    "{010}": 0.3876,
+    "{01̅1}": 0.2518,
+    "{011}": 0.3938,
+    "{100}": 0.923
+   }
+  },
+  "chgnet_d3": {
+   "habit": "needle/rod: {01̅1} 44%, {011} 30%, {100} 17%",
+   "gamma": {
+    "{001}": 0.935,
+    "{010}": 0.4869,
+    "{01̅1}": 0.3648,
+    "{011}": 0.5099,
+    "{100}": 1.0406
+   }
+  },
+  "slabs_corrected": 8,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0896,
+  "d3_max_J_m2": 0.1483
+ },
  "qmof-1a0cf71": {
   "table": "needle/rod: {111} 49%, {11̅1} 26%, {010} 26%",
   "chgnet": {
@@ -367,6 +631,58 @@
   "d3_min_J_m2": 0.0952,
   "d3_max_J_m2": 0.1358
  },
+ "qmof-1c23440": {
+  "table": "lath: {001} 50%, {100} 27%, {110} 23%",
+  "chgnet": {
+   "habit": "lath: {001} 50%, {100} 27%, {110} 23%",
+   "gamma": {
+    "{100}": 0.0887,
+    "{001}": 0.054,
+    "{10̅1}": 0.1445,
+    "{110}": 0.1344
+   }
+  },
+  "chgnet_d3": {
+   "habit": "block/prism: {110} 39%, {001} 25%, {10̅1} 21%",
+   "gamma": {
+    "{100}": 0.2608,
+    "{001}": 0.2138,
+    "{10̅1}": 0.2175,
+    "{110}": 0.2371
+   }
+  },
+  "slabs_corrected": 19,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0412,
+  "d3_max_J_m2": 0.1721
+ },
+ "qmof-1c7a916": {
+  "table": "needle/rod: {010} 51%, {100} 28%, {101} 11%",
+  "chgnet": {
+   "habit": "needle/rod: {010} 51%, {100} 28%, {101} 11%",
+   "gamma": {
+    "{001}": 0.2938,
+    "{010}": 0.0872,
+    "{100}": 0.1319,
+    "{101}": 0.2239
+   }
+  },
+  "chgnet_d3": {
+   "habit": "needle/rod: {010} 45%, {100} 27%, {101} 14%",
+   "gamma": {
+    "{001}": 0.4534,
+    "{010}": 0.21,
+    "{100}": 0.2671,
+    "{101}": 0.3641
+   }
+  },
+  "slabs_corrected": 19,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.1035,
+  "d3_max_J_m2": 0.1596
+ },
  "qmof-1dacdd7": {
   "table": "lath: {100} 69%, {010} 20%, {001} 10%",
   "chgnet": {
@@ -392,6 +708,32 @@
   "all_stoichiometric": true,
   "d3_min_J_m2": 0.0169,
   "d3_max_J_m2": 0.1953
+ },
+ "qmof-2408284": {
+  "table": "plate: {111} 96%, {001} 4%, {010} 0%",
+  "chgnet": {
+   "habit": "plate: {111} 96%, {001} 4%, {010} 0%",
+   "gamma": {
+    "{001}": 0.6163,
+    "{101}": 0.3766,
+    "{111}": 0.2583,
+    "{010}": 0.4532
+   }
+  },
+  "chgnet_d3": {
+   "habit": "plate: {111} 88%, {001} 8%, {010} 4%",
+   "gamma": {
+    "{001}": 0.7465,
+    "{101}": 0.5227,
+    "{111}": 0.3998,
+    "{010}": 0.5409
+   }
+  },
+  "slabs_corrected": 16,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0774,
+  "d3_max_J_m2": 0.1462
  },
  "qmof-275dcce": {
   "table": "needle/rod: {100} 38%, {001} 36%, {010} 24%",
@@ -473,6 +815,192 @@
   "d3_min_J_m2": 0.0582,
   "d3_max_J_m2": 0.1424
  },
+ "qmof-317089d": {
+  "table": "needle/rod: {011} 55%, {10̅1} 38%, {001} 5%",
+  "chgnet": {
+   "habit": "needle/rod: {011} 55%, {10̅1} 38%, {001} 5%",
+   "gamma": {
+    "{001}": 0.1784,
+    "{100}": 0.3432,
+    "{10̅1}": 0.0831,
+    "{101}": 0.2125,
+    "{011}": 0.098
+   }
+  },
+  "chgnet_d3": {
+   "habit": "needle/rod: {011} 47%, {10̅1} 34%, {001} 15%",
+   "gamma": {
+    "{001}": 0.2866,
+    "{100}": 0.5691,
+    "{10̅1}": 0.2248,
+    "{101}": 0.411,
+    "{011}": 0.2369
+   }
+  },
+  "slabs_corrected": 13,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.1082,
+  "d3_max_J_m2": 0.4127
+ },
+ "qmof-34facea": {
+  "table": "block/prism: {110} 48%, {011} 27%, {001} 25%",
+  "chgnet": {
+   "habit": "block/prism: {110} 48%, {011} 27%, {001} 25%",
+   "gamma": {
+    "{001}": 0.1317,
+    "{011}": 0.128,
+    "{010}": 0.1549,
+    "{110}": 0.1115
+   }
+  },
+  "chgnet_d3": {
+   "habit": "block/prism: {110} 43%, {011} 32%, {001} 25%",
+   "gamma": {
+    "{001}": 0.2091,
+    "{011}": 0.1953,
+    "{010}": 0.2239,
+    "{110}": 0.1973
+   }
+  },
+  "slabs_corrected": 20,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.02,
+  "d3_max_J_m2": 0.0866
+ },
+ "qmof-3b2f138": {
+  "table": "lath: {011} 86%, {110} 14%",
+  "chgnet": {
+   "habit": "lath: {011} 86%, {110} 14%",
+   "gamma": {
+    "{010}": 0.201,
+    "{011}": 0.0404,
+    "{100}": 0.1515,
+    "{110}": 0.1439
+   }
+  },
+  "chgnet_d3": {
+   "habit": "plate: {011} 65%, {100} 15%, {110} 14%",
+   "gamma": {
+    "{010}": 0.4054,
+    "{011}": 0.1866,
+    "{100}": 0.285,
+    "{110}": 0.3186
+   }
+  },
+  "slabs_corrected": 10,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.1335,
+  "d3_max_J_m2": 0.2403
+ },
+ "qmof-3dfbcbd": {
+  "table": "plate: {100} 49%, {011} 48%, {010} 3%",
+  "chgnet": {
+   "habit": "plate: {100} 49%, {011} 48%, {010} 3%",
+   "gamma": {
+    "{001}": 0.5383,
+    "{010}": 0.4706,
+    "{100}": 0.1943,
+    "{011}": 0.3634
+   }
+  },
+  "chgnet_d3": {
+   "habit": "block/prism: {011} 52%, {100} 45%, {010} 3%",
+   "gamma": {
+    "{001}": 0.5887,
+    "{010}": 0.5183,
+    "{100}": 0.2504,
+    "{011}": 0.4042
+   }
+  },
+  "slabs_corrected": 6,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0301,
+  "d3_max_J_m2": 0.0562
+ },
+ "qmof-475ad16": {
+  "table": "lath: {010} 56%, {01̅1} 34%, {100} 10%",
+  "chgnet": {
+   "habit": "lath: {010} 56%, {01̅1} 34%, {100} 10%",
+   "gamma": {
+    "{001}": 0.1794,
+    "{010}": 0.0533,
+    "{01̅1}": 0.087,
+    "{100}": 0.2834
+   }
+  },
+  "chgnet_d3": {
+   "habit": "lath: {010} 47%, {01̅1} 30%, {100} 16%",
+   "gamma": {
+    "{001}": 0.2392,
+    "{010}": 0.1066,
+    "{01̅1}": 0.158,
+    "{100}": 0.3459
+   }
+  },
+  "slabs_corrected": 18,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0306,
+  "d3_max_J_m2": 0.071
+ },
+ "qmof-486f508": {
+  "table": "plate: {010} 83%, {100} 9%, {001} 8%",
+  "chgnet": {
+   "habit": "plate: {010} 83%, {100} 9%, {001} 8%",
+   "gamma": {
+    "{001}": 0.0237,
+    "{010}": 0.0022,
+    "{011}": 0.2172,
+    "{01̅1}": 0.1805,
+    "{100}": 0.0195
+   }
+  },
+  "chgnet_d3": {
+   "habit": "block/prism: {010} 42%, {100} 30%, {001} 28%",
+   "gamma": {
+    "{001}": 0.1543,
+    "{010}": 0.1036,
+    "{011}": 0.3476,
+    "{01̅1}": 0.3125,
+    "{100}": 0.1423
+   }
+  },
+  "slabs_corrected": 31,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.1014,
+  "d3_max_J_m2": 0.1661
+ },
+ "qmof-4930668": {
+  "table": "plate: {010} 77%, {100} 10%, {01̅1} 7%",
+  "chgnet": {
+   "habit": "plate: {010} 77%, {100} 10%, {01̅1} 7%",
+   "gamma": {
+    "{001}": 0.2523,
+    "{010}": 0.0354,
+    "{01̅1}": 0.233,
+    "{100}": 0.2747
+   }
+  },
+  "chgnet_d3": {
+   "habit": "plate: {010} 64%, {100} 17%, {01̅1} 10%",
+   "gamma": {
+    "{001}": 0.3285,
+    "{010}": 0.0812,
+    "{01̅1}": 0.3029,
+    "{100}": 0.335
+   }
+  },
+  "slabs_corrected": 14,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0458,
+  "d3_max_J_m2": 0.1178
+ },
  "qmof-4b3dce4": {
   "table": "lath: {01̅1} 41%, {100} 34%, {001} 24%",
   "chgnet": {
@@ -501,6 +1029,84 @@
   "d3_min_J_m2": 0.0458,
   "d3_max_J_m2": 0.1279
  },
+ "qmof-4c113e7": {
+  "table": "plate: {110} 62%, {001} 25%, {11̅1} 9%",
+  "chgnet": {
+   "habit": "plate: {110} 62%, {001} 25%, {11̅1} 9%",
+   "gamma": {
+    "{001}": 0.1311,
+    "{011}": 0.1712,
+    "{110}": 0.1104,
+    "{11̅1}": 0.1506
+   }
+  },
+  "chgnet_d3": {
+   "habit": "block/prism: {110} 52%, {001} 24%, {11̅1} 14%",
+   "gamma": {
+    "{001}": 0.2401,
+    "{011}": 0.2982,
+    "{110}": 0.2296,
+    "{11̅1}": 0.2752
+   }
+  },
+  "slabs_corrected": 23,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.108,
+  "d3_max_J_m2": 0.1492
+ },
+ "qmof-4d6534c": {
+  "table": "block/prism: {111} 79%, {100} 14%, {110} 7%",
+  "chgnet": {
+   "habit": "block/prism: {111} 79%, {100} 14%, {110} 7%",
+   "gamma": {
+    "{110}": 0.0364,
+    "{111}": 0.0282,
+    "{010}": 0.0704,
+    "{100}": 0.0284
+   }
+  },
+  "chgnet_d3": {
+   "habit": "block/prism: {111} 64%, {100} 17%, {110} 12%",
+   "gamma": {
+    "{110}": 0.1655,
+    "{111}": 0.1515,
+    "{010}": 0.1814,
+    "{100}": 0.1369
+   }
+  },
+  "slabs_corrected": 19,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.071,
+  "d3_max_J_m2": 0.1613
+ },
+ "qmof-4dab847": {
+  "table": "needle/rod: {011} 53%, {010} 34%, {110} 13%",
+  "chgnet": {
+   "habit": "needle/rod: {011} 53%, {010} 34%, {110} 13%",
+   "gamma": {
+    "{010}": 0.0129,
+    "{011}": 0.0127,
+    "{100}": 0.0608,
+    "{110}": 0.0451
+   }
+  },
+  "chgnet_d3": {
+   "habit": "needle/rod: {011} 42%, {010} 24%, {110} 21%",
+   "gamma": {
+    "{010}": 0.1566,
+    "{011}": 0.1486,
+    "{100}": 0.1683,
+    "{110}": 0.1763
+   }
+  },
+  "slabs_corrected": 14,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.1075,
+  "d3_max_J_m2": 0.1725
+ },
  "qmof-4efa4ac": {
   "table": "needle/rod: {011} 30%, {001} 28%, {100} 24%",
   "chgnet": {
@@ -526,6 +1132,32 @@
   "all_stoichiometric": true,
   "d3_min_J_m2": 0.077,
   "d3_max_J_m2": 0.1708
+ },
+ "qmof-53c5c03": {
+  "table": "plate: {001} 33%, {110} 23%, {100} 22%",
+  "chgnet": {
+   "habit": "plate: {001} 33%, {110} 23%, {100} 22%",
+   "gamma": {
+    "{001}": 0.0855,
+    "{110}": 0.1401,
+    "{11̅1}": 0.1338,
+    "{100}": 0.1107
+   }
+  },
+  "chgnet_d3": {
+   "habit": "block/prism: {100} 30%, {11̅1} 26%, {110} 24%",
+   "gamma": {
+    "{001}": 0.2038,
+    "{110}": 0.2372,
+    "{11̅1}": 0.2407,
+    "{100}": 0.1655
+   }
+  },
+  "slabs_corrected": 26,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0248,
+  "d3_max_J_m2": 0.1183
  },
  "qmof-56e9544": {
   "table": "needle/rod: {100} 46%, {011} 32%, {010} 17%",
@@ -553,6 +1185,32 @@
   "d3_min_J_m2": 0.0833,
   "d3_max_J_m2": 0.206
  },
+ "qmof-5c218b6": {
+  "table": "needle/rod: {110} 61%, {101} 29%, {100} 10%",
+  "chgnet": {
+   "habit": "needle/rod: {110} 61%, {101} 29%, {100} 10%",
+   "gamma": {
+    "{110}": 0.1114,
+    "{100}": 0.1424,
+    "{101}": 0.1762,
+    "{001}": 0.2661
+   }
+  },
+  "chgnet_d3": {
+   "habit": "block/prism: {110} 38%, {101} 36%, {100} 26%",
+   "gamma": {
+    "{110}": 0.23,
+    "{100}": 0.2421,
+    "{101}": 0.2808,
+    "{001}": 0.3582
+   }
+  },
+  "slabs_corrected": 23,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0721,
+  "d3_max_J_m2": 0.1187
+ },
  "qmof-614fa01": {
   "table": "plate: {011} 40%, {111} 30%, {010} 30%",
   "chgnet": {
@@ -578,6 +1236,84 @@
   "all_stoichiometric": true,
   "d3_min_J_m2": 0.1253,
   "d3_max_J_m2": 0.1671
+ },
+ "qmof-631229e": {
+  "table": "plate: {001} 48%, {011} 31%, {100} 20%",
+  "chgnet": {
+   "habit": "plate: {001} 48%, {011} 31%, {100} 20%",
+   "gamma": {
+    "{001}": 0.1547,
+    "{010}": 0.9673,
+    "{01̅1}": 1.4646,
+    "{011}": 0.2388,
+    "{100}": 0.369
+   }
+  },
+  "chgnet_d3": {
+   "habit": "plate: {001} 40%, {011} 35%, {100} 26%",
+   "gamma": {
+    "{001}": 0.2866,
+    "{010}": 1.0481,
+    "{01̅1}": 1.5282,
+    "{011}": 0.3284,
+    "{100}": 0.4441
+   }
+  },
+  "slabs_corrected": 10,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": -0.0568,
+  "d3_max_J_m2": 0.1319
+ },
+ "qmof-691b73e": {
+  "table": "block/prism: {100} 61%, {101} 39%",
+  "chgnet": {
+   "habit": "block/prism: {100} 61%, {101} 39%",
+   "gamma": {
+    "{2̅10}": 0.507,
+    "{100}": 0.3872,
+    "{101}": 0.3936
+   }
+  },
+  "chgnet_d3": {
+   "habit": "block/prism: {100} 64%, {101} 36%",
+   "gamma": {
+    "{2̅10}": 0.5186,
+    "{100}": 0.4131,
+    "{101}": 0.4545
+   }
+  },
+  "slabs_corrected": 4,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0116,
+  "d3_max_J_m2": 0.061
+ },
+ "qmof-6977d9d": {
+  "table": "lath: {01̅1} 61%, {100} 21%, {001} 12%",
+  "chgnet": {
+   "habit": "lath: {01̅1} 61%, {100} 21%, {001} 12%",
+   "gamma": {
+    "{001}": 0.0716,
+    "{010}": 0.0747,
+    "{100}": 0.058,
+    "{01̅1}": 0.0188
+   }
+  },
+  "chgnet_d3": {
+   "habit": "plate: {01̅1} 33%, {100} 30%, {001} 21%",
+   "gamma": {
+    "{001}": 0.1931,
+    "{010}": 0.2087,
+    "{100}": 0.1954,
+    "{01̅1}": 0.1355
+   }
+  },
+  "slabs_corrected": 9,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0548,
+  "d3_max_J_m2": 0.1374
  },
  "qmof-6af5d3b": {
   "table": "lath: {001} 47%, {01̅1} 42%, {100} 11%",
@@ -685,6 +1421,32 @@
   "d3_min_J_m2": 0.0769,
   "d3_max_J_m2": 0.1516
  },
+ "qmof-6fd2462": {
+  "table": "needle/rod: {011} 79%, {100} 21%",
+  "chgnet": {
+   "habit": "needle/rod: {011} 79%, {100} 21%",
+   "gamma": {
+    "{010}": 0.1889,
+    "{011}": 0.1405,
+    "{100}": 0.2632,
+    "{001}": 0.2368
+   }
+  },
+  "chgnet_d3": {
+   "habit": "plate: {011} 72%, {100} 24%, {001} 4%",
+   "gamma": {
+    "{010}": 0.238,
+    "{011}": 0.1806,
+    "{100}": 0.2946,
+    "{001}": 0.2746
+   }
+  },
+  "slabs_corrected": 12,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.008,
+  "d3_max_J_m2": 0.0551
+ },
  "qmof-7983067": {
   "table": "needle/rod: {111} 82%, {11̅1} 18%",
   "chgnet": {
@@ -708,6 +1470,34 @@
   "all_stoichiometric": true,
   "d3_min_J_m2": 0.0694,
   "d3_max_J_m2": 0.1502
+ },
+ "qmof-7c56a75": {
+  "table": "block/prism: {100} 42%, {010} 30%, {001} 25%",
+  "chgnet": {
+   "habit": "block/prism: {100} 42%, {010} 30%, {001} 25%",
+   "gamma": {
+    "{001}": 0.1917,
+    "{010}": 0.1591,
+    "{011}": 0.2245,
+    "{01̅1}": 0.262,
+    "{100}": 0.1215
+   }
+  },
+  "chgnet_d3": {
+   "habit": "block/prism: {100} 37%, {010} 29%, {001} 21%",
+   "gamma": {
+    "{001}": 0.3155,
+    "{010}": 0.224,
+    "{011}": 0.2868,
+    "{01̅1}": 0.3392,
+    "{100}": 0.229
+   }
+  },
+  "slabs_corrected": 21,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0539,
+  "d3_max_J_m2": 0.1534
  },
  "qmof-803cdbb": {
   "table": "needle/rod: {011} 73%, {11̅1} 26%, {100} 0%",
@@ -734,6 +1524,32 @@
   "all_stoichiometric": true,
   "d3_min_J_m2": 0.0422,
   "d3_max_J_m2": 0.2001
+ },
+ "qmof-807e547": {
+  "table": "needle/rod: {111} 58%, {110} 20%, {11̅1} 18%",
+  "chgnet": {
+   "habit": "needle/rod: {111} 58%, {110} 20%, {11̅1} 18%",
+   "gamma": {
+    "{110}": 0.1898,
+    "{11̅1}": 0.2502,
+    "{100}": 0.2566,
+    "{111}": 0.1419
+   }
+  },
+  "chgnet_d3": {
+   "habit": "needle/rod: {111} 49%, {110} 23%, {11̅1} 19%",
+   "gamma": {
+    "{110}": 0.2896,
+    "{11̅1}": 0.3805,
+    "{100}": 0.3389,
+    "{111}": 0.2451
+   }
+  },
+  "slabs_corrected": 14,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0635,
+  "d3_max_J_m2": 0.1302
  },
  "qmof-872b235": {
   "table": "plate: {011} 43%, {01̅1} 34%, {100} 23%",
@@ -762,6 +1578,60 @@
   "all_stoichiometric": true,
   "d3_min_J_m2": 0.0656,
   "d3_max_J_m2": 0.1702
+ },
+ "qmof-877774d": {
+  "table": "needle/rod: {100} 44%, {001} 31%, {010} 23%",
+  "chgnet": {
+   "habit": "needle/rod: {100} 44%, {001} 31%, {010} 23%",
+   "gamma": {
+    "{001}": 0.4526,
+    "{010}": 0.5997,
+    "{011}": 1.0719,
+    "{01̅1}": 0.7071,
+    "{100}": 0.3359
+   }
+  },
+  "chgnet_d3": {
+   "habit": "block/prism: {100} 39%, {001} 31%, {010} 26%",
+   "gamma": {
+    "{001}": 0.6154,
+    "{010}": 0.6924,
+    "{011}": 1.2002,
+    "{01̅1}": 0.8227,
+    "{100}": 0.523
+   }
+  },
+  "slabs_corrected": 8,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0647,
+  "d3_max_J_m2": 0.1871
+ },
+ "qmof-8928501": {
+  "table": "plate: {001} 39%, {100} 33%, {010} 25%",
+  "chgnet": {
+   "habit": "plate: {001} 39%, {100} 33%, {010} 25%",
+   "gamma": {
+    "{001}": 0.1597,
+    "{010}": 0.2387,
+    "{01̅1}": 0.3271,
+    "{100}": 0.1943
+   }
+  },
+  "chgnet_d3": {
+   "habit": "block/prism: {100} 36%, {001} 33%, {010} 22%",
+   "gamma": {
+    "{001}": 0.2424,
+    "{010}": 0.3081,
+    "{01̅1}": 0.3805,
+    "{100}": 0.2521
+   }
+  },
+  "slabs_corrected": 24,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0466,
+  "d3_max_J_m2": 0.1478
  },
  "qmof-8c44268": {
   "table": "plate: {01̅1} 49%, {100} 21%, {001} 18%",
@@ -843,6 +1713,58 @@
   "d3_min_J_m2": 0.0531,
   "d3_max_J_m2": 0.1376
  },
+ "qmof-98440a2": {
+  "table": "block/prism: {010} 35%, {100} 31%, {001} 29%",
+  "chgnet": {
+   "habit": "block/prism: {010} 35%, {100} 31%, {001} 29%",
+   "gamma": {
+    "{001}": 0.1434,
+    "{010}": 0.1316,
+    "{100}": 0.1279,
+    "{10̅1}": 0.1825
+   }
+  },
+  "chgnet_d3": {
+   "habit": "block/prism: {010} 35%, {001} 29%, {100} 26%",
+   "gamma": {
+    "{001}": 0.2249,
+    "{010}": 0.2134,
+    "{100}": 0.2226,
+    "{10̅1}": 0.2747
+   }
+  },
+  "slabs_corrected": 19,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0765,
+  "d3_max_J_m2": 0.1639
+ },
+ "qmof-996950f": {
+  "table": "block/prism: {11̅1} 74%, {100} 26%",
+  "chgnet": {
+   "habit": "block/prism: {11̅1} 74%, {100} 26%",
+   "gamma": {
+    "{100}": 0.1491,
+    "{110}": 0.1929,
+    "{11̅1}": 0.1046,
+    "{111}": 0.1834
+   }
+  },
+  "chgnet_d3": {
+   "habit": "block/prism: {11̅1} 64%, {100} 27%, {111} 8%",
+   "gamma": {
+    "{100}": 0.2361,
+    "{110}": 0.3027,
+    "{11̅1}": 0.2042,
+    "{111}": 0.2821
+   }
+  },
+  "slabs_corrected": 27,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0701,
+  "d3_max_J_m2": 0.1747
+ },
  "qmof-9b31c46": {
   "table": "plate: {100} 43%, {010} 30%, {001} 26%",
   "chgnet": {
@@ -870,6 +1792,58 @@
   "all_stoichiometric": true,
   "d3_min_J_m2": 0.044,
   "d3_max_J_m2": 0.1714
+ },
+ "qmof-a00d7e9": {
+  "table": "lath: {10̅1} 96%, {010} 2%, {001} 1%",
+  "chgnet": {
+   "habit": "lath: {10̅1} 96%, {010} 2%, {001} 1%",
+   "gamma": {
+    "{001}": 0.1002,
+    "{010}": 0.0731,
+    "{01̅1}": 0.1268,
+    "{10̅1}": 0.0017
+   }
+  },
+  "chgnet_d3": {
+   "habit": "plate: {10̅1} 49%, {001} 23%, {010} 14%",
+   "gamma": {
+    "{001}": 0.1974,
+    "{010}": 0.2397,
+    "{01̅1}": 0.2332,
+    "{10̅1}": 0.1123
+   }
+  },
+  "slabs_corrected": 15,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.09,
+  "d3_max_J_m2": 0.1676
+ },
+ "qmof-a5d6bc4": {
+  "table": "lath: {010} 50%, {001} 34%, {11̅1} 16%",
+  "chgnet": {
+   "habit": "lath: {010} 50%, {001} 34%, {11̅1} 16%",
+   "gamma": {
+    "{011}": 0.1567,
+    "{010}": 0.08,
+    "{11̅1}": 0.2733,
+    "{001}": 0.1237
+   }
+  },
+  "chgnet_d3": {
+   "habit": "needle/rod: {010} 36%, {001} 31%, {11̅1} 25%",
+   "gamma": {
+    "{011}": 0.3073,
+    "{010}": 0.2159,
+    "{11̅1}": 0.4097,
+    "{001}": 0.2521
+   }
+  },
+  "slabs_corrected": 19,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.1079,
+  "d3_max_J_m2": 0.1531
  },
  "qmof-ac29f9c": {
   "table": "lath: {100} 58%, {011} 24%, {01̅1} 11%",
@@ -925,6 +1899,32 @@
   "d3_min_J_m2": 0.0464,
   "d3_max_J_m2": 0.0714
  },
+ "qmof-b2c2ca4": {
+  "table": "needle/rod: {001} 42%, {010} 31%, {1̅10} 27%",
+  "chgnet": {
+   "habit": "needle/rod: {001} 42%, {010} 31%, {1̅10} 27%",
+   "gamma": {
+    "{001}": 0.0961,
+    "{010}": 0.1302,
+    "{100}": 0.3442,
+    "{1̅10}": 0.1471
+   }
+  },
+  "chgnet_d3": {
+   "habit": "needle/rod: {001} 40%, {010} 31%, {1̅10} 29%",
+   "gamma": {
+    "{001}": 0.1713,
+    "{010}": 0.2233,
+    "{100}": 0.4569,
+    "{1̅10}": 0.2339
+   }
+  },
+  "slabs_corrected": 12,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0752,
+  "d3_max_J_m2": 0.1126
+ },
  "qmof-b46dc41": {
   "table": "lath: {001} 90%, {010} 9%, {110} 1%",
   "chgnet": {
@@ -976,6 +1976,58 @@
   "all_stoichiometric": true,
   "d3_min_J_m2": 0.1162,
   "d3_max_J_m2": 0.1709
+ },
+ "qmof-c304ffc": {
+  "table": "plate: {01̅1} 42%, {100} 26%, {001} 24%",
+  "chgnet": {
+   "habit": "plate: {01̅1} 42%, {100} 26%, {001} 24%",
+   "gamma": {
+    "{001}": 0.1754,
+    "{100}": 0.2092,
+    "{010}": 0.2269,
+    "{01̅1}": 0.1113
+   }
+  },
+  "chgnet_d3": {
+   "habit": "plate: {100} 31%, {01̅1} 31%, {001} 23%",
+   "gamma": {
+    "{001}": 0.296,
+    "{100}": 0.3082,
+    "{010}": 0.3358,
+    "{01̅1}": 0.2385
+   }
+  },
+  "slabs_corrected": 12,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0869,
+  "d3_max_J_m2": 0.1272
+ },
+ "qmof-c93d7b2": {
+  "table": "plate: {001} 62%, {110} 22%, {100} 15%",
+  "chgnet": {
+   "habit": "plate: {001} 62%, {110} 22%, {100} 15%",
+   "gamma": {
+    "{100}": 0.0451,
+    "{110}": 0.0535,
+    "{11̅1}": 0.086,
+    "{001}": 0.0151
+   }
+  },
+  "chgnet_d3": {
+   "habit": "block/prism: {110} 43%, {001} 36%, {100} 21%",
+   "gamma": {
+    "{100}": 0.1362,
+    "{110}": 0.1347,
+    "{11̅1}": 0.1872,
+    "{001}": 0.1176
+   }
+  },
+  "slabs_corrected": 25,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0812,
+  "d3_max_J_m2": 0.1158
  },
  "qmof-c9bb6d6": {
   "table": "lath: {011} 41%, {010} 30%, {100} 29%",
@@ -1031,6 +2083,32 @@
   "d3_min_J_m2": 0.0916,
   "d3_max_J_m2": 0.1807
  },
+ "qmof-d135d88": {
+  "table": "plate: {011} 64%, {110} 27%, {11̅1} 9%",
+  "chgnet": {
+   "habit": "plate: {011} 64%, {110} 27%, {11̅1} 9%",
+   "gamma": {
+    "{100}": 0.2883,
+    "{011}": 0.1567,
+    "{11̅1}": 0.2908,
+    "{110}": 0.2293
+   }
+  },
+  "chgnet_d3": {
+   "habit": "block/prism: {011} 58%, {11̅1} 20%, {110} 16%",
+   "gamma": {
+    "{100}": 0.3972,
+    "{011}": 0.2733,
+    "{11̅1}": 0.3959,
+    "{110}": 0.3697
+   }
+  },
+  "slabs_corrected": 19,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0993,
+  "d3_max_J_m2": 0.161
+ },
  "qmof-d17d6a6": {
   "table": "block/prism: {011} 64%, {100} 36%, {110} 1%",
   "chgnet": {
@@ -1057,6 +2135,32 @@
   "d3_min_J_m2": 0.0771,
   "d3_max_J_m2": 0.1761
  },
+ "qmof-d1c9be5": {
+  "table": "lath: {100} 58%, {001} 29%, {011} 13%",
+  "chgnet": {
+   "habit": "lath: {100} 58%, {001} 29%, {011} 13%",
+   "gamma": {
+    "{100}": 0.0065,
+    "{011}": 0.0324,
+    "{001}": 0.0118,
+    "{11̅1}": 0.0326
+   }
+  },
+  "chgnet_d3": {
+   "habit": "block/prism: {100} 32%, {011} 30%, {001} 21%",
+   "gamma": {
+    "{100}": 0.1057,
+    "{011}": 0.1413,
+    "{001}": 0.1386,
+    "{11̅1}": 0.1525
+   }
+  },
+  "slabs_corrected": 4,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0992,
+  "d3_max_J_m2": 0.1268
+ },
  "qmof-d73f9b2": {
   "table": "plate: {110} 65%, {011} 30%, {010} 4%",
   "chgnet": {
@@ -1082,6 +2186,60 @@
   "all_stoichiometric": true,
   "d3_min_J_m2": 0.0837,
   "d3_max_J_m2": 0.1365
+ },
+ "qmof-dc83d41": {
+  "table": "plate: {001} 39%, {01̅1} 33%, {10̅1} 28%",
+  "chgnet": {
+   "habit": "plate: {001} 39%, {01̅1} 33%, {10̅1} 28%",
+   "gamma": {
+    "{001}": 0.1829,
+    "{010}": 0.4651,
+    "{01̅1}": 0.2202,
+    "{10̅1}": 0.2568
+   }
+  },
+  "chgnet_d3": {
+   "habit": "plate: {001} 36%, {01̅1} 35%, {10̅1} 29%",
+   "gamma": {
+    "{001}": 0.2973,
+    "{010}": 0.5738,
+    "{01̅1}": 0.3055,
+    "{10̅1}": 0.3738
+   }
+  },
+  "slabs_corrected": 16,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0402,
+  "d3_max_J_m2": 0.1241
+ },
+ "qmof-df87a37": {
+  "table": "lath: {010} 45%, {01̅1} 43%, {100} 12%",
+  "chgnet": {
+   "habit": "lath: {010} 45%, {01̅1} 43%, {100} 12%",
+   "gamma": {
+    "{001}": 0.4309,
+    "{010}": 0.0862,
+    "{01̅1}": 0.0907,
+    "{011}": 0.7185,
+    "{100}": 0.3382
+   }
+  },
+  "chgnet_d3": {
+   "habit": "plate: {01̅1} 48%, {010} 34%, {100} 18%",
+   "gamma": {
+    "{001}": 0.5361,
+    "{010}": 0.2468,
+    "{01̅1}": 0.1757,
+    "{011}": 0.83,
+    "{100}": 0.4533
+   }
+  },
+  "slabs_corrected": 10,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0645,
+  "d3_max_J_m2": 0.1606
  },
  "qmof-eb80ee4": {
   "table": "needle/rod: {111} 42%, {100} 39%, {001} 10%",
@@ -1162,6 +2320,32 @@
   "all_stoichiometric": true,
   "d3_min_J_m2": 0.0828,
   "d3_max_J_m2": 0.1451
+ },
+ "qmof-fd0958d": {
+  "table": "lath: {111} 64%, {11̅1} 23%, {110} 13%",
+  "chgnet": {
+   "habit": "lath: {111} 64%, {11̅1} 23%, {110} 13%",
+   "gamma": {
+    "{110}": 0.2727,
+    "{010}": 0.6325,
+    "{11̅1}": 0.2782,
+    "{111}": 0.1615
+   }
+  },
+  "chgnet_d3": {
+   "habit": "needle/rod: {111} 49%, {11̅1} 32%, {110} 17%",
+   "gamma": {
+    "{110}": 0.4216,
+    "{010}": 0.6974,
+    "{11̅1}": 0.3927,
+    "{111}": 0.3093
+   }
+  },
+  "slabs_corrected": 15,
+  "slabs_skipped": 0,
+  "all_stoichiometric": true,
+  "d3_min_J_m2": 0.0649,
+  "d3_max_J_m2": 0.1923
  },
  "qmof-fe2bc2d": {
   "table": "plate: {001} 36%, {010} 33%, {101} 31%",

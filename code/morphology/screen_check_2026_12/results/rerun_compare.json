@@ -1,48 +1,56 @@
 {
  "summary": {
-  "n": 48,
-  "in_rerun_list": 48,
+  "n": 95,
+  "in_rerun_list": 95,
   "old": {
-   "plate": 6,
-   "lath": 6,
-   "needle/rod": 5,
-   "undefined": 15,
-   "open": 8,
-   "failed": 3,
-   "block/prism": 4,
+   "plate": 11,
+   "failed": 5,
+   "needle/rod": 12,
+   "open": 17,
+   "lath": 12,
+   "undefined": 32,
+   "block/prism": 5,
    "not enough faces": 1
   },
   "new": {
-   "block/prism": 4,
-   "needle/rod": 12,
-   "undefined": 9,
-   "lath": 8,
-   "plate": 12,
-   "failed": 3
+   "block/prism": 11,
+   "failed": 5,
+   "needle/rod": 21,
+   "undefined": 16,
+   "lath": 18,
+   "plate": 24
   },
   "old_to_new": {
    "plate -> block/prism": 1,
+   "failed -> failed": 4,
+   "needle/rod -> block/prism": 2,
+   "open -> needle/rod": 4,
    "lath -> needle/rod": 4,
-   "needle/rod -> block/prism": 1,
-   "needle/rod -> needle/rod": 2,
-   "undefined -> undefined": 7,
-   "undefined -> needle/rod": 2,
-   "plate -> lath": 1,
-   "plate -> plate": 2,
+   "needle/rod -> needle/rod": 4,
+   "undefined -> undefined": 12,
+   "open -> lath": 5,
+   "undefined -> needle/rod": 6,
+   "needle/rod -> lath": 2,
+   "plate -> lath": 2,
+   "needle/rod -> plate": 2,
+   "plate -> plate": 5,
    "needle/rod -> undefined": 2,
-   "open -> needle/rod": 1,
-   "open -> lath": 3,
-   "failed -> failed": 2,
+   "lath -> block/prism": 2,
+   "lath -> undefined": 1,
+   "undefined -> lath": 6,
+   "open -> plate": 6,
+   "lath -> plate": 2,
+   "undefined -> plate": 7,
+   "undefined -> block/prism": 1,
    "plate -> needle/rod": 1,
    "block/prism -> plate": 1,
-   "undefined -> plate": 4,
+   "open -> block/prism": 2,
    "block/prism -> needle/rod": 1,
    "not enough faces -> needle/rod": 1,
-   "open -> plate": 4,
    "failed -> plate": 1,
-   "undefined -> lath": 2,
-   "lath -> lath": 2,
-   "block/prism -> block/prism": 2,
+   "block/prism -> block/prism": 3,
+   "lath -> lath": 3,
+   "plate -> undefined": 1,
    "plate -> failed": 1
   }
  },
@@ -55,6 +63,39 @@
    "new": "block/prism",
    "new_habit": "block/prism: {001} 36%, {010} 31%, {100} 28%",
    "bfdh": "needle/rod: {001} 38%, {010} 33%, {110} 28%",
+   "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-05dadc1",
+   "metals": "Al+Cd",
+   "crystal_system": "none",
+   "old": "failed",
+   "new": "failed",
+   "new_habit": "",
+   "bfdh": "",
+   "why_rerun": "first run failed",
+   "fail_reason": "RuntimeError: no slab could be cut and healed"
+  },
+  {
+   "id": "qmof-09a1847",
+   "metals": "Mo+Ni",
+   "crystal_system": "triclinic",
+   "old": "needle/rod",
+   "new": "block/prism",
+   "new_habit": "block/prism: {10̅1} 41%, {01̅1} 23%, {001} 18%",
+   "bfdh": "needle/rod: {001} 36%, {10̅1} 27%, {010} 26%",
+   "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-0ee370f",
+   "metals": "Ni+Zn",
+   "crystal_system": "triclinic",
+   "old": "open",
+   "new": "needle/rod",
+   "new_habit": "needle/rod: {010} 47%, {001} 32%, {100} 21%",
+   "bfdh": "block/prism: {001} 39%, {010} 30%, {100} 25%",
    "why_rerun": "faces or building blocks change with the corrected rules",
    "fail_reason": ""
   },
@@ -103,6 +144,17 @@
    "fail_reason": ""
   },
   {
+   "id": "qmof-190ac36",
+   "metals": "Co+V",
+   "crystal_system": "triclinic",
+   "old": "open",
+   "new": "lath",
+   "new_habit": "lath: {01̅1} 50%, {011} 31%, {100} 14%",
+   "bfdh": "block/prism: {100} 32%, {01̅1} 29%, {011} 29%",
+   "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
    "id": "qmof-1a0cf71",
    "metals": "Pb+U",
    "crystal_system": "monoclinic",
@@ -110,6 +162,28 @@
    "new": "needle/rod",
    "new_habit": "needle/rod: {111} 49%, {11̅1} 26%, {010} 26%",
    "bfdh": "needle/rod: {110} 38%, {11̅1} 34%, {010} 23%",
+   "why_rerun": "large-ion contacts not counted, or ligands/counter-ions removed",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-1c23440",
+   "metals": "Sn",
+   "crystal_system": "monoclinic",
+   "old": "needle/rod",
+   "new": "lath",
+   "new_habit": "lath: {001} 50%, {100} 27%, {110} 23%",
+   "bfdh": "plate: {110} 31%, {100} 30%, {001} 23%",
+   "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-1c7a916",
+   "metals": "Ba+Co",
+   "crystal_system": "triclinic",
+   "old": "undefined",
+   "new": "needle/rod",
+   "new_habit": "needle/rod: {010} 51%, {100} 28%, {101} 11%",
+   "bfdh": "block/prism: {010} 33%, {001} 32%, {100} 21%",
    "why_rerun": "large-ion contacts not counted, or ligands/counter-ions removed",
    "fail_reason": ""
   },
@@ -125,6 +199,28 @@
    "fail_reason": ""
   },
   {
+   "id": "qmof-2408284",
+   "metals": "Ba+Zn",
+   "crystal_system": "orthorhombic",
+   "old": "needle/rod",
+   "new": "plate",
+   "new_habit": "plate: {111} 96%, {001} 4%, {010} 0%",
+   "bfdh": "plate: {111} 36%, {101} 30%, {001} 20%",
+   "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-26d7235",
+   "metals": "Au+Sn",
+   "crystal_system": "monoclinic",
+   "old": "undefined",
+   "new": "undefined",
+   "new_habit": "undefined: gamma <= 0 for {010} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
+   "bfdh": "needle/rod: {110} 58%, {11̅1} 27%, {010} 14%",
+   "why_rerun": "bonds to C, P or halides not counted",
+   "fail_reason": ""
+  },
+  {
    "id": "qmof-275dcce",
    "metals": "Co+Nd",
    "crystal_system": "triclinic",
@@ -134,6 +230,17 @@
    "bfdh": "block/prism: {001} 38%, {010} 32%, {100} 31%",
    "why_rerun": "faces or building blocks change with the corrected rules",
    "fail_reason": ""
+  },
+  {
+   "id": "qmof-285f830",
+   "metals": "Ni+W",
+   "crystal_system": "none",
+   "old": "failed",
+   "new": "failed",
+   "new_habit": "",
+   "bfdh": "",
+   "why_rerun": "first run failed",
+   "fail_reason": "OutOfMemoryError: CUDA out of memory. Tried to allocate 58.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 30.81 MiB is free. Including non-PyTorch memory, this process has 14.53 GiB memory in use. Of the allocated memory 13.85 GiB is allocated by PyTorch, and 563.17 MiB is reserved by PyTo"
   },
   {
    "id": "qmof-2ae67fa",
@@ -169,6 +276,105 @@
    "fail_reason": ""
   },
   {
+   "id": "qmof-317089d",
+   "metals": "K",
+   "crystal_system": "monoclinic",
+   "old": "undefined",
+   "new": "needle/rod",
+   "new_habit": "needle/rod: {011} 55%, {10̅1} 38%, {001} 5%",
+   "bfdh": "plate: {001} 46%, {100} 26%, {011} 26%",
+   "why_rerun": "faces in one plane",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-34facea",
+   "metals": "Gd+Mn",
+   "crystal_system": "orthorhombic",
+   "old": "lath",
+   "new": "block/prism",
+   "new_habit": "block/prism: {110} 48%, {011} 27%, {001} 25%",
+   "bfdh": "needle/rod: {001} 41%, {011} 38%, {110} 21%",
+   "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-36b3041",
+   "metals": "Dy",
+   "crystal_system": "monoclinic",
+   "old": "lath",
+   "new": "undefined",
+   "new_habit": "undefined: gamma <= 0 for {100} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
+   "bfdh": "block/prism: {100} 39%, {011} 37%, {001} 17%",
+   "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-3b2f138",
+   "metals": "Tl",
+   "crystal_system": "monoclinic",
+   "old": "undefined",
+   "new": "lath",
+   "new_habit": "lath: {011} 86%, {110} 14%",
+   "bfdh": "plate: {011} 36%, {010} 35%, {100} 15%",
+   "why_rerun": "large-ion contacts not counted, or ligands/counter-ions removed",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-3dfbcbd",
+   "metals": "Fe+Pt",
+   "crystal_system": "orthorhombic",
+   "old": "plate",
+   "new": "plate",
+   "new_habit": "plate: {100} 49%, {011} 48%, {010} 3%",
+   "bfdh": "block/prism: {001} 34%, {010} 34%, {100} 32%",
+   "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-46a3716",
+   "metals": "Fe+Ni",
+   "crystal_system": "monoclinic",
+   "old": "undefined",
+   "new": "undefined",
+   "new_habit": "undefined: gamma <= 0 for {100} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
+   "bfdh": "block/prism: {110} 35%, {001} 32%, {100} 30%",
+   "why_rerun": "bonds to C, P or halides not counted",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-475ad16",
+   "metals": "Ag+Al",
+   "crystal_system": "triclinic",
+   "old": "plate",
+   "new": "lath",
+   "new_habit": "lath: {010} 56%, {01̅1} 34%, {100} 10%",
+   "bfdh": "needle/rod: {100} 30%, {001} 26%, {010} 23%",
+   "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-486f508",
+   "metals": "K+Pt",
+   "crystal_system": "triclinic",
+   "old": "open",
+   "new": "plate",
+   "new_habit": "plate: {010} 83%, {100} 9%, {001} 8%",
+   "bfdh": "needle/rod: {001} 41%, {010} 36%, {100} 23%",
+   "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-4930668",
+   "metals": "Ag+Pd",
+   "crystal_system": "triclinic",
+   "old": "lath",
+   "new": "plate",
+   "new_habit": "plate: {010} 77%, {100} 10%, {01̅1} 7%",
+   "bfdh": "block/prism: {100} 33%, {001} 25%, {010} 22%",
+   "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
    "id": "qmof-4b3dce4",
    "metals": "Cu+U",
    "crystal_system": "triclinic",
@@ -177,6 +383,39 @@
    "new_habit": "lath: {01̅1} 41%, {100} 34%, {001} 24%",
    "bfdh": "lath: {001} 41%, {100} 23%, {010} 23%",
    "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-4c113e7",
+   "metals": "K+Zn",
+   "crystal_system": "monoclinic",
+   "old": "undefined",
+   "new": "plate",
+   "new_habit": "plate: {110} 62%, {001} 25%, {11̅1} 9%",
+   "bfdh": "plate: {110} 46%, {001} 42%, {11̅1} 11%",
+   "why_rerun": "large-ion contacts not counted, or ligands/counter-ions removed",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-4d6534c",
+   "metals": "Cd+K",
+   "crystal_system": "orthorhombic",
+   "old": "undefined",
+   "new": "block/prism",
+   "new_habit": "block/prism: {111} 79%, {100} 14%, {110} 7%",
+   "bfdh": "plate: {110} 57%, {111} 42%, {010} 1%",
+   "why_rerun": "large-ion contacts not counted, or ligands/counter-ions removed",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-4dab847",
+   "metals": "Rb",
+   "crystal_system": "monoclinic",
+   "old": "undefined",
+   "new": "needle/rod",
+   "new_habit": "needle/rod: {011} 53%, {010} 34%, {110} 13%",
+   "bfdh": "plate: {010} 40%, {011} 31%, {100} 15%",
+   "why_rerun": "large-ion contacts not counted, or ligands/counter-ions removed",
    "fail_reason": ""
   },
   {
@@ -202,6 +441,17 @@
    "fail_reason": "RuntimeError: no slab could be cut and healed"
   },
   {
+   "id": "qmof-53c5c03",
+   "metals": "Cr+Zn",
+   "crystal_system": "monoclinic",
+   "old": "needle/rod",
+   "new": "plate",
+   "new_habit": "plate: {001} 33%, {110} 23%, {100} 22%",
+   "bfdh": "block/prism: {110} 48%, {001} 24%, {11̅1} 20%",
+   "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
    "id": "qmof-56e9544",
    "metals": "Co+K",
    "crystal_system": "monoclinic",
@@ -209,6 +459,17 @@
    "new": "needle/rod",
    "new_habit": "needle/rod: {100} 46%, {011} 32%, {010} 17%",
    "bfdh": "needle/rod: {011} 74%, {100} 26%, {001} 0%",
+   "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-5c218b6",
+   "metals": "U",
+   "crystal_system": "tetragonal",
+   "old": "open",
+   "new": "needle/rod",
+   "new_habit": "needle/rod: {110} 61%, {101} 29%, {100} 10%",
+   "bfdh": "needle/rod: {110} 80%, {101} 20%, {100} 0%",
    "why_rerun": "faces or building blocks change with the corrected rules",
    "fail_reason": ""
   },
@@ -224,6 +485,17 @@
    "fail_reason": ""
   },
   {
+   "id": "qmof-631229e",
+   "metals": "Gd+Ni",
+   "crystal_system": "triclinic",
+   "old": "open",
+   "new": "plate",
+   "new_habit": "plate: {001} 48%, {011} 31%, {100} 20%",
+   "bfdh": "needle/rod: {001} 36%, {010} 28%, {100} 22%",
+   "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
    "id": "qmof-6810890",
    "metals": "Sb",
    "crystal_system": "monoclinic",
@@ -232,6 +504,28 @@
    "new_habit": "undefined: gamma <= 0 for {001},{011},{010} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
    "bfdh": "lath: {011} 43%, {001} 36%, {110} 16%",
    "why_rerun": "large-ion contacts not counted, or ligands/counter-ions removed",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-691b73e",
+   "metals": "Mg",
+   "crystal_system": "trigonal",
+   "old": "open",
+   "new": "block/prism",
+   "new_habit": "block/prism: {100} 61%, {101} 39%",
+   "bfdh": "needle/rod: {2̅10} 81%, {101} 19%",
+   "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-6977d9d",
+   "metals": "Cr",
+   "crystal_system": "triclinic",
+   "old": "needle/rod",
+   "new": "lath",
+   "new_habit": "lath: {01̅1} 61%, {100} 21%, {001} 12%",
+   "bfdh": "block/prism: {100} 32%, {001} 29%, {010} 26%",
+   "why_rerun": "faces or building blocks change with the corrected rules",
    "fail_reason": ""
   },
   {
@@ -279,6 +573,17 @@
    "fail_reason": ""
   },
   {
+   "id": "qmof-6fd2462",
+   "metals": "Au+Cu",
+   "crystal_system": "monoclinic",
+   "old": "needle/rod",
+   "new": "needle/rod",
+   "new_habit": "needle/rod: {011} 79%, {100} 21%",
+   "bfdh": "block/prism: {011} 55%, {100} 33%, {001} 12%",
+   "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
    "id": "qmof-74f41a5",
    "metals": "In",
    "crystal_system": "monoclinic",
@@ -301,6 +606,17 @@
    "fail_reason": ""
   },
   {
+   "id": "qmof-7c56a75",
+   "metals": "La+Ni",
+   "crystal_system": "triclinic",
+   "old": "open",
+   "new": "block/prism",
+   "new_habit": "block/prism: {100} 42%, {010} 30%, {001} 25%",
+   "bfdh": "plate: {001} 46%, {010} 29%, {100} 23%",
+   "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
    "id": "qmof-803cdbb",
    "metals": "Al",
    "crystal_system": "monoclinic",
@@ -308,6 +624,17 @@
    "new": "needle/rod",
    "new_habit": "needle/rod: {011} 73%, {11̅1} 26%, {100} 0%",
    "bfdh": "plate: {011} 41%, {100} 32%, {110} 14%",
+   "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-807e547",
+   "metals": "Th",
+   "crystal_system": "monoclinic",
+   "old": "needle/rod",
+   "new": "needle/rod",
+   "new_habit": "needle/rod: {111} 58%, {110} 20%, {11̅1} 18%",
+   "bfdh": "block/prism: {11̅1} 36%, {110} 35%, {111} 20%",
    "why_rerun": "faces or building blocks change with the corrected rules",
    "fail_reason": ""
   },
@@ -323,6 +650,17 @@
    "fail_reason": ""
   },
   {
+   "id": "qmof-871da53",
+   "metals": "Ge",
+   "crystal_system": "monoclinic",
+   "old": "undefined",
+   "new": "undefined",
+   "new_habit": "undefined: gamma <= 0 for {001} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
+   "bfdh": "plate: {001} 49%, {011} 21%, {10̅1} 16%",
+   "why_rerun": "faces in one plane",
+   "fail_reason": ""
+  },
+  {
    "id": "qmof-872b235",
    "metals": "Cr+K",
    "crystal_system": "triclinic",
@@ -331,6 +669,28 @@
    "new_habit": "plate: {011} 43%, {01̅1} 34%, {100} 23%",
    "bfdh": "lath: {001} 43%, {010} 23%, {100} 22%",
    "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-877774d",
+   "metals": "Ag+V",
+   "crystal_system": "triclinic",
+   "old": "open",
+   "new": "needle/rod",
+   "new_habit": "needle/rod: {100} 44%, {001} 31%, {010} 23%",
+   "bfdh": "needle/rod: {011} 31%, {01̅1} 30%, {001} 25%",
+   "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-8928501",
+   "metals": "Sr+Zn",
+   "crystal_system": "triclinic",
+   "old": "undefined",
+   "new": "plate",
+   "new_habit": "plate: {001} 39%, {100} 33%, {010} 25%",
+   "bfdh": "plate: {001} 37%, {100} 29%, {010} 17%",
+   "why_rerun": "large-ion contacts not counted, or ligands/counter-ions removed",
    "fail_reason": ""
   },
   {
@@ -378,6 +738,28 @@
    "fail_reason": ""
   },
   {
+   "id": "qmof-98440a2",
+   "metals": "Ag+Fe",
+   "crystal_system": "triclinic",
+   "old": "block/prism",
+   "new": "block/prism",
+   "new_habit": "block/prism: {010} 35%, {100} 31%, {001} 29%",
+   "bfdh": "plate: {001} 41%, {010} 29%, {100} 19%",
+   "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-996950f",
+   "metals": "Au+Fe",
+   "crystal_system": "monoclinic",
+   "old": "lath",
+   "new": "block/prism",
+   "new_habit": "block/prism: {11̅1} 74%, {100} 26%",
+   "bfdh": "needle/rod: {11̅1} 40%, {100} 38%, {110} 22%",
+   "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
    "id": "qmof-9b31c46",
    "metals": "Sm",
    "crystal_system": "triclinic",
@@ -386,6 +768,28 @@
    "new_habit": "plate: {100} 43%, {010} 30%, {001} 26%",
    "bfdh": "needle/rod: {001} 36%, {010} 32%, {100} 23%",
    "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-a00d7e9",
+   "metals": "Cs+U",
+   "crystal_system": "triclinic",
+   "old": "undefined",
+   "new": "lath",
+   "new_habit": "lath: {10̅1} 96%, {010} 2%, {001} 1%",
+   "bfdh": "needle/rod: {001} 36%, {10̅1} 27%, {010} 22%",
+   "why_rerun": "large-ion contacts not counted, or ligands/counter-ions removed",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-a5d6bc4",
+   "metals": "Nd",
+   "crystal_system": "monoclinic",
+   "old": "undefined",
+   "new": "lath",
+   "new_habit": "lath: {010} 50%, {001} 34%, {11̅1} 16%",
+   "bfdh": "needle/rod: {011} 57%, {11̅1} 27%, {010} 16%",
+   "why_rerun": "bonds to C, P or halides not counted",
    "fail_reason": ""
   },
   {
@@ -411,6 +815,17 @@
    "fail_reason": ""
   },
   {
+   "id": "qmof-b2c2ca4",
+   "metals": "Ce",
+   "crystal_system": "triclinic",
+   "old": "undefined",
+   "new": "needle/rod",
+   "new_habit": "needle/rod: {001} 42%, {010} 31%, {1̅10} 27%",
+   "bfdh": "block/prism: {001} 38%, {010} 31%, {100} 31%",
+   "why_rerun": "large-ion contacts not counted, or ligands/counter-ions removed",
+   "fail_reason": ""
+  },
+  {
    "id": "qmof-b454284",
    "metals": "Bi",
    "crystal_system": "monoclinic",
@@ -433,6 +848,17 @@
    "fail_reason": ""
   },
   {
+   "id": "qmof-bf537e0",
+   "metals": "Ru",
+   "crystal_system": "triclinic",
+   "old": "plate",
+   "new": "undefined",
+   "new_habit": "undefined: gamma <= 0 for {010},{100} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
+   "bfdh": "block/prism: {001} 36%, {010} 26%, {100} 21%",
+   "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
    "id": "qmof-c10e1fd",
    "metals": "Cu+Pt",
    "crystal_system": "monoclinic",
@@ -441,6 +867,28 @@
    "new_habit": "block/prism: {010} 33%, {001} 26%, {11̅1} 24%",
    "bfdh": "block/prism: {010} 35%, {110} 28%, {001} 24%",
    "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-c304ffc",
+   "metals": "Pd+Zn",
+   "crystal_system": "triclinic",
+   "old": "plate",
+   "new": "plate",
+   "new_habit": "plate: {01̅1} 42%, {100} 26%, {001} 24%",
+   "bfdh": "needle/rod: {100} 35%, {010} 31%, {01̅1} 30%",
+   "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-c93d7b2",
+   "metals": "Au+Hg",
+   "crystal_system": "monoclinic",
+   "old": "undefined",
+   "new": "plate",
+   "new_habit": "plate: {001} 62%, {110} 22%, {100} 15%",
+   "bfdh": "needle/rod: {11̅1} 46%, {100} 26%, {110} 24%",
+   "why_rerun": "bonds to C, P or halides not counted",
    "fail_reason": ""
   },
   {
@@ -477,6 +925,17 @@
    "fail_reason": ""
   },
   {
+   "id": "qmof-d135d88",
+   "metals": "K+Na",
+   "crystal_system": "monoclinic",
+   "old": "plate",
+   "new": "plate",
+   "new_habit": "plate: {011} 64%, {110} 27%, {11̅1} 9%",
+   "bfdh": "block/prism: {011} 40%, {11̅1} 36%, {100} 17%",
+   "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
    "id": "qmof-d17d6a6",
    "metals": "K+V",
    "crystal_system": "monoclinic",
@@ -485,6 +944,28 @@
    "new_habit": "block/prism: {011} 64%, {100} 36%, {110} 1%",
    "bfdh": "lath: {11̅1} 34%, {110} 30%, {100} 26%",
    "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-d1c9be5",
+   "metals": "Ag+K",
+   "crystal_system": "monoclinic",
+   "old": "undefined",
+   "new": "lath",
+   "new_habit": "lath: {100} 58%, {001} 29%, {011} 13%",
+   "bfdh": "block/prism: {011} 34%, {100} 30%, {001} 21%",
+   "why_rerun": "large-ion contacts not counted, or ligands/counter-ions removed",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-d22ccb0",
+   "metals": "Fe+Nd",
+   "crystal_system": "triclinic",
+   "old": "undefined",
+   "new": "undefined",
+   "new_habit": "undefined: gamma <= 0 for {001},{010} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
+   "bfdh": "block/prism: {001} 35%, {010} 24%, {1̅10} 21%",
+   "why_rerun": "large-ion contacts not counted, or ligands/counter-ions removed",
    "fail_reason": ""
   },
   {
@@ -497,6 +978,17 @@
    "bfdh": "",
    "why_rerun": "faces or building blocks change with the corrected rules",
    "fail_reason": "OutOfMemoryError: CUDA out of memory. Tried to allocate 62.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 26.81 MiB is free. Including non-PyTorch memory, this process has 14.53 GiB memory in use. Of the allocated memory 13.57 GiB is allocated by PyTorch, and 848.71 MiB is reserved by PyTo"
+  },
+  {
+   "id": "qmof-d724ac4",
+   "metals": "Cu+Ni",
+   "crystal_system": "monoclinic",
+   "old": "undefined",
+   "new": "undefined",
+   "new_habit": "undefined: gamma <= 0 for {100} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
+   "bfdh": "needle/rod: {011} 40%, {100} 25%, {001} 20%",
+   "why_rerun": "bonds to C, P or halides not counted",
+   "fail_reason": ""
   },
   {
    "id": "qmof-d73f9b2",
@@ -519,6 +1011,28 @@
    "bfdh": "",
    "why_rerun": "first run failed",
    "fail_reason": "OutOfMemoryError: CUDA out of memory. Tried to allocate 130.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 26.81 MiB is free. Including non-PyTorch memory, this process has 14.53 GiB memory in use. Of the allocated memory 13.47 GiB is allocated by PyTorch, and 956.38 MiB is reserved by PyT"
+  },
+  {
+   "id": "qmof-dc83d41",
+   "metals": "Cd+Na",
+   "crystal_system": "triclinic",
+   "old": "lath",
+   "new": "plate",
+   "new_habit": "plate: {001} 39%, {01̅1} 33%, {10̅1} 28%",
+   "bfdh": "block/prism: {001} 32%, {10̅1} 29%, {010} 22%",
+   "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-df87a37",
+   "metals": "Ag+Ni",
+   "crystal_system": "triclinic",
+   "old": "open",
+   "new": "lath",
+   "new_habit": "lath: {010} 45%, {01̅1} 43%, {100} 12%",
+   "bfdh": "needle/rod: {001} 40%, {010} 39%, {100} 22%",
+   "why_rerun": "faces or building blocks change with the corrected rules",
+   "fail_reason": ""
   },
   {
    "id": "qmof-eb80ee4",
@@ -562,6 +1076,17 @@
    "new_habit": "undefined: gamma <= 0 for {110} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference)",
    "bfdh": "plate: {100} 34%, {110} 27%, {001} 27%",
    "why_rerun": "faces in one plane",
+   "fail_reason": ""
+  },
+  {
+   "id": "qmof-fd0958d",
+   "metals": "Cu+Sr",
+   "crystal_system": "monoclinic",
+   "old": "lath",
+   "new": "lath",
+   "new_habit": "lath: {111} 64%, {11̅1} 23%, {110} 13%",
+   "bfdh": "needle/rod: {110} 37%, {010} 23%, {11̅1} 22%",
+   "why_rerun": "faces or building blocks change with the corrected rules",
    "fail_reason": ""
   },
   {

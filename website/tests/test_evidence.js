@@ -72,23 +72,26 @@ const unb = CHKR('unbonded_compare.json');
 ok(Object.keys(unb).length === 32 && Object.values(unb).every(v => v.free_new === 0), `E34: ${Object.keys(unb).length} MOFs, every metal bonded with the corrected rules`);
 const rc = CHKR('rerun_compare.json').rows, cnt = k => rc.filter(r => r.new === k).length, cold = k => rc.filter(r => r.old === k).length;
 const named = f => ['lath', 'needle/rod', 'plate', 'block/prism'].reduce((s, k) => s + f(k), 0);
-ok(rc.length === 48 && cnt('open') === 0 && cold('open') === 8 && named(cnt) === 36 && named(cold) === 21 && cnt('undefined') === 9 && cnt('failed') === 3,
-   `E35: parts 1-2 ${rc.length} MOFs, open ${cold('open')} -> ${cnt('open')}, named ${named(cold)} -> ${named(cnt)}, undefined ${cnt('undefined')}, failed ${cnt('failed')}`);
+ok(rc.length === 95 && cnt('open') === 0 && cold('open') === 17 && named(cnt) === 74 && named(cold) === 40 && cnt('undefined') === 16 && cnt('failed') === 5,
+   `E35: re-run ${rc.length} MOFs, open ${cold('open')} -> ${cnt('open')}, named ${named(cold)} -> ${named(cnt)}, undefined ${cnt('undefined')}, failed ${cnt('failed')}`);
 const X = doc('explain.html');
-ok(/no open shapes are left, and named shapes went from 21 to 36/.test(X.body.textContent), 'explain.html states the parts 1-2 result as stored');
+ok(/no open shape is left, and named shapes went from 40 to 74/.test(X.body.textContent), 'explain.html states the re-run result as stored');
 
-// E37: every named shape of re-run parts 1 and 2 rebuilds, step by step, to the name the run reported
+// E37: every named shape of the re-run rebuilds, step by step, to the name the run reported
 const STEPS = (() => { const t = fs.readFileSync(path.join(REPO, 'website/shape_steps.js'), 'utf8'); return JSON.parse(t.slice(t.indexOf('['), t.lastIndexOf(']') + 1)); })();
 const zingg = m => (m.ratio_ba < 2 / 3 ? (m.ratio_cb < 2 / 3 ? 'lath' : 'needle/rod') : (m.ratio_cb < 2 / 3 ? 'plate' : 'block/prism'));
-ok(STEPS.length === 36 && STEPS.every(m => zingg(m) === m.habit.split(':')[0] && rc.find(r => r.id === m.id).new === zingg(m)),
+ok(STEPS.length === 74 && STEPS.every(m => zingg(m) === m.habit.split(':')[0] && rc.find(r => r.id === m.id).new === zingg(m)),
    `E37: ${STEPS.length} shapes, the 2/3 rule on their spreads gives the reported name for every one`);
 
-// E38: the cause of every undefined and failed MOF of re-run parts 1 and 2, from the stored analysis
+// E38: the cause of every undefined and failed MOF of the re-run, from the stored analysis
 const WR = CHKR('wrong_results.json'), WU = WR.rows.filter(r => r.result === 'undefined'), WF = WR.rows.filter(r => r.result === 'failed');
-ok(WU.length === 9 && WF.length === 3 && WU.filter(r => r.water_on_those_faces === 0 && r.bonds_broken_on_those_faces === 0).length === 8,
+ok(WU.length === 16 && WF.length === 5 && WU.filter(r => r.water_on_those_faces === 0 && r.bonds_broken_on_those_faces === 0).length === 14,
    `E38: ${WU.length} undefined (${WU.filter(r => r.water_on_those_faces === 0).length} with no water on the zero face), ${WF.length} failed`);
-ok(WU.every(r => r.dimensionality < 3) && WR.dimensionality_named['3'] === 17 && WU.every(r => rc.find(x => x.id === r.id).new === 'undefined'),
-   'E38: none of the undefined is connected in 3D; 17 of the named are; ids agree with the comparison');
+ok(WU.filter(r => r.dimensionality === 3).map(r => r.id).join() === 'qmof-36b3041' && WR.dimensionality_named['3'] === 33 && WU.every(r => rc.find(x => x.id === r.id).new === 'undefined'),
+   'E38: only qmof-36b3041 of the undefined is connected in 3D; 33 of the named are; ids agree with the comparison');
+// E36: the final table joins 104 first-run rows and 95 re-run rows
+const FIN = fs.readFileSync(path.join(REPO, 'data/qmof_screen/QMOF200_results_final.csv'), 'utf8').trim().split('\n').slice(1);
+ok(FIN.length === 199 && FIN.filter(l => l.includes('corrected re-run, part')).length === 95, `E36: final table ${FIN.length} rows, 95 from the re-run`);
 // E39: the DFT timing test on a small ZIF-8 piece
 const TM = JSON.parse(fs.readFileSync(path.join(REPO, 'code/dft_pieces/results/cpu_2core_2026-12-14/dft_timing_results.json'), 'utf8'));
 ok(TM.jobs.length === 3 && TM.jobs.every(j => j.converged) && TM.jobs.find(j => j.name === 'shell1_ZnHmIm4').atoms === 49, 'E39: three DFT jobs converged, shell 1 has 49 atoms');
@@ -96,8 +99,8 @@ ok(TM.jobs.length === 3 && TM.jobs.every(j => j.converged) && TM.jobs.find(j => 
 // E40-E42: dispersion, the first DFT-against-CHGNet bond test, and three more laboratory MOFs
 const DISP = CHKR('dispersion_check.json'), cls = h => h.split(':')[0].trim();
 const DU = Object.values(DISP).filter(v => v.table.startsWith('undefined')), DN = Object.values(DISP).filter(v => !v.table.startsWith('undefined'));
-ok(Object.values(DISP).every(v => cls(v.chgnet.habit) === cls(v.table)) && DU.filter(v => !cls(v.chgnet_d3.habit).startsWith('undefined')).length === 8 && DN.filter(v => cls(v.chgnet_d3.habit) === cls(v.table)).length === 21,
-   'E40: rebuild without D3 reproduces the run; with D3 8 of 9 undefined get a shape and 21 of 36 keep their class');
+ok(Object.values(DISP).every(v => cls(v.chgnet.habit) === cls(v.table)) && DU.length === 16 && DU.filter(v => !cls(v.chgnet_d3.habit).startsWith('undefined')).length === 14 && DN.length === 74 && DN.filter(v => cls(v.chgnet_d3.habit) === cls(v.table)).length === 40,
+   'E40: rebuild without D3 reproduces the run; with D3 14 of 16 undefined get a shape and 40 of 74 keep their class');
 const DB = CHKR('dispersion_benchmarks.json'), top = f => Object.entries(f).sort((a, b) => b[1] - a[1])[0][0];
 ok(['ZIF-8', 'HKUST-1', 'Mg-MOF-74', 'UiO-66'].every(m => top(DB[m].chgnet.frac) === top(DB[m].chgnet_d3.frac)) && cls(DB['IRMOF-1'].chgnet.habit) === 'cube' && cls(DB['MIL-88B-open'].chgnet.habit) === 'needle/rod' && cls(DB['MIL-47'].chgnet.habit) === 'block/prism',
    'E40/E42: benchmark main faces unchanged by D3; MOF-5 cube, MIL-88B rod, MIL-47 block');

@@ -56,13 +56,13 @@ a.ev{font-family:var(--sans);font-size:12px;font-weight:700;text-decoration:none
 <dt>Needs</dt><dd>A normal computer for the code change; one GPU run.</dd>
 <dt>Estimate</dt><dd>1 week.</dd></dl></div>
 
-<div class="fp-item" id="fp5"><h3><span>5</span>Find why 18 shapes come out open: found, fixed, re-run under way</h3><dl class="fp-dl">
+<div class="fp-item" id="fp5"><h3><span>5</span>Find why 18 shapes come out open: found, fixed, re-run done</h3><dl class="fp-dl">
 <dt>Goal</dt><dd>Every crystal should come out as a closed solid.</dd>
 <dt>Found</dt><dd>14 of the 18 kept four face families whose normals all lie in one plane, so no face could close the crystal in the third direction. In the other 4, the closing faces cut an infinite metal&ndash;oxygen chain: those crystals are rods. The check also found three faults in the bond and guest rules. <a href="explain.html#xp-found">Details and code</a>.</dd>
 <dt>Fixed</dt><dd>A face outside the plane is added when needed; rods are labelled as rods. The four benchmark MOFs give identical structures, faces and slabs with the corrected code <a class="ev" href="evidence.html#E33">E33</a>.</dd>
-<dt>Pass test</dt><dd>None of the 18 is open any more, and the benchmarks are unchanged. The benchmarks pass. The re-run of the 95 affected MOFs is under way: part 1 (28 MOFs) has no open shape <a class="ev" href="evidence.html#E35">E35</a>; parts 2 to 4 are running.</dd>
+<dt>Pass test</dt><dd>None of the 18 is open any more, and the benchmarks are unchanged. Passed: the 17 of them that were re-run all close <a class="ev" href="evidence.html#E35">E35</a>. The 18th, qmof-e33a82c, needed no re-run: rebuilt from its stored energies with the corrected label it reads &ldquo;rod&rdquo;. The benchmarks are unchanged <a class="ev" href="evidence.html#E33">E33</a>.</dd>
 <dt>Needs</dt><dd>Kaggle's free GPUs; about 3 hours per part.</dd>
-<dt>Estimate</dt><dd>Parts 2 to 4 within days.</dd></dl></div>
+<dt>Estimate</dt><dd>Done, December 2026. Only the 200th MOF, qmof-e8e4dc5, is left: it never finished and has its own notebook.</dd></dl></div>
 
 <div class="fp-item" id="fp6"><h3><span>6</span>From open faces to gas uptake</h3><dl class="fp-dl">
 <dt>Goal</dt><dd>Show whether the shape of a crystal changes how fast it takes up CO₂.</dd>

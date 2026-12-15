@@ -94,14 +94,14 @@ CS = collections.Counter(r['crystal_system'] for r in SCREEN)
 
 RC = json.load(open(os.path.join(REPO, CHK, 'results/rerun_compare.json'), encoding='utf-8'))
 R1 = RC['rows']; s1 = RC['summary']
-need(s1['n'] == 48, 'parts-1-and-2 comparison changed')
+need(s1['n'] == 95, 're-run comparison changed')
 old1, new1 = collections.Counter(s1['old']), collections.Counter(s1['new'])
 named = lambda c: sum(c[k] for k in ('lath', 'needle/rod', 'plate', 'block/prism'))
-need((named(old1), old1['open'], old1['undefined'], old1['failed']) == (21, 8, 15, 3), f'parts 1-2 old counts {old1}')
-need((named(new1), new1.get('open', 0), new1['undefined'], new1['failed']) == (36, 0, 9, 3), f'parts 1-2 new counts {new1}')
+need((named(old1), old1['open'], old1['undefined'], old1['failed']) == (40, 17, 32, 5), f're-run old counts {old1}')
+need((named(new1), new1.get('open', 0), new1['undefined'], new1['failed']) == (74, 0, 16, 5), f're-run new counts {new1}')
 same = [r for r in R1 if r['old'] == r['new'] and r['old'] in ('lath', 'needle/rod', 'plate', 'block/prism')]
 changed = [r for r in R1 if r['old'] in ('lath', 'needle/rod', 'plate', 'block/prism') and r['new'] != r['old']]
-need(len(same) == 8 and len(changed) == 13, 'parts 1-2 same/changed counts')
+need(len(same) == 15 and len(changed) == 25, 're-run same/changed counts')
 
 BENCH = json.load(open(os.path.join(REPO, CHK, 'results/benchmark_compare.json'), encoding='utf-8'))
 need(sorted(BENCH) == ['HKUST-1', 'Mg-MOF-74', 'UiO-66', 'ZIF-8'] and all(v['identical'] for v in BENCH.values()), 'benchmarks not identical')
@@ -115,25 +115,29 @@ ns = [v for v in GUEST.values() if v['nonsolvent']]
 need(len(GUEST) == 194 and len(ns) == 57 and sum((v['natoms'] - v['kept']) > v['natoms'] / 2 for v in ns) == 16, 'guest analysis changed')
 CAT = json.load(open(os.path.join(REPO, CHK, 'results/categories.json'), encoding='utf-8'))
 SHCHK = json.load(open(os.path.join(REPO, CHK, 'results/screen_shapes_check.json'), encoding='utf-8'))
-need(len(SHCHK) == 194 and sum(c['same'] for c in SHCHK) == 191 and all(c['rebuilt'] == 'rod' for c in SHCHK if not c['same']), 'screen shapes check changed')
+need(len(SHCHK) == 194 and sum(c['same'] for c in SHCHK) == 193 and all(c['rebuilt'] == 'rod' for c in SHCHK if not c['same']), 'screen shapes check changed')
 need(len(CAT['rerun']) == 95, 'rerun list changed')
 WR = json.load(open(os.path.join(REPO, CHK, 'results/wrong_results.json'), encoding='utf-8'))
 WU = [r for r in WR['rows'] if r['result'] == 'undefined']
 WF = [r for r in WR['rows'] if r['result'] == 'failed']
-need(len(WU) == 9 and len(WF) == 3, 'wrong results changed')
-need(sum(r['water_on_those_faces'] == 0 and r['bonds_broken_on_those_faces'] == 0 for r in WU) == 8, 'no-water no-bond count changed')
-need(WR['dimensionality_undefined'] == {'0': 2, '1': 6, '2': 1, '3': 0} and WR['dimensionality_named'] == {'0': 0, '1': 8, '2': 11, '3': 17}, 'dimensionality changed')
-need(sorted(r['cause'] for r in WF) == ['GPU out of memory', 'GPU out of memory', 'no slab could be cut and healed'], 'failure causes changed')
+need(len(WU) == 16 and len(WF) == 5, 'wrong results changed')
+need(sum(r['water_on_those_faces'] == 0 and r['bonds_broken_on_those_faces'] == 0 for r in WU) == 14, 'no-water no-bond count changed')
+need(WR['dimensionality_undefined'] == {'0': 3, '1': 9, '2': 3, '3': 1} and WR['dimensionality_named'] == {'0': 3, '1': 19, '2': 19, '3': 33}, 'dimensionality changed')
+need(sorted(r['cause'] for r in WF) == ['GPU out of memory'] * 3 + ['no slab could be cut and healed'] * 2, 'failure causes changed')
+FINAL = json.load(open(os.path.join(REPO, CHK, 'results/final_counts.json'), encoding='utf-8'))
+need(FINAL['n'] == 199 and FINAL['from_rerun'] == 95 and FINAL['named_first'] == 136 and FINAL['named_final'] == 170, 'final table changed')
 TIMING = json.load(open(os.path.join(REPO, 'code/dft_pieces/results/cpu_2core_2026-12-14/dft_timing_results.json'), encoding='utf-8'))
 TJ = {j['name']: j for j in TIMING['jobs']}
 need(all(j['converged'] for j in TIMING['jobs']) and TJ['shell1_ZnHmIm4']['atoms'] == 49, 'DFT timing changed')
 shape_cls = lambda h: h.split(':')[0].strip()
+D3_EXPECT = dict(undefined_get_shape=14, named_keep=40)   # from the finished dispersion run over all 95 (results/dispersion_check.json)
+STEPS_IDS = [r['id'] for r in R1 if r['new'] in ('lath', 'needle/rod', 'plate', 'block/prism')]
 DISP = json.load(open(os.path.join(REPO, CHK, 'results/dispersion_check.json'), encoding='utf-8'))
 DU = {k: v for k, v in DISP.items() if v['table'].startswith('undefined')}
 DN = {k: v for k, v in DISP.items() if not v['table'].startswith('undefined')}
-need(len(DISP) == 45 and all(shape_cls(v['chgnet']['habit']) == shape_cls(v['table']) for v in DISP.values()), 'dispersion check: rebuild without D3 must reproduce the run')
-need(sum(not shape_cls(v['chgnet_d3']['habit']).startswith('undefined') for v in DU.values()) == 8 and len(DU) == 9, 'dispersion: undefined that get a shape')
-need(sum(shape_cls(v['chgnet_d3']['habit']) == shape_cls(v['table']) for v in DN.values()) == 21 and len(DN) == 36, 'dispersion: named that keep their class')
+need(len(DISP) == len(WU) + len(STEPS_IDS) and all(shape_cls(v['chgnet']['habit']) == shape_cls(v['table']) for v in DISP.values()), 'dispersion check: rebuild without D3 must reproduce the run')
+need(sum(not shape_cls(v['chgnet_d3']['habit']).startswith('undefined') for v in DU.values()) == D3_EXPECT['undefined_get_shape'] and len(DU) == len(WU), 'dispersion: undefined that get a shape')
+need(sum(shape_cls(v['chgnet_d3']['habit']) == shape_cls(v['table']) for v in DN.values()) == D3_EXPECT['named_keep'] and len(DN) == len(STEPS_IDS), 'dispersion: named that keep their class')
 DB = json.load(open(os.path.join(REPO, CHK, 'results/dispersion_benchmarks.json'), encoding='utf-8'))
 need(all(DB[m]['chgnet']['frac'] and max(DB[m]['chgnet']['frac'], key=DB[m]['chgnet']['frac'].get) == max(DB[m]['chgnet_d3']['frac'], key=DB[m]['chgnet_d3']['frac'].get) for m in ('ZIF-8', 'HKUST-1', 'Mg-MOF-74', 'UiO-66')), 'dispersion: benchmark main faces')
 need(sum(shape_cls(v['chgnet']['habit']) == shape_cls(v['chgnet_d3']['habit']) for v in DB.values()) == 13 and len(DB) == 15, 'dispersion: lab MOFs same class')
@@ -585,7 +589,7 @@ def main():
            ('Corrected', 'Water priced as liquid water; capping rule fixed', 'No negative value in 109 relaxed slabs'),
            ('v4 &rarr; v5', 'Team version with the morphology spectrum; the corrections merged in', 'Base of v6'),
            ('v6', 'The 200-MOF screen, one notebook per team member', 'Run, November 2026'),
-           ('v6_fix', 'Re-run of the 95 MOFs affected by the faults, on Kaggle', 'Parts 1&ndash;2 ' + OK + ', parts 3&ndash;4 ' + RUN)]
+           ('v6_fix', 'Re-run of the 95 MOFs affected by the faults, on Kaggle', 'All 4 parts ' + OK)]
     HL = ' class="xp-hl"'
     P.append('<ol class="xp-flow">' + ''.join(f'<li{HL if i >= 4 else ""}><b>{a}</b><small>{b}</small><small><i>{c}</i></small></li>' for i, (a, b, c) in enumerate(nbs)) + '</ol>\n')
     P.append(p('Files: <code>code/morphology/steps1_8_check/</code> (steps 1&ndash;8, the 14 November notebook and its correction, v4), <code>notebooks/v6/</code>, <code>notebooks/v6_fix/</code>. '
@@ -614,11 +618,11 @@ def main():
     P.append('<h3>Explore all 199 MOFs</h3>\n<div class="xs no-gloss" data-xp-explorer><div class="xs-bar">'
              '<label>Shape<select data-f="cls"><option value="">all</option><option value="named">named shape</option><option>lath</option><option>needle/rod</option><option>plate</option><option>block/prism</option><option>undefined</option><option>open</option><option>failed</option></select></label>'
              '<label>Crystal system<select data-f="cs"><option value="">all</option>' + ''.join(f'<option>{c}</option>' for c in systems) + '</select></label>'
-             '<label>Run<select data-f="re"><option value="">all</option><option value="re">re-run (parts 1&ndash;2)</option><option value="changed">changed in the re-run</option></select></label>'
+             '<label>Run<select data-f="re"><option value="">all</option><option value="re">re-run (95 MOFs)</option><option value="changed">changed in the re-run</option></select></label>'
              '<label>Metal or id<input data-f="q" type="search" placeholder="for example Zn, qmof-2f35f0d"></label><span class="xs-count" aria-live="polite"></span></div>'
              '<div class="xs-body"><div class="xs-grid" role="group" aria-label="MOFs of the screen"></div><div class="xs-info"></div></div></div>\n')
-    P.append('<p class="xp-cap">Every shape is rebuilt in Python from the stored slab energies with the screen\'s own <code>wulff_report</code>; 191 of 194 rebuild to the class in the results table, '
-             'and the other 3 now read "rod" because of the corrected label. MOFs of re-run parts 1 and 2 (marked &bull;) show the corrected result. '
+    P.append('<p class="xp-cap">Every shape is rebuilt in Python from the stored slab energies with the screen\'s own <code>wulff_report</code>; 193 of 194 rebuild to the class in the results table, '
+             'and the other one, qmof-e33a82c, now reads "rod" because of the corrected label. The 95 re-run MOFs (marked &bull;) show the corrected result. '
              'Script: <code>code/morphology/screen_check_2026_12/screen_shapes.py</code>; check: <code>results/screen_shapes_check.json</code>.</p>\n')
     P.append(code(cut(NB_V6, 'def build_manifest(', cell=7), 'Which QMOF structures are kept: build_manifest()'))
     P.append(code(cut(NB_V6, 'def pick_tiers(', cell=7), 'How the 200 are picked: pick_tiers()'))
@@ -670,35 +674,43 @@ def main():
     P.append(deep(('lessons.html#ls-december', 'The four faults as lessons'), ('evidence.html#E33', 'Evidence E33 to E36')))
 
     # ---------------------------------------------------------------- re-run
-    P.append(h2('xp-rerun', 'The re-run', 'The Re-run: 95 MOFs, Parts 1 and 2 Finished'))
-    P.append(f'<p class="pc-point">95 of the 200 MOFs are touched by a fault and are re-run with the corrected code. Parts 1 and 2, {s1["n"]} MOFs, are finished: no open shapes are left, and named shapes went from {named(old1)} to {named(new1)}.</p>\n')
+    P.append(h2('xp-rerun', 'The re-run', 'The Re-run: All 95 MOFs Finished'))
+    P.append(f'<p class="pc-point">95 of the 200 MOFs are touched by a fault and were re-run with the corrected code. All {s1["n"]} are finished: no open shape is left, and named shapes went from {named(old1)} to {named(new1)}. '
+             f'With the 104 untouched MOFs, {FINAL["named_final"]} of the {FINAL["n"]} finished MOFs now have a named shape ({FINAL["named_first"]} before).</p>\n')
     P.append(table(['Part', 'Run by', 'MOFs', 'Status'],
-                   [['1', 'Radha Krishna', '28', OK], ['2', 'Keerthi', '20', OK], ['3', 'Kshitij', '21', RUN], ['4', 'Rohith', '26', RUN]]))
+                   [['1', 'Radha Krishna', '28', OK], ['2', 'Keerthi', '20', OK], ['3', 'Kshitij', '21', OK], ['4', 'Rohith', '26', OK]]))
     P.append(pair_bars([('named shape', named(old1), named(new1)), ('open', old1['open'], new1.get('open', 0)),
                         ('undefined', old1['undefined'], new1['undefined']), ('failed', old1['failed'], new1['failed'])]))
     u2n = sum(1 for r in R1 if r['old'] == 'undefined' and r['new'] in ('lath', 'needle/rod', 'plate', 'block/prism'))
     to_other = sum(1 for r in changed if r['new'] in ('lath', 'needle/rod', 'plate', 'block/prism'))
     P.append(say('The other 104 MOFs keep their results: the corrected rules do not change their structure, faces or slabs. The 95 are split into 4 notebooks of similar run time, one per team member, on Kaggle\'s two GPUs.',
-                 f'Parts 1 and 2: every one of the {old1["open"]} open crystals now closes ' + ev('E35') + f'. Of the {old1["undefined"]} undefined, {u2n} now have a named shape.',
+                 f'Every one of the {old1["open"]} open crystals now closes ' + ev('E35') + f'. Of the {old1["undefined"]} undefined, {u2n} now have a named shape.',
                  f'Of the {named(old1)} MOFs that had a named shape, {len(same)} keep it, {to_other} get a different shape, {sum(r['new'] == 'undefined' for r in changed)} become undefined and {sum(r['new'] == 'failed' for r in changed)} fails. '
                  'For them the corrected rules change the structure, building blocks or faces, so the first run computed a different structure.',
-                 f'{len(WU)} are still undefined and {len(WF)} fail. The next section shows the cause of each, read from the run itself.'))
+                 f'{len(WU)} are still undefined and {len(WF)} fail. The next section shows the cause of each, read from the run itself.',
+                 f'The final table joins the two: the first run for the 104 untouched MOFs and the re-run for the 95 ' + ev('E36') + f'. {FINAL["named_final"]} of {FINAL["n"]} have a named shape, {FINAL["final"]["undefined"]} are undefined and {FINAL["final"]["failed"]} failed. '
+                 'The 200th MOF, qmof-e8e4dc5, never finished; it has its own notebook now.'))
+    fin = FINAL['final']
+    P.append(table(['Shape class', 'First run (199)', 'Final (199)'],
+                   [[k, str(FINAL['first_run'].get(k, 0)), str(fin.get(k, 0))] for k in ('lath', 'needle/rod', 'plate', 'block/prism', 'undefined', 'open', 'too few faces', 'mixed', 'failed')]))
+    P.append('<p class="xp-cap">Source: <code>data/qmof_screen/QMOF200_results_final.csv</code> (every row says where its result comes from), made by <code>code/morphology/screen_check_2026_12/final_table.py</code>. '
+             'The one open shape left, qmof-e33a82c, is one of the 104 untouched MOFs: its closing faces cut an infinite metal&ndash;oxygen chain, so the crystal grows as a rod whose end faces this method cannot price.</p>\n')
     rows = []
     for r in sorted(R1, key=lambda r: (r['old'], r['id'])):
         nh = r['new_habit'] if r['new'] != 'failed' else r['fail_reason'][:60]
         rows.append([f'<code>{r["id"]}</code>', e(r['metals']), r['crystal_system'], r['old'], f'<b>{r["new"]}</b>', e(nh.split('|')[0].strip())[:90]])
-    P.append(f'<details class="xp-q"><summary>All {s1["n"]} MOFs of parts 1 and 2, first run against re-run</summary><div>'
+    P.append(f'<details class="xp-q"><summary>All {s1["n"]} re-run MOFs, first run against re-run</summary><div>'
              + table(['MOF', 'Metals', 'Crystal system', 'First run', 'Re-run', 'Re-run detail'], rows) + '</div></details>\n')
     P.append(code(cut(NB_FIX, '# Check: MOFs the others already finished', 'raise SystemExit(f"The MOF list does not match', cell=9), 'The re-run rebuilds the same list and stops if it differs from the team\'s'))
     P.append(code(cut(CHK + 'rerun_compare.py', 'def main(', 'json.dump(dict(summary'), 'The comparison of old and new results (rerun_compare.py)'))
-    P.append(p('Source: <code>data/qmof_screen/rerun/tierA_summary_rerun_part1of4.csv</code> and <code>tierA_summary_rerun_part2of4.csv</code> (Kaggle runs of 13 and 14 December 2026) and '
+    P.append(p('Source: <code>data/qmof_screen/rerun/tierA_summary_rerun_part1of4.csv</code> to <code>tierA_summary_rerun_part4of4.csv</code> (Kaggle runs, December 2026) and '
                '<code>code/morphology/screen_check_2026_12/results/rerun_compare.json</code>.'))
 
     # ---------------------------------------------------------------- from a result to a 3D shape
     STEPS = json.loads((lambda t: t[t.index('['):t.rindex(']') + 1])(open(os.path.join(REPO, 'website', 'shape_steps.js'), encoding='utf-8').read()))
-    need(len(STEPS) == named(new1) == 36 and all(x['habit'].split(':')[0] == next(r for r in R1 if r['id'] == x['id'])['new'] for x in STEPS), 'shape steps disagree with the re-run')
+    need(len(STEPS) == named(new1) == 74 and all(x['habit'].split(':')[0] == next(r for r in R1 if r['id'] == x['id'])['new'] for x in STEPS), 'shape steps disagree with the re-run')
     P.append(h2('xp-shape', 'From result to 3D shape', 'How a Result Becomes a 3D Shape'))
-    P.append('<p class="pc-point">No shape on this site is drawn by hand. Each one is built from the surface energies of the run in five steps, shown here for any of the 36 MOFs of re-run parts 1 and 2 that have a named shape.</p>\n')
+    P.append('<p class="pc-point">No shape on this site is drawn by hand. Each one is built from the surface energies of the run in five steps, shown here for any of the {len(STEPS)} re-run MOFs that have a named shape.</p>\n')
     P.append(plain('The run gives an energy for every cut slab. We keep the lowest per face family, put each face at a distance equal to its energy, keep what lies inside all the faces, and name the shape from its three main lengths.'))
     P.append(eg('Press flat boards towards a lump of clay from every side, each board stopping at a distance set by its price. The shape left in the middle is the crystal. Cheap faces stop close and end up large; costly ones stop far out and may never touch it.'))
     P.append('<div class="no-gloss" data-xp-steps><p class="xp-pick"><label for="xp-mof">MOF</label><select id="xp-mof" data-mof></select></p>'
@@ -717,7 +729,7 @@ def main():
                  f'Its corners give three main directions. The middle spread over the largest is {EX["ratio_ba"]:.2f}, ' + ('below' if EX['ratio_ba'] < 2 / 3 else 'not below') + ' 2/3, so it is ' + ('long' if EX['ratio_ba'] < 2 / 3 else 'not long')
                  + f'; the smallest over the middle is {EX["ratio_cb"]:.2f}, ' + ('below' if EX['ratio_cb'] < 2 / 3 else 'not below') + ' 2/3, so it is ' + ('flat' if EX['ratio_cb'] < 2 / 3 else 'not flat')
                  + f'. That makes it a {EX["habit"].split(":")[0]}, which is what the run reported.'))
-    P.append('<p class="xp-cap">The 2/3 rule is the Zingg (1935) shape classification. All 36 MOFs rebuild to the name their run reported; the script stops if one does not. '
+    P.append('<p class="xp-cap">The 2/3 rule is the Zingg (1935) shape classification. All {len(STEPS)} MOFs rebuild to the name their run reported; the script stops if one does not. '
              'Script: <code>code/morphology/screen_check_2026_12/shape_steps.py</code>, data: <code>website/shape_steps.js</code>.</p>\n')
     P.append(code(cut(MW, 'def choose_gamma('), 'Step 2: the lowest settled surface energy per family, choose_gamma()'))
     P.append(code(cut(MW, 'def wulff('), 'Steps 3 and 4: the faces as planes, the shape inside them and its three main directions, wulff()'))
@@ -725,26 +737,27 @@ def main():
 
 
     # ---------------------------------------------------------------- why some MOFs have no shape
-    P.append(h2('xp-noshape', 'Why some have no shape', 'Why 12 MOFs Have No Shape'))
+    P.append(h2('xp-noshape', 'Why some have no shape', f'Why {len(WU) + len(WF)} MOFs Have No Shape'))
     P.append(f'<p class="pc-point">Of the {s1["n"]} re-run MOFs, {len(WU)} are undefined and {len(WF)} fail. Each case has a cause we can show from the run\'s own records, and for the undefined ones the cause is not the one the run\'s message gives.</p>\n')
-    P.append(plain('A shape needs every face to cost something. In these 9 MOFs one face costs nothing: the cut slips between separate chains, layers or molecules without breaking a single bond, so there is nothing to pay. With a cost of zero the shape cannot be built, so the program reports "undefined" instead of guessing.'))
-    P.append(eg('Cutting a loaf of bread costs effort because you cut through it. Lifting the top card off a deck costs almost nothing: you only separate cards that were lying on each other. These 9 MOFs are like the deck in at least one direction.'))
+    P.append(plain('A shape needs every face to cost something. In most of these MOFs one face costs nothing: the cut slips between separate chains, layers or molecules without breaking a single bond, so there is nothing to pay. With a cost of zero the shape cannot be built, so the program reports "undefined" instead of guessing.'))
+    P.append(eg('Cutting a loaf of bread costs effort because you cut through it. Lifting the top card off a deck costs almost nothing: you only separate cards that were lying on each other. These MOFs are like the deck in at least one direction.'))
     zero = [v for r in WU for v in r['families_at_or_below_zero'].values()]
     S36 = [g for x in STEPS for f, g in x['gamma'].items() if x['frac'].get(f, 0) > 0]
     P.append(say(f'{len(WU)} MOFs are undefined. The run says a face costs zero or less "because hydrating the cut is downhill", meaning water makes the cut pay for itself. The stored slab records say otherwise for {sum(r["water_on_those_faces"] == 0 for r in WU)} of them: '
                  f'the face that costs zero carries no water at all, and its cut breaks no bond ' + ev('E38') + '.',
-                 f'Those faces cost between {min(v["gamma_J_m2"] for v in zero):.3f} and {max(v["gamma_J_m2"] for v in zero):.3f} J/m&sup2; after relaxing. The faces that do appear on the 36 named shapes have a median of {sorted(S36)[len(S36) // 2]:.3f} J/m&sup2;. So these are faces that cost essentially nothing, and whether CHGNet puts them just above or just below zero decides whether a shape exists.',
-                 'If a face breaks no bond, the crystal must be made of pieces that are not bonded to each other in that direction. We tested that with a method that does not use our bond rules: none of the 9 is connected in all three directions. Two are separate molecules or clusters, six are chains and one is layers.',
-                 'As a control, the same test on the 36 MOFs that got a shape: 17 are connected in 3D, 11 are layers and 8 are chains. So chains or layers alone do not make a MOF undefined; the cause is a face that cuts between them at almost zero cost.',
-                 'One MOF, qmof-fa3b974, is the exception: its zero-cost face does carry water and does break bonds. It gets a lath shape as soon as the surroundings are slightly drier than liquid water, 0.06 eV lower in water chemical potential.'))
+                 f'Those faces cost between {min(v["gamma_J_m2"] for v in zero):.3f} and {max(v["gamma_J_m2"] for v in zero):.3f} J/m&sup2; after relaxing. The faces that do appear on the {len(STEPS)} named shapes have a median of {sorted(S36)[len(S36) // 2]:.3f} J/m&sup2;. So these are faces that cost essentially nothing, and whether CHGNet puts them just above or just below zero decides whether a shape exists.',
+                 f'If a face breaks no bond, the crystal should be made of pieces that are not bonded to each other in that direction. We tested that with a method that does not use our bond rules: {len(WU) - int(WR["dimensionality_undefined"]["3"])} of the {len(WU)} are not connected in all three directions ({WR["dimensionality_undefined"]["0"]} separate molecules or clusters, {WR["dimensionality_undefined"]["1"]} chains, {WR["dimensionality_undefined"]["2"]} layers). '
+                 'The one that is, qmof-36b3041, is a case where the two bond rules disagree: the independent test joins it in 3D, ours finds no bond across its zero-cost face. That is not resolved yet.',
+                 f'As a control, the same test on the {len(STEPS)} MOFs that got a shape: {WR["dimensionality_named"]["3"]} are connected in 3D, {WR["dimensionality_named"]["2"]} are layers, {WR["dimensionality_named"]["1"]} chains and {WR["dimensionality_named"]["0"]} separate molecules. So chains or layers alone do not make a MOF undefined; the cause is a face that cuts between them at almost zero cost.',
+                 'Two MOFs, qmof-26d7235 and qmof-fa3b974, are different: their zero-cost face does carry water and does break bonds. Both get a shape as soon as the surroundings are slightly drier than liquid water, 0.06 to 0.07 eV lower in water chemical potential.'))
     dim_rows = [[{'0': '0: separate molecules or clusters', '1': '1: chains', '2': '2: layers', '3': '3: framework connected in 3D'}[k], str(WR['dimensionality_undefined'][k]), str(WR['dimensionality_named'][k])] for k in ('0', '1', '2', '3')]
-    P.append(table(['Connected in', f'Undefined ({len(WU)})', 'Named shape (36)'], dim_rows))
+    P.append(table(['Connected in', f'Undefined ({len(WU)})', f'Named shape ({len(STEPS)})'], dim_rows))
     P.append('<p class="xp-cap">Connectivity of the relaxed bulk crystal: bonds from pymatgen CrystalNN, connected parts counted with the Larsen et al. (2019) method ' + ev('E38') + '. Source: <code>code/morphology/screen_check_2026_12/results/wrong_results.json</code>.</p>\n')
     rows = []
     for r in WU:
         fz = ', '.join('{' + re.sub(r'm(\d)', lambda m_: m_.group(1) + '&#773;', f.strip('{}')) + '}' + f' {v["gamma_J_m2"]:+.3f}' for f, v in r['families_at_or_below_zero'].items())
         rows.append([f'<code>{r["id"]}</code>', e(r['metals']), fz, str(r['water_on_those_faces']), str(r['bonds_broken_on_those_faces']), str(r['dimensionality'])])
-    P.append('<details class="xp-q"><summary>The 9 undefined MOFs, face by face</summary><div>'
+    P.append(f'<details class="xp-q"><summary>The {len(WU)} undefined MOFs, face by face</summary><div>'
              + table(['MOF', 'Metals', 'Face(s) at or below zero, J/m&sup2;', 'Water on it', 'Bonds broken', 'Connected in'], rows) + '</div></details>\n')
 
     # dispersion: the attraction CHGNet leaves out
@@ -755,19 +768,19 @@ def main():
     d3s = [x for v in DISP.values() for x in (v['d3_min_J_m2'], v['d3_max_J_m2'])]
     P.append(plain('Atoms that are not bonded still attract each other weakly (dispersion, or van der Waals attraction). It is what holds separate chains and layers together. CHGNet was trained on calculations that leave it out, so for a face that cuts between chains it has almost nothing left to charge. That is why these faces came out at zero.'))
     P.append(say('CHGNet learned from PBE calculations of the Materials Project, and PBE does not include dispersion. The QMOF structures we start from were relaxed with PBE plus a dispersion correction, D3. So our structures include this attraction and our energies do not ' + ev('E40') + '.',
-                 'D3 is an add-on: it can be added to energies computed without it. We added it to every slab the run already relaxed, with no new GPU run, and rebuilt every shape the same way as before. Without the add-on the rebuild gives back all 45 results of the run, so the method itself changes nothing.',
-                 f'With it, {nU} of the 9 undefined MOFs get a shape. On the 4 benchmark MOFs, whose laboratory shape we know, the main face stays the same for all four. On 15 laboratory MOFs from an earlier run, {nL} keep their shape class.',
-                 f'But {len(DN) - nN} of the 36 named shapes of the re-run change class too, mostly towards a block. The add-on changes the surface energies by {min(d3s):+.2f} to {max(d3s):+.2f} J/m&sup2;, almost always upwards, about as much as the surface energies themselves, so for chain- and layer-like MOFs it decides the shape. Which version is right for those {len(DN) - nN} can only be settled by laboratory crystals.'))
+                 f'D3 is an add-on: it can be added to energies computed without it. We added it to every slab the run already relaxed, with no new GPU run, and rebuilt every shape the same way as before. Without the add-on the rebuild gives back all {len(DISP)} results of the run, so the method itself changes nothing.',
+                 f'With it, {nU} of the {len(DU)} undefined MOFs get a shape. On the 4 benchmark MOFs, whose laboratory shape we know, the main face stays the same for all four. On 15 laboratory MOFs from an earlier run, {nL} keep their shape class.',
+                 f'But {len(DN) - nN} of the {len(DN)} named shapes of the re-run change class too, mostly towards a block. The add-on changes the surface energies by {min(d3s):+.2f} to {max(d3s):+.2f} J/m&sup2;, almost always upwards, about as much as the surface energies themselves, so for chain- and layer-like MOFs it decides the shape. Which version is right for those {len(DN) - nN} can only be settled by laboratory crystals.'))
     P.append(table(['Group', 'Without the add-on (the run)', 'With the D3 add-on'],
-                   [['9 undefined MOFs of the re-run', '9 undefined', f'{nU} get a shape, 1 stays undefined'],
-                    ['36 named shapes of the re-run', '36 named', f'{nN} keep their class, {len(DN) - nN} change'],
+                   [[f'{len(DU)} undefined MOFs of the re-run', f'{len(DU)} undefined', f'{nU} get a shape, {len(DU) - nU} stay undefined'],
+                    [f'{len(DN)} named shapes of the re-run', f'{len(DN)} named', f'{nN} keep their class, {len(DN) - nN} change'],
                     ['4 benchmark MOFs (laboratory shape known)', 'ZIF-8, HKUST-1, Mg-MOF-74 match; UiO-66 misses', 'Same main face for all four'],
                     ['15 laboratory MOFs of the 15 November run', f'{len(DB)} shapes', f'{nL} keep their class']]))
     P.append('<p class="xp-cap">D3 with Becke&ndash;Johnson damping, PBE parameters, pairs to 20 &Aring; (checked: within 0.001 J/m&sup2; of 25 &Aring;), added as a single point on the CHGNet geometry. '
              'Sources: <code>code/morphology/screen_check_2026_12/results/dispersion_check.json</code> and <code>dispersion_benchmarks.json</code>.</p>\n')
     P.append(code(cut(CHK + 'dispersion_check.py', 'def main(', "        fams = with_members(m)"), 'Adding D3 to each stored slab and its bulk (dispersion_check.py)'))
-    P.append(say(f'The {len(WF)} failures are not chemistry. Two ran out of GPU memory: the log line reads "CUDA out of memory" on a 14.56 GiB card. They need a larger GPU or a smaller working cell. '
-                 'The third, qmof-51d44f0, stopped before any energy was computed: no slab could be cut and mended. Why the cutting step found no slab is not traced yet, because the structure file is not in the result zip; it is the next thing to check.'))
+    P.append(say(f'The {len(WF)} failures are not chemistry. Three ran out of GPU memory: the log line reads "CUDA out of memory" on a 14.56 GiB card. They need a larger GPU or a smaller working cell. '
+                 'The other two, qmof-51d44f0 and qmof-05dadc1, stopped before any energy was computed: no slab could be cut and mended. Why the cutting step found no slab is not traced yet, because the structure files are not in the result zips; it is the next thing to check.'))
     P.append(table(['MOF', 'Metals', 'What the log says'],
                    [[f'<code>{r["id"]}</code>', e(r.get('metals', '')), e(r['log'].split(' GPU 0 has')[0])] for r in WF]))
     P.append(code(cut(CHK + 'wrong_results.py', 'def undefined_detail(', 'def dimensionality('), 'For each undefined MOF: the zero-cost faces, their water and broken bonds, and how much drier it must be (wrong_results.py)'))
@@ -815,7 +828,7 @@ def main():
     P.append('<div class="xp-maps" data-xp-maps></div>\n<p class="xp-cap">Where a CO&#8322;-sized probe (radius 1.65 &Aring;) can enter each ZIF-8 face, over one surface cell at the termination the crystal most likely ends on. '
              'Blue: open; grey: blocked by atoms. Several surface cells of each face are shown, each with its true shape. Computed by <code>code/morphology/face_maps.py</code> with the sampling of <code>run_shape_adsorption.py</code>; the build checks the open fractions against <code>shape_adsorption.json</code>.</p>\n')
     P.append(table(['Step', 'Why', 'Status'],
-                   [['1. Finish the re-run, merge with the 104 unchanged MOFs, run qmof-e8e4dc5 again, update the paper', 'The screen is the main result; it must rest on the corrected code', 'Parts 1&ndash;2 ' + OK + ', parts 3&ndash;4 ' + RUN + ' ' + ev('E36')],
+                   [['1. Finish the re-run, merge with the 104 unchanged MOFs, run qmof-e8e4dc5 again, update the paper', 'The screen is the main result; it must rest on the corrected code', 'Re-run and merge ' + OK + ' ' + ev('E36') + '; qmof-e8e4dc5 notebook ready; paper to update'],
                     ['2. Compare predicted shapes with laboratory crystals on at least 30 MOFs grown without additives, against the geometry-only rule (BFDH)', '5 of 7 laboratory MOFs match so far ' + ev('E30') + ' ' + ev('E42') + '; seven cannot separate a good model from luck', 'Sheet of all 199 MOFs ready; uMOF\'s well-known laboratory MOFs to be added'],
                     ['3. Check CHGNet against DFT on small pieces cut from the crystal: the bond broken at each face, and the contact between chains or layers', 'The one claim not yet tested ' + ev('E32') + '; small pieces need no computing cluster', 'Piece rule and timing done ' + ev('E39') + '; GPU timing, then DFT against CHGNet on ZIF-8'],
                     ['4. Train the GNN on the screen\'s slabs; look for trends within and between MOF families', 'The GNN skips the slow relaxation, so many more MOFs can be screened; trends are what the guide asked for', 'After step 1']]))
@@ -837,10 +850,10 @@ def main():
         ('Why did 18 crystals come out open?', '14 because the 4 kept faces lay around one direction, 4 because the closing faces cut an infinite chain (rods). Both are fixed. <a href="#xp-found">Code above</a>.'),
         ('Did the fix change the benchmark results?', 'No. All four give identical structures, faces and slabs. <a href="#xp-found">Comparison above</a>.'),
         ('Why do some shapes change in the re-run?', 'For those MOFs the corrected rules change the structure, building blocks or faces, so the first run computed a different structure.'),
-        ('How do you get the 3D shape and its name?', 'The Wulff construction: each face sits at a distance equal to its surface energy and the crystal is what lies inside all of them. The name comes from the three main spreads of the shape with the Zingg rule (2/3). <a href="#xp-shape">All five steps, for any MOF of parts 1 and 2</a>.'),
+        ('How do you get the 3D shape and its name?', 'The Wulff construction: each face sits at a distance equal to its surface energy and the crystal is what lies inside all of them. The name comes from the three main spreads of the shape with the Zingg rule (2/3). <a href="#xp-shape">All five steps, for any re-run MOF with a shape</a>.'),
         ('What does "undefined" mean?', 'One face costs zero or less, so no shape can be built and the program does not guess one. In the re-run this happens on faces that cut between chains, layers or molecules without breaking a bond. <a href="#xp-noshape">Each case above</a>.'),
         ('CHGNet gave half the DFT bond energy. Are the shapes wrong?', 'Not by that alone. A shape depends on the ratios of the surface energies, so an error that is the same on every face cancels out. It matters where faces break different bonds and the error differs between them; that is the next test. <a href="#xp-pieces">The test above</a>.'),
-        ('Why did 9 MOFs have no shape?', 'A face that cuts between chains or layers breaks no bond, and CHGNet leaves out the weak attraction that holds them together, so that face costs nothing. Adding that attraction (D3) gives 8 of the 9 a shape. <a href="#xp-noshape">Details above</a>.'),
+        ('Why did 16 MOFs have no shape?', 'Mostly a face that cuts between chains or layers breaks no bond, and CHGNet leaves out the weak attraction that holds them together, so that face costs nothing. Adding that attraction (D3) gives 14 of the 16 a shape. <a href="#xp-noshape">Details above</a>.'),
         ('Is the shape proven?', 'It matches the laboratory for 5 of 7 MOFs so far: ZIF-8, HKUST-1, Mg-MOF-74, MOF-5 and MIL-88B; UiO-66 and MIL-47 miss. Seven is too few to call it proven; the comparison on 30 or more MOFs is step 2 of the plan.'),
         ('What does shape have to do with gas separation?', 'Gas enters through the faces, and faces differ in how open they are: for ZIF-8, {110} is 30 % open to CO&#8322;, {100} 3 %.'),
     ]

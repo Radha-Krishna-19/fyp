@@ -1,0 +1,28 @@
+# The one-line result of every MOF, copied from gpu0/run_log.txt and gpu1/run_log.txt of
+# mof_wulff_results_rerun_part4of4_kaggle.zip (Kaggle, 15 December 2026). Full logs stay in the zip.
+[1/1] qmof-05dadc1: FAILED RuntimeError: no slab could be cut and healed
+[1/1] qmof-09a1847 (Mo+Ni, triclinic): block/prism: {10̅1} 41%, {01̅1} 23%, {001} 18% | BFDH needle/rod: {001} 36%, {10̅1} 27%, {010} 26% | 622 s
+[1/1] qmof-1c23440 (Sn, monoclinic): lath: {001} 50%, {100} 27%, {110} 23% | BFDH plate: {110} 31%, {100} 30%, {001} 23% | 1511 s
+[1/1] qmof-2408284 (Ba+Zn, orthorhombic): plate: {111} 96%, {001} 4%, {010} 0% | BFDH plate: {111} 36%, {101} 30%, {001} 20% | 2854 s
+[1/1] qmof-26d7235 (Au+Sn, monoclinic): undefined: gamma <= 0 for {010} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference) | BFDH needle/rod: {110} 58%, {11̅1} 27%, {010} 14% | 677 s
+[1/1] qmof-317089d (K, monoclinic): needle/rod: {011} 55%, {10̅1} 38%, {001} 5% | BFDH plate: {001} 46%, {100} 26%, {011} 26% | 462 s
+[1/1] qmof-36b3041 (Dy, monoclinic): undefined: gamma <= 0 for {100} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference) | BFDH block/prism: {100} 39%, {011} 37%, {001} 17% | 2977 s
+[1/1] qmof-3b2f138 (Tl, monoclinic): lath: {011} 86%, {110} 14% | BFDH plate: {011} 36%, {010} 35%, {100} 15% | 327 s
+[1/1] qmof-46a3716 (Fe+Ni, monoclinic): undefined: gamma <= 0 for {100} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference) | BFDH block/prism: {110} 35%, {001} 32%, {100} 30% | 608 s
+[1/1] qmof-4c113e7 (K+Zn, monoclinic): plate: {110} 62%, {001} 25%, {11̅1} 9% | BFDH plate: {110} 46%, {001} 42%, {11̅1} 11% | 1358 s
+[1/1] qmof-4dab847 (Rb, monoclinic): needle/rod: {011} 53%, {010} 34%, {110} 13% | BFDH plate: {010} 40%, {011} 31%, {100} 15% | 344 s
+[1/1] qmof-53c5c03 (Cr+Zn, monoclinic): plate: {001} 33%, {110} 23%, {100} 22% | BFDH block/prism: {110} 48%, {001} 24%, {11̅1} 20% | 4229 s
+[1/1] qmof-5c218b6 (U, tetragonal): needle/rod: {110} 61%, {101} 29%, {100} 10% | BFDH needle/rod: {110} 80%, {101} 20%, {100} 0% | 4106 s
+[1/1] qmof-631229e (Gd+Ni, triclinic): plate: {001} 48%, {011} 31%, {100} 20% | BFDH needle/rod: {001} 36%, {010} 28%, {100} 22% | 3951 s
+[1/1] qmof-6977d9d (Cr, triclinic): lath: {01̅1} 61%, {100} 21%, {001} 12% | BFDH block/prism: {100} 32%, {001} 29%, {010} 26% | 147 s
+[1/1] qmof-807e547 (Th, monoclinic): needle/rod: {111} 58%, {110} 20%, {11̅1} 18% | BFDH block/prism: {11̅1} 36%, {110} 35%, {111} 20% | 858 s
+[1/1] qmof-877774d (Ag+V, triclinic): needle/rod: {100} 44%, {001} 31%, {010} 23% | BFDH needle/rod: {011} 31%, {01̅1} 30%, {001} 25% | 1356 s
+[1/1] qmof-8928501 (Sr+Zn, triclinic): plate: {001} 39%, {100} 33%, {010} 25% | BFDH plate: {001} 37%, {100} 29%, {010} 17% | 1649 s
+[1/1] qmof-996950f (Au+Fe, monoclinic): block/prism: {11̅1} 74%, {100} 26% | BFDH needle/rod: {11̅1} 40%, {100} 38%, {110} 22% | 5623 s
+[1/1] qmof-b2c2ca4 (Ce, triclinic): needle/rod: {001} 42%, {010} 31%, {1̅10} 27% | BFDH block/prism: {001} 38%, {010} 31%, {100} 31% | 766 s
+[1/1] qmof-c304ffc (Pd+Zn, triclinic): plate: {01̅1} 42%, {100} 26%, {001} 24% | BFDH needle/rod: {100} 35%, {010} 31%, {01̅1} 30% | 574 s
+[1/1] qmof-c93d7b2 (Au+Hg, monoclinic): plate: {001} 62%, {110} 22%, {100} 15% | BFDH needle/rod: {11̅1} 46%, {100} 26%, {110} 24% | 530 s
+[1/1] qmof-d1c9be5 (Ag+K, monoclinic): lath: {100} 58%, {001} 29%, {011} 13% | BFDH block/prism: {011} 34%, {100} 30%, {001} 21% | 64 s
+[1/1] qmof-d724ac4 (Cu+Ni, monoclinic): undefined: gamma <= 0 for {100} at water dmu = -0.570 eV (hydrating the cut is downhill at this water reference) | BFDH needle/rod: {011} 40%, {100} 25%, {001} 20% | 2441 s
+[1/1] qmof-df87a37 (Ag+Ni, triclinic): lath: {010} 45%, {01̅1} 43%, {100} 12% | BFDH needle/rod: {001} 40%, {010} 39%, {100} 22% | 341 s
+[1/1] qmof-fd0958d (Cu+Sr, monoclinic): lath: {111} 64%, {11̅1} 23%, {110} 13% | BFDH needle/rod: {110} 37%, {010} 23%, {11̅1} 22% | 570 s

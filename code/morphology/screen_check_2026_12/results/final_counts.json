@@ -1,0 +1,29 @@
+{
+ "n": 199,
+ "from_rerun": 95,
+ "from_first_run": 104,
+ "first_run": {
+  "plate": 31,
+  "lath": 40,
+  "undefined": 37,
+  "needle/rod": 35,
+  "open": 18,
+  "block/prism": 30,
+  "mixed": 1,
+  "too few faces": 2,
+  "failed": 5
+ },
+ "final": {
+  "block/prism": 36,
+  "lath": 46,
+  "undefined": 21,
+  "needle/rod": 44,
+  "plate": 44,
+  "failed": 5,
+  "mixed": 1,
+  "too few faces": 1,
+  "open": 1
+ },
+ "named_first": 136,
+ "named_final": 170
+}
