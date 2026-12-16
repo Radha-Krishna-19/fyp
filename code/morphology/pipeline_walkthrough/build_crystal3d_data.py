@@ -66,6 +66,10 @@ def main():
     # the formula must give the stored surface energy (J/m2 from eV/A2)
     g = (T['E_slab'] - T['N'] * T['e_bulk'] - T['n_w'] * (T['E_w'] + T['dmu_liq'])) / (2 * T['A']) * 16.021766
     assert abs(g - T['g_liq']['110']) < 2e-4, (g, T['g_liq'])
+    # the same {110} slab with the water counted as a lone molecule (delta mu = 0): the pipeline page's g_free
+    g0 = (T['E_slab'] - T['N'] * T['e_bulk'] - T['n_w'] * T['E_w']) / (2 * T['A']) * 16.021766
+    assert abs(g0 - T['g_free']['110']) < 2e-4, (g0, T['g_free'])
+    zif8.update(gamma_free=T['g_free'], open_frac_co2=T['open_frac'])
     zif8['gamma_check'] = round(g, 4)
     # the preset CIFs travel inside the data file, so the page needs no network request (and works opened as a file)
     for name, P_ in presets.items():

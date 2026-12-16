@@ -30,35 +30,43 @@
         <li><button type="button"><span>3</span>The unit cell</button></li>
         <li><button type="button"><span>4</span>Repetition</button></li>
         <li><button type="button"><span>5</span>Bonds</button></li>
-        <li><button type="button"><span>6</span>Building blocks</button></li>
-        <li><button type="button"><span>7</span>Crystal faces</button></li>
-        <li><button type="button"><span>8</span>The cut</button></li>
-        <li><button type="button"><span>9</span>Water splits</button></li>
-        <li><button type="button"><span>10</span>Capped surface</button></li>
-        <li><button type="button"><span>11</span>The energy</button></li>
-        <li><button type="button"><span>12</span>Every face</button></li>
-        <li><button type="button"><span>13</span>The crystal</button></li>
-        <li><button type="button"><span>14</span>200 MOFs</button></li>
+        <li><button type="button"><span>6</span>Why these bonds</button></li>
+        <li><button type="button"><span>7</span>Building blocks</button></li>
+        <li><button type="button"><span>8</span>Hubs and linkers</button></li>
+        <li><button type="button"><span>9</span>Crystal faces</button></li>
+        <li><button type="button"><span>10</span>Which faces</button></li>
+        <li><button type="button"><span>11</span>The cut</button></li>
+        <li><button type="button"><span>12</span>Where to cut</button></li>
+        <li><button type="button"><span>13</span>Water splits</button></li>
+        <li><button type="button"><span>14</span>Capped surface</button></li>
+        <li><button type="button"><span>15</span>The energy</button></li>
+        <li><button type="button"><span>16</span>A crystal of blocks</button></li>
+        <li><button type="button"><span>17</span>Every face</button></li>
+        <li><button type="button"><span>18</span>The crystal</button></li>
+        <li><button type="button"><span>19</span>Naming the shape</button></li>
+        <li><button type="button"><span>20</span>What water costs</button></li>
+        <li><button type="button"><span>21</span>200 MOFs</button></li>
+        <li><button type="button"><span>22</span>Where the 200 sit</button></li>
       </ol>
     </nav>
-    <div class="c3d-steppers"><button type="button" data-go="-1" aria-label="Previous step">&#8593;</button><span class="c3d-count">1 / 14</span><button type="button" data-go="1" aria-label="Next step">&#8595;</button></div>
+    <div class="c3d-steppers"><button type="button" data-go="-1" aria-label="Previous step">&#8593;</button><span class="c3d-count">1 / 22</span><button type="button" data-go="1" aria-label="Next step">&#8595;</button></div>
 
     <div class="c3d-caps">
-      <article class="c3d-cap" data-step="atom">
+      <article class="c3d-cap" data-step="atom" data-short="One metal atom">
         <p class="c3d-k">Step 1</p>
         <h2>One metal atom</h2>
         <p>This is one <span data-f="metal_name">zinc</span> atom, the metal at the heart of <span data-f="name">ZIF-8</span>. Everything that follows is built around atoms like this one.</p>
         <p class="c3d-cs">For a computer scientist: the first node of a graph we are about to draw.</p>
         <button type="button" class="c3d-how-btn" data-how="atom">How does this really happen?</button>
       </article>
-      <article class="c3d-cap" data-step="hub">
+      <article class="c3d-cap" data-step="hub" data-short="A hub and a linker">
         <p class="c3d-k">Step 2</p>
         <h2>A hub and a linker</h2>
         <p>The metal holds <span data-f="n_nb">4</span> <span data-f="nb_el">nitrogen</span> atoms, <span data-f="nb_d">1.99</span>&nbsp;Å away. Each belongs to an organic molecule, the linker, whose far end grips the next hub.</p>
         <p class="c3d-cs">A node, an edge to a small molecule, and an edge on to the next node.</p>
         <button type="button" class="c3d-how-btn" data-how="hub">How does this really happen?</button>
       </article>
-      <article class="c3d-cap" data-step="cell">
+      <article class="c3d-cap" data-step="cell" data-short="The unit cell">
         <p class="c3d-k">Step 3</p>
         <h2>The CIF file becomes a unit cell</h2>
         <p>A CIF is a text file: the size of one box (<span data-f="cell_a">16.991</span>&nbsp;Å along its first edge) and where each atom sits inside it. Line by line, the <span data-f="n_atoms">276</span> atoms land in the box.</p>
@@ -66,14 +74,14 @@
         <button type="button" class="c3d-how-btn" data-how="cell">How does this really happen?</button>
         <img class="c3d-still" src="figures/scroll_crystal/stage_1.png" alt="The ZIF-8 unit cell with its 276 atoms coloured by element." width="640" height="480" loading="lazy">
       </article>
-      <article class="c3d-cap" data-step="tile">
+      <article class="c3d-cap" data-step="tile" data-short="Repetition">
         <p class="c3d-k">Step 4</p>
         <h2>One cell, repeated</h2>
         <p>A crystal is the same cell copied in every direction. Here <span data-f="n_tiles">27</span> cells hold <span data-f="n_tile">7,452</span> atoms; a crystal one micrometre across holds about <span data-f="cells_micron">204 million</span> cells.</p>
         <p class="c3d-cs">Like a texture tile repeated across a wall.</p>
         <button type="button" class="c3d-how-btn" data-how="tile">How does this really happen?</button>
       </article>
-      <article class="c3d-cap" data-step="bonds">
+      <article class="c3d-cap" data-step="bonds" data-short="Bonds">
         <p class="c3d-k">Step 5</p>
         <h2>Bonds: the crystal as a graph</h2>
         <p><span data-f="n_bonds">312</span> bonds join the <span data-f="n_atoms">276</span> atoms. Lines that leave the box continue into the next copy of the cell.</p>
@@ -81,46 +89,79 @@
         <button type="button" class="c3d-how-btn" data-how="bonds">How does this really happen?</button>
         <img class="c3d-still" src="figures/scroll_crystal/stage_2.png" alt="The ZIF-8 unit cell with its bonds drawn." width="640" height="480" loading="lazy">
       </article>
-      <article class="c3d-cap" data-step="blocks">
+      <article class="c3d-cap" data-step="bondrule" data-short="Why these bonds">
         <p class="c3d-k">Step 6</p>
+        <h2>Why these bonds, and not others</h2>
+        <p>The program measures every pair of atoms closer than 4&nbsp;Å. A pair is joined when it is closer than the two atoms' sizes added together, plus 15% (30% if a metal is involved). The longest pair it joins is <span data-f="longest_bond">Zn–N at 1.99</span>&nbsp;Å; the closest pair it leaves apart is <span data-f="shortest_other">H…H at 1.57</span>&nbsp;Å. Each pair of elements has its own limit, so these two do not contradict each other.</p>
+        <div class="c3d-chart" data-chart="pairs"></div>
+        <p class="c3d-cs">Bonds by type: <span data-f="bond_types">C–H 120, C–N 96, C–C 48, Zn–N 48</span>.</p>
+        <p class="c3d-note" data-f="bond_note" hidden></p>
+        <button type="button" class="c3d-how-btn" data-how="bondrule">How does this really happen?</button>
+      </article>
+      <article class="c3d-cap" data-step="blocks" data-short="Building blocks">
+        <p class="c3d-k">Step 7</p>
         <h2>Building blocks</h2>
         <p>Remove the bonds between metals and linkers and the graph falls apart into <span data-f="n_metal_blocks">12</span> metal hubs (red) and <span data-f="n_linker_blocks">24</span> linkers (blue). Each block shrinks to one bead: the coarse graph of the framework.</p>
         <p class="c3d-cs">Connected components, after deleting one type of edge.</p>
         <button type="button" class="c3d-how-btn" data-how="blocks">How does this really happen?</button>
         <img class="c3d-still" src="figures/scroll_crystal/stage_3.png" alt="The building blocks of ZIF-8: zinc hubs in red, linkers in blue." width="640" height="480" loading="lazy">
       </article>
-      <article class="c3d-cap" data-step="faces">
-        <p class="c3d-k">Step 7</p>
+      <article class="c3d-cap" data-step="graph" data-short="Hubs and linkers">
+        <p class="c3d-k">Step 8</p>
+        <h2>Hubs and linkers as a network</h2>
+        <p>Shrink each building block to one bead and keep only the metal–linker bonds. Count them: <span data-f="hub_deg">every hub has 4</span>; <span data-f="link_deg">every linker has 2</span>.</p>
+        <div class="c3d-chart" data-chart="conn"></div>
+        <p class="c3d-cs">A bipartite graph: every edge joins a hub to a linker, never two of the same kind.</p>
+        <button type="button" class="c3d-how-btn" data-how="graph">How does this really happen?</button>
+      </article>
+      <article class="c3d-cap" data-step="faces" data-short="Crystal faces">
+        <p class="c3d-k">Step 9</p>
         <h2>Crystal faces</h2>
         <p>A face is a flat layer of the structure. Each family has a tilt, written as three numbers, and a spacing between its layers. <span data-f="fam0">{110}</span> has the widest spacing, <span data-f="fam0_d">12.01</span>&nbsp;Å, and <span data-f="n_fam0">12</span> equivalent planes.</p>
         <p class="c3d-cs">A plane is a normal vector and an offset; a family is every plane the symmetry makes equivalent.</p>
         <button type="button" class="c3d-how-btn" data-how="faces">How does this really happen?</button>
         <img class="c3d-still" src="figures/scroll_crystal/stage_4.png" alt="The {110} plane through the ZIF-8 cell." width="640" height="480" loading="lazy">
       </article>
-      <article class="c3d-cap" data-step="cut">
-        <p class="c3d-k">Step 8</p>
+      <article class="c3d-cap" data-step="bfdh" data-short="Which faces">
+        <p class="c3d-k">Step 10</p>
+        <h2>Which faces to compute</h2>
+        <p>A crystal could end on many planes. The pipeline ranks the face families by the spacing of their layers, widest first, and computes the first six (the BFDH rule). This cell has <span data-f="n_fams">3</span> (with indices up to 1):</p>
+        <div class="c3d-chart" data-chart="bfdh"></div>
+        <p class="c3d-cs">Widely spaced layers are dense layers: more of the structure lies in each one.</p>
+        <button type="button" class="c3d-how-btn" data-how="bfdh">How does this really happen?</button>
+      </article>
+      <article class="c3d-cap" data-step="cut" data-short="The cut">
+        <p class="c3d-k">Step 11</p>
         <h2>The cut, with no knife</h2>
         <p>To ask what a <span data-f="fam0">{110}</span> face costs, the program keeps a sheet of whole building blocks two layers thick (<span data-f="thickness">24.0</span>&nbsp;Å) and removes the bonds that cross its faces: <span data-f="per_nm2">0.98</span> metal–linker bonds per nm² of face<span data-only="zif8">, 4 on each face of every 408&nbsp;Å² repeat</span>.</p>
         <p class="c3d-cs">Remove the edges that cross a plane, and count them.</p>
         <button type="button" class="c3d-how-btn" data-how="cut">How does this really happen?</button>
         <img class="c3d-still" src="figures/scroll_crystal/stage_5.png" alt="The ZIF-8 {110} slab." width="640" height="480" loading="lazy">
       </article>
-      <article class="c3d-cap" data-step="water">
-        <p class="c3d-k">Step 9</p>
+      <article class="c3d-cap" data-step="scan" data-short="Where to cut">
+        <p class="c3d-k">Step 12</p>
+        <h2>Where to cut</h2>
+        <p>The plane can sit anywhere within one layer spacing (<span data-f="fam0_d">12.01</span>&nbsp;Å). As it slides, the number of metal–linker bonds it crosses changes. The fewest is <span data-f="scan_min">0.98</span> per nm², and the cut goes there.</p>
+        <div class="c3d-chart" data-chart="scan"></div>
+        <p class="c3d-cs">Scroll slowly: the plane in the picture and the marker on the chart move together.</p>
+        <button type="button" class="c3d-how-btn" data-how="scan">How does this really happen?</button>
+      </article>
+      <article class="c3d-cap" data-step="water" data-short="Water splits">
+        <p class="c3d-k">Step 13</p>
         <h2>Water splits and closes the bonds</h2>
         <p>MOF crystals grow in solution, so a real surface is never bare. One water molecule splits: its OH⁻ binds the metal that lost its partner, and its H⁺ binds the <span data-f="donor_name">nitrogen</span> that lost its metal.</p>
         <p class="c3d-cs">One cap per dangling edge, and each water gives one +1 and one −1, so the charges stay balanced.</p>
         <button type="button" class="c3d-how-btn" data-how="water">How does this really happen?</button>
       </article>
-      <article class="c3d-cap" data-step="caps">
-        <p class="c3d-k">Step 10</p>
+      <article class="c3d-cap" data-step="caps" data-short="Capped surface">
+        <p class="c3d-k">Step 14</p>
         <h2>The capped surface</h2>
         <p>Every broken bond is now capped (amber): an OH⁻ on each metal, an H⁺ on each linker atom.<span data-only="zif8"> The pipeline's own ZIF-8 slab has 8 broken bonds per 408&nbsp;Å² repeat (4 on each face), closed by 4 water molecules: 4 O and 8 H added.</span></p>
         <p class="c3d-cs">A bookkeeping check: as many caps on metals as on linker atoms.</p>
         <button type="button" class="c3d-how-btn" data-how="caps">How does this really happen?</button>
       </article>
-      <article class="c3d-cap" data-step="energy">
-        <p class="c3d-k">Step 11</p>
+      <article class="c3d-cap" data-step="energy" data-short="The energy">
+        <p class="c3d-k">Step 15</p>
         <h2>Measuring the cost</h2>
         <div data-only="zif8">
           <p>The surface energy γ is the energy of the slab, minus the same atoms inside the crystal, minus the water borrowed from the liquid, shared over the two faces:</p>
@@ -129,33 +170,74 @@
             <span class="fl">&nbsp;&nbsp;− <span data-z="n_w">4</span> × (<span data-z="E_w">−14.810</span> <span data-z="dmu">−0.569</span>) ) eV</span>
             <span class="fl">&nbsp;&nbsp;/ (2 × <span data-z="A">408.3</span>&nbsp;Å²)</span>
             <span class="fl">= <b><span data-z="g">0.0565</span>&nbsp;J/m²</b> for {110}</span></p>
+          <div class="c3d-chart" data-chart="waterfall"></div>
           <p class="c3d-cs">CHGNet energies, in liquid water at 25&nbsp;°C. 1&nbsp;eV/Å² = 16.02&nbsp;J/m².</p>
         </div>
         <p data-only="notzif8">The same formula gives each face's energy once the slab has been relaxed by an energy model. <span data-only="preset">For this MOF the team's Kaggle run computed it with three models; the next step shows them.</span><span data-only="upload"> A browser cannot run an energy model, so for your file the next steps use an estimate: the metal–linker bonds each face family breaks per nm².</span></p>
         <button type="button" class="c3d-how-btn" data-how="energy">How does this really happen?</button>
       </article>
-      <article class="c3d-cap" data-step="planes">
-        <p class="c3d-k">Step 12</p>
+      <article class="c3d-cap" data-step="grow" data-short="A crystal of blocks">
+        <p class="c3d-k">Step 16</p>
+        <h2>From a slab to a crystal</h2>
+        <p>Zoom out. The same building blocks repeat in every direction: here <span data-f="n_nano">11,000</span> of them, each at its true lattice position, in a ball about <span data-f="nano_nm">14</span>&nbsp;nm across. Red beads are metal hubs, blue beads are linkers.</p>
+        <p class="c3d-cs">A real crystal one micrometre across has about <span data-f="blocks_micron">7 billion</span> blocks; this is a very small one.</p>
+        <button type="button" class="c3d-how-btn" data-how="grow">How does this really happen?</button>
+      </article>
+      <article class="c3d-cap" data-step="planes" data-short="Every face">
+        <p class="c3d-k">Step 17</p>
         <h2>Every face, priced</h2>
-        <p>Each family gets its energy (<span data-f="model">CHGNet 0.3.0</span>): <span data-f="energies">{110} 0.0565, {111} 0.0709, {100} 0.0829 J/m²</span>. Each becomes a set of planes around the centre, as far out as its energy: cheaper faces sit closer.</p>
+        <p>Each family gets its energy (<span data-f="model">CHGNet 0.3.0</span>): <span data-f="energies">{110} 0.0565, {111} 0.0709, {100} 0.0829 J/m²</span>. Each becomes a set of planes that close in from far away and stop at a distance in proportion to the energy: cheaper faces stop closer.</p>
         <p class="c3d-cs" data-only="preset">Switch the model at the top: the numbers change, and so may the shape.</p>
         <button type="button" class="c3d-how-btn" data-how="planes">How does this really happen?</button>
         <img class="c3d-still" src="figures/scroll_crystal/stage_6.png" alt="The surface-energy planes of ZIF-8 around the centre." width="640" height="480" loading="lazy">
       </article>
-      <article class="c3d-cap" data-step="crystal">
-        <p class="c3d-k">Step 13</p>
+      <article class="c3d-cap" data-step="crystal" data-short="The crystal">
+        <p class="c3d-k">Step 18</p>
         <h2>The crystal</h2>
-        <p>The space inside all the planes is the crystal: <span data-f="shape">{110} 100%</span> of its surface.<span data-only="preset"> Laboratory crystals: <span data-f="lab">rhombic dodecahedron, {110} faces (strong evidence)</span>.</span><span data-only="upload"> This is a first guess from broken bonds, not a computed energy.</span></p>
-        <p class="c3d-cs">The shape in liquid water, without additives.</p>
+        <p>Blocks outside any plane fade away. What is left is the crystal: <span data-f="shape">{110} 100%</span> of its surface.<span data-only="preset"> Laboratory crystals: <span data-f="lab">rhombic dodecahedron, {110} faces (strong evidence)</span>.</span><span data-only="upload"> This is a first guess from broken bonds, not a computed energy.</span></p>
+        <div class="c3d-chart" data-chart="models" data-only="preset"></div>
+        <p class="c3d-cs">The shape in liquid water, without additives. Switch the energy model at the top to watch the crystal change.</p>
         <button type="button" class="c3d-how-btn" data-how="crystal">How does this really happen?</button>
         <img class="c3d-still" src="figures/scroll_crystal/stage_7.png" alt="The Wulff crystal of ZIF-8: a rhombic dodecahedron of {110} faces." width="640" height="480" loading="lazy">
       </article>
-      <article class="c3d-cap" data-step="field">
-        <p class="c3d-k">Step 14</p>
+      <article class="c3d-cap" data-step="measure" data-short="Naming the shape">
+        <p class="c3d-k">Step 19</p>
+        <h2>Measuring and naming the shape</h2>
+        <p>The crystal's three principal lengths are <span data-f="axes">1 : 1 : 1</span>. <span data-f="shape_name">Every face is {110}: a rhombic dodecahedron.</span></p>
+        <div class="c3d-chart" data-chart="zingg1"></div>
+        <p data-only="preset">Laboratory crystals of <span data-f="name">ZIF-8</span>: <span data-f="lab2">rhombic dodecahedron</span>. <span data-f="lab_match">The computed shape matches.</span></p>
+        <button type="button" class="c3d-how-btn" data-how="measure">How does this really happen?</button>
+      </article>
+      <article class="c3d-cap" data-step="vacuum" data-short="What water costs">
+        <p class="c3d-k">Step 20</p>
+        <h2>What the water costs</h2>
+        <div data-only="zif8">
+          <p>The water that caps each face is borrowed from the liquid. Counted as a lone molecule (Δμ&nbsp;=&nbsp;0) the faces cost about five times less than counted as liquid water at 25&nbsp;°C (Δμ&nbsp;=&nbsp;−0.57&nbsp;eV). The team computed both:</p>
+          <div class="c3d-chart" data-chart="vacuum"></div>
+          <p><span data-f="vac_shape">At both ends the crystal is all {110}.</span></p>
+          <p class="c3d-cs">The share of each face a CO₂ molecule could enter (pore openings, from the geometry): <span data-f="open_frac">{110} 30%, {111} 19%, {100} 3%</span>.</p>
+        </div>
+        <p data-only="notzif8">The water reference was varied for ZIF-8 only. Choose ZIF-8 at the top to see it.</p>
+        <button type="button" class="c3d-how-btn" data-how="vacuum">How does this really happen?</button>
+      </article>
+      <article class="c3d-cap" data-step="field" data-short="200 MOFs">
+        <p class="c3d-k">Step 21</p>
         <h2>Now, 200 MOFs</h2>
         <p>The pipeline ran these same steps for 200 laboratory-made MOFs. Each crystal here is one with a named shape, coloured by its class: <span data-f="field_counts">lath, needle/rod, plate, block/prism</span>.</p>
         <p class="c3d-cs">Hover over a crystal to see which MOF it is. Each one is in the <a href="explain.html#xp-run1">explorer of all 200</a>.</p>
         <button type="button" class="c3d-how-btn" data-how="field">How does this really happen?</button>
+      </article>
+      <article class="c3d-cap" data-step="zingg" data-short="Where the 200 sit">
+        <p class="c3d-k">Step 22</p>
+        <h2>Where the 200 shapes sit</h2>
+        <p>Each crystal moves to its place on the Zingg diagram: across, how long its middle axis is compared with its longest (b/a); up, its shortest compared with its middle (c/b). The lines at 2/3 split the four classes.</p>
+        <fieldset class="c3d-colour"><legend>Colour by</legend>
+          <label><input type="radio" name="c3d-colour" value="cls" checked><span>Energy shape</span></label>
+          <label><input type="radio" name="c3d-colour" value="first"><span>First run</span></label>
+          <label><input type="radio" name="c3d-colour" value="bfdh"><span>Geometry only (BFDH)</span></label>
+        </fieldset>
+        <p class="c3d-cs" data-f="zingg_note">Coloured by the class of the energy shape.</p>
+        <button type="button" class="c3d-how-btn" data-how="zingg">How does this really happen?</button>
       </article>
     </div>
 
@@ -231,6 +313,39 @@
   <template id="how-field">
     <p>The same steps, with the same code, ran for 200 laboratory-made MOFs from the QMOF database, chosen by a fixed rule so that every metal set and crystal system is represented. The team ran them on free cloud GPUs (Kaggle and Colab). Each shape is named by the Zingg rule from its three axis lengths: lath, needle/rod, plate or block/prism.</p>
     <p>Not every MOF closed into a shape; every one that did not has a traced cause, listed in <a href="explain.html#xp-ledger">The project explained</a>.</p>
+  </template>
+
+  <template id="how-bondrule">
+    <p>Each element has a tabulated covalent radius, its size when bonded (carbon 0.76&nbsp;Å, nitrogen 0.71&nbsp;Å, zinc 1.22&nbsp;Å). Two atoms are joined when their distance is below the sum of their radii times 1.15, or times 1.30 when one is a metal, and above 0.4&nbsp;Å. The extra 30% for metals allows for metal–ligand bonds, which are longer and vary more than organic ones. This is the rule in the site's code (<code>mof_decompose.js</code>), used by every page.</p>
+    <p>The chart counts every atom pair closer than 4&nbsp;Å. The darker bars are the pairs the rule joins. A good rule leaves a clear gap between the bonded pairs and the rest. A rule based only on distance can also join atoms that chemists would not call bonded; when that happens on this structure, a note under the chart says which pairs.</p>
+  </template>
+  <template id="how-graph">
+    <p>In the network picture each building block is a node and each metal–linker bond is an edge. Because every edge joins a hub to a linker, the graph is <b>bipartite</b>. How many edges each node has (its degree) is the framework's <b>connectivity</b>: in ZIF-8 each zinc joins 4 imidazolates and each imidazolate joins 2 zincs, the same pattern as silicon and oxygen in a zeolite.</p>
+    <p>The program counts bonds, so a hub joined twice to the same linker counts twice. The cut in the next steps is counted on this graph: a face breaks edges, never nodes.</p>
+  </template>
+  <template id="how-bfdh">
+    <p>A face family is written {hkl}. The pipeline tries every family with |h|, |k|, |l| up to 1, groups those that symmetry makes equivalent, and works out the spacing d of each family's layers. If the crystal's symmetry repeats a layer halfway (a systematic absence), the effective spacing is halved. Families are ranked by this spacing, and the first six are computed. Cubic crystals have only three families at this level: {100}, {110} and {111}.</p>
+    <p>The ranking is the Bravais–Friedel–Donnay–Harker rule: widely spaced layers are densely packed, and crystals usually show them. It decides which faces to compute, not the shape.</p>
+  </template>
+  <template id="how-scan">
+    <p>The page slides a plane through one layer spacing in 96 steps and counts, at each position, the metal–linker bonds whose two blocks lie on opposite sides. The count per nm² of face is the curve in the chart. It is the browser's own estimate, from the bond graph alone.</p>
+    <p>The pipeline does more: it builds a slab at every distinct position (a termination), screens them all with CHGNet, relaxes the two cheapest, and keeps the one with the lowest energy. Usually that is also the position with the fewest broken bonds.</p>
+  </template>
+  <template id="how-grow">
+    <p>The pipeline does not need this ball: it computes each face's energy from one slab. The picture shows what those energies describe. Every bead is a building block at its true position, copied from the unit cell by whole-cell shifts, the same repetition as step 4.</p>
+    <p>The ball's size is set so the page stays fast. A real ZIF-8 crystal of 1 µm has thousands of times more blocks along each edge than this one.</p>
+  </template>
+  <template id="how-measure">
+    <p>The shape's three principal lengths come from its corners: the spread of the corner points along their three main directions (a singular value decomposition, the same step as principal component analysis). With a ≥ b ≥ c, the Zingg (1935) rule names the class: b/a below 2/3 means elongated, c/b below 2/3 means flat. Elongated and flat is a lath, elongated only a needle or rod, flat only a plate, neither a block or prism.</p>
+    <p>For cubic crystals the pipeline names the polyhedron instead, from the share of each face family: all {100} is a cube, all {111} an octahedron, all {110} a rhombic dodecahedron, and so on. The page uses the same rule.</p>
+  </template>
+  <template id="how-vacuum">
+    <p>Δμ is the free energy of a water molecule in its surroundings, counted from a lone molecule. In liquid water at 25&nbsp;°C it is −0.57&nbsp;eV: liquid water holds its molecules more tightly, so taking four of them out of the liquid to cap a face costs more. Each face's energy changes in a straight line with Δμ, with a slope set by how many waters it needs per area.</p>
+    <p>The team computed every face at both ends of that line, Δμ&nbsp;=&nbsp;0 and the liquid value. Both give the same shape for ZIF-8 because the three faces change by similar factors. The CO₂ shares come from a separate geometric calculation (<code>run_shape_adsorption.py</code>): points on each face plane where a sphere of radius 1.65&nbsp;Å fits between the atoms.</p>
+  </template>
+  <template id="how-zingg">
+    <p>Each crystal is placed by the same two ratios as the previous step, b/a across and c/b up, computed from its corners. The three colourings are three answers for the same MOFs. <b>Energy shape</b> is the re-run with every fault fixed. <b>First run</b> is the class before the fixes. <b>Geometry only</b> is the BFDH shape, which uses layer spacings and no energies at all.</p>
+    <p>Comparing the colourings shows how much the energies, and the fixes, changed the answer. The counts under the buttons say how many MOFs keep their class.</p>
   </template>
 
   <div class="c3d-spacer" aria-hidden="true"></div>

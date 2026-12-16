@@ -36,6 +36,35 @@ ok(Z.cut.broken.filter(b => b.keep.metal).length + capsD === Z.cut.broken.length
 ok(Z.cut.caps.every(c => ['O', 'H'].includes(c.el)), 'ZIF-8 cut: caps are O and H only');
 ok(Z.cifLines.length === Z.atoms.length && Z.cifLines.every(l => l.atom != null), `ZIF-8: all ${Z.cifLines.length} CIF atom lines map to an atom`);
 
+// ---- the new steps, against the pipeline and the site's own rules
+const pf = PIPE.F.families.map(f => f.name + ' ' + f.d_eff.toFixed(2)).join(', ');
+const bf = Z.families.filter((f, i, A) => A.findIndex(g => g.base === f.base) === i).map(f => f.base + ' ' + f.d.toFixed(2)).join(', ');
+ok(bf === pf, `ZIF-8 face families as the pipeline ranks them: ${bf} (pipeline ${pf})`);
+const tsum = Object.values(Z.pairs.types).reduce((a, b) => a + b, 0);
+ok(tsum === Z.bonds.length && Z.pairs.types['C–H'] === 120 && Z.pairs.types['C–N'] === 96 && Z.pairs.types['C–C'] === 48 && Z.pairs.types['Zn–N'] === 48,
+   `ZIF-8 bond types ${JSON.stringify(Z.pairs.types)} add up to the ${Z.bonds.length} bonds`);
+ok(/Zn/.test(Z.pairs.longestBondPair) && /N/.test(Z.pairs.longestBondPair) && near(Z.pairs.longestBond, Z.shell.dmax, 0.01), `ZIF-8: the longest bond is ${Z.pairs.longestBondPair} at ${Z.pairs.longestBond.toFixed(2)} Å, the zinc's first shell`);
+const rr = require(path.join(SITE, 'mof_decompose.js')).COVALENT_RADII, [e1, e2] = Z.pairs.shortestOtherPair.split('…');
+ok(Z.pairs.shortestOther >= (rr[e1] + rr[e2]) * 1.15, `ZIF-8: the closest pair left apart (${Z.pairs.shortestOtherPair} at ${Z.pairs.shortestOther.toFixed(2)} Å) is beyond its own limit`);
+ok(JSON.stringify(Z.conn.hub) === '{"4":12}' && JSON.stringify(Z.conn.linker) === '{"2":24}', 'ZIF-8: every zinc has 4 metal–linker bonds, every linker 2');
+ok(Z.cut.scan.length === 96 && near(Math.min(...Z.cut.scan), Z.cut.perArea * 100, 1e-9), `ZIF-8 scan: the fewest crossings (${Math.min(...Z.cut.scan).toFixed(3)} per nm²) is where the cut is placed`);
+const U = C3D.run(read('UiO-66.cif'));
+ok(U.pairs.types['Zr–C'] === 24, 'UiO-66: the distance rule joins 24 Zr–C pairs (the page says so in a note)');
+const rd = C3D.wulff(Z, DATA.presets['ZIF-8'].energies['CHGNet 0.3.0'], { cubic: true });
+const V = C3D.corners([].concat(...rd.faces.map(f => f.pts))), pr = C3D.principal(V);
+ok(V.length === 14 && near(pr.ext[2] / pr.ext[0], 1, 1e-6), `ZIF-8 CHGNet: a rhombic dodecahedron has ${V.length} corners and equal principal lengths`);
+ok(C3D.cubicName(rd.share) === 'rhombic dodecahedron', 'ZIF-8 CHGNet named a rhombic dodecahedron by the pipeline rule');
+const lab3 = o => Object.fromEntries(Object.entries(o).map(([k, v]) => ['{' + k + '}', v]));
+const wf = C3D.wulff(Z, lab3(DATA.zif8.gamma_free), { cubic: true });
+ok(C3D.cubicName(wf.share) === 'rhombic dodecahedron', 'ZIF-8 with the lone-molecule water reference: still a rhombic dodecahedron (as the page says)');
+const g0 = (DATA.zif8.E_slab - DATA.zif8.N * DATA.zif8.e_bulk - DATA.zif8.n_w * DATA.zif8.E_w) / (2 * DATA.zif8.A) * 16.0218;
+ok(near(g0, DATA.zif8.gamma_free['110'], 2e-4), `ZIF-8 γ{110} with Δμ = 0 from the slab terms: ${g0.toFixed(4)} (data ${DATA.zif8.gamma_free['110']})`);
+global.window = global; eval(read('screen_shapes.js'));
+let zcount = 0, zsame = 0;
+window.SCREEN_SHAPES.forEach(sh => { if (!sh.faces || !sh.faces.length || !['lath', 'needle/rod', 'plate', 'block/prism'].includes(sh.cls)) return;
+  zcount++; if (C3D.zinggClass(C3D.principal(C3D.corners([].concat(...sh.faces.map(f => f.p)))).ext) === sh.cls) zsame++; });
+ok(zcount === 170 && zsame === zcount, `Zingg diagram: ${zsame} of ${zcount} shapes sit in the region of their class`);
+
 // ---- the ZIF-8 formula on the page reproduces the pipeline's gamma
 const z = DATA.zif8;
 const g = (z.E_slab - z.N * z.e_bulk - z.n_w * (z.E_w + z.dmu_liq)) / (2 * z.A) * 16.0218;
@@ -85,7 +114,8 @@ bad.forEach(([t, re], i) => { const R = C3D.run(t); ok(R.error && re.test(R.erro
 // ---- the page
 const D = new JSDOM(read('crystal3d.html')).window.document;
 const caps = [...D.querySelectorAll('.c3d-cap')], rail = [...D.querySelectorAll('.c3d-rail button')];
-ok(caps.length === 14 && rail.length === 14, `${caps.length} steps and ${rail.length} rail entries`);
+ok(caps.length === 22 && rail.length === 22, `${caps.length} steps and ${rail.length} rail entries`);
+['pairs', 'conn', 'bfdh', 'scan', 'waterfall', 'models', 'zingg1', 'vacuum'].forEach(k => ok(!!D.querySelector(`[data-chart="${k}"]`), `chart ${k} has its place on the page`));
 caps.forEach(c => {
   const how = c.querySelector('.c3d-how-btn');
   ok(!!c.querySelector('h2') && how && !!D.getElementById('how-' + how.dataset.how), `step ${c.dataset.step}: heading and its explanation panel`);

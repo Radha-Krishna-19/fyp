@@ -46,7 +46,7 @@
     } else {
       EL = { N: '#1e293b', O: '#475569', C: '#7c8798', H: '#b6bfcb' }; OTHER = '#5b6677';
       FACE_GREYS = ['#7c8798', '#a3adba', '#4b5567', '#c3cad4'];
-      CLASS = { 'block/prism': '#1e3a8a', 'plate': '#2f5fd0', 'lath': '#7da2ec', 'needle/rod': '#bfd2f7' };
+      CLASS = { 'block/prism': '#1e3a8a', 'plate': '#2f5fd0', 'lath': '#5f8be3', 'needle/rod': '#93b1ee' };
       LINE_CELL = '#9aa4b2'; LINE_BOND = '#8590a0'; LINE_PLANE = '#64748b';
     }
   }
@@ -65,7 +65,7 @@
   var world = new THREE.Group(); scene.add(world);
   var camera = new THREE.PerspectiveCamera(36, 1, 0.1, 5000);
 
-  var NMAX = 26000;
+  var NMAX = 42000;
   var geo = new THREE.BufferGeometry();
   var A = {};
   ['aPosA', 'aPosB', 'aMid', 'aColA', 'aColB'].forEach(function (k) { A[k] = new THREE.BufferAttribute(new Float32Array(NMAX * 3), 3); geo.setAttribute(k, A[k]); });
@@ -151,10 +151,23 @@
                           R.linker.atoms.map(function (x) { return { j: x.j, pos: x.pos, part: 'linker' }; }),
                           (R.linker.node2 || []).map(function (x) { return { j: x.j, pos: x.pos, part: 'node2' }; }));
     var caps = R.cut.caps;
-    // particle layout: [cell copies (tile order)] [close-up atoms] [caps] [3 water atoms of the close-up]
-    var oCopies = 0, oClose = tiles.length * n, oCaps = oClose + close.length, oWater = oCaps + caps.length, N = oWater + 3;
-    if (N > NMAX) { N = NMAX; }
-    M.N = N; M.layout = { tiles: tiles, close: close, oClose: oClose, oCaps: oCaps, oWater: oWater, n: n };
+    // particle layout: [cell copies (tile order)] [close-up atoms] [caps] [3 water atoms of the close-up] [crystal of blocks]
+    var oCopies = 0, oClose = tiles.length * n, oCaps = oClose + close.length, oWater = oCaps + caps.length, oNano = oWater + 3;
+    // the crystal of building blocks (steps 16 to 20): every block of every cell whose centre lies within a ball of
+    // radius Rs around the middle cell, at its true lattice position; Rs is set for at most 12,000 blocks
+    var nb = R.blocks.length, rho = nb / R.volume, nanoMax = Math.min(12000, NMAX - oNano);
+    var Rs = Math.cbrt(nanoMax * 0.95 / rho * 3 / (4 * Math.PI)), Cm = R.cell, Vc = R.volume;
+    var hgt = [0, 1, 2].map(function (i) { return Vc / la.len(la.cross(Cm[(i + 1) % 3], Cm[(i + 2) % 3])); });   // layer heights along a*, b*, c*
+    var rng = hgt.map(function (h) { return Math.ceil(Rs / h) + 1; }), nano = [];
+    for (var i0 = -rng[0]; i0 <= rng[0]; i0++) for (var i1 = -rng[1]; i1 <= rng[1]; i1++) for (var i2 = -rng[2]; i2 <= rng[2]; i2++) {
+      var tt = la.add(la.add(la.sc(Cm[0], i0), la.sc(Cm[1], i1)), la.sc(Cm[2], i2));
+      R.blocks.forEach(function (B, bi) { var q = rel(la.add(B.centroid, tt)); if (la.len(q) <= Rs) nano.push({ p: q, b: bi, metal: B.type === 'metal', cell: [i0, i1, i2] }); });
+    }
+    nano.sort(function (a, b) { return la.len(a.p) - la.len(b.p); });
+    if (nano.length > nanoMax) nano.length = nanoMax;
+    var N = oNano + nano.length;
+    M.N = N; M.nano = nano; M.Rs = Rs; M.layout = { tiles: tiles, close: close, oClose: oClose, oCaps: oCaps, oWater: oWater, oNano: oNano, n: n };
+    var bead = Math.cbrt(R.volume / nb);              // typical spacing of blocks: sets the size of a bead
 
     function blank() {
       return { pos: new Float32Array(N * 3), mid: new Float32Array(N * 3), col: new Float32Array(N * 3), size: new Float32Array(N), useMid: new Float32Array(N) };
@@ -174,6 +187,7 @@
       close.forEach(function (x, k) { set(S, oClose + k, rel(x.pos), colEl[x.j], 0); });
       caps.forEach(function (c, k) { var p = rel(c.pos); set(S, oCaps + k, p, rgb(WATER), 0); });
       for (var w = 0; w < 3; w++) set(S, oWater + w, focusPos, rgb(WATER), 0);
+      nano.forEach(function (x, k) { set(S, oNano + k, x.p, rgb(x.metal ? BLOCK_M : BLOCK_L), 0); });
       return S;
     }
     var states = {}, labels = {}, cams = {};
@@ -299,13 +313,35 @@
     states.water = S; cams.water = cam(closeT, 24, wDir, upN);
     // 10 all caps
     S = clone(states.cut);
-    caps.forEach(function (c, k) { var p = rel(c.pos); var inView = lateral(p) < DISC; set(S, oCaps + k, p, rgb(WATER), inView ? (c.el === 'O' ? 0.8 : 0.45) : 0); });
+    caps.forEach(function (c, k) { var p = rel(c.pos); var inView = lateral(p) < DISC && c.copy !== undefined && tiles.indexOf(c.copy) >= 0; set(S, oCaps + k, p, rgb(WATER), inView ? (c.el === 'O' ? 0.8 : 0.45) : 0); });
     for (var w2 = 0; w2 < 3; w2++) S.size[oWater + w2] = 0;
     states.caps = S; cams.caps = cam(slabCenter, DISC * 4.2, slabDir, upN);
     // 11 the energy: the capped slab, seen a little farther out and from above its face
     states.energy = clone(states.caps); cams.energy = cam(slabCenter, DISC * 4.6, la.unit(la.add(slabDir, la.sc(nrm, 0.6))), upN);
-    // 12 planes, 13 crystal, 14 field: built per energy model in shape()
+    // why these bonds: the cell with its bonds, a little closer
+    states.bondrule = clone(states.bonds); cams.bondrule = cam([0, 0, 0], cellR * 2.6, la.unit([1.2, 0.5, 1.0]));
+    // hubs and linkers as a network: the beads, larger, with the block graph
+    S = clone(states.blocks);
+    for (var q2 = 0; q2 < oClose; q2++) if (S.size[q2]) S.size[q2] *= 1.25;
+    states.graph = S; cams.graph = cam([0, 0, 0], cellR * 2.8, la.unit([0.8, 0.9, 1.2]));
+    var hubB = R.blocks.findIndex(function (B) { return B.type === 'metal'; }), linkB = R.blocks.findIndex(function (B) { return B.type !== 'metal'; });
+    labels.graph = [];
+    if (hubB >= 0) labels.graph.push({ at: rel(R.blocks[hubB].centroid), t: 'hub: ' + R.conn.deg[hubB] + ' bonds' });
+    if (linkB >= 0) labels.graph.push({ at: rel(R.blocks[linkB].centroid), t: 'linker: ' + R.conn.deg[linkB] + ' bonds' });
+    // which faces: the cell with the widest families' planes
+    states.bfdh = clone(states.faces); cams.bfdh = cam([0, 0, 0], cellR * 3.8, cams.faces ? la.unit(la.sub(cams.faces.pos, [0, 0, 0])) : iso);
+    // where to cut: the cut, with a plane sliding through one layer spacing
+    states.scan = clone(states.cut); cams.scan = cam(slabCenter, DISC * 4.3, slabDir, upN);
+    // from a slab to a crystal: the slab's atoms gather into their blocks; the ball of blocks appears around them
+    S = clone(states.energy);
+    tiles.forEach(function (ci, ti) { for (var j = 0; j < n; j++) { var q = ti * n + j; if (!S.size[q]) continue; set(S, q, rel(la.add(R.blocks[R.atoms[j].block].centroid, tr(ci))), bshade[R.atoms[j].block], 0); } });
+    for (q2 = oClose; q2 < oNano; q2++) S.size[q2] = 0;
+    nano.forEach(function (x, k) { S.size[oNano + k] = bead * (x.metal ? 0.34 : 0.26); });
+    states.grow = S; cams.grow = cam([0, 0, 0], Rs * 4.6, la.unit([1.0, 0.55, 1.3]));
+    M.bead = bead;
+    // planes, crystal, measure, water, field, zingg: built per energy model in shape()
     STATES_BASE = states; LABELS_BASE = labels; CAMS_BASE = cams;
+    buildField();
     shape();
   }
   var STATES_BASE, LABELS_BASE, CAMS_BASE;
@@ -324,98 +360,104 @@
 
   function clone(S) { return { pos: S.pos.slice(), mid: S.mid.slice(), col: S.col.slice(), size: S.size.slice(), useMid: new Float32Array(S.useMid.length) }; }
 
-  // the energy-dependent steps: planes at distance gamma, the Wulff crystal, the 200 shapes
-  var W = null;
+  // the energy-dependent steps: the planes close in, the crystal is carved from the ball of blocks, then measured
+  var W = null, WK = 1, SHAPEINFO = null;
   function energiesNow() {
     var P = DATA && DATA.presets[M.preset];
     if (P && current.model !== 'estimate') return { e: P.energies[current.model], cubic: true, kind: 'computed' };
     return { e: M.estimate, cubic: false, kind: 'estimate' };
   }
-  function shape() {
-    var R = M, N = M.N, E = energiesNow();
-    W = C3D.wulff(R, E.e, { cubic: E.cubic });
-    var states = STATES_BASE, cams = CAMS_BASE, labels = LABELS_BASE;
-    var Rw = 17;                                       // the crystal drawn 17 A from centre to its nearest face
-    // 12 planes: the material gathers into a ball; planes appear around it
-    var S = clone(states.energy);
-    var rnd = mulberry(7);
-    for (var i = 0; i < N; i++) {
-      var v = [rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1]; while (la.len(v) > 1) v = [rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1];
-      var r = Math.cbrt(rnd()) * Rw * 0.82;
-      var p = la.sc(la.unit(v), r);
-      S.pos[i * 3] = p[0]; S.pos[i * 3 + 1] = p[1]; S.pos[i * 3 + 2] = p[2];
-      S.size[i] = i < Math.min(N, 5200) ? 0.3 : 0;
-      S.col[i * 3] = 0.56; S.col[i * 3 + 1] = 0.59; S.col[i * 3 + 2] = 0.64;
-    }
-    states.planes = S; cams.planes = cam0([0, 0, 0], Rw * 6.6);
-    var minG = 1e9; Object.keys(W && W.rates || {}).forEach(function (k) { minG = Math.min(minG, W.rates[k]); });
-    labels.planes = [];
-    // 13 crystal: particles spread over the faces of the Wulff shape, area-weighted, coloured by family
-    S = clone(states.planes);
-    var famIndex = {};
-    if (W && W.bounded) {
-      var faces = W.faces, scale = Rw / 1, areas = [], tot = 0;
-      // CIFSHAPE.build puts the nearest family at distance = its rate; rescale so the cheapest face sits at Rw
-      var k0 = Rw / minG;
-      faces.forEach(function (f) { var a = f.area; areas.push(a); tot += a; });
-      var cum = []; var acc = 0; areas.forEach(function (a) { acc += a / tot; cum.push(acc); });
-      var nShow = Math.min(N, 1800);
-      for (i = 0; i < N; i++) {
-        if (i >= nShow) { S.size[i] = 0; continue; }
-        var u = rnd(), fi = 0; while (fi < cum.length - 1 && cum[fi] < u) fi++;
-        var f = faces[fi], pts = f.pts, c = pts.reduce(function (s, q) { return la.add(s, q); }, [0, 0, 0]);
-        c = la.sc(c, 1 / pts.length);
-        var t = Math.floor(rnd() * pts.length), a0 = pts[t], b0 = pts[(t + 1) % pts.length];
-        var x = rnd(), y = rnd(); if (x + y > 1) { x = 1 - x; y = 1 - y; }
-        var q = la.add(c, la.add(la.sc(la.sub(a0, c), x), la.sc(la.sub(b0, c), y)));
-        q = la.sc(q, k0);
-        S.pos[i * 3] = q[0]; S.pos[i * 3 + 1] = q[1]; S.pos[i * 3 + 2] = q[2];
-        var col = rgb(faceColor(f.tag, rankOf(f.tag)));
-        col = toBg(col, 0.25); S.col[i * 3] = col[0]; S.col[i * 3 + 1] = col[1]; S.col[i * 3 + 2] = col[2]; S.size[i] = 0.3;
+  // the Wulff shape for a set of energies, its scale in the ball of blocks, and a test for "inside"
+  function carve(en, cubic) {
+    var w = C3D.wulff(M, en, { cubic: cubic });
+    var rates = (w && w.rates) || {}, minG = 1e9, maxV = 0;
+    Object.keys(rates).forEach(function (k) { minG = Math.min(minG, rates[k]); });
+    if (w && w.bounded) w.faces.forEach(function (f) { f.pts.forEach(function (p) { maxV = Math.max(maxV, la.len(p)); }); });
+    var k0 = w && w.bounded ? 0.94 * M.Rs / maxV : 0.7 * M.Rs / minG;
+    var fams = (w && w.fams) || [];
+    function inside(p) {
+      for (var i = 0; i < fams.length; i++) {
+        var g = rates[fams[i].label] * k0 + 1e-6, ns = fams[i].normals;
+        for (var j = 0; j < ns.length; j++) if (la.dot(p, ns[j]) > g) return false;
       }
+      return true;
     }
-    states.crystal = S; cams.crystal = cam0([0, 0, 0], Rw * 6.4);
-    // 14 field: the particles fade; the 200 shapes take over
-    S = clone(states.crystal); for (i = 0; i < N; i++) { S.size[i] = 0; S.pos[i * 3] *= 0.4; S.pos[i * 3 + 1] *= 0.4; S.pos[i * 3 + 2] *= 0.4; }
+    return { W: w, k0: k0, minG: minG, inside: inside };
+  }
+  function shape(enOverride) {
+    var E = energiesNow(), C = carve(enOverride || E.e, E.cubic);
+    W = C.W; WK = C.k0;
+    var states = STATES_BASE, cams = CAMS_BASE, labels = LABELS_BASE, N = M.N, oN = M.layout.oNano, Rs = M.Rs;
+    var bounded = W && W.bounded;
+    // planes: the planes stop at their distances; blocks outside them dim
+    var S = clone(states.grow);
+    M.nano.forEach(function (x, k) {
+      if (!bounded || C.inside(x.p)) return;
+      var q = oN + k, c = toBg(rgb(x.metal ? BLOCK_M : BLOCK_L), 0.72);
+      S.col[q * 3] = c[0]; S.col[q * 3 + 1] = c[1]; S.col[q * 3 + 2] = c[2]; S.size[q] *= 0.8;
+    });
+    states.planes = S; cams.planes = cam0([0, 0, 0], Rs * 4.4);
+    // crystal: the blocks outside are gone
+    S = clone(states.planes);
+    if (bounded) M.nano.forEach(function (x, k) { if (!C.inside(x.p)) S.size[oN + k] = 0; });
+    states.crystal = S; cams.crystal = cam0([0, 0, 0], Rs * 4.0);
+    SHAPEINFO = bounded ? measureShape(W, C.k0) : null;
+    states.measure = clone(S); cams.measure = cam0([0, 0, 0], Rs * 4.2, SHAPEINFO ? la.unit(la.add(SHAPEINFO.axes[2], la.sc(SHAPEINFO.axes[1], 0.35))) : null);
+    states.vacuum = clone(S); cams.vacuum = cam0([0, 0, 0], Rs * 4.0, la.unit([1.2, 0.4, 0.9]));
+    labels.measure = SHAPEINFO ? ['a', 'b', 'c'].map(function (nm, i) {
+      return { at: la.sc(SHAPEINFO.axes[i], SHAPEINFO.half[i] * 1.08), t: nm + ' = ' + (SHAPEINFO.ext[i] / SHAPEINFO.ext[0]).toFixed(2) };
+    }) : [];
+    // field: the crystal shrinks to the centre and the 200 shapes take over
+    S = clone(S);
+    for (var i = 0; i < N; i++) S.size[i] = 0;
+    for (i = oN; i < N; i++) { S.pos[i * 3] *= 0.15; S.pos[i * 3 + 1] *= 0.15; S.pos[i * 3 + 2] *= 0.15; }
     states.field = S; cams.field = cam0([0, 0, 0], 300, la.unit([0, 0.2, 1]));
+    states.zingg = clone(S); cams.zingg = cam0([0, 0, 0], 330, [0, 0, 1]);
+    labels.zingg = ZINGG_LABELS;
     STATES = STEPS.map(function (k) { return states[k]; });
     CAMS = STEPS.map(function (k) { return cams[k]; });
-    layers(minG, Rw);
+    layers(C.minG, C.k0);
     LABELS = STEPS.map(function (k) { return labels[k] || []; });
     fillText();
     loadPair(-1);
   }
   function rankOf(lab) { var r = (W && W.rates) || {}; return Object.keys(r).sort(function (a, b) { return r[a] - r[b]; }).indexOf(lab); }
   function cam0(target, dist, dir) { var d = dir || la.unit([1.0, 0.62, 1.35]); return { pos: la.add(target, la.sc(d, dist)), target: target, up: [0, 1, 0] }; }
-  function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+  // shape measurement lives in crystal3d_core.js, shared with the tests
+  var corners = C3D.corners, principal = C3D.principal, zinggClass = C3D.zinggClass, cubicName = C3D.cubicName;
+  function measureShape(w, k0) {
+    var V = corners([].concat.apply([], w.faces.map(function (f) { return f.pts.map(function (p) { return la.sc(p, k0); }); })));
+    var pr = principal(V), cubic = M.lattice === 'cubic';
+    var cls = zinggClass(pr.ext);
+    return { axes: pr.axes, ext: pr.ext, half: pr.half, ba: pr.ext[1] / pr.ext[0], cb: pr.ext[2] / pr.ext[1], zingg: cls,
+             name: cubic ? cubicName(w.share) : cls, cubic: cubic };
+  }
 
   /* ------------------------------------------------------------------ lines, planes and meshes */
-  function layers(minG, Rw) {
+  var SLIDE = null;
+  function layers(minG, k0) {
     clearLayers();
     var R = M, c0 = R.center, n = R.atoms.length;
     function rel(p) { return [p[0] - c0[0], p[1] - c0[1], p[2] - c0[2]]; }
     var Cm = R.cell;
     // cell edges
     var o = rel([0, 0, 0]), e = [];
-    var corners = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 0], [1, 0, 1], [0, 1, 1], [1, 1, 1]].map(function (f) { return la.add(o, la.add(la.add(la.sc(Cm[0], f[0]), la.sc(Cm[1], f[1])), la.sc(Cm[2], f[2]))); });
-    [[0, 1], [0, 2], [0, 3], [1, 4], [1, 5], [2, 4], [2, 6], [3, 5], [3, 6], [4, 7], [5, 7], [6, 7]].forEach(function (p) { e.push([corners[p[0]], corners[p[1]]]); });
-    lineSet(e, LINE_CELL, ops({ cell: 0.6, tile: 0.2, bonds: 0.45, blocks: 0.35, faces: 0.45 }));
-    // tiling: edges of every copy
+    var corner8 = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 0], [1, 0, 1], [0, 1, 1], [1, 1, 1]].map(function (f) { return la.add(o, la.add(la.add(la.sc(Cm[0], f[0]), la.sc(Cm[1], f[1])), la.sc(Cm[2], f[2]))); });
+    [[0, 1], [0, 2], [0, 3], [1, 4], [1, 5], [2, 4], [2, 6], [3, 5], [3, 6], [4, 7], [5, 7], [6, 7]].forEach(function (p) { e.push([corner8[p[0]], corner8[p[1]]]); });
+    lineSet(e, LINE_CELL, ops({ cell: 0.6, tile: 0.2, bonds: 0.45, bondrule: 0.45, blocks: 0.35, graph: 0.3, faces: 0.45, bfdh: 0.4 }));
     var te = [];
     M.layout.tiles.forEach(function (ci) { var t = R.cut.copies[ci]; e.forEach(function (s) { te.push([la.add(s[0], t), la.add(s[1], t)]); }); });
     lineSet(te, LINE_CELL, ops({ tile: 0.22 }));
     // bonds of the cell: inside a block, and between blocks (metal-linker)
     var intra = [], inter = [];
     R.bonds.forEach(function (b) { var pa = rel(R.atoms[b.a].pos), pb = la.add(pa, b.vec); (b.inter ? inter : intra).push([pa, pb]); });
-    lineSet(intra, LINE_BOND, ops({ bonds: 0.6, faces: 0.15 }));
-    lineSet(inter, METAL, ops({ bonds: 0.8, blocks: 0.12, faces: 0.12 }));
+    lineSet(intra, LINE_BOND, ops({ bonds: 0.6, bondrule: 0.6, faces: 0.15 }));
+    lineSet(inter, METAL, ops({ bonds: 0.8, bondrule: 0.8, blocks: 0.12, faces: 0.12 }));
     // close-up bonds
-    var cl = [], cpos = {};
-    M.layout.close.forEach(function (x) { cpos[x.part + ':' + x.j] = rel(x.pos); });
-    var closeList = M.layout.close.map(function (x) { return rel(x.pos); });
+    var cl = [], closeList = M.layout.close.map(function (x) { return rel(x.pos); });
     for (var i = 0; i < closeList.length; i++) for (var j = i + 1; j < closeList.length; j++) {
-      var d = la.len(la.sub(closeList[i], closeList[j]));
-      var ai = M.layout.close[i], aj = M.layout.close[j];
+      var d = la.len(la.sub(closeList[i], closeList[j])), ai = M.layout.close[i], aj = M.layout.close[j];
       var lim = (R.atoms[ai.j].metal || R.atoms[aj.j].metal) ? 2.6 : 1.75;
       if (d > 0.4 && d < lim && !(R.atoms[ai.j].metal && R.atoms[aj.j].metal)) cl.push([closeList[i], closeList[j]]);
     }
@@ -423,98 +465,272 @@
     // block graph: centroid to centroid for each metal-linker bond
     var bg = [];
     R.bonds.forEach(function (b) { if (!b.inter) return; var A = R.atoms[b.a], B = R.atoms[b.b]; var ca = rel(R.blocks[A.block].centroid); var shift = la.sub(la.add(A.pos, b.vec), B.pos); bg.push([ca, la.add(rel(R.blocks[B.block].centroid), shift)]); });
-    lineSet(bg, LINE_BOND, ops({ blocks: 0.5 }));
-    // face families: one ghost plane each through the centre
+    lineSet(bg, LINE_BOND, ops({ blocks: 0.5, graph: 0.95 }));
+    // face families: the widest, three of its layers; then the three widest, one plane each
     var F0 = R.families[0], size = la.len(la.add(la.add(Cm[0], Cm[1]), Cm[2])) * 0.8;
     [-1, 0, 1].forEach(function (m) { planeQuad(F0.normal, m * F0.d, size, LINE_PLANE, ops({ faces: m === 0 ? 0.7 : 0.4 })); });
     var tick = la.sc(la.unit(la.cross(F0.normal, Math.abs(F0.normal[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])), size * 0.42);
     lineSet([[la.add(tick, la.sc(F0.normal, -F0.d)), la.add(tick, la.sc(F0.normal, 0))], [la.add(tick, la.sc(F0.normal, 0)), la.add(tick, la.sc(F0.normal, F0.d))]],
             FACE_ACC, ops({ faces: 0.95 }));
-    STATES_BASE && (LABELS_BASE.faces = [{ at: la.add(tick, la.sc(F0.normal, F0.d / 2)), t: 'd = ' + F0.d.toFixed(2) + ' Å' }]);
-    // the cut: the slab's two faces
-    var nrm = R.cut.normal, sMid = R.cut.s0 + R.cut.thickness / 2 - la.dot(c0, nrm), cR = la.len(la.add(la.add(Cm[0], Cm[1]), Cm[2]));
-    planeQuad(nrm, sMid - R.cut.thickness / 2, M.disc * 2, LINE_PLANE, ops({ cut: 0.45, water: 0, caps: 0.2 }));
-    planeQuad(nrm, sMid + R.cut.thickness / 2, M.disc * 2, LINE_PLANE, ops({ cut: 0.45, water: 0, caps: 0.2 }));
-    // broken bonds in view
+    LABELS_BASE.faces = [{ at: la.add(tick, la.sc(F0.normal, F0.d / 2)), t: 'd = ' + F0.d.toFixed(2) + ' Å' }];
+    LABELS_BASE.bfdh = [];
+    R.families.slice(0, 3).forEach(function (F, i) {
+      planeQuad(F.normal, 0, size * 0.9, faceColor(F.label, i), ops({ bfdh: i === 0 ? 0.65 : 0.4 }));
+      LABELS_BASE.bfdh.push({ at: la.add(la.sc(F.normal, 2), la.sc(la.unit(la.cross(F.normal, [0.3, 1, 0.2])), size * 0.38)), t: F.label + ', d = ' + F.d.toFixed(2) + ' Å' });
+    });
+    // the cut: the slab's two faces, its broken bonds, and the plane that slides through one layer spacing
+    var nrm = R.cut.normal, sMid = R.cut.s0 + R.cut.thickness / 2 - la.dot(c0, nrm);
+    planeQuad(nrm, sMid - R.cut.thickness / 2, M.disc * 2, LINE_PLANE, ops({ cut: 0.45, scan: 0.15, water: 0, caps: 0.2 }));
+    planeQuad(nrm, sMid + R.cut.thickness / 2, M.disc * 2, LINE_PLANE, ops({ cut: 0.45, scan: 0.15, water: 0, caps: 0.2 }));
     var br = R.cut.broken.filter(function (x) { var p = rel(x.keep.pos); return la.len(la.sub(p, la.sc(nrm, la.dot(p, nrm)))) < M.disc; })
       .map(function (x) { return [rel(x.keep.pos), rel(x.keep.other)]; });
-    lineSet(br, WATER, ops({ cut: 0.9, water: 0.12 }));
-    // the energy planes and the crystal
+    lineSet(br, WATER, ops({ cut: 0.9, scan: 0.35, water: 0.12 }));
+    var sl = planeQuad(nrm, 0, M.disc * 2.1, FACE_ACC, ops({ scan: 0.9 }));
+    sl.userData.slide = true; sl.userData.n = nrm;
+    SLIDE = { base: R.cut.s0 - la.dot(c0, nrm), d: R.cut.d };
+    // the energy planes: they close in from twice their distance (grow) to their distance (planes), then go
     if (W && W.rates) {
-      var k0 = Rw / minG, idx = {};
-      Object.keys(W.rates).forEach(function (lab) { idx[lab] = rankOf(lab); });
-      var planes = [];
-      (W.faces || []).forEach(function (f) { planes.push(f); });
-      var seen = {};
-      // one translucent plane per member, at its distance
-      var fams = energiesNow();
-      Object.keys(W.rates).forEach(function (lab, k) {
-        var g = W.rates[lab];
-        var mem = (W.faces || []).filter(function (f) { return f.tag === lab; });
-        var normals = {};
-        (W.faces || []).forEach(function (f) { if (f.tag === lab) normals[f.n.map(function (v) { return v.toFixed(3); }).join(',')] = f.n; });
-        famNormals(lab).forEach(function (nn) { planeQuad(nn, g * k0, Rw * 0.62, faceColor(lab, rankOf(lab)), ops({ planes: 0.55 })); });
+      var famList = W.fams || [];
+      famList.forEach(function (F) {
+        var g = W.rates[F.label] * k0, col = faceColor(F.label, rankOf(F.label));
+        F.normals.forEach(function (nn) {
+          var q = planeQuad(nn, 0, minG * k0 * 1.15, col, ops({ grow: 0.18, planes: 0.5, crystal: 0.0 }));
+          q.userData.n = nn; q.userData.ds = STEPS.map(function (k) { return k === 'planes' || k === 'crystal' ? g : g * 2.1; });
+        });
       });
       if (W.bounded) {
-        var gm = new THREE.Group();
-        W.faces.forEach(function (f, i) {
-          var pts = f.pts.map(function (p) { return la.sc(p, k0); });
+        W.faces.forEach(function (f) {
+          var pts = f.pts.map(function (p) { return la.sc(p, k0); }), col = faceColor(f.tag, rankOf(f.tag));
           var g2 = new THREE.BufferGeometry(), v = [];
           for (var t = 1; t + 1 < pts.length; t++) v.push.apply(v, pts[0].concat(pts[t], pts[t + 1]));
           g2.setAttribute('position', new THREE.BufferAttribute(new Float32Array(v), 3));
-          var m2 = new THREE.MeshBasicMaterial({ color: faceColor(f.tag, idx[f.tag] || 0), transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false });
-          var mesh = new THREE.Mesh(g2, m2); mesh.userData.ops = ops({ crystal: 0.07 }); LAYERS.push(mesh); world.add(mesh);
+          var mesh = new THREE.Mesh(g2, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
+          mesh.userData.ops = ops({ crystal: 0.06, measure: 0.05, vacuum: 0.06 }); LAYERS.push(mesh); world.add(mesh);
           var ed = [];
           for (t = 0; t < pts.length; t++) ed.push([pts[t], pts[(t + 1) % pts.length]]);
-          lineSet(ed, faceColor(f.tag, rankOf(f.tag)), ops({ crystal: 0.85 }));
+          lineSet(ed, col, ops({ crystal: 0.85, measure: 0.55, vacuum: 0.85 }));
         });
       }
+      if (SHAPEINFO) {
+        lineSet(SHAPEINFO.axes.map(function (a, i) { return [la.sc(a, -SHAPEINFO.half[i]), la.sc(a, SHAPEINFO.half[i])]; }), FACE_ACC, ops({ measure: 0.95 }));
+      }
     }
-    buildField();
-  }
-  function famNormals(lab) {
-    var R = M, E = energiesNow();
-    if (E.cubic) {
-      var h = (lab.match(/-?\d/g) || []).map(Number), out = [], seen = {};
-      [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]].forEach(function (p) {
-        for (var s = 0; s < 8; s++) { var v = [h[p[0]] * (s & 1 ? -1 : 1), h[p[1]] * (s & 2 ? -1 : 1), h[p[2]] * (s & 4 ? -1 : 1)]; var k = v.join(','); if (!seen[k]) { seen[k] = 1; out.push(la.unit(v)); } }
-      });
-      return out;
-    }
-    var F = R.families.filter(function (f) { return f.label === lab; })[0];
-    return F ? F.normals : [];
+    // the Zingg diagram behind the 200 shapes
+    var Z = ZG, fr = [[0, 0], [1, 0], [1, 1], [0, 1]].map(function (p) { return zxy(p[0], p[1]); });
+    lineSet([[fr[0], fr[1]], [fr[1], fr[2]], [fr[2], fr[3]], [fr[3], fr[0]]], LINE_CELL, ops({ zingg: 0.8 }));
+    lineSet([[zxy(2 / 3, 0), zxy(2 / 3, 1)], [zxy(0, 2 / 3), zxy(1, 2 / 3)]], FACE_ACC, ops({ zingg: 0.9 }));
   }
 
-  // the 200 shapes of the screen, one small crystal each, in a slowly turning field
+  // the 200 shapes of the screen: a grid (step 21), then each at its place on the Zingg diagram (step 22)
+  var ZG = { w: 150, h: 130 };
+  function zxy(x, y) { return [(x - 0.5) * ZG.w, (y - 0.5) * ZG.h, 0]; }
+  var ZINGG_LABELS = [
+    { at: zxy(1 / 3, 1 / 3), t: 'lath' }, { at: zxy(1 / 3, 0.9), t: 'needle/rod' }, { at: zxy(0.85, 1 / 3), t: 'plate' }, { at: zxy(0.85, 0.9), t: 'block/prism' },
+    { at: zxy(0.5, -0.07), t: 'b/a →' }, { at: zxy(-0.1, 0.5), t: 'c/b ↑' }, { at: zxy(2 / 3, -0.07), t: '2/3' }];
+  function shapeRatios(s) {
+    var pr = principal(corners([].concat.apply([], s.faces.map(function (f) { return f.p; }))));
+    return { ba: pr.ext[1] / pr.ext[0], cb: pr.ext[2] / pr.ext[1], cls: zinggClass(pr.ext) };
+  }
+  var FIELD_MODE = 'cls';
+  function classOf(s, mode) {
+    var c = mode === 'first' ? s.first : mode === 'bfdh' ? String(s.bfdh || '').split(':')[0] : s.cls;
+    return CLASS[c] ? c : null;
+  }
   function buildField() {
     if (field) { world.remove(field); }
-    field = new THREE.Group(); field.userData.ops = ops({ field: 1 }); field.userData.isField = true;
+    field = new THREE.Group(); field.userData.ops = ops({ field: 1, zingg: 1 }); field.userData.zpos = ops({ zingg: 1 });
     var list = SHAPES.filter(function (s) { return s.faces && s.faces.length && CLASS[s.cls]; });
-    var cols = 16, gap = 10.5;
+    var cols = 16, gap = 10.5, rows = Math.ceil(list.length / cols);
     list.forEach(function (s, i) {
-      var g = new THREE.Group();
-      var col = CLASS[s.cls];
-      var rmax = 0; s.faces.forEach(function (f) { f.p.forEach(function (p) { rmax = Math.max(rmax, la.len(p)); }); });
+      var g = new THREE.Group(), rmax = 0;
+      s.faces.forEach(function (f) { f.p.forEach(function (p) { rmax = Math.max(rmax, la.len(p)); }); });
       var k = 4.2 / (rmax || 1);
       s.faces.forEach(function (f) {
         var pts = f.p.map(function (p) { return la.sc(p, k); });
         var v = []; for (var t = 1; t + 1 < pts.length; t++) v.push.apply(v, pts[0].concat(pts[t], pts[t + 1]));
         var g2 = new THREE.BufferGeometry(); g2.setAttribute('position', new THREE.BufferAttribute(new Float32Array(v), 3));
-        var shade = 0.6 + 0.4 * Math.abs(la.dot(la.unit(f.n), la.unit([0.4, 0.8, 0.45])));
-        var c = new THREE.Color(col).multiplyScalar(shade);
-        g.add(new THREE.Mesh(g2, new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0, side: THREE.DoubleSide })));
+        var mesh = new THREE.Mesh(g2, new THREE.MeshBasicMaterial({ color: '#888', transparent: true, opacity: 0, side: THREE.DoubleSide }));
+        mesh.userData.shade = 0.6 + 0.4 * Math.abs(la.dot(la.unit(f.n), la.unit([0.4, 0.8, 0.45])));
+        g.add(mesh);
         var ed = new THREE.BufferGeometry(), arr = [];
         for (t = 0; t < pts.length; t++) arr.push.apply(arr, pts[t].concat(pts[(t + 1) % pts.length]));
         ed.setAttribute('position', new THREE.BufferAttribute(new Float32Array(arr), 3));
         g.add(new THREE.LineSegments(ed, new THREE.LineBasicMaterial({ color: BG, transparent: true, opacity: 0 })));
       });
-      var r = Math.floor(i / cols), c = i % cols, rows = Math.ceil(list.length / cols);
-      g.position.set((c - (cols - 1) / 2) * gap, ((rows - 1) / 2 - r) * gap, 0);
+      var r = Math.floor(i / cols), c = i % cols, zr = shapeRatios(s);
+      g.userData.grid = [(c - (cols - 1) / 2) * gap, ((rows - 1) / 2 - r) * gap, 0];
+      g.userData.zg = zxy(Math.min(1, zr.ba), Math.min(1, zr.cb));
+      g.userData.ratios = zr;
       g.rotation.set(0.5 + i * 0.37, i * 0.71, 0);
       g.userData.info = s;
       field.add(g);
     });
     world.add(field);
+    colourField(FIELD_MODE);
+  }
+  function colourField(mode) {
+    FIELD_MODE = mode;
+    if (!field) return;
+    field.children.forEach(function (g) {
+      var c = classOf(g.userData.info, mode), col = new THREE.Color(c ? CLASS[c] : LINE_CELL);
+      g.children.forEach(function (m) { if (m.type === 'Mesh') m.material.color.copy(col).multiplyScalar(m.userData.shade); });
+      g.userData.dim = !c;
+    });
+    var note = root.querySelector('[data-f="zingg_note"]');
+    if (note) {
+      var list = field.children.map(function (g) { return g.userData.info; }), same = 0, have = 0;
+      list.forEach(function (s) { var c = classOf(s, mode); if (c) { have++; if (c === s.cls) same++; } });
+      note.textContent = mode === 'cls' ? 'Coloured by the class of the energy shape (the re-run): ' + list.length + ' MOFs with a named shape.'
+        : (mode === 'first' ? 'Coloured by the first run. ' : 'Coloured by the geometry-only (BFDH) shape. ') +
+          same + ' of ' + list.length + ' have the same class as the energy shape' + (have < list.length ? '; ' + (list.length - have) + ' had no named shape (grey)' : '') + '.';
+    }
+  }
+
+  /* ------------------------------------------------------------------ charts: SVG, drawn from this MOF's own data */
+  function cv(k, d) { return (getComputedStyle(document.documentElement).getPropertyValue(k) || '').trim() || d; }
+  function svg(w, h, body, label) { return '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + escapeHtml(label) + '">' + body + '</svg>'; }
+  function tx(x, y, t, o) {
+    o = o || {};
+    return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '"' + (o.anchor ? ' text-anchor="' + o.anchor + '"' : '') + ' fill="' + (o.fill || cv('--text-2', '#555')) +
+      '" font-size="' + (o.size || 11) + '"' + (o.weight ? ' font-weight="' + o.weight + '"' : '') + '>' + escapeHtml(t) + '</text>';
+  }
+  function rc(x, y, w, h, fill) { return '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(0, w).toFixed(1) + '" height="' + Math.max(0, h).toFixed(1) + '" fill="' + fill + '"/>'; }
+  function ln(x1, y1, x2, y2, stroke, w, dash, id) {
+    return '<line' + (id ? ' id="' + id + '"' : '') + ' x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + stroke + '" stroke-width="' + (w || 1) + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+  }
+  function fmt(x, d) { return (x < 0 ? '−' : '') + Math.abs(x).toFixed(d); }
+
+  var CHARTS = {
+    // every atom pair closer than 4 A, stacked: joined by the bond rule (dark) and not joined (light)
+    pairs: function () {
+      var P = M.pairs, W2 = 360, H = 150, x0 = 30, x1 = 352, y0 = 14, y1 = 118, n = P.bonded.length, max = 1;
+      for (var i = 0; i < n; i++) max = Math.max(max, P.bonded[i] + P.other[i]);
+      var bw = (x1 - x0) / n, b = '', X = function (d) { return x0 + (d - P.from) / (P.bin * n) * (x1 - x0); };
+      for (i = 0; i < n; i++) {
+        var hb = P.bonded[i] / max * (y1 - y0), ho = P.other[i] / max * (y1 - y0), x = x0 + i * bw;
+        b += rc(x + 0.3, y1 - hb, bw - 0.6, hb, cv('--text', '#222')) + rc(x + 0.3, y1 - hb - ho, bw - 0.6, ho, cv('--border-strong', '#aaa'));
+      }
+      b += ln(x0, y1, x1, y1, cv('--text-3', '#777'));
+      [1, 2, 3, 4].forEach(function (d) { b += ln(X(d), y1, X(d), y1 + 4, cv('--text-3', '#777')) + tx(X(d), y1 + 16, d + ' Å', { anchor: 'middle' }); });
+      b += tx(x0, y0 - 2, max + ' pairs', { size: 10 }) + rc(W2 - 150, y0 - 10, 9, 9, cv('--text', '#222')) + tx(W2 - 137, y0 - 2, 'joined', { size: 10 }) +
+        rc(W2 - 92, y0 - 10, 9, 9, cv('--border-strong', '#aaa')) + tx(W2 - 79, y0 - 2, 'not joined', { size: 10 });
+      var nb = P.bonded.reduce(function (a, c) { return a + c; }, 0);
+      return svg(W2, H, b, 'Histogram of atom-pair distances up to 4 Å: ' + nb + ' pairs joined as bonds, the longest ' + P.longestBond.toFixed(2) + ' Å; the shortest pair not joined is ' + P.shortestOther.toFixed(2) + ' Å.');
+    },
+    // metal-linker bonds per hub and per linker
+    conn: function () {
+      var rows = [];
+      Object.keys(M.conn.hub).sort(function (a, b) { return a - b; }).forEach(function (d) { rows.push({ t: 'hubs with ' + d + ' bonds', n: M.conn.hub[d], c: BLOCK_M }); });
+      Object.keys(M.conn.linker).sort(function (a, b) { return a - b; }).forEach(function (d) { rows.push({ t: 'linkers with ' + d + ' bonds', n: M.conn.linker[d], c: BLOCK_L }); });
+      var max = Math.max.apply(null, rows.map(function (r) { return r.n; })), H = 22 * rows.length + 6, b = '';
+      rows.forEach(function (r, i) { var y = 4 + i * 22; b += tx(0, y + 13, r.t) + rc(150, y + 2, r.n / max * 170, 14, r.c) + tx(150 + r.n / max * 170 + 6, y + 13, String(r.n), { fill: cv('--text', '#222') }); });
+      return svg(360, H, b, rows.map(function (r) { return r.n + ' ' + r.t; }).join('; '));
+    },
+    // the face families ranked by layer spacing
+    bfdh: function () {
+      var seen = {}, F = M.families.filter(function (f) { if (seen[f.base]) return false; seen[f.base] = 1; return true; }).map(function (f) { return { label: f.base, d: f.d }; });
+      var max = F[0].d, H = 22 * F.length + 6, b = '';
+      F.forEach(function (f, i) { var y = 4 + i * 22, w = f.d / max * 220; b += tx(0, y + 13, f.label, { fill: cv('--text', '#222') }) + rc(70, y + 2, w, 14, faceColor(f.label, i)) + tx(76 + w, y + 13, f.d.toFixed(2) + ' Å'); });
+      return svg(360, H, b, 'Face families by layer spacing: ' + F.map(function (f) { return f.label + ' ' + f.d.toFixed(2) + ' Å'; }).join(', '));
+    },
+    // broken bonds per nm2 as the plane slides through one layer spacing; the cursor follows the scroll
+    scan: function () {
+      var S = M.cut.scan, n = S.length, W2 = 360, H = 140, x0 = 34, x1 = 352, y0 = 14, y1 = 104, max = Math.max.apply(null, S) * 1.1 || 1, min = Math.min.apply(null, S), b = '', pts = [];
+      var X = function (i) { return x0 + i / n * (x1 - x0); }, Y = function (v) { return y1 - v / max * (y1 - y0); };
+      for (var i = 0; i < n; i++) { pts.push(X(i).toFixed(1) + ',' + Y(S[i]).toFixed(1)); pts.push(X(i + 1).toFixed(1) + ',' + Y(S[i]).toFixed(1)); }
+      b += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + cv('--text', '#222') + '" stroke-width="1.6"/>';
+      b += ln(x0, Y(min), x1, Y(min), FACE_ACC, 1, '3 3') + tx(x1, Y(min) - 4, 'fewest: ' + min.toFixed(2), { anchor: 'end', fill: FACE_ACC, size: 10 });
+      b += ln(x0, y1, x1, y1, cv('--text-3', '#777')) + tx(x0, y1 + 14, '0', { anchor: 'middle' }) + tx(x1, y1 + 14, M.cut.d.toFixed(1) + ' Å', { anchor: 'middle' }) +
+        tx((x0 + x1) / 2, y1 + 28, 'plane position within one layer spacing', { anchor: 'middle', size: 10 }) + tx(x0 - 4, Y(max / 1.1) + 4, (max / 1.1).toFixed(1), { anchor: 'end', size: 10 }) +
+        tx(x0, y0 - 3, 'broken bonds per nm²', { size: 10 });
+      b += ln(x0, y0, x0, y1, WATER, 2, null, 'c3d-scan-cur') + '<circle id="c3d-scan-dot" cx="' + x0 + '" cy="' + y1 + '" r="3.5" fill="' + WATER + '"/>';
+      return svg(W2, H, b, 'Broken bonds per nm² against the plane position: between ' + min.toFixed(2) + ' and ' + (max / 1.1).toFixed(2) + '; the cut is placed at the minimum.');
+    },
+    // the formula for ZIF-8, one term at a time
+    waterfall: function () {
+      var Z = DATA.zif8, a = Z.E_slab - Z.N * Z.e_bulk, w = -Z.n_w * (Z.E_w + Z.dmu_liq), num = a + w, g = num / (2 * Z.A) * 16.0218;
+      var lo = Math.min(0, a) * 1.08, hi = Math.max(0, a + w, w) * 1.08 + 4, x0 = 8, x1 = 352, X = function (v) { return x0 + (v - lo) / (hi - lo) * (x1 - x0); }, b = '';
+      var rows = [['slab − atoms in bulk', 0, a, cv('--text-3', '#777')], ['− water borrowed', a, a + w, WATER], ['= left over', 0, num, FACE_ACC]];
+      rows.forEach(function (r, i) {
+        var y = 6 + i * 30, xa = X(Math.min(r[1], r[2])), xb = X(Math.max(r[1], r[2]));
+        b += rc(xa, y + 14, xb - xa, 12, r[3]) + tx(X(Math.max(r[1], r[2])) + 4 > 300 ? xa - 4 : xb + 4, y + 24, fmt(r[2] - r[1], 2) + ' eV', { anchor: X(Math.max(r[1], r[2])) + 4 > 300 ? 'end' : 'start', fill: cv('--text', '#222') }) + tx(x0, y + 10, r[0], { size: 10 });
+      });
+      b += ln(X(0), 4, X(0), 96, cv('--text-3', '#777'), 1, '2 2');
+      b += tx(x0, 112, '÷ (2 × ' + Z.A.toFixed(1) + ' Å²) × 16.02 = ' + g.toFixed(4) + ' J/m²', { fill: cv('--text', '#222'), size: 12, weight: 700 });
+      return svg(360, 120, b, 'Slab minus the same atoms in the bulk: ' + fmt(a, 2) + ' eV; minus the borrowed water: ' + fmt(w, 2) + ' eV; leaves ' + fmt(num, 2) + ' eV; divided by twice the area gives ' + g.toFixed(4) + ' J/m².');
+    },
+    // each face's energy under the three models
+    models: function () {
+      var P = DATA.presets[M.preset]; if (!P) return '';
+      var models = Object.keys(P.energies), faces = Object.keys(P.energies[models[0]]).sort(function (a, b) { return P.energies[models[0]][a] - P.energies[models[0]][b]; });
+      var max = 0; models.forEach(function (m) { faces.forEach(function (f) { max = Math.max(max, P.energies[m][f]); }); });
+      var b = '', y = 2, short = function (m) { return m.replace(' 0.3.0', ''); };
+      faces.forEach(function (f) {
+        b += tx(0, y + 12, f, { fill: cv('--text', '#222'), weight: 700 });
+        models.forEach(function (m) {
+          var v = P.energies[m][f], w = v / max * 200, on = m === current.model;
+          b += tx(42, y + 12, short(m), { size: 10, fill: on ? cv('--text', '#222') : cv('--text-3', '#777') }) + rc(112, y + 3, w, 11, on ? FACE_ACC : cv('--border-strong', '#aaa')) + tx(116 + w, y + 12, v.toFixed(4), { size: 10 });
+          y += 15;
+        });
+        y += 6;
+      });
+      return svg(360, y, b, 'Surface energies in J/m² by model: ' + faces.map(function (f) { return f + ' ' + models.map(function (m) { return short(m) + ' ' + P.energies[m][f].toFixed(4); }).join(', '); }).join('; '));
+    },
+    // the shape on the Zingg diagram, with its face shares
+    zingg1: function () {
+      if (!SHAPEINFO) return '';
+      var x0 = 30, y0 = 8, s = 130, X = function (v) { return x0 + Math.min(1, v) * s; }, Y = function (v) { return y0 + s - Math.min(1, v) * s; }, b = '';
+      b += rc(x0, y0, s, s, 'none') + '<rect x="' + x0 + '" y="' + y0 + '" width="' + s + '" height="' + s + '" fill="none" stroke="' + cv('--border-strong', '#aaa') + '"/>';
+      b += ln(X(2 / 3), y0, X(2 / 3), y0 + s, cv('--text-3', '#777'), 1, '3 3') + ln(x0, Y(2 / 3), x0 + s, Y(2 / 3), cv('--text-3', '#777'), 1, '3 3');
+      b += tx(X(1 / 3), Y(1 / 3) + 4, 'lath', { anchor: 'middle', size: 10 }) + tx(X(1 / 3), Y(5 / 6) + 4, 'needle/rod', { anchor: 'middle', size: 10 }) +
+        tx(X(5 / 6), Y(1 / 3) + 4, 'plate', { anchor: 'middle', size: 10 }) + tx(X(5 / 6), Y(5 / 6) + 14, 'block', { anchor: 'middle', size: 10 });
+      b += '<circle cx="' + X(SHAPEINFO.ba).toFixed(1) + '" cy="' + Y(SHAPEINFO.cb).toFixed(1) + '" r="5" fill="' + FACE_ACC + '"/>';
+      b += tx(x0 + s / 2, y0 + s + 14, 'b/a', { anchor: 'middle', size: 10 }) + tx(x0 - 6, y0 + s / 2, 'c/b', { anchor: 'end', size: 10 });
+      // face shares
+      var sh = W.share, keys = Object.keys(sh).sort(function (a, c) { return sh[c] - sh[a]; }), xs = 190, yy = 20;
+      b += tx(xs, 12, 'share of the surface', { size: 10 });
+      keys.forEach(function (k) {
+        var v = sh[k]; if (v < 0.0005) return;
+        b += rc(xs, yy, v * 150, 12, faceColor(k, rankOf(k))) + tx(xs, yy + 25, k + ' ' + (v * 100).toFixed(v < 0.1 ? 1 : 0) + '%', { size: 10, fill: cv('--text', '#222') });
+        yy += 32;
+      });
+      return svg(360, 160, b, 'Zingg diagram: b/a ' + SHAPEINFO.ba.toFixed(2) + ', c/b ' + SHAPEINFO.cb.toFixed(2) + ', class ' + SHAPEINFO.zingg + '. Face shares: ' + keys.map(function (k) { return k + ' ' + (sh[k] * 100).toFixed(1) + '%'; }).join(', '));
+    },
+    // ZIF-8: each face's energy from a lone-molecule water reference to liquid water
+    vacuum: function () {
+      var Z = DATA.zif8; if (!Z || !Z.gamma_free) return '';
+      var faces = Object.keys(Z.gamma_liq).sort(function (a, b) { return Z.gamma_liq[a] - Z.gamma_liq[b]; });
+      var x0 = 34, x1 = 270, y0 = 24, y1 = 128, dm = Z.dmu_liq, max = Math.max.apply(null, faces.map(function (f) { return Z.gamma_liq[f]; })) * 1.12;
+      var X = function (d) { return x0 + (d - dm * 1.08) / (0 - dm * 1.08) * (x1 - x0); }, Y = function (g) { return y1 - g / max * (y1 - y0); }, b = '';
+      b += ln(x0, y1, x1, y1, cv('--text-3', '#777')) + ln(x0, y0, x0, y1, cv('--text-3', '#777'));
+      b += ln(X(dm), y0, X(dm), y1, cv('--border-strong', '#aaa'), 1, '3 3') + ln(X(0), y0, X(0), y1, cv('--border-strong', '#aaa'), 1, '3 3');
+      b += tx(X(dm), y1 + 14, 'liquid water', { anchor: 'middle', size: 10 }) + tx(X(0), y1 + 14, 'lone molecule', { anchor: 'middle', size: 10 }) +
+        tx((x0 + x1) / 2, y1 + 28, 'Δμ of water (eV)', { anchor: 'middle', size: 10 }) + tx(x0 - 4, Y(max / 1.12) + 4, (max / 1.12).toFixed(2), { anchor: 'end', size: 10 }) + tx(x0 - 4, y1, '0', { anchor: 'end', size: 10 }) +
+        tx(x0, 10, 'γ, J/m²', { size: 10 });
+      var ly = {}, lyL = {};
+      faces.slice().sort(function (p, q) { return Z.gamma_free[q] - Z.gamma_free[p]; }).forEach(function (f, i, A) { ly[f] = Math.max(Y(Z.gamma_free[f]) + 4, i ? ly[A[i - 1]] + 12 : 0); });
+      faces.slice().sort(function (p, q) { return Z.gamma_liq[q] - Z.gamma_liq[p]; }).forEach(function (f, i, A) { lyL[f] = Math.max(Y(Z.gamma_liq[f]) + 4, i ? lyL[A[i - 1]] + 12 : 0); });
+      faces.forEach(function (f, i) {
+        var c = faceColor('{' + f + '}', i), a = Z.gamma_liq[f], z = Z.gamma_free[f];
+        b += ln(X(dm), Y(a), X(0), Y(z), c, 2) + '<circle cx="' + X(dm).toFixed(1) + '" cy="' + Y(a).toFixed(1) + '" r="3" fill="' + c + '"/><circle cx="' + X(0).toFixed(1) + '" cy="' + Y(z).toFixed(1) + '" r="3" fill="' + c + '"/>';
+        b += tx(X(0) + 6, ly[f], '{' + f + '} ' + z.toFixed(4), { size: 10, fill: cv('--text', '#222') });
+        b += tx(X(dm) + 6, lyL[f] - 2, a.toFixed(4), { size: 10 });
+      });
+      return svg(360, 162, b, 'Face energies of ZIF-8 with liquid water and with a lone water molecule as the reference: ' + faces.map(function (f) { return '{' + f + '} ' + Z.gamma_liq[f].toFixed(4) + ' and ' + Z.gamma_free[f].toFixed(4); }).join('; ') + ' J/m².');
+    }
+  };
+  function renderCharts() {
+    root.querySelectorAll('[data-chart]').forEach(function (el) {
+      var f = CHARTS[el.getAttribute('data-chart')];
+      try { el.innerHTML = f ? f() : ''; } catch (e) { el.innerHTML = ''; }
+    });
+  }
+  function scanCursor(u) {
+    var line = document.getElementById('c3d-scan-cur'), dot = document.getElementById('c3d-scan-dot'); if (!line || !M) return;
+    var S = M.cut.scan, n = S.length, abs = M.cut.s0 + u * M.cut.d, fr = ((abs % M.cut.d) + M.cut.d) % M.cut.d / M.cut.d;
+    var i = Math.min(n - 1, Math.floor(fr * n)), x = 34 + fr * (352 - 34), max = Math.max.apply(null, S) * 1.1 || 1, y = 104 - S[i] / max * (104 - 14);
+    line.setAttribute('x1', x.toFixed(1)); line.setAttribute('x2', x.toFixed(1));
+    dot.setAttribute('cx', x.toFixed(1)); dot.setAttribute('cy', y.toFixed(1));
   }
 
   /* ------------------------------------------------------------------ text: captions, legend, formula */
@@ -540,7 +756,42 @@
       thickness: cut.thickness.toFixed(1), per_nm2: (perA * 100).toFixed(2),
       formula: R.formula, sg: R.spaceGroup || '', listed: R.cifLines.length
     };
+    // the new steps
+    var PS = R.pairs, types = Object.keys(PS.types).sort(function (x, y) { return PS.types[y] - PS.types[x]; });
+    F.longest_bond = PS.longestBondPair + ' at ' + PS.longestBond.toFixed(2); F.shortest_other = PS.shortestOther < 1e8 ? PS.shortestOtherPair + ' at ' + PS.shortestOther.toFixed(2) : '–';
+    F.bond_types = types.map(function (t) { return t + ' ' + PS.types[t]; }).join(', ') + (PS.sampled ? ' (pairs of the first ' + PS.sampled + ' atoms)' : '');
+    var odd = types.filter(function (t) { var e = t.split('–'); return (isM(e[0]) && (e[1] === 'C' || isM(e[1]))); });
+    F.bond_note = odd.length ? 'The rule also joins ' + odd.map(function (t) { return PS.types[t] + ' ' + t + ' pairs'; }).join(' and ') + '. Chemists would not call most of these bonds; a rule based only on distance joins them because metals get the larger allowance.' : '';
+    var degTxt = function (h, what) { var ks = Object.keys(h).map(Number).sort(function (x, y) { return x - y; });
+      return ks.length === 1 ? 'every ' + what + ' has ' + ks[0] + ' metal–linker bond' + (ks[0] === 1 ? '' : 's') : what + 's have ' + ks[0] + ' to ' + ks[ks.length - 1] + ' metal–linker bonds'; };
+    F.hub_deg = degTxt(R.conn.hub, 'hub'); F.link_deg = degTxt(R.conn.linker, 'linker');
+    F.n_fams = R.families.map(function (x) { return x.base; }).filter(function (b, i, A) { return A.indexOf(b) === i; }).length; F.scan_min = Math.min.apply(null, cut.scan).toFixed(2);
+    F.n_nano = M.nano.length.toLocaleString('en'); F.nano_nm = (2 * M.Rs / 10).toFixed(0);
+    F.blocks_micron = fmtBig(R.blocks.length / R.volume * 1e12);
+    if (SHAPEINFO) {
+      F.axes = '1.00 : ' + (SHAPEINFO.ext[1] / SHAPEINFO.ext[0]).toFixed(2) + ' : ' + (SHAPEINFO.ext[2] / SHAPEINFO.ext[0]).toFixed(2);
+      F.shape_name = SHAPEINFO.cubic ? 'By the share of each face family it is a ' + SHAPEINFO.name + ' (on the Zingg diagram, a ' + SHAPEINFO.zingg + ').'
+        : 'b/a = ' + SHAPEINFO.ba.toFixed(2) + ' and c/b = ' + SHAPEINFO.cb.toFixed(2) + ', so by the Zingg rule it is a ' + SHAPEINFO.zingg + '.';
+    } else { F.axes = '(none: the shape is not closed)'; F.shape_name = 'The faces do not close into a crystal, so there is no shape to name.'; }
+    if (P) {
+      F.lab2 = P.lab_shape + (P.lab_face ? ' with ' + P.lab_face + ' faces' : '') + ' (' + P.lab_evidence + ' evidence)';
+      var nm = SHAPEINFO ? SHAPEINFO.name : '', ls = String(P.lab_shape).toLowerCase();
+      var top = W && W.share ? Object.keys(W.share).sort(function (x, y) { return W.share[y] - W.share[x]; })[0] : null, topB = top ? top.replace(/[+-]$/, '') : '';
+      var pct = top ? Math.round(W.share[top] * 100) : 0;
+      F.lab_match = nm && (nm === ls || nm.indexOf(ls) >= 0) ? 'The computed shape matches.'
+        : top && P.lab_face && topB === P.lab_face ? 'The largest computed face, ' + topB + ' (' + pct + '% of the surface), is the laboratory one; the laboratory crystals show it alone, the computed shape is a ' + nm + '.'
+        : 'The computed shape does not match: its largest face is ' + (topB || 'none') + (P.lab_face ? ', the laboratory crystals show ' + P.lab_face : '') + '.';
+    }
+    var Z0 = DATA && DATA.zif8;
+    if (Z0 && Z0.gamma_free) {
+      var lab3 = function (o) { var e = {}; Object.keys(o).forEach(function (k) { e['{' + k + '}'] = o[k]; }); return e; };
+      var wl = C3D.wulff(R, lab3(Z0.gamma_liq), { cubic: true }), wf = C3D.wulff(R, lab3(Z0.gamma_free), { cubic: true });
+      var nl = wl && wl.bounded ? cubicName(wl.share) : 'not closed', nf = wf && wf.bounded ? cubicName(wf.share) : 'not closed';
+      F.vac_shape = nl === nf ? 'With either reference the crystal is a ' + nl + ': the faces change by similar factors, so the shape stays.' : 'Lone-molecule reference: ' + nf + '; liquid water: ' + nl + '.';
+      F.open_frac = Object.keys(Z0.open_frac_co2).sort(function (x, y) { return Z0.open_frac_co2[y] - Z0.open_frac_co2[x]; }).map(function (k) { return '{' + k + '} ' + Math.round(Z0.open_frac_co2[k] * 100) + '%'; }).join(', ');
+    }
     root.querySelectorAll('[data-f]').forEach(function (el) { var k = el.getAttribute('data-f'); if (F[k] != null) el.textContent = F[k]; });
+    var note = root.querySelector('[data-f="bond_note"]'); if (note) note.hidden = !F.bond_note;
     // preset-only and estimate-only sentences
     var isZ = M.preset === 'ZIF-8', isP = !!P;
     root.querySelectorAll('[data-only]').forEach(function (el) {
@@ -573,6 +824,8 @@
     if (fc) fc.innerHTML = Object.keys(CLASS).map(function (k) { return '<span class="c3d-sw" style="background:' + CLASS[k] + '"></span>' + k + ' ' + (cnt[k] || 0); }).join(' &nbsp; ');
     legend(lastStep, true);
     cifStrip();
+    renderCharts();
+    colourField(FIELD_MODE);
   }
   function fmtBig(x) {
     if (x >= 1e9) return Math.round(x / 1e9) + ' billion'; if (x >= 1e6) return Math.round(x / 1e6) + ' million';
@@ -590,20 +843,24 @@
     var metals = els.filter(function (e) { return R.atoms.some(function (a) { return a.el === e && a.metal; }); });
     var others = els.filter(function (e) { return metals.indexOf(e) < 0; });
     if (key === 'atom') row(METAL, R.atoms[R.focus].el + ', ' + R.atoms[R.focus].name + ' (metal)');
-    else if (['hub', 'cell', 'tile', 'bonds', 'faces', 'cut'].indexOf(key) >= 0) {
+    else if (['hub', 'cell', 'tile', 'bonds', 'bondrule', 'faces', 'cut', 'scan'].indexOf(key) >= 0) {
       var mult = key === 'tile' ? M.layout.tiles.length : 1;
       metals.forEach(function (e) { row(METAL, e + ', ' + (C3D.NAMES[e] || e) + ' (metal)', key === 'hub' ? null : (R.counts[e] * mult).toLocaleString('en')); });
       others.forEach(function (e) { row(EL[e] || '#cbd5e1', e + ', ' + (C3D.NAMES[e] || e), key === 'hub' ? null : (R.counts[e] * mult).toLocaleString('en')); });
-      if (key === 'bonds') row(LINE_BOND, 'bond', R.bonds.length);
-      if (key === 'cut') row(WATER, 'broken bond');
-    } else if (key === 'blocks') { row(BLOCK_M, 'metal hub', R.nMetalBlocks); row(BLOCK_L, 'linker', R.nLinkerBlocks); }
+      if (key === 'bonds' || key === 'bondrule') row(LINE_BOND, 'bond', R.bonds.length);
+      if (key === 'cut' || key === 'scan') row(WATER, 'broken bond');
+      if (key === 'scan') row(FACE_ACC, 'the sliding plane');
+    } else if (key === 'blocks' || key === 'graph') { row(BLOCK_M, 'metal hub', R.nMetalBlocks); row(BLOCK_L, 'linker', R.nLinkerBlocks); if (key === 'graph') row(LINE_BOND, 'metal–linker bond', R.bonds.filter(function (b) { return b.inter; }).length); }
+    else if (key === 'bfdh') R.families.slice(0, 3).forEach(function (F, i) { row(faceColor(F.label, i), F.label + ' plane', F.d.toFixed(2) + ' Å'); });
+    else if (key === 'grow') { var nh = M.nano.filter(function (x) { return x.metal; }).length; row(BLOCK_M, 'metal hub', nh.toLocaleString('en')); row(BLOCK_L, 'linker', (M.nano.length - nh).toLocaleString('en')); }
     else if (key === 'water' || key === 'caps' || key === 'energy') {
       metals.forEach(function (e) { row(METAL, e + ', ' + (C3D.NAMES[e] || e) + ' (metal)'); });
       others.forEach(function (e) { row(EL[e] || '#cbd5e1', e + ', ' + (C3D.NAMES[e] || e)); });
       row(WATER, 'water cap: OH⁻ on metals, H⁺ on linkers');
-    } else if (key === 'planes' || key === 'crystal') {
+    } else if (['planes', 'crystal', 'measure', 'vacuum'].indexOf(key) >= 0) {
+      row(BLOCK_M, 'metal hub'); row(BLOCK_L, 'linker');
       Object.keys((W && W.rates) || {}).sort(function (a, b) { return rankOf(a) - rankOf(b); }).forEach(function (lab) { row(faceColor(lab, rankOf(lab)), lab + ' face', (energiesNow().kind === 'computed' ? W.rates[lab].toFixed(4) + ' J/m²' : W.rates[lab].toFixed(2) + ' /nm²')); });
-    } else if (key === 'field') Object.keys(CLASS).forEach(function (c) { row(CLASS[c], c); });
+    } else if (key === 'field' || key === 'zingg') Object.keys(CLASS).forEach(function (c) { row(CLASS[c], c); });
     box.innerHTML = '<p class="c3d-legend-h">On screen</p><ul>' + rows.join('') + '</ul>';
   }
 
@@ -661,15 +918,29 @@
     world.rotation.set(drag.pitch, drag.yaw, 0);
     world.updateMatrix();
     points.position.set(-tg[0], -tg[1], -tg[2]);
-    LAYERS.forEach(function (o) { if (o.userData.child) return; o.position.copy(o.userData.p0 || (o.userData.p0 = o.position.clone())).sub(new THREE.Vector3(tg[0], tg[1], tg[2])); });
+    var iScan = STEPS.indexOf('scan'), slideU = Math.max(0, Math.min(1, P - iScan + 0.5));
+    LAYERS.forEach(function (o) {
+      if (o.userData.child) return;
+      var u = o.userData, b;
+      if (u.ds) { var dd = u.ds[k] + (u.ds[k + 1] - u.ds[k]) * t; b = la.sc(u.n, dd); }
+      else if (u.slide && SLIDE) b = la.sc(u.n, SLIDE.base + slideU * SLIDE.d);
+      else { if (!u.p0) u.p0 = o.position.clone(); b = [u.p0.x, u.p0.y, u.p0.z]; }
+      o.position.set(b[0] - tg[0], b[1] - tg[1], b[2] - tg[2]);
+    });
+    if (Math.abs(P - iScan) < 0.6) scanCursor(slideU);
     // opacities
     LAYERS.forEach(function (o) { var a = o.userData.ops, v = a ? a[k] + (a[k + 1] - a[k]) * t : 0; o.material.opacity = v; o.visible = v > 0.002; });
     if (field) {
       var fo = field.userData.ops[k] + (field.userData.ops[k + 1] - field.userData.ops[k]) * t;
+      var zb = field.userData.zpos[k] + (field.userData.zpos[k + 1] - field.userData.zpos[k]) * t;   // 0 grid, 1 Zingg diagram
       field.visible = fo > 0.002; field.position.set(-tg[0], -tg[1], -tg[2]);
-      if (field.visible) field.children.forEach(function (g, i) {
+      if (field.visible) field.children.forEach(function (g) {
         if (!REDUCED) g.rotation.y += 0.0025;
-        g.children.forEach(function (m) { m.material.opacity = m.type === 'LineSegments' ? fo * 0.6 : fo; });
+        var a = g.userData.grid, z = g.userData.zg;
+        g.position.set(a[0] + (z[0] - a[0]) * zb, a[1] + (z[1] - a[1]) * zb, a[2] + (z[2] - a[2]) * zb);
+        g.scale.setScalar(1 - 0.5 * zb);
+        var op = g.userData.dim ? fo * 0.35 : fo;
+        g.children.forEach(function (m) { m.material.opacity = m.type === 'LineSegments' ? op * 0.6 : op; });
       });
     }
     renderer.render(scene, camera);
@@ -762,8 +1033,8 @@
   }
   function describe(i) {
     var L = M.layout, key = STEPS[Math.round(P)];
-    if (key === 'planes' || key === 'crystal') return key === 'crystal' ? 'a point on the crystal surface' : 'material of the crystal';
     var j;
+    if (i >= L.oNano) { var x = M.nano[i - L.oNano]; return x ? (x.metal ? 'metal hub' : 'linker') + ' in cell (' + x.cell.join(', ') + ')' : ''; }
     if (i < L.oClose) j = i % L.n; else if (i < L.oCaps) j = L.close[i - L.oClose].j;
     else if (i < L.oWater) { var c = M.cut.caps[i - L.oCaps]; return c.el + ' · water cap (' + c.role + ')'; }
     else return ['O', 'H', 'H'][i - L.oWater] + ' · from one water molecule';
@@ -813,7 +1084,7 @@
     build(R, preset);
     modelUi();
     say(preset && P ? label + ': surface energies from the team\'s Kaggle run (' + current.model + ').' :
-        label + ': steps 1 to 10 computed from your file. The energies are an estimate from broken bonds, not CHGNet.');
+        label + ': the structure, bonds, blocks and cut are computed from your file. The face energies are an estimate from broken bonds, not CHGNet.');
     return true;
   }
   var sel = root.querySelector('#c3d-preset');
@@ -831,8 +1102,23 @@
       if (useText(t, null, nm)) { if (sel) sel.value = ''; goTo(0); }
     });
   });
+  root.querySelectorAll('input[name="c3d-colour"]').forEach(function (r) { r.addEventListener('change', function () { if (r.checked) colourField(r.value); }); });
   var radios = Array.prototype.slice.call(root.querySelectorAll('input[name="c3d-model"]'));
-  radios.forEach(function (r) { r.addEventListener('change', function () { if (r.checked) { current.model = r.value; shape(); modelUi(); } }); });
+  var tween = 0;
+  radios.forEach(function (r) { r.addEventListener('change', function () {
+    if (!r.checked) return;
+    var P0 = DATA && DATA.presets[current.preset], from = P0 && P0.energies[current.model], to = P0 && P0.energies[r.value];
+    current.model = r.value; modelUi();
+    if (!from || !to || REDUCED) { shape(); return; }
+    var n = 14, i = 0, id = ++tween;
+    (function stepT() {
+      if (id !== tween) return;
+      i++; var f = i / n, e = {};
+      Object.keys(to).forEach(function (k) { e[k] = from[k] + (to[k] - from[k]) * (f * f * (3 - 2 * f)); });
+      shape(i < n ? e : null);
+      if (i < n) requestAnimationFrame(stepT);
+    })();
+  }); });
   function modelUi() {
     var P = DATA && DATA.presets[current.preset];
     radios.forEach(function (r) { r.disabled = !P && r.value !== 'estimate'; r.checked = r.value === current.model; r.parentElement.hidden = (!P && r.value !== 'estimate') || (P && r.value === 'estimate'); });
