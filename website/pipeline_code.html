@@ -18,7 +18,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
-  <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false">
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Contents" aria-controls="sidebar" aria-expanded="false">
     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
     <span>Contents</span>
   </button>
@@ -60,18 +60,19 @@
         <li><a href="learn_shape.html"><span class="nav-n">10</span><span class="nav-t">Learn from zero</span></a></li>
         <li><a href="morph_math.html"><span class="nav-n">11</span><span class="nav-t">The mathematics</span></a></li>
         <li><a href="cif_to_shape.html"><span class="nav-n">12</span><span class="nav-t">From a CIF to a shape</span></a></li>
-        <li><a href="morphology.html"><span class="nav-n">13</span><span class="nav-t">Earlier shape methods</span></a></li>
-        <li><a href="experiment.html"><span class="nav-n">14</span><span class="nav-t">Against experiment</span></a></li>
-        <li><a href="morphology_map.html"><span class="nav-n">15</span><span class="nav-t">The morphology map</span></a></li>
-        <li><a href="ml_energies.html"><span class="nav-n">16</span><span class="nav-t">ML energies and water</span></a></li>
-        <li><a href="pipeline_code.html" aria-current="page"><span class="nav-n">17</span><span class="nav-t">The pipeline, with its code</span></a></li>
-        <li><a href="advisor.html"><span class="nav-n">18</span><span class="nav-t">The shape advisor</span></a></li>
+        <li><a href="crystal3d.html"><span class="nav-n">13</span><span class="nav-t">From a CIF to a crystal, in 3D</span></a></li>
+        <li><a href="morphology.html"><span class="nav-n">14</span><span class="nav-t">Earlier shape methods</span></a></li>
+        <li><a href="experiment.html"><span class="nav-n">15</span><span class="nav-t">Against experiment</span></a></li>
+        <li><a href="morphology_map.html"><span class="nav-n">16</span><span class="nav-t">The morphology map</span></a></li>
+        <li><a href="ml_energies.html"><span class="nav-n">17</span><span class="nav-t">ML energies and water</span></a></li>
+        <li><a href="pipeline_code.html" aria-current="page"><span class="nav-n">18</span><span class="nav-t">The pipeline, with its code</span></a></li>
+        <li><a href="advisor.html"><span class="nav-n">19</span><span class="nav-t">The shape advisor</span></a></li>
         </ol>
       </div>
       <div class="nav-part">
         <p class="nav-part-title">Connecting the two parts</p>
         <ol>
-        <li><a href="relation.html"><span class="nav-n">19</span><span class="nav-t">Spectrum and shape</span></a></li>
+        <li><a href="relation.html"><span class="nav-n">20</span><span class="nav-t">Spectrum and shape</span></a></li>
         </ol>
       </div>
       <div class="nav-part">
@@ -93,7 +94,7 @@
   <div class="page-col">
 <div class="masthead">
   <div class="container">
-<div class="place">Part II. Crystal shape. Chapter 17 of 19. <span class="read-time">About 26 min to read.</span></div>
+<div class="place">Part II. Crystal shape. Chapter 18 of 20. <span class="read-time">About 26 min to read.</span></div>
     <h1>Inside the Pipeline: From a CIF to a Shape, With the Code</h1>
     <p class="lead">Every step of the pipeline on ZIF-8, from the CIF to the crystal shape: the code of each step, a live picture of it and the real numbers. How atoms are recognised and electrons counted, and the energy computed three ways: DFT (theory, our own DFT program and PySCF), CHGNet and MACE.</p>
 <dl class="bridge reading-guide"><dt>In plain words</dt><dd>A CIF is a list of atoms. The program reads each element name, which gives its atomic number and so its electrons, finds the bonds and building blocks, cuts the crystal along each face, mends the cut with water, asks an energy model what the cut costs, and builds the crystal shape from those costs. This page does all of it for ZIF-8, with the code shown at every step.</dd><dt>Known before us (background)</dt><dd>Density functional theory (Hohenberg-Kohn, Kohn-Sham), the CHGNet and MACE machine-learned potentials, PySCF and CP2K, the Wulff construction.</dd><dt>Our work here (foreground)</dt><dd>The pipeline (mofwulff.py) and its run on ZIF-8; a Kohn-Sham DFT program written for this page and checked against NIST; the electron counts, graphs, relaxations and figures, all computed from the CIF.</dd><dt>Written as</dt><dd>the team, for a reader who wants to see the code behind every number</dd></dl>
@@ -142,6 +143,8 @@ a.ev:hover,a.ev:focus-visible{background:var(--hl)}
       <div class="callout warn" data-kind="A correction worth making">It is not right to say that DFT "does not count electrons". DFT does not follow electrons one at a time, because electrons are quantum particles and only their density is needed. But the <b>total number N is fixed at the start</b>, and the density must contain exactly N electrons. Section 8 shows a working program doing this, and section 9 shows PySCF printing N for a piece of ZIF-8.</div>
       <p class="sd"><span class="pc-tag run">run here</span> computed for this page from the CIF in this folder &nbsp; <span class="pc-tag team">team run</span> from our GPU screen &nbsp; <span class="pc-tag th">theory</span> equations only.</p>
       <p class="sd">A tag such as <a class="ev" href="evidence.html#E5" title="Evidence E5">E5</a> marks a claim that can be checked. It opens the <a href="evidence.html">Evidence register</a>: the publication behind the claim, the line of our code that does it, the number our run produced, and the test that fails if that number changes.</p>
+
+      <p class="sd">To watch these steps build the crystal in 3D, one after another, open <a href="crystal3d.html">From a CIF to a crystal, in 3D</a>. This page keeps a still picture at each step.</p>
 
       <h2 class="section-title" id="pc-cif" data-toc="Read the CIF"><span class="stitle-num">2</span>Step 1: The CIF Becomes Positions in Space</h2>
       <!-- sc-still 1 --><figure class="fig sc-still"><img src="figures/scroll_crystal/stage_1.png" width="440" height="440" loading="lazy" alt="The unit cell, as read from the CIF. 276 atoms in one cubic cell 16.991 Å on a side: zinc (red), nitrogen (blue), carbon (grey), hydrogen (light grey)."><figcaption>Step 1 of 7: The unit cell, as read from the CIF. 276 atoms in one cubic cell 16.991 Å on a side: zinc (red), nitrogen (blue), carbon (grey), hydrogen (light grey). Data: S.atoms, S.lattice.</figcaption><p class="provenance"><b>Source:</b> <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/code/morphology/pipeline_walkthrough/build_scroll_crystal.py"><code>code/morphology/pipeline_walkthrough/build_scroll_crystal.py</code></a>; data: <a href="https://github.com/Radha-Krishna-19/fyp/blob/main/website/pipeline_code_data.js"><code>website/pipeline_code_data.js</code></a> (build_page_data.py: ZIF-8 CIF, pipeline bonds, blocks, slab, CHGNet surface energies).</p></figure><!-- /sc-still 1 -->
@@ -370,7 +373,5 @@ python ../../../website/_build/build_site.py</code></pre>
 <script src="assets/search.js"></script>
 <script src="pipeline_code_data.js"></script>
 <script src="pipeline_code_page.js"></script>
-<script src="scroll_crystal_data.js"></script>
-<script src="crystal_views.js"></script>
 </body>
 </html>

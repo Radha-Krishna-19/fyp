@@ -11,7 +11,7 @@ let fails = 0;
 const ok = (c, m) => { console.log((c ? 'PASS  ' : 'FAIL  ') + m); if (!c) fails++; };
 
 const PAGES = ['index.html', 'explain.html', 'journey.html', 'methodology.html', 'decomposition.html', 'network.html',
-               'spectrum.html', 'results.html', 'learn_shape.html', 'morph_math.html', 'cif_to_shape.html', 'morphology.html', 'experiment.html', 'morphology_map.html', 'ml_energies.html', 'pipeline_code.html', 'advisor.html', 'bridge.html', 'relation.html', 'lessons.html', 'code.html', 'resources.html', 'references.html', 'evidence.html', 'future_plan.html',
+               'spectrum.html', 'results.html', 'learn_shape.html', 'morph_math.html', 'cif_to_shape.html', 'crystal3d.html', 'morphology.html', 'experiment.html', 'morphology_map.html', 'ml_energies.html', 'pipeline_code.html', 'advisor.html', 'bridge.html', 'relation.html', 'lessons.html', 'code.html', 'resources.html', 'references.html', 'evidence.html', 'future_plan.html',
                'glossary.html'];
 
 // ---- 1. static structure, every page ----------------------------------
@@ -27,7 +27,9 @@ PAGES.forEach(p => {
   ok(D.querySelectorAll('.site-nav a').length === PAGES.length, `${p}: nav lists all ${PAGES.length} pages`);
   ok(D.querySelectorAll(`.site-nav a[aria-current="page"]`).length === 1, `${p}: exactly one nav item marked current`);
   ok(!!D.getElementById('theme-btn'), `${p}: theme toggle present`);
-  ok(!!D.getElementById('toc'), `${p}: TOC rail present`);
+  // an immersive page (crystal3d.html) fills the window with its stage; its steps are its own contents list
+  if (D.body.classList.contains('immersive')) ok(!!D.querySelector('.c3d-rail'), `${p}: immersive page has its own step list`);
+  else ok(!!D.getElementById('toc'), `${p}: TOC rail present`);
   // Every page must place the reader in the sequence, or say plainly that it
   // sits outside it. A page that does neither leaves them lost.
   ok(!!D.querySelector('.place'), `${p}: reading position shown`);

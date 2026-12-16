@@ -1,0 +1,198 @@
+/* crystal3d.css - the 3D page (crystal3d.html).
+ * Without JavaScript or WebGL the page is a plain article: every step in order, with its still picture.
+ * With them (html.c3d-on) the stage is pinned under the header and the steps are drawn over it.
+ * The stage takes the site's page colours, in both themes. */
+
+/* The stage uses the site's own page colours, so it is white on the light theme and follows the dark switch. */
+body.immersive{ --c3d-bg:var(--page); --c3d-ink:var(--text); --c3d-ink-2:var(--text-2); --c3d-ink-3:var(--text-3);
+  --c3d-line:var(--border); --c3d-accent:var(--brand); --c3d-amber:var(--warn); }
+
+/* the contents rail is a drawer at every width on this page, so the stage gets the whole window */
+body.immersive .layout{ grid-template-columns:minmax(0,1fr); }
+body.immersive .nav-toggle{ display:inline-flex; }
+body.immersive .sidebar{ position:fixed; z-index:70; top:var(--top); left:0; width:min(84vw,320px); height:calc(100vh - var(--top));
+  transform:translateX(-102%); transition:transform .24s var(--ease-out); visibility:hidden; }
+body.immersive.nav-open .sidebar{ transform:none; visibility:visible; }
+body.immersive .sidebar-scrim{ display:block; position:fixed; inset:var(--top) 0 0 0; z-index:65; background:rgb(15 20 30 / .3);
+  opacity:0; pointer-events:none; transition:opacity .24s ease; }
+body.immersive.nav-open .sidebar-scrim{ opacity:1; pointer-events:auto; }
+body.immersive .read-progress{ display:none; }
+
+/* ---------- without JavaScript: an article ---------- */
+.c3d{ background:var(--c3d-bg); color:var(--c3d-ink); }
+.c3d-stage{ position:relative; }
+.c3d canvas, .c3d-vignette, .c3d-rail, .c3d-steppers, .c3d-legend, .c3d-cif, .c3d-labels, .c3d-tip, .c3d-hint, .c3d-controls, .c3d-status,
+.c3d-how-btn, .c3d-spacer{ display:none; }
+.c3d-top{ padding:40px clamp(18px,5vw,64px) 8px; }
+.c3d-title{ font-family:var(--font-serif, 'Source Serif 4', Georgia, serif); font-weight:600; font-size:clamp(30px,4.4vw,48px);
+  line-height:1.08; letter-spacing:-.01em; margin:0; color:var(--c3d-ink); }
+.c3d-caps{ padding:8px clamp(18px,5vw,64px) 48px; max-width:760px; }
+.c3d-cap{ padding:26px 0; border-bottom:1px solid var(--c3d-line); }
+.c3d-cap h2{ font-family:var(--font-serif, 'Source Serif 4', Georgia, serif); font-weight:600; font-size:25px; line-height:1.2;
+  margin:2px 0 10px; color:var(--c3d-ink); border:0; padding:0; }
+.c3d-cap p{ font-size:16.5px; line-height:1.6; color:var(--c3d-ink); margin:0 0 10px; max-width:60ch; }
+.c3d-k{ font-size:13.5px !important; color:var(--c3d-ink-3) !important; margin:0 !important; font-variant-numeric:tabular-nums; }
+.c3d-cs{ font-size:14.5px !important; color:var(--c3d-ink-2) !important; }
+.c3d-still{ display:block; width:100%; max-width:520px; height:auto; margin-top:12px; }
+.c3d a{ color:var(--c3d-accent); }
+.c3d [data-only]{ }
+.c3d-formula{ font-family:var(--font-serif, 'Source Serif 4', Georgia, serif); font-size:16px !important; line-height:1.9 !important;
+  overflow-x:auto; padding:8px 0; border-top:1px solid var(--c3d-line); border-bottom:1px solid var(--c3d-line); }
+.c3d-on .c3d-formula{ font-size:14.5px !important; line-height:1.75 !important; }
+.c3d-formula .fl{ display:block; white-space:nowrap; }
+.c3d-formula b{ color:var(--c3d-amber); }
+.c3d template{ display:none; }
+
+/* ---------- with JavaScript: the pinned stage ---------- */
+.c3d-on .c3d{ position:relative; }
+.c3d-on .c3d-stage{ position:sticky; top:var(--top); height:calc(100vh - var(--top)); height:calc(100dvh - var(--top)); overflow:hidden; }
+.c3d-on .c3d canvas{ display:block; position:absolute; inset:0; width:100%; height:100%; touch-action:pan-y; cursor:grab;
+  transition:opacity .12s linear; }
+.c3d-on .c3d canvas:active{ cursor:grabbing; }
+.c3d-on .c3d-vignette{ display:none; }
+.c3d-on .c3d-still{ display:none; }
+
+/* top: title, MOF choice, file, energy model */
+.c3d-on .c3d-top{ position:absolute; z-index:3; top:0; left:0; right:0; padding:18px clamp(16px,2.4vw,32px) 0;
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px 22px; pointer-events:none; }
+.c3d-on .c3d-top > *{ pointer-events:auto; }
+.c3d-on .c3d-title{ font-size:clamp(21px,2vw,27px); }
+.c3d-on .c3d-controls{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; }
+.c3d-on .c3d-status{ display:block; flex-basis:100%; margin:0; font-size:13.5px; color:var(--c3d-ink-3); }
+.c3d-status.bad{ color:var(--bad) !important; }
+.c3d-field{ display:inline-flex; align-items:center; gap:8px; font-size:14px; color:var(--c3d-ink-2); }
+.c3d select, .c3d-btn, .c3d-models{ font:inherit; font-size:14px; color:var(--c3d-ink); background:transparent;
+  border:1px solid var(--border-strong); border-radius:4px; height:32px; }
+.c3d select{ padding:0 28px 0 10px; appearance:none; cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23778295' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 10px center; background-size:10px 6px; }
+.c3d select option{ color:var(--text); background:var(--surface-0); }
+.c3d-btn{ display:inline-flex; align-items:center; padding:0 12px; cursor:pointer; }
+.c3d-btn:hover, .c3d select:hover{ border-color:var(--text-3); }
+.c3d-btn:focus-within{ outline:2px solid var(--c3d-accent); outline-offset:2px; }
+.c3d-file{ position:absolute; width:1px; height:1px; opacity:0; }
+.c3d-models{ display:inline-flex; align-items:center; padding:2px; margin:0; gap:2px; }
+.c3d-models legend{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+.c3d-models label{ position:relative; }
+.c3d-models input{ position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
+.c3d-models span{ display:inline-flex; align-items:center; height:26px; padding:0 10px; border-radius:2px; color:var(--c3d-ink-2); }
+.c3d-models input:checked + span{ background:var(--c3d-ink); color:var(--c3d-bg); }
+.c3d-models input:focus-visible + span{ outline:2px solid var(--c3d-accent); }
+.c3d-models input:disabled + span{ opacity:.4; }
+
+/* right: the steps, as plain text */
+.c3d-on .c3d-rail{ display:block; position:absolute; z-index:2; right:clamp(16px,2.4vw,36px); top:50%; transform:translateY(-50%); }
+.c3d-rail ol{ list-style:none; margin:0; padding:0; }
+.c3d-rail button{ display:flex; align-items:baseline; gap:10px; width:100%; padding:3px 0; margin:0; border:0; background:none;
+  font:inherit; font-size:13.5px; line-height:1.35; color:var(--c3d-ink-3); cursor:pointer; text-align:left; }
+.c3d-rail button span{ flex:0 0 18px; text-align:right; font-size:12px; font-variant-numeric:tabular-nums; }
+.c3d-rail button:hover{ color:var(--c3d-ink); }
+.c3d-rail button[aria-current="step"]{ color:var(--c3d-ink); }
+.c3d-rail button[aria-current="step"] span{ color:var(--c3d-accent); }
+.c3d-rail button:focus-visible{ outline:2px solid var(--c3d-accent); outline-offset:2px; }
+
+/* left: the caption of the current step, set straight on the stage */
+.c3d-on .c3d-caps{ position:absolute; z-index:2; left:clamp(18px,2.6vw,40px); top:50%; transform:translateY(-50%);
+  width:min(380px,30vw); padding:0; max-width:none; }
+.c3d-on .c3d-cap{ position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); padding:0; border:0;
+  opacity:0; visibility:hidden; max-height:calc(100vh - var(--top) - 170px); overflow-y:auto; }
+.c3d-on .c3d-cap h2{ font-size:28px; line-height:1.15; margin:4px 0 14px; }
+.c3d-on .c3d-cap p{ font-size:16px; line-height:1.6; }
+.c3d-on .c3d-how-btn{ display:inline; margin-top:4px; padding:0; font:inherit; font-size:15px; color:var(--c3d-accent); background:none;
+  border:0; border-bottom:1px solid currentColor; cursor:pointer; }
+.c3d-how-btn:focus-visible{ outline:2px solid var(--c3d-accent); outline-offset:3px; }
+
+/* bottom right: what the colours mean */
+.c3d-on .c3d-legend{ display:block; position:absolute; z-index:2; left:clamp(18px,2.6vw,40px); bottom:20px; width:min(380px,30vw); }
+.c3d-legend-h{ margin:0 0 6px; font-size:13px; color:var(--c3d-ink-3); }
+.c3d-legend ul{ list-style:none; margin:0; padding:8px 0 0; border-top:1px solid var(--c3d-line); display:grid; gap:4px 18px; grid-template-columns:1fr 1fr; }
+.c3d-legend li{ display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--c3d-ink); }
+.c3d-legend b{ margin-left:auto; font-weight:400; color:var(--c3d-ink-2); font-variant-numeric:tabular-nums; }
+.c3d-dot{ flex:0 0 9px; height:9px; border-radius:50%; }
+.c3d-sw{ display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+
+/* the CIF lines that light up in step 3 */
+.c3d-on .c3d-cif{ display:block; position:absolute; z-index:1; left:clamp(18px,2.6vw,40px); bottom:20px;
+  width:min(380px,30vw); max-height:27%; overflow:hidden; opacity:0; transition:opacity .35s ease; pointer-events:none; }
+.c3d-on .c3d-legend{ transition:opacity .35s ease; }
+.c3d-on .c3d.c3d-at-cif .c3d-legend{ opacity:0; }
+.c3d-on .c3d.c3d-at-cif .c3d-cif{ opacity:1; }
+.c3d-cif-h{ margin:0 0 6px; font-size:12.5px; color:var(--c3d-ink-3); }
+.c3d-cif code{ font-family:ui-monospace, 'SF Mono', Menlo, Consolas, monospace !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; background:none !important; display:block; font-size:11.5px; line-height:1.45; white-space:pre; color:var(--border-strong); background:none; padding:0;
+  transition:color .2s ease; }
+.c3d-cif code.lit{ color:var(--text); }
+
+/* labels pinned to atoms, and the hover tooltip */
+.c3d-on .c3d-labels{ display:block; position:absolute; inset:0; pointer-events:none; z-index:1; }
+.c3d-label{ position:absolute; left:0; top:0; margin:-30px 0 0 0; padding:0 0 0 26px; font-size:13.5px; white-space:nowrap; color:var(--c3d-ink); }
+.c3d-label::before{ content:''; position:absolute; left:4px; top:100%; width:20px; height:1px; background:var(--c3d-ink-3);
+  transform-origin:0 0; transform:rotate(-40deg) translateY(2px); }
+.c3d-label-w{ color:var(--c3d-amber); }
+.c3d-on .c3d-tip:not([hidden]){ display:block; position:absolute; left:0; top:0; z-index:4; pointer-events:none; padding:5px 9px;
+  font-size:13px; color:var(--c3d-bg); background:var(--c3d-ink); border-radius:2px; white-space:nowrap; }
+
+/* bottom centre: step counter, and the first-time hint */
+.c3d-on .c3d-steppers{ display:flex; position:absolute; z-index:2; right:clamp(16px,2.4vw,36px); bottom:16px; align-items:center; gap:2px; }
+.c3d-steppers button{ width:32px; height:32px; border-radius:2px; border:0; background:none; color:var(--c3d-ink); font-size:16px; cursor:pointer; }
+.c3d-steppers button:hover{ background:var(--surface-2); }
+.c3d-steppers button:focus-visible{ outline:2px solid var(--c3d-accent); }
+.c3d-count{ font-size:13px; color:var(--c3d-ink-2); min-width:44px; text-align:center; font-variant-numeric:tabular-nums; }
+.c3d-on .c3d-hint{ display:block; position:absolute; left:55%; bottom:20px; transform:translateX(-50%); margin:0; font-size:13px;
+  color:var(--c3d-ink-3); pointer-events:none; }
+
+/* the explanation panel */
+.c3d-how:not([hidden]){ position:fixed; z-index:90; inset:0; display:flex; align-items:center; justify-content:center; padding:20px;
+  background:rgb(15 23 42 / .45); }
+.c3d-how-in{ position:relative; width:min(640px,100%); max-height:86vh; overflow-y:auto; padding:26px 28px 24px; color:var(--c3d-ink);
+  background:var(--c3d-bg); border:1px solid var(--border-strong); border-radius:4px; }
+.c3d-how-in h2{ font-family:var(--font-serif, 'Source Serif 4', Georgia, serif); font-size:25px; margin:2px 0 12px; color:var(--c3d-ink); border:0; padding:0; }
+.c3d-how-in p{ font-size:16px; line-height:1.65; margin:0 0 12px; color:var(--c3d-ink); }
+.c3d-how-in b{ color:var(--c3d-ink); }
+.c3d-how-close{ position:absolute; top:12px; right:12px; width:36px; height:36px; border-radius:2px; border:0;
+  background:none; color:var(--c3d-ink); font-size:22px; line-height:1; cursor:pointer; }
+.c3d-how-close:focus-visible{ outline:2px solid var(--c3d-accent); }
+
+/* after the stage: what we built and what we used */
+.c3d-after{ max-width:1080px; margin:0 auto; padding:56px clamp(18px,4vw,52px) 24px; }
+.c3d-after h2{ font-family:var(--font-serif, 'Source Serif 4', Georgia, serif); font-size:30px; margin:0 0 8px; }
+.c3d-after-lead{ font-size:17.5px; color:var(--text-2); margin:0 0 22px; }
+.c3d-after-nav{ font-size:15px; color:var(--text-2); }
+.c3d-after-nav{ margin-top:22px; }
+body.immersive .page-nav{ margin-top:10px; }
+.visually-hidden{ position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+/* ---------- tablets: the step list shrinks to numbers ---------- */
+@media (max-width:1100px){
+  .c3d-on .c3d-rail button{ font-size:0; gap:0; }
+  .c3d-on .c3d-rail button span{ font-size:12.5px; }
+  .c3d-on .c3d-cif{ display:none; }
+}
+/* ---------- phones: the caption sits under the model ---------- */
+@media (max-width:700px){
+  .c3d-on .c3d-top{ padding:10px 12px 0; gap:6px 10px; }
+  .c3d-on .c3d-title{ font-size:18px; flex-basis:100%; }
+  .c3d-field span{ display:none; }
+  .c3d select, .c3d-btn, .c3d-models{ font-size:13px; height:30px; }
+  .c3d-models span{ padding:0 7px; height:24px; }
+  .c3d-on .c3d-status{ font-size:12px; }
+  .c3d-on .c3d-rail, .c3d-on .c3d-hint{ display:none; }
+  .c3d-on .c3d-legend{ left:14px; right:14px; top:auto; bottom:calc(64px + min(38%,320px)); width:auto; max-width:none; }
+  .c3d-on .c3d-legend-h{ display:none; }
+  .c3d-on .c3d-legend ul{ display:flex; flex-wrap:wrap; border:0; padding:0; gap:2px 14px; }
+  .c3d-on .c3d-legend b{ margin-left:4px; }
+  .c3d-on .c3d-legend li{ font-size:12px; }
+  .c3d-on .c3d-caps{ left:14px; right:14px; width:auto; top:auto; bottom:56px; transform:none; height:min(38%,320px); }
+  .c3d-on .c3d-cap{ top:auto; bottom:0; transform:none; max-height:100%; padding-top:12px; border-top:1px solid var(--c3d-line);
+    background:var(--c3d-bg); }
+  .c3d-on .c3d-cap h2{ font-size:21px; margin-bottom:6px; }
+  .c3d-on .c3d-cap p{ font-size:14.5px; line-height:1.5; }
+  .c3d-on .c3d-steppers{ right:auto; left:10px; bottom:10px; }
+  .c3d-label{ font-size:12px; }
+}
+@media (prefers-reduced-motion:reduce){
+  .c3d-cif, .c3d-rail button, .c3d-rail button span{ transition:none; }
+}
+@media print{
+  .c3d-on .c3d-stage{ position:static; height:auto; }
+  .c3d canvas, .c3d-rail, .c3d-legend, .c3d-steppers{ display:none !important; }
+}

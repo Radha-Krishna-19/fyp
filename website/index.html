@@ -19,7 +19,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
-  <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false">
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Contents" aria-controls="sidebar" aria-expanded="false">
     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
     <span>Contents</span>
   </button>
@@ -61,18 +61,19 @@
         <li><a href="learn_shape.html"><span class="nav-n">10</span><span class="nav-t">Learn from zero</span></a></li>
         <li><a href="morph_math.html"><span class="nav-n">11</span><span class="nav-t">The mathematics</span></a></li>
         <li><a href="cif_to_shape.html"><span class="nav-n">12</span><span class="nav-t">From a CIF to a shape</span></a></li>
-        <li><a href="morphology.html"><span class="nav-n">13</span><span class="nav-t">Earlier shape methods</span></a></li>
-        <li><a href="experiment.html"><span class="nav-n">14</span><span class="nav-t">Against experiment</span></a></li>
-        <li><a href="morphology_map.html"><span class="nav-n">15</span><span class="nav-t">The morphology map</span></a></li>
-        <li><a href="ml_energies.html"><span class="nav-n">16</span><span class="nav-t">ML energies and water</span></a></li>
-        <li><a href="pipeline_code.html"><span class="nav-n">17</span><span class="nav-t">The pipeline, with its code</span></a></li>
-        <li><a href="advisor.html"><span class="nav-n">18</span><span class="nav-t">The shape advisor</span></a></li>
+        <li><a href="crystal3d.html"><span class="nav-n">13</span><span class="nav-t">From a CIF to a crystal, in 3D</span></a></li>
+        <li><a href="morphology.html"><span class="nav-n">14</span><span class="nav-t">Earlier shape methods</span></a></li>
+        <li><a href="experiment.html"><span class="nav-n">15</span><span class="nav-t">Against experiment</span></a></li>
+        <li><a href="morphology_map.html"><span class="nav-n">16</span><span class="nav-t">The morphology map</span></a></li>
+        <li><a href="ml_energies.html"><span class="nav-n">17</span><span class="nav-t">ML energies and water</span></a></li>
+        <li><a href="pipeline_code.html"><span class="nav-n">18</span><span class="nav-t">The pipeline, with its code</span></a></li>
+        <li><a href="advisor.html"><span class="nav-n">19</span><span class="nav-t">The shape advisor</span></a></li>
         </ol>
       </div>
       <div class="nav-part">
         <p class="nav-part-title">Connecting the two parts</p>
         <ol>
-        <li><a href="relation.html"><span class="nav-n">19</span><span class="nav-t">Spectrum and shape</span></a></li>
+        <li><a href="relation.html"><span class="nav-n">20</span><span class="nav-t">Spectrum and shape</span></a></li>
         </ol>
       </div>
       <div class="nav-part">
@@ -94,7 +95,7 @@
   <div class="page-col">
 <div class="masthead">
   <div class="container">
-<div class="place">Start. Chapter 1 of 19. <span class="read-time">About 17 min to read.</span></div>
+<div class="place">Start. Chapter 1 of 20. <span class="read-time">About 18 min to read.</span></div>
     <h1>Overview</h1>
     <p class="lead">What a metal-organic framework is, the question this project asks, and the honest answer so far.</p>
     <div class="paths">
@@ -129,6 +130,36 @@
       <p class="sd"><b>What it is for.</b> The <a href="advisor.html">Shape advisor</a> brings this together for ten MOFs: the predicted shape in 3D, what laboratories saw, how much each face's energy would have to fall to change the shape, and how open each face is to CO<sub>2</sub> and N<sub>2</sub>. This links crystal shape back to the original aim, adsorption, as geometry; adsorption itself is not computed.</p>
       <p class="sd"><b>At scale.</b> The team then ran the method on 200 laboratory-made MOFs from QMOF, chosen by a fixed rule from 16,229 eligible ones so that every metal set and crystal system is represented. From the crystal file alone it gives a closed crystal shape for 171 of the 200 and for all 12 MOFs with the five metals the first selection missed. Each of the other 29 results has a stated cause, and the energy model behind the shapes was checked against two other models, against DFT on 189 of the MOFs and against the laboratory (<a href="explain.html#xp-glance">The project explained</a>).</p>
       <p class="sd"><b>What is still open.</b> Slab surface energies have not been computed with DFT, the reference quantum-mechanical method; on bulk crystals of our own MOFs a model trained on MOFs (uMOF-MH) is far closer to DFT than CHGNet, and making it the main model is proposed to the guide. DFT on small pieces is planned for the 42 MOFs where the models disagree, and laboratory shapes for many more MOFs are being collected. The <a href="future_plan.html">Future plan</a> lists each item.</p>
+
+      <a class="ov-3d" href="crystal3d.html">
+        <img src="figures/crystal3d/zif8_crystal.png" alt="The ZIF-8 crystal from the 3D page: a rhombic dodecahedron of {110} faces." width="760" height="660" loading="lazy">
+        <span><b>From a CIF to a crystal, in 3D</b>Scroll through the whole pipeline on one MOF: the atoms of the CIF, the unit cell, the bonds and building blocks, the cut of a face, the water that caps it, the surface energy and the crystal it gives. It runs on ZIF-8, HKUST-1, MOF-5 and UiO-66, or on a CIF you load.</span>
+      </a>
+
+      <h3 class="sub-head" id="own-work">What we built, and what we used</h3>
+      <!-- What the team built and what it used. Shown on the Overview (index) and at the end of crystal3d.html. -->
+<div class="own-split">
+    <div>
+      <h3>Built by the team</h3>
+      <ul>
+        <li>The pipeline that turns any MOF CIF into an energy-based crystal shape: it cuts only between whole building blocks and caps every broken metal–linker bond with split water.</li>
+        <li>The screen of 200 laboratory-made MOFs from QMOF, covering 58 of its 63 metals, plus 12 more MOFs for the other five metals, so every metal in the pool has a computed shape.</li>
+        <li>The check of every first-run result: four faults found and fixed, a complete re-run, and a traced cause for every MOF without a confident shape.</li>
+        <li>The test of the energy model: across the 195 finished MOFs, CHGNet and MACE-MP-0 keep the same lowest-energy face for 147 of the 171 named shapes, but the same shape class for only 110.</li>
+        <li>The 3D page <a href="crystal3d.html">From a CIF to a crystal</a>, whose browser code repeats steps 1 to 10 of the pipeline on any CIF.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Used from others</h3>
+      <ul>
+        <li>The Wulff construction (Gibbs 1878, Wulff 1901) and the BFDH rule.</li>
+        <li>CHGNet, MACE-MP-0 and uMOF-MH, the energy models, and uMOF's DFT data.</li>
+        <li>The QMOF database for the 200 structures; the CIFs of ZIF-8, HKUST-1, MOF-5 and UiO-66.</li>
+        <li>three.js for the 3D drawing.</li>
+      </ul>
+      <p class="own-note">Full references: <a href="references.html">References</a>. Every number: <a href="evidence.html">Evidence register</a>.</p>
+    </div>
+  </div>
 
       <h3 class="sub-head" id="part1-numbers">Part I in numbers, kept as reported</h3>
       <p class="sd">The numbers below are the ones Part I reported. They are kept on the site with the reasons they were withdrawn, so the record is complete.</p>

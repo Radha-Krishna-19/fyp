@@ -95,6 +95,10 @@ PAGES = [
          title='Machine-Learned Surface Energies, Water and Negative Values',
          desc="The team's CHGNet pipeline and GNN surrogate (notebook of 14 November): why six faces came out with a negative surface energy, the three causes found, the corrected energies for every MOF, and what changes for the GNN."),
 
+    dict(file='crystal3d.html',    nav='3D crystal', sections=[], immersive=True,
+         title='From a CIF to a Crystal, in 3D',
+         desc='Scroll to build a MOF crystal from its CIF file, atom by atom: the unit cell, the bonds, the building blocks, the cut of a face, the water caps, the surface energy and the crystal shape, then the 200 MOFs of the screen. Works on any CIF you load.'),
+
     dict(file='pipeline_code.html', nav='Pipeline code', sections=[],
          title='Inside the Pipeline: From a CIF to a Shape, With the Code',
          desc='Every step of the pipeline on ZIF-8, from the CIF to the crystal shape: the code of each step, a live picture of it and the real numbers. How atoms are recognised and electrons counted, and the energy computed three ways: DFT (theory, our own DFT program and PySCF), CHGNet and MACE.'),
@@ -164,7 +168,9 @@ SCRIPTS = {
     'experiment.html':    [],
     'morphology_map.html': [],
     'ml_energies.html':   [],
-    'pipeline_code.html': ['pipeline_code_data.js', 'pipeline_code_page.js', 'scroll_crystal_data.js', 'crystal_views.js'],
+    'crystal3d.html':     ['THREE', 'mof_decompose.js', 'mof_morphology.js', 'mof_cif_shape.js', 'mof_general_shape.js', 'crystal3d_core.js', 'crystal3d_data.js',
+                           'screen_shapes.js', 'crystal3d.js'],
+    'pipeline_code.html': ['pipeline_code_data.js', 'pipeline_code_page.js'],
     'advisor.html':       ['face_card.js', 'mof_morphology.js', 'mof_cif_shape.js', 'mof_general_shape.js', 'advisor_data.js', 'advisor_page.js'],
     'bridge.html':        [],
     'relation.html':      [],
@@ -187,7 +193,7 @@ PARTS = [
                ('results.html', 'Results: the band')]),
     ('Part II. Crystal shape', [('bridge.html', 'Why crystal shape'), ('learn_shape.html', 'Learn from zero'),
                ('morph_math.html', 'The mathematics'),
-               ('cif_to_shape.html', 'From a CIF to a shape'), ('morphology.html', 'Earlier shape methods'),
+               ('cif_to_shape.html', 'From a CIF to a shape'), ('crystal3d.html', 'From a CIF to a crystal, in 3D'), ('morphology.html', 'Earlier shape methods'),
                ('experiment.html', 'Against experiment'), ('morphology_map.html', 'The morphology map'),
                ('ml_energies.html', 'ML energies and water'), ('pipeline_code.html', 'The pipeline, with its code'), ('advisor.html', 'The shape advisor')]),
     ('Connecting the two parts', [('relation.html', 'Spectrum and shape')]),
@@ -325,6 +331,27 @@ def sidebar(page):
     return '\n'.join(out)
 
 
+def shared(html):
+    """Text that appears on more than one page lives once, in fragments/shared/<name>.html, and is put in place
+    of the marker <!-- shared:<name> --> in each page's fragment."""
+    def put(m):
+        f = os.path.join(FRAG, 'shared', m.group(1) + '.html')
+        if not os.path.exists(f):
+            sys.exit(f'shared fragment missing: {f}')
+        return open(f, encoding='utf-8').read().strip()
+    return re.sub(r'<!-- shared:([a-z0-9_-]+) -->', put, html)
+
+
+def body_block(page, idx, body_html, masthead_html, prev_a, next_a):
+    """The page column: masthead, text and on-this-page list; an immersive page fills the column itself."""
+    nav = f'<nav class="page-nav" aria-label="Previous and next page">{prev_a}{next_a}</nav>'
+    if page.get('immersive'):
+        return f'<main id="main">\n{body_html}\n<div class="container">{step_of(idx)}{nav}</div>\n</main>'
+    return (f'{masthead_html}\n    <div class="container">\n      <div class="with-toc">\n        <main id="main">\n'
+            f'{body_html}\n          {nav}\n        </main>\n'
+            f'        <aside id="toc" class="toc" aria-label="On this page"></aside>\n      </div>\n    </div>')
+
+
 def shell(page, idx, body_html, masthead_html):
     prev_a = next_a = ''
     if idx > 0:
@@ -353,13 +380,13 @@ def shell(page, idx, body_html, masthead_html):
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/design.css">
 <link rel="stylesheet" href="assets/study.css">
-</head>
-<body>
+{'<link rel="stylesheet" href="assets/crystal3d.css">' + chr(10) if page.get('immersive') else ''}</head>
+<body{' class="immersive"' if page.get('immersive') else ''}>
 
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
-  <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false">
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Contents" aria-controls="sidebar" aria-expanded="false">
     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
     <span>Contents</span>
   </button>
@@ -382,16 +409,7 @@ def shell(page, idx, body_html, masthead_html):
   <div class="sidebar-scrim" id="sidebar-scrim" hidden></div>
 
   <div class="page-col">
-{masthead_html}
-    <div class="container">
-      <div class="with-toc">
-        <main id="main">
-{body_html}
-          <nav class="page-nav" aria-label="Previous and next page">{prev_a}{next_a}</nav>
-        </main>
-        <aside id="toc" class="toc" aria-label="On this page"></aside>
-      </div>
-    </div>
+{body_block(page, idx, body_html, masthead_html, prev_a, next_a)}
 
     <footer class="site-footer">
       <div class="container">
@@ -502,7 +520,7 @@ def main():
         for slot in ('masthead', 'before', 'after'):
             frag = os.path.join(FRAG, f'{stem}.{slot}.html')
             if os.path.exists(frag):
-                extras.setdefault(p['file'], {})[slot] = open(frag, encoding='utf-8').read()
+                extras.setdefault(p['file'], {})[slot] = shared(open(frag, encoding='utf-8').read())
         for old, part, title in MERGED.get(p['file'], []):
             add = ''.join(open(os.path.join(FRAG, f'{old}.{slot}.html'), encoding='utf-8').read()
                           for slot in ('before', 'after') if os.path.exists(os.path.join(FRAG, f'{old}.{slot}.html')))
