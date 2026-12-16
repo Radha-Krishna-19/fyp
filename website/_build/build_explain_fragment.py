@@ -109,6 +109,20 @@ UNB = json.load(open(os.path.join(REPO, CHK, 'results/unbonded_compare.json'), e
 need(len(UNB) == 32 and all(v['free_new'] == 0 for v in UNB.values()), 'unbonded metals changed')
 OPEN = json.load(open(os.path.join(REPO, CHK, 'results/open_analysis.json'), encoding='utf-8'))
 flat = [x for x in OPEN if x['spans_old'] is False]
+FIRST_CLS = {r['id']: r['cls'] for r in SCREEN}
+flat_open = [x for x in flat if FIRST_CLS.get(x['id']) == 'open']
+flat_und = [x for x in flat if FIRST_CLS.get(x['id']) == 'undefined']
+ROD_LABEL = [l.split()[0] for l in open(os.path.join(REPO, 'code/morphology/screen_check_2026_12/results/rod_label_test.txt'), encoding='utf-8') if l.startswith('qmof-')]
+OPEN_FIRST = [r['id'] for r in SCREEN if r['cls'] == 'open']
+open_unexplained = [i for i in OPEN_FIRST if i not in {x['id'] for x in flat_open} and i not in ROD_LABEL]
+need(len(flat_open) == 13 and len(flat_und) == 5 and len(ROD_LABEL) == 4 and len(OPEN_FIRST) == 18 and open_unexplained == ['qmof-190ac36'],
+     'open-shape causes changed: the fault-1 and rod-label wording must follow')
+MANIFEST = list(csv.DictReader(open(os.path.join(REPO, 'data/qmof_screen/qmof_eligible_manifest.csv'), encoding='utf-8')))
+MAN_IDS = {r['id']: r for r in MANIFEST}
+need(len(MANIFEST) == 16229 and all(r['synthesized'] == 'True' for r in MANIFEST), 'eligible manifest changed')
+need(all(r['id'] in MAN_IDS for r in SCREEN), 'a screened MOF is missing from the eligible manifest')
+_nb = open(os.path.join(REPO, 'notebooks/v6/MOF_v6_RadhaKrishna_with_run_output.ipynb'), encoding='utf-8').read()
+need('QMOF CIFs on disk: 24519' in _nb, 'QMOF file count changed in the run log')
 need(len(flat) == 18 and all(x['bfdh_new'] and not x['bfdh_new'].startswith('open') for x in flat), 'face check changed')
 GUEST = json.load(open(os.path.join(REPO, CHK, 'results/guest_analysis.json'), encoding='utf-8'))
 ns = [v for v in GUEST.values() if v['nonsolvent']]
@@ -486,7 +500,7 @@ def main():
         ('#xp-rerun', f'{FINAL["named_final"]} of {FINAL["n"]}', 'MOFs have a named crystal shape',
          f'Up from {FINAL["named_first"]} in the first run, after four code faults were found, fixed and re-run on 95 MOFs.'),
         ('#xp-found', '4 faults', 'found in our own code, and fixed',
-         f'With one missing label, they explained all {len(flat)} open shapes of the first run and most undefined ones. The four benchmark MOFs came out identical after the fix.'),
+         f'With one missing label, they explained {len(OPEN_FIRST) - len(open_unexplained)} of the {len(OPEN_FIRST)} open shapes of the first run and most undefined ones. The four benchmark MOFs came out identical after the fix.'),
         ('#xp-second', f'{fx:.0f}&times;', 'closer to DFT with uMOF-MH than with CHGNet',
          f'Force error {AF["uMOF-MH"]["force_MAE_eV_A"]:.3f} against {AF["CHGNet 0.3.0"]["force_MAE_eV_A"]:.3f} eV/&Aring; on {PA["mofs"]} of our MOFs. Against the laboratory the two models tie.'),
         ('#xp-ledger', f'{len(UM["undefined_now_named"])} of {n_und}', 'undefined shapes get one with uMOF-MH, a model that includes dispersion',
@@ -660,7 +674,9 @@ def main():
                    ('undefined', cls['undefined'], 'warn'), ('open', cls['open'], 'bad'), ('failed', status['failed'], 'dim'), ('other', cls['mixed'] + cls['too few faces'], 'dim')]))
     P.append(f'<p class="xp-cap">Shapes of the {len(SCREEN)} MOFs in the first run. Blue: a named shape. Undefined: a face costs zero or less in water. Open: the crystal does not close. '
              f'Crystal systems: triclinic {CS["triclinic"]}, monoclinic {CS["monoclinic"]}, orthorhombic {CS["orthorhombic"]}, others {len(SCREEN) - CS["triclinic"] - CS["monoclinic"] - CS["orthorhombic"]}. '
-             'Source: <code>data/qmof_screen/QMOF200_results_all.csv</code>; the QMOF counts from <code>scale/manifest.csv</code> in the team result zips. '
+             'Source: <code>data/qmof_screen/QMOF200_results_all.csv</code>. QMOF counts: 24,519 files in the run log of <code>notebooks/v6/MOF_v6_RadhaKrishna_with_run_output.ipynb</code>; '
+             f'the {len(MANIFEST):,} eligible MOFs in <code>data/qmof_screen/qmof_eligible_manifest.csv</code> (the notebook\'s own list), every one marked synthesised in QMOF, '
+             f'{sum(1 for r in MANIFEST if r["parent_db"] == "CSD"):,} of them from the Cambridge Structural Database of laboratory crystals. '
              'The 200th MOF, qmof-e8e4dc5 (Co+Na), stopped before it finished: the notebook log shows relaxations that had not settled after 800 steps. It was run separately later (see the re-run section).</p>\n')
     systems = sorted({r['crystal_system'] for r in SCREEN if r['crystal_system'] != 'none'})
     P.append('<h3>Explore all 200 MOFs</h3>\n<div class="xs no-gloss" data-xp-explorer><div class="xs-bar">'
@@ -679,12 +695,12 @@ def main():
 
     # ---------------------------------------------------------------- findings
     P.append(h2('xp-found', 'What the check found', 'What the Check of the Screen Found'))
-    P.append('<p class="pc-point">Before writing the results up, we checked every finished MOF. Four faults in the code and one missing label explain all 18 open shapes and 32 of the 37 undefined ones. Each is fixed and tested.</p>\n')
+    P.append(f'<p class="pc-point">Before writing the results up, we checked every finished MOF. Four faults in the code and one missing label explain 17 of the 18 open shapes and 32 of the 37 undefined ones. Each is fixed and tested. The 18th open shape, qmof-190ac36, could not be rebuilt exactly as in the first run, so its cause is not known; in the corrected re-run it is a lath.</p>\n')
     P.append(say('We did not accept 18 open crystals and 37 undefined ones as a result. We traced each one to its cause.'))
     P.append('<h3>1. The kept faces all pointed around one direction</h3>\n')
     P.append(svg_plane())
     P.append(eg('Four walls make a tube, not a box. Without a floor and a ceiling the tube never closes, however the walls are arranged.'))
-    P.append(say('The screen keeps the 4 face families with the widest layer spacing. In 14 low-symmetry MOFs all 4 had their normals in one plane, so nothing could close the crystal in the third direction, whatever the energies. The same fault hit 5 MOFs labelled undefined: 19 in all.',
+    P.append(say(f'The screen keeps the 4 face families with the widest layer spacing. In {len(flat_open)} low-symmetry MOFs labelled open, all 4 had their normals in one plane, so nothing could close the crystal in the third direction, whatever the energies. The same fault hit {len(flat_und)} MOFs labelled undefined: {len(flat)} in all.',
                  f'Fix: if the kept faces lie in one plane, add the widest-spacing face outside it. With the fix, the geometric shape of all {len(flat)} MOFs that could be re-checked is closed. Face lists that already close are unchanged.'))
     P.append('<p><button type="button" class="xp-reset" data-xp-show="open">See the open shapes of the first run in the explorer</button></p>\n')
     P.append(code(cut(MW_OLD, 'return fams if faces else fams[:n_keep]', 'return fams if faces else fams[:n_keep]'), 'Before: the first 4 families were kept, whatever their directions'))
@@ -946,7 +962,7 @@ def main():
                    [['From a crystal file alone, the pipeline gives a closed crystal shape for 171 of 200 QMOF MOFs and for all 12 missing-metal MOFs', ev('E36') + ' ' + ev('E46')],
                     ['ZIF-8, HKUST-1 and MOF-5, the three MOFs with well-documented additive-free crystals, are reproduced by every energy model', ev('E42') + ' ' + ev('E47')],
                     ['Every undefined and failed result has a traced cause, or is stated as open', ev('E48')],
-                    ['The undefined shapes come from missing dispersion (one from a hydrogen bond)', ev('E44')],
+                    ['Missing dispersion explains 20 of the 21 undefined shapes; the 21st is held together by hydrogen bonds', ev('E44')],
                     ['The lowest-energy face, and the largest face, are stable across three energy models for most MOFs', ev('E45')],
                     ['uMOF-MH is much closer to DFT than CHGNet on our own MOFs', ev('E43')]]))
     P.append(table(['We do not claim', 'Why not'],

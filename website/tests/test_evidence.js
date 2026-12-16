@@ -172,5 +172,26 @@ ok(MMJ.mofs.length === 4 && MMJ.mofs.every(m => m.frames.length === 11 && m.fram
   const c2 = !bad; console.log((c2 ? 'PASS  ' : 'FAIL  ') + 'explain: no unfilled {…} placeholders in the text' + (bad ? ' ' + bad.slice(0, 3) : '')); if (!c2) fails++;
 })();
 
+// ---- Site audit, 16 Dec 2026: numbers on the Overview recomputed from their files
+(() => {
+  const R = p => JSON.parse(fs.readFileSync(path.join(SITE, '..', p), 'utf8').replace(/\bNaN\b/g, 'null'));  // Python writes NaN for missing values
+  const okk = (c, m) => { console.log((c ? 'PASS  ' : 'FAIL  ') + m); if (!c) fails++; };
+  const hyp = Object.values(R('notebooks/spectrum/results.json')), real = Object.values(R('notebooks/spectrum/real_results.json'));
+  const W = hyp.map(v => v.width), A = real.map(v => v.width), L = hyp.map(v => v.lcd), N = hyp.map(v => v.N);
+  const mean = x => x.reduce((a, b) => a + b, 0) / x.length;
+  const r = (x, y) => { const mx = mean(x), my = mean(y); let sxy = 0, sx = 0, sy = 0; x.forEach((v, i) => { sxy += (v - mx) * (y[i] - my); sx += (v - mx) ** 2; sy += (y[i] - my) ** 2; }); return sxy / Math.sqrt(sx * sy); };
+  const pc = (x, y, z) => (r(x, y) - r(x, z) * r(y, z)) / Math.sqrt((1 - r(x, z) ** 2) * (1 - r(y, z) ** 2));
+  const f2 = v => v.toFixed(2), f3 = v => v.toFixed(3);
+  const idx = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').replace(/&ndash;/g, '–').replace(/&minus;/g, '−').replace(/&nbsp;/g, ' ');
+  okk(idx.includes(`${f2(Math.min(...A))}–${f2(Math.max(...A))}`) && idx.includes(`${f2(Math.min(...W))}–${f2(Math.max(...W))}`), 'overview: synthesised and hypothetical Δα ranges from the result files');
+  okk(idx.includes(`differ by ${f3(Math.abs(mean(A) - mean(W)))}`), 'overview: difference of the means');
+  okk(idx.includes(`r = −${f3(-r(W, L))}`) && idx.includes(`r = +${f3(pc(W, L, N))}`) && idx.includes(`+${f3(pc(W, N, L))}`), 'overview: pore-size correlation and partial correlations');
+  const man = fs.readFileSync(path.join(SITE, '..', 'data/qmof_screen/qmof_eligible_manifest.csv'), 'utf8').trim().split('\n');
+  okk(man[0].includes('synthesized') && man.length - 1 === 16229 && man.slice(1).every(l => /,True,(CSD|CoRE|Pyrene),/.test(l)), 'QMOF manifest: 16,229 eligible MOFs, every one marked synthesised');
+  const pcode = fs.readFileSync(path.join(SITE, 'pipeline_code.html'), 'utf8');
+  const RS2 = R('code/morphology/rescoring/results/rescoring_summary.json');
+  okk(pcode.includes(`same lowest-energy face for ${RS2['MACE-MP-0'].same_cheapest_face_named} of the 171`) && pcode.includes(`same shape class for only ${RS2['MACE-MP-0'].same_class}`), 'pipeline page: MACE agreement numbers from rescoring_summary.json');
+})();
+
 console.log(fails ? `\n${fails} FAILURES` : '\nALL EVIDENCE CHECKS PASSED');
 process.exit(fails ? 1 : 0);

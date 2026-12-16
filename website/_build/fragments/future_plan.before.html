@@ -37,7 +37,7 @@ a.ev{font-family:var(--sans);font-size:12px;font-weight:700;text-decoration:none
 
 <div class="fp-item" id="fp3"><h3><span>3</span>DFT on small pieces where the models disagree</h3><dl class="fp-dl">
 <dt>Goal</dt><dd>Settle which model is right for the MOFs where uMOF-MH and CHGNet pick a different lowest-energy face, and for qmof-36b3041.</dd>
-<dt>Why</dt><dd>These 42 MOFs are the only place where the prediction depends on the model <a class="ev" href="evidence.html#E48">E48</a>. Slab DFT needs a computing cluster; a piece cut from the crystal does not <a class="ev" href="evidence.html#E39">E39</a>.</dd>
+<dt>Why</dt><dd>In these 42 MOFs the models disagree on which face is cheapest, the main thing the screen claims <a class="ev" href="evidence.html#E48">E48</a>. The exact shape class depends on the model for more MOFs (uMOF-MH keeps it for only 99 of 171), so the class is reported with that caveat, not settled by this step. Slab DFT needs a computing cluster; a piece cut from the crystal does not <a class="ev" href="evidence.html#E39">E39</a>.</dd>
 <dt>How</dt><dd>Cut the piece around the bond or contact each disputed face breaks, by the fixed rule already used for ZIF-8 <a class="ev" href="evidence.html#E41">E41</a>, and compare DFT with each model.</dd>
 <dt>Pass test</dt><dd>For each MOF, the model whose energy order agrees with DFT; the size of every difference is reported.</dd>
 <dt>Needs</dt><dd>CPU time on the team's computers or Kaggle.</dd></dl></div>

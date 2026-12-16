@@ -311,10 +311,10 @@ def entry(x):
 
 DECEMBER = [
  ('l-plane', 'Four faces that could not close a crystal (QMOF-200 screen)',
-  'The screen kept the four face types with the widest layer spacing. In 14 low-symmetry MOFs all four were tilted around one common direction, like the walls of a tube with no ends, so the crystal could never close.',
+  'The screen kept the four face types with the widest layer spacing. In 13 low-symmetry MOFs labelled open, all four were tilted around one common direction, like the walls of a tube with no ends, so the crystal could never close.',
   'The widest-spacing faces are the ones that grow slowest and usually show; four of them is the usual choice and was enough for every benchmark MOF.',
-  'In P-1 and P1 crystals the four widest spacings can all have h = 0, for example {001}, {010}, {011} and {01&#773;1}. Their normals lie in one plane, so the Wulff construction is unbounded in the third direction whatever the energies are. The same fault hit 5 MOFs labelled undefined: 19 in all.',
-  'Found by checking every finished MOF: the rank of the normals of the kept faces was 2 in all 14 open low-symmetry MOFs and 3 in every MOF with a named shape (<code>analyse_open.py</code>).',
+  'In P-1 and P1 crystals the four widest spacings can all have h = 0, for example {001}, {010}, {011} and {01&#773;1}. Their normals lie in one plane, so the Wulff construction is unbounded in the third direction whatever the energies are. The same fault hit 5 MOFs labelled undefined: 18 in all.',
+  'Found by checking every finished MOF: the rank of the normals of the kept faces was 2 in these 18 MOFs and 3 in every MOF with a named shape (<code>analyse_open.py</code>, <code>results/open_analysis.json</code>). A 14th open low-symmetry MOF, qmof-190ac36, could not be rebuilt exactly as in the first run, so its cause is not confirmed; the corrected re-run gives it a lath.',
   'If the kept faces do not span three dimensions, the widest-spacing face outside their plane is added (<code>_spans_3d</code> in <code>face_families</code>). Face lists that already close are unchanged.',
   '<code>code/morphology/screen_check_2026_12/</code>; <a href="explain.html#xp-found">The project explained</a>'),
  ('l-bonds', 'Bonds the rules did not know (QMOF-200 screen)',
@@ -378,7 +378,7 @@ def main():
 ''')
     p.extend(entry(x) for x in FIFTEEN)
     p.append('''      <h2 class="section-title" id="ls-december" data-toc="Part G: December 2026"><span class="stitle-num">0</span>Part G: The Check of the 200-MOF Screen (December 2026)</h2>
-      <p class="section-sub">Found by checking every finished MOF of the screen before writing it up. The code of each fault and its fix is on <a href="explain.html#xp-found">The project explained</a>; the re-run of the 95 affected MOFs is under way.</p>
+      <p class="section-sub">Found by checking every finished MOF of the screen before writing it up. The code of each fault and its fix is on <a href="explain.html#xp-found">The project explained</a>; the 95 affected MOFs were re-run with the fixes (finished 15 December 2026).</p>
 ''')
     p.extend(entry(x) for x in DECEMBER)
     p.append('''      <h2 class="section-title" id="ls-small" data-toc="Smaller slips"><span class="stitle-num">0</span>Smaller Slips</h2>
@@ -388,9 +388,9 @@ def main():
       <h2 class="section-title" id="ls-next" data-toc="What is still not safe"><span class="stitle-num">0</span>What Is Still Not Safe</h2>
       <ul class="sd">
         <li>The force-field energies are unrelaxed, with no solvent, charges or temperature. They are a baseline, not a measurement.</li>
-        <li>CHGNet has not been checked against DFT for MOF surfaces, so its shapes are not trusted either way until the DFT calculation is done.</li>
-        <li>Only five MOFs have additive-free face records with a structure file, so the energy models cannot be ranked against each other; with additives no model is reliable.</li>
-        <li>Relaxed, water-capped CHGNet surface energies from the steps 1&ndash;8 pipeline depend on the water condition, which must always be stated; all known problems (K1&ndash;K12) are fixed in the corrected notebook; the numbers from the last six need a GPU run.</li>
+        <li>CHGNet has been checked against DFT only on bulk crystals of 189 of our MOFs (uMOF data), where uMOF-MH is about eight times closer; no surface has been checked against DFT. Where the models pick different cheapest faces (42 MOFs) the shape is not trusted until DFT on small pieces decides (<a href="explain.html#xp-second">The project explained</a>).</li>
+        <li>Only seven MOFs can be compared with laboratory crystals (three well documented, four weaker cases), and CHGNet, MACE-MP-0 and uMOF-MH all give them the same largest face, so the laboratory cannot yet rank the energy models; with additives no model is reliable.</li>
+        <li>Relaxed, water-capped CHGNet surface energies from the steps 1&ndash;8 pipeline depend on the water condition, which must always be stated; all known problems (K1&ndash;K12) are fixed in the corrected notebook of 15 November, whose last six fixes still needed a GPU run then; the December 200-MOF screen used the later v6 notebook, which has not yet been checked fix by fix against K7&ndash;K12.</li>
         <li>The morphology map is exact only for cubic crystals bounded by {100}, {110} and {111}; the first modulator-cap energies are unrelaxed and not physical for UiO-66.</li>
         <li>The spectrum width still depends on size (see <a href="relation.html">Spectrum and shape</a>), and across 55 CoRE MOFs it carries no shape information beyond size; so it is not used as a classifier.</li>
       </ul>
