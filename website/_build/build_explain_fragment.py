@@ -749,7 +749,7 @@ def main():
     to_other = sum(1 for r in changed if r['new'] in ('lath', 'needle/rod', 'plate', 'block/prism'))
     P.append(say('The other 104 MOFs keep their results: the corrected rules do not change their structure, faces or slabs. The 95 are split into 4 notebooks of similar run time, one per team member, on Kaggle\'s two GPUs.',
                  f'Every one of the {old1["open"]} open crystals now closes ' + ev('E35') + f'. Of the {old1["undefined"]} undefined, {u2n} now have a named shape.',
-                 f'Of the {named(old1)} MOFs that had a named shape, {len(same)} keep it, {to_other} get a different shape, {sum(r['new'] == 'undefined' for r in changed)} become undefined and {sum(r['new'] == 'failed' for r in changed)} fails. '
+                 f'Of the {named(old1)} MOFs that had a named shape, {len(same)} keep it, {to_other} get a different shape, {sum(r["new"] == "undefined" for r in changed)} become undefined and {sum(r["new"] == "failed" for r in changed)} fails. '
                  'For them the corrected rules change the structure, building blocks or faces, so the first run computed a different structure.',
                  f'{len(WU)} are still undefined and {len(WF)} fail. The next section shows the cause of each, read from the run itself.',
                  f'The final table joins them: the first run for the 104 untouched MOFs, the re-run for the 95, and a separate run of the 200th MOF ' + ev('E36') + f'. {FINAL["named_final"]} of {FINAL["n"]} have a named shape, {FINAL["final"]["undefined"]} are undefined and {FINAL["final"]["failed"]} failed. '
