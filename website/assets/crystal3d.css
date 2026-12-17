@@ -92,7 +92,7 @@ body.immersive .read-progress{ display:none; }
 .c3d-rail button:focus-visible{ outline:2px solid var(--c3d-accent); outline-offset:2px; }
 
 /* left: the caption of the current step, set straight on the stage */
-.c3d-on .c3d-caps{ position:absolute; z-index:2; left:clamp(18px,2.6vw,40px); top:104px; bottom:132px;
+.c3d-on .c3d-caps{ position:absolute; z-index:2; left:clamp(18px,2.6vw,40px); top:132px; bottom:132px;
   width:min(380px,30vw); padding:0; max-width:none; }
 .c3d-on .c3d-cap{ position:absolute; left:0; right:0; top:0; max-height:100%; padding:0 6px 0 0; border:0;
   opacity:0; visibility:hidden; overflow-y:auto; overscroll-behavior:contain; }
@@ -169,7 +169,7 @@ body.immersive .page-nav{ margin-top:10px; }
 }
 /* ---------- phones: the caption sits under the model ---------- */
 @media (max-width:700px){
-  .c3d-on .c3d-top{ padding:10px 12px 0; gap:6px 10px; }
+  .c3d-on .c3d-top{ padding:10px 12px 6px; gap:6px 10px; background:color-mix(in srgb, var(--c3d-bg) 90%, transparent); }
   .c3d-on .c3d-title{ font-size:18px; flex-basis:100%; }
   .c3d-field span{ display:none; }
   .c3d select, .c3d-btn, .c3d-models{ font-size:13px; height:30px; }
@@ -211,3 +211,16 @@ body.immersive .page-nav{ margin-top:10px; }
 .c3d-colour input:checked + span{ background:var(--c3d-ink); color:var(--c3d-bg); }
 .c3d-colour input:focus-visible + span{ outline:2px solid var(--c3d-accent); }
 @media (max-width:700px){ .c3d-chart svg{ max-height:150px; } }
+.c3d-on .c3d-models-note{ display:block; flex-basis:100%; margin:0; font-size:13.5px; color:var(--c3d-ink-2); }
+.c3d-models-note{ display:none; }
+.c3d-on .c3d-how-top{ display:inline; margin:0 0 0 6px; font-size:13.5px; }
+@media (max-width:700px){ .c3d-on .c3d-models-note{ font-size:12px; } }
+.c3d-steer{ display:none; }
+.c3d-on .c3d-steer{ display:block; margin:12px 0 4px; padding-top:10px; border-top:1px solid var(--c3d-line); }
+.c3d-steer-h{ font-weight:700; margin:0 0 4px !important; }
+.c3d-steer-range{ display:block; margin:8px 0 4px; font-size:14px; color:var(--c3d-ink-2); }
+.c3d-steer-range input{ display:block; width:100%; margin-top:4px; }
+.c3d-steer-range output{ font-weight:700; color:var(--c3d-ink); }
+.c3d-steer-res{ font-size:14px !important; }
+
+.c3d-src, .c3d-on .c3d-cap p.c3d-src{ font-size:12px; line-height:1.45; color:var(--c3d-ink-3); margin:4px 0 0; overflow-wrap:anywhere; }

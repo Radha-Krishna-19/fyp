@@ -1,0 +1,71 @@
+<style>.mx-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);gap:22px;align-items:start}
+@media (max-width:860px){.mx-grid{grid-template-columns:1fr}}
+.mx-pick{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin:8px 0 14px}
+.mx-pick label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--text-2)}
+.mx-pick select,.mx-pick input[type=search]{font:inherit;font-size:15px;height:36px;padding:0 10px;border:1px solid var(--border-strong);border-radius:4px;background:var(--surface-0);color:var(--text);min-width:220px}
+.mx-check{flex-direction:row !important;align-items:center;gap:8px !important;height:36px}
+#mx-view{position:relative;border:1px solid var(--border);border-radius:6px;background:var(--surface-0);height:420px;touch-action:none}
+#mx-view canvas{display:block;width:100%;height:100%;cursor:grab}
+.mx-msg{position:absolute;left:12px;right:12px;bottom:10px;margin:0;font-size:14px;color:var(--text-2)}
+.mx-slider{margin:12px 0 4px}
+.mx-slider input{width:100%}
+.mx-ticks{display:flex;justify-content:space-between;font-size:13.5px;color:var(--text-2)}
+.mx-ticks button{font:inherit;font-size:13.5px;background:none;border:0;padding:2px 0;color:var(--brand);cursor:pointer;border-bottom:1px solid currentColor}
+#mx-side table{width:100%;font-size:14px}
+#mx-side td,#mx-side th{padding:6px 8px;text-align:right}
+#mx-side td:first-child,#mx-side th:first-child{text-align:left}
+#mx-side .low{font-weight:700;color:var(--brand-ink)}
+.mx-cls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.mx-cls div{border-top:2px solid var(--border-strong);padding-top:6px;font-size:14px}
+.mx-cls div.on{border-top-color:var(--brand)}
+.mx-cls b{display:block;font-size:16px}
+.mx-matrix{border-collapse:collapse;font-size:14px;margin:8px 0 18px}
+.mx-matrix th,.mx-matrix td{padding:6px 10px;border:1px solid var(--border);text-align:center}
+.mx-matrix td button{font:inherit;width:100%;background:none;border:0;cursor:pointer;color:var(--text);padding:0}
+.mx-matrix td.diag{background:color-mix(in srgb,var(--brand) 12%,transparent);font-weight:700}
+.mx-matrix td.sel{outline:2px solid var(--brand);outline-offset:-2px}
+#mx-scatter svg{width:100%;height:auto;display:block;max-width:560px}
+.mx-keys{display:flex;flex-wrap:wrap;gap:10px 22px;margin:10px 0 18px}
+.mx-keys div{font-size:15px;color:var(--text-2)}
+.mx-keys b{display:block;font-family:var(--font-serif,'Source Serif 4',Georgia,serif);font-size:28px;color:var(--text);font-weight:600}</style>
+
+      <h2 class="section-title" id="mx-what" data-toc="What this page shows"><span class="stitle-num">0</span>What This Page Shows</h2>
+      <p class="sd">A crystal's shape comes from the energy of each of its faces: the cheapest faces grow largest. The team priced every face with CHGNet, then re-priced the same slabs of the 195 finished MOFs with two other machine-learned models, MACE-MP-0 and uMOF-MH. If a shape is a property of the MOF, the three models should agree on it. This page shows where they do and where they do not, MOF by MOF.</p>
+      <div class="mx-keys" id="mx-keys">
+        <div><b>147 of 171</b>MOFs keep their lowest-energy face under MACE-MP-0</div>
+        <div><b>110 of 171</b>keep their shape class under MACE-MP-0</div>
+        <div><b>99 of 171</b>keep their shape class under uMOF-MH</div>
+      </div>
+      <p class="sd">The 171 are the MOFs whose CHGNet shape has a name (lath, needle or rod, plate, block or prism). The cheapest face is usually the same under every model; the overall class often is not (evidence <a href="evidence.html#E45">E45</a>). Every number on this page is counted from <code>data/second_model_check/g070_rescoring_results_195_2026-12-16.zip</code> when the page loads.</p>
+
+      <h2 class="section-title" id="mx-one" data-toc="One MOF, three models"><span class="stitle-num">0</span>One MOF, Three Models</h2>
+      <p class="sd">Choose a MOF and slide between the models. The crystal is rebuilt at every position from the energies in between, so you see which face grows or shrinks on the way. The shape at each end is the one each model gives.</p>
+      <div class="mx-pick">
+        <label>MOF <select id="mx-mof" aria-label="Choose a MOF"></select></label>
+        <label>Find <input id="mx-find" type="search" placeholder="qmof id, formula or class" aria-label="Find a MOF"></label>
+        <label class="mx-check"><input id="mx-only" type="checkbox"> only MOFs whose class changes</label>
+      </div>
+      <div class="mx-grid">
+        <div>
+          <div id="mx-view"><p class="mx-msg" id="mx-msg" aria-live="polite"></p></div>
+          <div class="mx-slider">
+            <input id="mx-t" type="range" min="0" max="2" step="0.01" value="0" aria-label="Energy model: 0 CHGNet, 1 MACE-MP-0, 2 uMOF-MH">
+            <div class="mx-ticks"><button type="button" data-t="0">CHGNet</button><button type="button" data-t="1">MACE-MP-0</button><button type="button" data-t="2">uMOF-MH</button></div>
+          </div>
+        </div>
+        <div id="mx-side"></div>
+      </div>
+      <p class="sd" id="mx-note"></p>
+
+      <h2 class="section-title" id="mx-matrix-h" data-toc="Where the classes go"><span class="stitle-num">0</span>Where the Classes Go</h2>
+      <p class="sd">Rows are the CHGNet class, columns the class under the second model. The shaded diagonal is agreement. Choose a cell to list its MOFs in the box above.</p>
+      <div id="mx-matrix"></div>
+
+      <h2 class="section-title" id="mx-scatter-h" data-toc="Every face, two models"><span class="stitle-num">0</span>Every Face, Two Models</h2>
+      <p class="sd">Each dot is one face family of one MOF: across, its CHGNet energy; up, its energy under the second model. On the line the two agree. uMOF-MH gives larger numbers than CHGNet for most faces; the shape depends only on how a MOF's faces compare with each other, so a model can be higher everywhere and still give the same shape. The chosen MOF's faces are drawn larger.</p>
+      <div class="mx-pick" role="group" aria-label="Second model">
+        <label class="mx-check"><input type="radio" name="mx-second" value="MACE-MP-0" checked> MACE-MP-0</label>
+        <label class="mx-check"><input type="radio" name="mx-second" value="uMOF-MH"> uMOF-MH</label>
+      </div>
+      <div id="mx-scatter"></div>
+      <p class="sd" id="mx-source"></p>

@@ -261,6 +261,32 @@
     var upN = nrm, side0 = la.unit(la.cross(nrm, Math.abs(nrm[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]));
     var slabDir = la.unit(la.add(la.add(la.sc(side0, 1.0), la.sc(nrm, 0.3)), la.sc(la.cross(nrm, side0), 0.38)));
     states.cut = S; cams.cut = cam(slabCenter, DISC * 4.0, slabDir, upN);
+    // the cut, told with blocks: every block of the 3x3x3 window inside the disc is one bead (its atoms gathered at
+    // its centre). cutplanes: all beads and the two planes; cutkeep: the beads between the planes stay, the others
+    // slide out along the normal and fade; cutbonds: the same, with every broken metal-linker bond drawn
+    var nbk = R.blocks.length, beadSz = function (b) { return R.blocks[b].type === 'metal' ? 1.5 : 1.05; };
+    var wall = base(false), keepS = base(false), keptBlocks = {};
+    tiles.forEach(function (ci, ti) {
+      for (var j = 0; j < n; j++) {
+        var b = R.atoms[j].block, p = rel(la.add(R.blocks[b].centroid, tr(ci))), q = ti * n + j;
+        var inDisc = la.len(la.sub(p, la.sc(nrm, la.dot(p, nrm)))) < DISC, kept = R.cut.kept[ci * nbk + b];
+        set(wall, q, p, bshade[b], inDisc ? beadSz(b) : 0);
+        if (kept && inDisc) { set(keepS, q, p, bshade[b], beadSz(b)); keptBlocks[ci + ':' + b] = 1; }
+        else {
+          var sd = la.dot(p, nrm) + la.dot(c0, nrm) > sMid ? 1 : -1;
+          set(keepS, q, la.add(p, la.sc(nrm, sd * 30)), bshade[b], 0);
+        }
+      }
+    });
+    M.keptInView = Object.keys(keptBlocks).length;
+    var wallDir = la.unit(la.add(la.add(la.sc(side0, 1.0), la.sc(nrm, 0.12)), la.sc(la.cross(nrm, side0), 0.3)));
+    states.cutplanes = wall; cams.cutplanes = cam(slabCenter, DISC * 5.2, wallDir, upN);
+    states.cutkeep = keepS; cams.cutkeep = cam(slabCenter, DISC * 4.0, slabDir, upN);
+    states.cutbonds = clone(keepS); cams.cutbonds = cam(slabCenter, DISC * 3.6, slabDir, upN);
+    // the broken bonds at bead level: from each kept bead towards the partner atom it lost
+    M.beadBroken = R.cut.broken.filter(function (x) { return x.copy !== undefined && tiles.indexOf(x.copy) >= 0; })
+      .map(function (x) { return [rel(la.add(R.blocks[R.atoms[x.keep.atom].block].centroid, tr(x.copy))), rel(x.keep.other)]; })
+      .filter(function (l) { return la.len(la.sub(l[0], la.sc(nrm, la.dot(l[0], nrm)))) < DISC; });
     // 9 water close-up: one metal-side and the nearest linker-side broken bond; a water molecule splits between them
     var drawn = function (o) { return o.x.copy !== undefined && tiles.indexOf(o.x.copy) >= 0; };
     var lateral = function (p) { return la.len(la.sub(p, la.sc(nrm, la.dot(p, nrm)))); };
@@ -331,7 +357,7 @@
     // which faces: the cell with the widest families' planes
     states.bfdh = clone(states.faces); cams.bfdh = cam([0, 0, 0], cellR * 3.8, cams.faces ? la.unit(la.sub(cams.faces.pos, [0, 0, 0])) : iso);
     // where to cut: the cut, with a plane sliding through one layer spacing
-    states.scan = clone(states.cut); cams.scan = cam(slabCenter, DISC * 4.3, slabDir, upN);
+    states.scan = clone(states.cutplanes); cams.scan = cam(slabCenter, DISC * 5.2, wallDir, upN);
     // from a slab to a crystal: the slab's atoms gather into their blocks; the ball of blocks appears around them
     S = clone(states.energy);
     tiles.forEach(function (ci, ti) { for (var j = 0; j < n; j++) { var q = ti * n + j; if (!S.size[q]) continue; set(S, q, rel(la.add(R.blocks[R.atoms[j].block].centroid, tr(ci))), bshade[R.atoms[j].block], 0); } });
@@ -480,11 +506,12 @@
     });
     // the cut: the slab's two faces, its broken bonds, and the plane that slides through one layer spacing
     var nrm = R.cut.normal, sMid = R.cut.s0 + R.cut.thickness / 2 - la.dot(c0, nrm);
-    planeQuad(nrm, sMid - R.cut.thickness / 2, M.disc * 2, LINE_PLANE, ops({ cut: 0.45, scan: 0.15, water: 0, caps: 0.2 }));
-    planeQuad(nrm, sMid + R.cut.thickness / 2, M.disc * 2, LINE_PLANE, ops({ cut: 0.45, scan: 0.15, water: 0, caps: 0.2 }));
+    planeQuad(nrm, sMid - R.cut.thickness / 2, M.disc * 2, FACE_ACC, ops({ cutplanes: 0.6, cutkeep: 0.45, cutbonds: 0.3, caps: 0.2 }));
+    planeQuad(nrm, sMid + R.cut.thickness / 2, M.disc * 2, FACE_ACC, ops({ cutplanes: 0.6, cutkeep: 0.45, cutbonds: 0.3, caps: 0.2 }));
+    lineSet(M.beadBroken, WATER, ops({ cutbonds: 0.95 }));
     var br = R.cut.broken.filter(function (x) { var p = rel(x.keep.pos); return la.len(la.sub(p, la.sc(nrm, la.dot(p, nrm)))) < M.disc; })
       .map(function (x) { return [rel(x.keep.pos), rel(x.keep.other)]; });
-    lineSet(br, WATER, ops({ cut: 0.9, scan: 0.35, water: 0.12 }));
+    lineSet(br, WATER, ops({ water: 0.12 }));
     var sl = planeQuad(nrm, 0, M.disc * 2.1, FACE_ACC, ops({ scan: 0.9 }));
     sl.userData.slide = true; sl.userData.n = nrm;
     SLIDE = { base: R.cut.s0 - la.dot(c0, nrm), d: R.cut.d };
@@ -723,7 +750,21 @@
     root.querySelectorAll('[data-chart]').forEach(function (el) {
       var f = CHARTS[el.getAttribute('data-chart')];
       try { el.innerHTML = f ? f() : ''; } catch (e) { el.innerHTML = ''; }
+      // where the chart's numbers come from
+      var src = el.nextElementSibling && el.nextElementSibling.classList.contains('c3d-src') ? el.nextElementSibling : null;
+      if (!src) { src = document.createElement('p'); src.className = 'c3d-src'; el.parentNode.insertBefore(src, el.nextSibling); }
+      var t = el.innerHTML ? chartSource(el.getAttribute('data-chart')) : '';
+      src.textContent = t ? 'Source: ' + t : ''; src.hidden = !t;
     });
+  }
+  function chartSource(key) {
+    var P = DATA && DATA.presets[M.preset], file = P ? P.cif : 'your file', E = energiesNow();
+    var here = 'computed in your browser by crystal3d_core.js from ' + file;
+    if (key === 'pairs' || key === 'conn' || key === 'bfdh' || key === 'scan') return here + '.';
+    if (key === 'zingg1') return E.kind === 'computed' ? 'the ' + current.model.replace(' 0.3.0', '') + ' face energies of the Kaggle run (' + P.source.split(', ')[0].split('/').pop() + '); shape measured in your browser.' : here + ', with face energies estimated from broken bonds.';
+    if (key === 'models') return P ? 'the Kaggle run, ' + P.source.split('/').pop() + '.' : '';
+    if (key === 'waterfall' || key === 'vacuum') return 'ZIF-8 {110} slab of the pipeline run (pipeline_code_data.js, via build_crystal3d_data.py).';
+    return '';
   }
   function scanCursor(u) {
     var line = document.getElementById('c3d-scan-cur'), dot = document.getElementById('c3d-scan-dot'); if (!line || !M) return;
@@ -753,7 +794,7 @@
       n_metal_blocks: R.nMetalBlocks, n_linker_blocks: R.nLinkerBlocks,
       fam0: R.families[0].label, fam0_d: R.families[0].d.toFixed(2), n_fam0: R.families[0].normals.length,
       cell_a: (Array.isArray(a) ? +a[0] : la.len(R.cell[0])).toFixed(3),
-      thickness: cut.thickness.toFixed(1), per_nm2: (perA * 100).toFixed(2),
+      thickness: cut.thickness.toFixed(1), per_nm2: (perA * 100).toFixed(2), kept_n: (M.keptInView || 0).toLocaleString('en'),
       formula: R.formula, sg: R.spaceGroup || '', listed: R.cifLines.length
     };
     // the new steps
@@ -770,8 +811,8 @@
     F.blocks_micron = fmtBig(R.blocks.length / R.volume * 1e12);
     if (SHAPEINFO) {
       F.axes = '1.00 : ' + (SHAPEINFO.ext[1] / SHAPEINFO.ext[0]).toFixed(2) + ' : ' + (SHAPEINFO.ext[2] / SHAPEINFO.ext[0]).toFixed(2);
-      F.shape_name = SHAPEINFO.cubic ? 'By the share of each face family it is a ' + SHAPEINFO.name + ' (on the Zingg diagram, a ' + SHAPEINFO.zingg + ').'
-        : 'b/a = ' + SHAPEINFO.ba.toFixed(2) + ' and c/b = ' + SHAPEINFO.cb.toFixed(2) + ', so by the Zingg rule it is a ' + SHAPEINFO.zingg + '.';
+      F.shape_name = SHAPEINFO.cubic ? 'By the share of each face family it is ' + C3D.article(SHAPEINFO.name) + ' (on the Zingg diagram, ' + C3D.article(SHAPEINFO.zingg) + ').'
+        : 'b/a = ' + SHAPEINFO.ba.toFixed(2) + ' and c/b = ' + SHAPEINFO.cb.toFixed(2) + ', so by the Zingg rule it is ' + C3D.article(SHAPEINFO.zingg) + '.';
     } else { F.axes = '(none: the shape is not closed)'; F.shape_name = 'The faces do not close into a crystal, so there is no shape to name.'; }
     if (P) {
       F.lab2 = P.lab_shape + (P.lab_face ? ' with ' + P.lab_face + ' faces' : '') + ' (' + P.lab_evidence + ' evidence)';
@@ -779,7 +820,7 @@
       var top = W && W.share ? Object.keys(W.share).sort(function (x, y) { return W.share[y] - W.share[x]; })[0] : null, topB = top ? top.replace(/[+-]$/, '') : '';
       var pct = top ? Math.round(W.share[top] * 100) : 0;
       F.lab_match = nm && (nm === ls || nm.indexOf(ls) >= 0) ? 'The computed shape matches.'
-        : top && P.lab_face && topB === P.lab_face ? 'The largest computed face, ' + topB + ' (' + pct + '% of the surface), is the laboratory one; the laboratory crystals show it alone, the computed shape is a ' + nm + '.'
+        : top && P.lab_face && topB === P.lab_face ? 'The largest computed face, ' + topB + ' (' + pct + '% of the surface), is the laboratory one; the laboratory crystals show it alone, the computed shape is ' + C3D.article(nm) + '.'
         : 'The computed shape does not match: its largest face is ' + (topB || 'none') + (P.lab_face ? ', the laboratory crystals show ' + P.lab_face : '') + '.';
     }
     var Z0 = DATA && DATA.zif8;
@@ -787,7 +828,7 @@
       var lab3 = function (o) { var e = {}; Object.keys(o).forEach(function (k) { e['{' + k + '}'] = o[k]; }); return e; };
       var wl = C3D.wulff(R, lab3(Z0.gamma_liq), { cubic: true }), wf = C3D.wulff(R, lab3(Z0.gamma_free), { cubic: true });
       var nl = wl && wl.bounded ? cubicName(wl.share) : 'not closed', nf = wf && wf.bounded ? cubicName(wf.share) : 'not closed';
-      F.vac_shape = nl === nf ? 'With either reference the crystal is a ' + nl + ': the faces change by similar factors, so the shape stays.' : 'Lone-molecule reference: ' + nf + '; liquid water: ' + nl + '.';
+      F.vac_shape = nl === nf ? 'With either reference the crystal is ' + C3D.article(nl) + ': the faces change by similar factors, so the shape stays.' : 'Lone-molecule reference: ' + nf + '; liquid water: ' + nl + '.';
       F.open_frac = Object.keys(Z0.open_frac_co2).sort(function (x, y) { return Z0.open_frac_co2[y] - Z0.open_frac_co2[x]; }).map(function (k) { return '{' + k + '} ' + Math.round(Z0.open_frac_co2[k] * 100) + '%'; }).join(', ');
     }
     root.querySelectorAll('[data-f]').forEach(function (el) { var k = el.getAttribute('data-f'); if (F[k] != null) el.textContent = F[k]; });
@@ -843,13 +884,19 @@
     var metals = els.filter(function (e) { return R.atoms.some(function (a) { return a.el === e && a.metal; }); });
     var others = els.filter(function (e) { return metals.indexOf(e) < 0; });
     if (key === 'atom') row(METAL, R.atoms[R.focus].el + ', ' + R.atoms[R.focus].name + ' (metal)');
-    else if (['hub', 'cell', 'tile', 'bonds', 'bondrule', 'faces', 'cut', 'scan'].indexOf(key) >= 0) {
+    else if (['cutplanes', 'scan', 'cutkeep', 'cutbonds'].indexOf(key) >= 0) {
+      row(BLOCK_M, 'metal hub (one bead per block)'); row(BLOCK_L, 'linker');
+      if (key !== 'scan') row(FACE_ACC, 'the two planes');
+      if (key === 'scan') row(FACE_ACC, 'the sliding plane');
+      if (key === 'cutkeep' || key === 'cutbonds') row(BLOCK_L, 'blocks kept', M.keptInView);
+      if (key === 'cutbonds') row(WATER, 'broken bond', M.beadBroken.length);
+    }
+    else if (['hub', 'cell', 'tile', 'bonds', 'bondrule', 'faces'].indexOf(key) >= 0) {
       var mult = key === 'tile' ? M.layout.tiles.length : 1;
       metals.forEach(function (e) { row(METAL, e + ', ' + (C3D.NAMES[e] || e) + ' (metal)', key === 'hub' ? null : (R.counts[e] * mult).toLocaleString('en')); });
       others.forEach(function (e) { row(EL[e] || '#cbd5e1', e + ', ' + (C3D.NAMES[e] || e), key === 'hub' ? null : (R.counts[e] * mult).toLocaleString('en')); });
       if (key === 'bonds' || key === 'bondrule') row(LINE_BOND, 'bond', R.bonds.length);
-      if (key === 'cut' || key === 'scan') row(WATER, 'broken bond');
-      if (key === 'scan') row(FACE_ACC, 'the sliding plane');
+
     } else if (key === 'blocks' || key === 'graph') { row(BLOCK_M, 'metal hub', R.nMetalBlocks); row(BLOCK_L, 'linker', R.nLinkerBlocks); if (key === 'graph') row(LINE_BOND, 'metal–linker bond', R.bonds.filter(function (b) { return b.inter; }).length); }
     else if (key === 'bfdh') R.families.slice(0, 3).forEach(function (F, i) { row(faceColor(F.label, i), F.label + ' plane', F.d.toFixed(2) + ' Å'); });
     else if (key === 'grow') { var nh = M.nano.filter(function (x) { return x.metal; }).length; row(BLOCK_M, 'metal hub', nh.toLocaleString('en')); row(BLOCK_L, 'linker', (M.nano.length - nh).toLocaleString('en')); }
@@ -993,6 +1040,41 @@
     codes.forEach(function (c, i) { c.classList.toggle('lit', i < nLit); });
   }
 
+  /* ------------------------------------------------------------------ steer the shape (step "Naming the shape") */
+  // lowering one family's energy by x %, as an additive that binds that face would; the crystal is rebuilt from the
+  // lowered energies, and the classes along the way (0 to 60 %, in 1 % steps) say where the shape changes
+  var steerSel = document.getElementById('c3d-steer-face'), steerIn = document.getElementById('c3d-steer'),
+      steerOut = document.getElementById('c3d-steer-out'), steerRes = document.getElementById('c3d-steer-res'), steerPending = false;
+  function steerEnergies(face, x) {
+    var e = {}, base0 = energiesNow().e; Object.keys(base0).forEach(function (k) { e[k] = base0[k] * (k === face ? 1 - x / 100 : 1); }); return e;
+  }
+  function nameOf(e) {
+    var w = C3D.wulff(M, e, { cubic: energiesNow().cubic });
+    if (!w || !w.bounded) return 'no closed shape';
+    if (M.lattice === 'cubic') return cubicName(w.share);
+    return zinggClass(principal(corners([].concat.apply([], w.faces.map(function (f) { return f.pts; })))).ext);
+  }
+  function steerSetup() {
+    if (!steerSel || !M) return;
+    var e = energiesNow().e, keys = Object.keys(e).filter(function (k) { return e[k] > 0; }).sort(function (a, b) { return e[a] - e[b]; });
+    steerSel.innerHTML = keys.map(function (k) { return '<option value="' + k + '">' + k + ' (' + (energiesNow().kind === 'computed' ? e[k].toFixed(4) + ' J/m²' : e[k].toFixed(2) + ' per nm²') + ')</option>'; }).join('');
+    if (keys.length > 1) steerSel.value = keys[1];      // the second-cheapest face: the one an additive would most easily bring forward
+    steerIn.value = 0; steerOut.textContent = '0%'; steerPath();
+  }
+  function steerPath() {
+    var face = steerSel.value, prev = nameOf(steerEnergies(face, 0)), parts = [];
+    for (var x = 1; x <= 60; x++) { var nm = nameOf(steerEnergies(face, x)); if (nm !== prev) { parts.push('at ' + x + '% it becomes ' + C3D.article(nm)); prev = nm; } }
+    steerRes.textContent = 'Lowering ' + face + ': ' + (parts.length ? parts.join('; ') + '.' : 'the shape stays ' + C3D.article(prev) + ' up to 60%.');
+  }
+  if (steerIn) {
+    steerSel.addEventListener('change', function () { steerIn.value = 0; steerOut.textContent = '0%'; shape(); steerPath(); });
+    steerIn.addEventListener('input', function () {
+      steerOut.textContent = steerIn.value + '%';
+      if (steerPending) return; steerPending = true;
+      requestAnimationFrame(function () { steerPending = false; shape(+steerIn.value ? steerEnergies(steerSel.value, +steerIn.value) : null); });
+    });
+  }
+
   /* ------------------------------------------------------------------ input: drag, keys, rail, hover */
   canvas.addEventListener('pointerdown', function (e) { drag.on = true; drag.x = e.clientX; drag.y = e.clientY; canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener('pointermove', function (e) {
@@ -1039,7 +1121,7 @@
     else if (i < L.oWater) { var c = M.cut.caps[i - L.oCaps]; return c.el + ' · water cap (' + c.role + ')'; }
     else return ['O', 'H', 'H'][i - L.oWater] + ' · from one water molecule';
     var a = M.atoms[j];
-    if (key === 'blocks') { var b = M.blocks[a.block]; return (b.type === 'metal' ? 'metal hub ' : 'linker ') + Object.keys(b.comp || {}).map(function (e) { return e + (b.comp[e] > 1 ? b.comp[e] : ''); }).join(''); }
+    if (['blocks', 'graph', 'cutplanes', 'scan', 'cutkeep', 'cutbonds'].indexOf(key) >= 0) { var b = M.blocks[a.block]; return (b.type === 'metal' ? 'metal hub ' : 'linker ') + Object.keys(b.comp || {}).map(function (e) { return e + (b.comp[e] > 1 ? b.comp[e] : ''); }).join(''); }
     return a.el + ' · ' + a.name + (a.metal ? ' (metal)' : '') + ' · ' + M.degree[j] + ' bond' + (M.degree[j] === 1 ? '' : 's');
   }
   var ray = new THREE.Raycaster();
@@ -1059,7 +1141,8 @@
       var tpl = root.querySelector('#how-' + b.getAttribute('data-how'));
       if (!tpl || !dlg) return;
       dlgBody.innerHTML = tpl.innerHTML;
-      dlg.querySelector('.c3d-how-title').textContent = b.closest('.c3d-cap').querySelector('h2').textContent;
+      var capEl = b.closest('.c3d-cap');
+      dlg.querySelector('.c3d-how-title').textContent = capEl ? capEl.querySelector('h2').textContent : (b.getAttribute('data-title') || '');
       dlg.hidden = false; lastFocus = b; dlg.querySelector('.c3d-how-close').focus();
       fillHow();
     });
@@ -1082,7 +1165,7 @@
     if (!P) current.model = 'estimate';
     else if (current.model === 'estimate') current.model = 'CHGNet 0.3.0';
     build(R, preset);
-    modelUi();
+    modelUi(); steerSetup();
     say(preset && P ? label + ': surface energies from the team\'s Kaggle run (' + current.model + ').' :
         label + ': the structure, bonds, blocks and cut are computed from your file. The face energies are an estimate from broken bonds, not CHGNet.');
     return true;
@@ -1108,7 +1191,7 @@
   radios.forEach(function (r) { r.addEventListener('change', function () {
     if (!r.checked) return;
     var P0 = DATA && DATA.presets[current.preset], from = P0 && P0.energies[current.model], to = P0 && P0.energies[r.value];
-    current.model = r.value; modelUi();
+    current.model = r.value; modelUi(); setTimeout(steerSetup, 400);
     if (!from || !to || REDUCED) { shape(); return; }
     var n = 14, i = 0, id = ++tween;
     (function stepT() {

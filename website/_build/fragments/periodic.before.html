@@ -1,0 +1,23 @@
+<style>#pt-table{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px;margin:14px 0 6px;max-width:980px}
+.pt-el{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:52px;padding:4px 5px 0;border:1px solid var(--border);border-radius:3px;font:inherit;color:var(--text);text-align:left;cursor:pointer;overflow:hidden}
+.pt-el b{font-size:15px;line-height:1;color:inherit}
+.pt-el span{font-size:11.5px}
+.pt-el:hover{border-color:var(--text)}
+.pt-el:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.pt-none{cursor:default;color:var(--text-3);background:transparent;border-style:dashed;font-size:12px}
+.pt-ph{display:flex;align-items:center;justify-content:center;color:var(--text-3);font-size:12px}
+.pt-bar{display:flex;width:calc(100% + 10px);height:5px;margin:3px -5px 0}
+.pt-bar i{display:block;height:100%}
+#pt-key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--text-2);margin:8px 0 18px}
+#pt-key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.pt-mofs{font-size:14px}
+.pt-mofs td,.pt-mofs th{padding:6px 9px}
+@media (max-width:760px){#pt-table{gap:2px}.pt-el{min-height:38px;padding:2px 2px 0}.pt-el b{font-size:11px}.pt-el span{font-size:9px}.pt-none{font-size:9px}}</style>
+
+      <h2 class="section-title" id="pt-what" data-toc="The screen by metal"><span class="stitle-num">0</span>The Screen by Metal</h2>
+      <p class="sd">The screen covers MOFs of 63 metals: 58 in the 200 chosen MOFs, and 5 more through 12 MOFs added because the first choice missed those metals. Each metal's tile shows how many MOFs contain it, and the bar along its foot how those MOFs came out. A MOF with two metals counts for both. Choose a metal to list its MOFs.</p>
+      <p class="sd" id="pt-sum"></p>
+      <div id="pt-table" role="group" aria-label="Periodic table of the screen: choose a metal"></div>
+      <div id="pt-key"></div>
+      <div id="pt-list" aria-live="polite"></div>
+      <p class="sd" style="font-size:14px">Source: <code>website/screen_shapes.js</code> (the 200, from the first run and the re-run) and <code>data/qmof_screen/missing_metals/</code> (the 12), joined by <code>code/morphology/screen_check_2026_12/build_periodic_data.py</code>, which checks the counts of MOFs and metals.</p>

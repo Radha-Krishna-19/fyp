@@ -337,6 +337,12 @@
         fams.push(F.raw); rates[F.raw.label] = g;
       });
     }
+    return wulffFams(fams, rates);
+  }
+
+  // the Wulff shape of face families given as plane normals: fams [{label, members: [unit normals]}], rates {label: energy}
+  // (families with no energy or an energy <= 0 are left out by the caller; the pipeline calls such a shape undefined)
+  function wulffFams(fams, rates) {
     if (fams.length < 1) return null;
     var S = CS.build(fams, rates, {});
     if (!S.bounded) return { bounded: false, rates: rates, fams: fams.map(function (f) { return { label: f.label, normals: f.members.map(unit) }; }) };
@@ -404,10 +410,11 @@
       return c < 0.634 ? 'truncated octahedron' : 'truncated cube';
     }
     var top = Object.keys(share).sort(function (a, b) { return share[b] - share[a]; })[0];
-    return top && top.replace(/[+-]$/, '') === '{110}' ? 'truncated rhombic dodecahedron' : 'mixed, mostly ' + top;
+    return top && top.replace(/[+-]$/, '') === '{110}' ? 'truncated rhombic dodecahedron' : 'mixed shape, mostly ' + top;
   }
 
-  var API = { run: run, wulff: wulff, corners: corners, principal: principal, zinggClass: zinggClass, cubicName: cubicName, crossingsPerArea: crossingsPerArea, NAMES: NAMES, MAX_CELL_ATOMS: MAX_CELL_ATOMS,
+  function article(w) { return (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w; }
+  var API = { isMetal: isMetal, article: article, run: run, wulff: wulff, wulffFams: wulffFams, corners: corners, principal: principal, zinggClass: zinggClass, cubicName: cubicName, crossingsPerArea: crossingsPerArea, NAMES: NAMES, MAX_CELL_ATOMS: MAX_CELL_ATOMS,
               la: { sub: sub, add: add, sc: sc, dot: dot, cross: cross, len: len, unit: unit } };
   root.C3D = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;

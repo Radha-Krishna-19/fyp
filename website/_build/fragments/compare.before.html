@@ -1,0 +1,46 @@
+<style>#cmp-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px 0}
+.cmp-side{border:1px solid var(--border);border-radius:4px;padding:12px}
+.cmp-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:14px}
+.cmp-ctl select{font:inherit;padding:4px 6px;border:1px solid var(--border-strong);border-radius:3px;background:var(--page);color:var(--text)}
+.cmp-ctl label.cmp-file{cursor:pointer;text-decoration:underline;color:var(--brand)}
+.cmp-ctl input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.cmp-ctl input[type=file]:focus-visible+span{outline:2px solid var(--brand);outline-offset:2px}
+.cmp-view{height:300px;margin:10px 0 6px;touch-action:none}
+.cmp-view canvas{display:block;width:100%!important;height:100%!important;cursor:grab}
+.cmp-status{font-size:13.5px;color:var(--text-2);margin:0;min-height:1.4em}
+.cmp-status.bad{color:var(--warn)}
+.cmp-mode{display:flex;gap:14px;font-size:14px}
+#cmp-model{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:4px 0 10px}
+#cmp-table table{width:100%;font-size:14px;border-collapse:collapse}
+#cmp-table th,#cmp-table td{padding:7px 9px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+#cmp-table tbody th{font-weight:600;color:var(--text-2);width:24%}
+#cmp-table tr.same td{color:var(--text-3)}
+@media (max-width:760px){#cmp-pair{grid-template-columns:1fr}.cmp-view{height:240px}#cmp-table{overflow-x:auto}#cmp-table tbody th{width:auto}}</style>
+
+      <h2 class="section-title" id="cmp-what" data-toc="Two crystals side by side"><span class="stitle-num">0</span>Two Crystals Side by Side</h2>
+      <p class="sd">Choose two structures, or load your own CIF on either side. Both go through the same steps as the <a href="crystal3d.html">3D walkthrough</a>: atoms and bonds, building blocks, face families, the cut through the widest family, face energies and the crystal shape. The table lines the results up row by row; rows where the two agree are greyed.</p>
+      <div id="cmp-model" role="radiogroup" aria-label="Energy model for the four presets">
+        <span>Face energies of the presets from:</span>
+        <label><input type="radio" name="cmp-model" value="CHGNet 0.3.0" checked> CHGNet</label>
+        <label><input type="radio" name="cmp-model" value="MACE-MP-0"> MACE</label>
+        <label><input type="radio" name="cmp-model" value="uMOF-MH"> uMOF-MH</label>
+      </div>
+      <div id="cmp-pair">
+        <section class="cmp-side" id="cmp-a" aria-label="First structure">
+          <div class="cmp-ctl"><label>First <select aria-label="First structure"></select></label>
+            <label class="cmp-file"><input type="file" accept=".cif,text/plain"><span>or load a CIF</span></label></div>
+          <div class="cmp-view"></div>
+          <div class="cmp-mode" role="radiogroup" aria-label="What the first view shows"><label><input type="radio" name="cmp-mode-a" value="crystal" checked> Crystal shape</label><label><input type="radio" name="cmp-mode-a" value="blocks"> Building blocks of one cell</label></div>
+          <p class="cmp-status" aria-live="polite"></p>
+        </section>
+        <section class="cmp-side" id="cmp-b" aria-label="Second structure">
+          <div class="cmp-ctl"><label>Second <select aria-label="Second structure"></select></label>
+            <label class="cmp-file"><input type="file" accept=".cif,text/plain"><span>or load a CIF</span></label></div>
+          <div class="cmp-view"></div>
+          <div class="cmp-mode" role="radiogroup" aria-label="What the second view shows"><label><input type="radio" name="cmp-mode-b" value="crystal" checked> Crystal shape</label><label><input type="radio" name="cmp-mode-b" value="blocks"> Building blocks of one cell</label></div>
+          <p class="cmp-status" aria-live="polite"></p>
+        </section>
+      </div>
+      <p class="sd" style="font-size:14px">In the crystal view the face family with the lowest energy is blue; drag to turn it. In the building-block view hubs are red and linkers blue, joined by their metal–linker bonds.</p>
+      <div id="cmp-table"></div>
+      <p class="sd" style="font-size:14px">Source: the four presets' face energies are the team's Kaggle run (<code>data/second_model_check/g070_rescoring_results_extra_2026-12-16.zip</code>, gathered into <code>website/crystal3d_data.js</code> by <code>code/morphology/pipeline_walkthrough/build_crystal3d_data.py</code>). Laboratory shapes are from the same file. For a loaded CIF the energies are an estimate: metal–linker bonds broken per nm² of each face, which ranks faces but has no unit of energy. Every other row is computed in your browser by <code>crystal3d_core.js</code>, the same code as the 3D walkthrough.</p>

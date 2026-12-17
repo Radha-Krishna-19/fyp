@@ -1,0 +1,81 @@
+<style>.qa{margin:0 0 26px;padding:0 0 18px;border-bottom:1px solid var(--border)}
+.qa h3{font-family:var(--font-serif,'Source Serif 4',Georgia,serif);font-size:21px;line-height:1.3;margin:0 0 8px}
+.qa p{margin:0 0 8px;max-width:68ch}
+.qa .qa-ev{font-size:14.5px;color:var(--text-2)}
+.qa .qa-ev a{white-space:nowrap}</style>
+
+      <h2 class="section-title" id="qa-how" data-toc="How to use this page"><span class="stitle-num">0</span>How to Use This Page</h2>
+      <p class="sd">These are the questions a review panel is most likely to ask, with the team's short answer to each. Every answer names its evidence: an entry of the <a href="evidence.html">evidence register</a> (E-numbers), which gives the source, the line of code and the result file, or the page where the step is worked out. Where something is not yet known, the answer says so.</p>
+
+      <h2 class="section-title" id="qa-work" data-toc="About the work"><span class="stitle-num">0</span>About the Work</h2>
+      <div class="qa" id="q-own">
+        <h3>What did you do yourselves, and what is already known?</h3>
+        <p>The building pieces are known: the Wulff construction (1901), the BFDH rule, and the energy models CHGNet, MACE-MP-0 and uMOF-MH. What the team built is a pipeline that applies them to MOFs. It cuts a face only between whole building blocks, closes every broken metal–linker bond with split water, and prices the face with an energy model. The team ran it on 200 laboratory-made MOFs, checked every result, and tested how much the answer depends on the energy model.</p>
+        <p class="qa-ev">Evidence: <a href="index.html#own-work">What we built, and what we used</a>; the cut and the caps step by step in <a href="crystal3d.html">From a CIF to a crystal, in 3D</a>; <a href="evidence.html#E12">E12</a>.</p>
+      </div>
+      <div class="qa" id="q-choose">
+        <h3>How did you choose the 200 MOFs?</h3>
+        <p>By a fixed rule, not by hand: from the 16,229 eligible MOFs of the QMOF database, all laboratory-made, the rule picks so that every metal set and crystal system is represented. The 200 cover 58 of the pool's 63 metals; 12 more MOFs were added for the other five, so every metal has a computed shape.</p>
+        <p class="qa-ev">Evidence: the list of eligible MOFs, <code>data/qmof_screen/qmof_eligible_manifest.csv</code>; <a href="index.html">Overview</a>; <a href="periodic.html">the screen by metal</a>.</p>
+      </div>
+      <div class="qa" id="q-faults">
+        <h3>Did anything go wrong?</h3>
+        <p>Yes. The first run gave a named shape for 136 of the 200 MOFs. The team checked every result, found four faults in its own code, fixed them and re-ran 95 MOFs: now 171 of 200 have a named shape. The four benchmark MOFs came out identical after the fix. Every MOF still without a confident shape has a cause traced from the data, except two failed runs (qmof-51d44f0, qmof-05dadc1) whose structure files were not saved; those are stated as open.</p>
+        <p class="qa-ev">Evidence: <a href="explain.html#xp-glance">The project explained, At a glance</a>; <a href="evidence.html#E37">E37</a>; <a href="evidence.html#E48">E48</a>.</p>
+      </div>
+
+      <h2 class="section-title" id="qa-method" data-toc="About the method"><span class="stitle-num">0</span>About the Method</h2>
+      <div class="qa" id="q-dft">
+        <h3>Why not use DFT, the standard quantum-mechanical method?</h3>
+        <p>A DFT surface energy for one MOF face takes far more computing than the team has: slab DFT needs a computing cluster. So the faces are priced with machine-learned models trained on DFT. The team then checked them against DFT on bulk crystals of 189 of its own MOFs: uMOF-MH is about eight times closer to DFT than CHGNet (force error 0.038 against 0.319&nbsp;eV/Å). Slab energies have not been computed with DFT; DFT on small pieces of 42 disputed MOFs is the next step.</p>
+        <p class="qa-ev">Evidence: <a href="evidence.html#E43">E43</a>; <a href="evidence.html#E45">E45</a>; <a href="future_plan.html">Future plan</a>.</p>
+      </div>
+      <div class="qa" id="q-cut">
+        <h3>How do you cut a crystal face? Is it a real cut?</h3>
+        <p>No knife and no real cut: it is a selection in the computer. The crystal is treated as a wall of building blocks. Two parallel planes mark a slab; every block whose centre lies between them is kept, the rest are dropped, and the bonds between kept and dropped blocks are the broken ones. No block is ever split, so no strong bond inside a linker breaks.</p>
+        <p class="qa-ev">Evidence: steps 11 to 14 of <a href="crystal3d.html">From a CIF to a crystal, in 3D</a>; <a href="evidence.html#E12">E12</a> (the ZIF-8 slab: 552 atoms, 8 broken Zn–N bonds).</p>
+      </div>
+      <div class="qa" id="q-water">
+        <h3>Why water? Many MOFs are grown in other solvents.</h3>
+        <p>A surface in a liquid is never bare, so every broken bond is closed with split water: OH⁻ on the metal, H⁺ on the linker atom, which keeps the surface neutral. The pipeline models growth in liquid water at 25&nbsp;°C. Other solvents, modulators and temperature are not modelled yet; a growth model with them is item 5 of the plan. The water reference matters for the numbers but, for ZIF-8, not for the shape.</p>
+        <p class="qa-ev">Evidence: <a href="evidence.html#E12">E12</a>; step 22 of <a href="crystal3d.html">the 3D page</a>; <a href="future_plan.html">Future plan</a>.</p>
+      </div>
+      <div class="qa" id="q-one">
+        <h3>Does a MOF have only one shape?</h3>
+        <p>One shape for one set of conditions: liquid water, no additives, and a crystal that has reached its lowest-energy shape. Additives that stick to a face lower its energy and change the shape, and fast growth can stop a crystal before it gets there; neither is modelled. The <a href="advisor.html">shape advisor</a> shows how far each face's energy would have to fall to change the shape, and the shape also depends on the energy model (next section).</p>
+        <p class="qa-ev">Evidence: <a href="advisor.html">The shape advisor</a>; <a href="models.html">the model explorer</a>.</p>
+      </div>
+
+      <h2 class="section-title" id="qa-results" data-toc="About the results"><span class="stitle-num">0</span>About the Results</h2>
+      <div class="qa" id="q-lab">
+        <h3>How do you know the shapes are right?</h3>
+        <p>By comparing with crystals grown in laboratories. Of 7 laboratory MOFs, the predicted main face matches for all 3 well-documented ones (ZIF-8, HKUST-1, MOF-5) and for 2 of the 4 weaker cases. UiO-66 and MIL-47 are missed by all three models. Seven MOFs are too few to call the method proven; laboratory shapes for many more MOFs are being collected.</p>
+        <p class="qa-ev">Evidence: <a href="evidence.html#E30">E30</a>; <a href="evidence.html#E42">E42</a>; <a href="evidence.html#E47">E47</a>; <a href="experiment.html">Against experiment</a>.</p>
+      </div>
+      <div class="qa" id="q-models">
+        <h3>Why does the shape change with the energy model?</h3>
+        <p>The face is stable, the class is not. Of the 171 named shapes, MACE-MP-0 keeps the lowest-energy face of 147 and uMOF-MH of 133, but the shape class of only 110 and 99. The classes come from two yes/no questions cut at a ratio of 2/3, and the MOFs that change class lie close to that cut (median distance 0.10 against 0.17, p = 0.0006). A small change in energy renames a crystal near the line.</p>
+        <p class="qa-ev">Evidence: <a href="evidence.html#E45">E45</a>; <a href="evidence.html#E48">E48</a>; every MOF in <a href="models.html">the model explorer</a>.</p>
+      </div>
+      <div class="qa" id="q-undef">
+        <h3>Some MOFs have no shape. Why?</h3>
+        <p>21 MOFs got an undefined shape: at least one face whose energy came out below zero, so no crystal can be built. For 16 of them the cut runs between parts of the structure that are held together only by weak forces. The cause is the energy model, not the MOFs, which were all grown in laboratories: CHGNet leaves out dispersion, the weak attraction that holds those parts together. uMOF-MH, trained with dispersion, gives 20 of the 21 a shape. The last one, qmof-36b3041, is held together in 3D only by hydrogen bonds.</p>
+        <p class="qa-ev">Evidence: <a href="evidence.html#E44">E44</a>; <a href="evidence.html#E48">E48</a>.</p>
+      </div>
+      <div class="qa" id="q-gas">
+        <h3>Your project is about adsorption. Where is it?</h3>
+        <p>Shape decides which faces a gas meets first. The team measured, for each face, how much of it is open to a CO₂-sized molecule: for ZIF-8, 30% of {110}, 19% of {111} and 3% of {100}. That is geometry; gas uptake itself is not computed, and how fast gas enters is not yet tested.</p>
+        <p class="qa-ev">Evidence: <a href="evidence.html#E31">E31</a>; <a href="advisor.html">The shape advisor</a>.</p>
+      </div>
+
+      <h2 class="section-title" id="qa-next" data-toc="About what is next"><span class="stitle-num">0</span>About What Is Next</h2>
+      <div class="qa" id="q-check">
+        <h3>How can I check a number?</h3>
+        <p>Every number on the site is read from a result file when the site is built, and the build stops if a page and its file disagree. The evidence register gives each claim's source, the exact line of code and the result file, and the site's automatic tests check the key numbers again on every change.</p>
+        <p class="qa-ev">Evidence: <a href="evidence.html">Evidence register</a>; <a href="pipeline_code.html">The pipeline, with its code</a>.</p>
+      </div>
+      <div class="qa" id="q-next">
+        <h3>What happens next?</h3>
+        <p>Three things. The guide decides whether uMOF-MH replaces CHGNet as the main model, since it changes the headline numbers. DFT on small pieces decides the 42 MOFs where the models disagree on the lowest-energy face. And laboratory shapes for many more MOFs turn the 7-MOF comparison into a real test.</p>
+        <p class="qa-ev">Evidence: <a href="future_plan.html">Future plan</a>; <a href="evidence.html#E45">E45</a>.</p>
+      </div>

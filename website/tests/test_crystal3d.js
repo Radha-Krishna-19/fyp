@@ -114,7 +114,7 @@ bad.forEach(([t, re], i) => { const R = C3D.run(t); ok(R.error && re.test(R.erro
 // ---- the page
 const D = new JSDOM(read('crystal3d.html')).window.document;
 const caps = [...D.querySelectorAll('.c3d-cap')], rail = [...D.querySelectorAll('.c3d-rail button')];
-ok(caps.length === 22 && rail.length === 22, `${caps.length} steps and ${rail.length} rail entries`);
+ok(caps.length === 24 && rail.length === 24, `${caps.length} steps and ${rail.length} rail entries`);
 ['pairs', 'conn', 'bfdh', 'scan', 'waterfall', 'models', 'zingg1', 'vacuum'].forEach(k => ok(!!D.querySelector(`[data-chart="${k}"]`), `chart ${k} has its place on the page`));
 caps.forEach(c => {
   const how = c.querySelector('.c3d-how-btn');

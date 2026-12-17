@@ -11,7 +11,7 @@ let fails = 0;
 const ok = (c, m) => { console.log((c ? 'PASS  ' : 'FAIL  ') + m); if (!c) fails++; };
 
 const PAGES = ['index.html', 'explain.html', 'journey.html', 'methodology.html', 'decomposition.html', 'network.html',
-               'spectrum.html', 'results.html', 'learn_shape.html', 'morph_math.html', 'cif_to_shape.html', 'crystal3d.html', 'morphology.html', 'experiment.html', 'morphology_map.html', 'ml_energies.html', 'pipeline_code.html', 'advisor.html', 'bridge.html', 'relation.html', 'lessons.html', 'code.html', 'resources.html', 'references.html', 'evidence.html', 'future_plan.html',
+               'spectrum.html', 'results.html', 'learn_shape.html', 'morph_math.html', 'cif_to_shape.html', 'crystal3d.html', 'compare.html', 'models.html', 'questions.html', 'periodic.html', 'morphology.html', 'experiment.html', 'morphology_map.html', 'ml_energies.html', 'pipeline_code.html', 'advisor.html', 'bridge.html', 'relation.html', 'lessons.html', 'code.html', 'resources.html', 'references.html', 'evidence.html', 'future_plan.html',
                'glossary.html'];
 
 // ---- 1. static structure, every page ----------------------------------
