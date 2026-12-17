@@ -1,0 +1,10 @@
+cube
+octahedron
+rhombic dodecahedron
+truncated (name it in Notes)
+plate / sheet
+rod / needle
+block / prism
+lath (flat and long)
+sphere / irregular / aggregate
+not shown in the paper

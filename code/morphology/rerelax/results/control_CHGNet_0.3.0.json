@@ -1,0 +1,38 @@
+{
+ "model": "CHGNet 0.3.0",
+ "device": "cpu",
+ "mofs": [
+  {
+   "mof": "qmof-1b4e871",
+   "stored_habit": "lath: {100} 81%, {010} 11%, {001} 9%",
+   "new_habit": "lath: {100} 81%, {010} 11%, {001} 9%",
+   "same_habit": true,
+   "max_abs_gamma_change_J_m2": 6e-05,
+   "slab_steps": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "bulk_steps": 0,
+   "all_converged": true,
+   "minutes": 0.1
+  },
+  {
+   "mof": "qmof-d1c9be5",
+   "stored_habit": "lath: {100} 58%, {001} 29%, {011} 13%",
+   "new_habit": "lath: {100} 58%, {001} 29%, {011} 13%",
+   "same_habit": true,
+   "max_abs_gamma_change_J_m2": 2e-05,
+   "slab_steps": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "bulk_steps": 0,
+   "all_converged": true,
+   "minutes": 0.1
+  }
+ ]
+}

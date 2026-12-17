@@ -1,0 +1,13 @@
+{
+ "stand_in_model": "MACE-MP-0 medium",
+ "stand_in_bond_kJ_mol": 73.8,
+ "e41_mace_bond_kJ_mol": 73.8,
+ "r2scan_free_linker": {
+  "HmIm": {
+   "converged": true,
+   "seconds": 35.0
+  }
+ },
+ "d4_free_linker_eV": -0.0660451614847946,
+ "geometry_reproduces_E41": true
+}

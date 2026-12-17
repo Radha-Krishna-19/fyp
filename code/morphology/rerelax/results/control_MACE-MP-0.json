@@ -1,0 +1,22 @@
+{
+ "model": "MACE-MP-0",
+ "device": "cpu",
+ "mofs": [
+  {
+   "mof": "qmof-1b4e871",
+   "stored_habit": "lath: {100} 81%, {010} 11%, {001} 9%",
+   "new_habit": "lath: {100} 98%, {010} 1%, {001} 1%",
+   "same_habit": false,
+   "max_abs_gamma_change_J_m2": 0.03851,
+   "slab_steps": [
+    49,
+    42,
+    131,
+    300
+   ],
+   "bulk_steps": 37,
+   "all_converged": true,
+   "minutes": 10.1
+  }
+ ]
+}
