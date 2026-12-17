@@ -492,17 +492,17 @@ def main():
              '</div></div>\n')
 
     # ---------------------------------------------------------------- at a glance (every number read from the result files above)
-    AF = PA['all_frames']
+    AF = PA['not_trained_on_by_uMOF_MH']   # the fair comparison: copies uMOF-MH did not train on
     fx = AF['CHGNet 0.3.0']['force_MAE_eV_A'] / AF['uMOF-MH']['force_MAE_eV_A']
-    need(7.5 < fx < 9.5, 'force-error ratio changed: the "about eight times" wording must follow')
+    need(7.6 < fx < 7.8, 'force-error ratio changed: the "about 7.7 times" wording on this and other pages must follow')
     n_und = LG['counts']['undefined']
     glance = [
         ('#xp-rerun', f'{FINAL["named_final"]} of {FINAL["n"]}', 'MOFs have a named crystal shape',
          f'Up from {FINAL["named_first"]} in the first run, after four code faults were found, fixed and re-run on 95 MOFs.'),
         ('#xp-found', '4 faults', 'found in our own code, and fixed',
          f'With one missing label, they explained {len(OPEN_FIRST) - len(open_unexplained)} of the {len(OPEN_FIRST)} open shapes of the first run and most undefined ones. The four benchmark MOFs came out identical after the fix.'),
-        ('#xp-second', f'{fx:.0f}&times;', 'closer to DFT with uMOF-MH than with CHGNet',
-         f'Force error {AF["uMOF-MH"]["force_MAE_eV_A"]:.3f} against {AF["CHGNet 0.3.0"]["force_MAE_eV_A"]:.3f} eV/&Aring; on {PA["mofs"]} of our MOFs. Against the laboratory the two models tie.'),
+        ('#xp-second', f'{fx:.1f}&times;', 'closer to DFT with uMOF-MH than with CHGNet, on bulk crystals',
+         f'Force error {AF["uMOF-MH"]["force_MAE_eV_A"]:.3f} against {AF["CHGNet 0.3.0"]["force_MAE_eV_A"]:.3f} eV/&Aring; on the {AF["uMOF-MH"]["frames"]} copies of our MOFs it was not trained on, against DFT published in the uMOF data set. No surface was checked. Against the laboratory the two models tie.'),
         ('#xp-ledger', f'{len(UM["undefined_now_named"])} of {n_und}', 'undefined shapes get one with uMOF-MH, a model that includes dispersion',
          'The cause was the energy model we chose, not the MOFs: every one of them was grown in a laboratory.'),
         ('#xp-pieces', str(len(LG['dft_targets'])), 'MOFs go to DFT on small pieces next',
@@ -914,7 +914,7 @@ def main():
     P.append('<p class="xp-cap">Shape and largest face per model. Laboratory records and their papers: <code>data/experimental_morphology/</code>. Source: <code>data/second_model_check/g070_rescoring_results_extra_2026-12-16.zip</code>, notebook <code>code/morphology/rescoring/rescoring_kaggle_extra.ipynb</code>, summarised into <code>results/rescoring_extra_summary.json</code>.</p>\n')
     flag = RS['priority_for_DFT']['cheapest_face_differs_uMOF_MH']
     P.append('<h3>What follows from the three tests</h3>\n')
-    P.append(say('uMOF-MH is the stronger candidate for the main energy: equal to CHGNet against the laboratory, about eight times closer to DFT, and it explains 20 of the 21 undefined shapes. Making it the main model is a decision for the guide, so it is proposed, not done.',
+    P.append(say('uMOF-MH is the stronger candidate for the main energy: equal to CHGNet against the laboratory, about 7.7 times closer to DFT on bulk crystals, and it explains 20 of the 21 undefined shapes. Making it the main model is a decision for the guide, so it is proposed, not done.',
                  f'And DFT becomes targeted: it is needed only where the models disagree on the lowest-energy face, {len(flag)} MOFs, plus qmof-36b3041. That is {len(flag) + 1} of {RS["mofs"]}, not all of them.',
                  'Limits: the second models scored geometries relaxed by CHGNet and did not relax them again, so these tests compare energy rankings, not structures. Relaxing with uMOF-MH is a separate, larger run.'))
     P.append(f'<details class="xp-q"><summary>The {len(flag)} MOFs where uMOF-MH picks a different lowest-energy face</summary><div><p>' + ', '.join(f'<code>{x}</code>' for x in flag) + '</p></div></details>\n')
@@ -1015,7 +1015,7 @@ def main():
              'Blue: open; grey: blocked by atoms. Several surface cells of each face are shown, each with its true shape. Computed by <code>code/morphology/face_maps.py</code> with the sampling of <code>run_shape_adsorption.py</code>; the build checks the open fractions against <code>shape_adsorption.json</code>.</p>\n')
     P.append(table(['Step', 'Why', 'Status'],
                    [['0. Done: the corrected screen of 200, the 12 missing-metal MOFs, every failure traced, and the energy model checked three ways', 'The screen must rest on corrected code and a tested energy', OK + ' ' + ev('E36') + ' ' + ev('E46') + ' ' + ev('E48') + ' ' + ev('E43')],
-                    ['1. Decide with the guide: uMOF-MH as the main energy model', 'Equal to CHGNet against the laboratory, about eight times closer to DFT, explains 20 of 21 undefined ' + ev('E47') + ' ' + ev('E43'), 'Proposed; waiting for the guide'],
+                    ['1. Decide with the guide: uMOF-MH as the main energy model', 'Equal to CHGNet against the laboratory, about 7.7 times closer to DFT on bulk crystals, explains 20 of 21 undefined ' + ev('E47') + ' ' + ev('E43'), 'Proposed; waiting for the guide'],
                     ['2. If yes: a timing test of relaxing slabs with uMOF-MH on the benchmarks, then the full relaxation', 'The second models so far only re-scored CHGNet geometries', 'Not started; needs the decision'],
                     ['3. DFT on small pieces for the 42 MOFs where the models disagree on the lowest-energy face, starting with qmof-36b3041', 'Decides which model is right where they differ; small pieces need no computing cluster', 'Piece rule, timing and first bond test done ' + ev('E39') + ' ' + ev('E41')],
                     ['4. Laboratory shapes for more MOFs, toward 30 grown without additives', 'Seven cannot separate a good model from luck', 'Sheet of all 200 MOFs ready'],

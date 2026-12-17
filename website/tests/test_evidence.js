@@ -163,8 +163,9 @@ ok(MMJ.mofs.length === 4 && MMJ.mofs.every(m => m.frames.length === 11 && m.fram
   const cards = [...D.querySelectorAll('.xp-glance li')].map(li => li.textContent.replace(/\s+/g, ' '));
   const t = (s, m) => { const c = cards.some(x => x.includes(s)); console.log((c ? 'PASS  ' : 'FAIL  ') + m); if (!c) fails++; };
   t(`${FC.named_final} of ${FC.n}`, 'at a glance: named shapes from final_counts.json');
-  const AF = RSX.partA.all_frames;
-  t(`${Math.round(AF['CHGNet 0.3.0'].force_MAE_eV_A / AF['uMOF-MH'].force_MAE_eV_A)}×`, 'at a glance: force-error ratio from rescoring_summary.json');
+  const AF = RSX.partA.not_trained_on_by_uMOF_MH;   // the fair figure: copies uMOF-MH did not train on
+  t(`${(AF['CHGNet 0.3.0'].force_MAE_eV_A / AF['uMOF-MH'].force_MAE_eV_A).toFixed(1)}×`, 'at a glance: force-error ratio (unseen copies) from rescoring_summary.json');
+  t(`on the ${AF['uMOF-MH'].frames} copies`, 'at a glance: names the unseen copies and the bulk limit');
   t(`${RSX['uMOF-MH'].undefined_now_named.length} of ${LGX.counts.undefined}`, 'at a glance: undefined that get a shape');
   t(`${LGX.dft_targets.length}MOFs go to DFT`, 'at a glance: DFT targets from the ledger');
   const prose = [...D.querySelectorAll('main p, main td, main li, main h2, main h3')].filter(el => !el.closest('pre, code, details.xp-code')).map(el => el.textContent).join('\n');

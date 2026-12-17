@@ -182,7 +182,7 @@ STAGES = [
   read='uMOF (preprint arXiv 2608.28100, August 2026): DFT with dispersion (r&sup2;SCAN-D4) on about 20,000 QMOF MOFs, and the model uMOF-MH trained on it; Grimme et al. 2011 for the D3 correction; Larsen et al. 2019 and Pan et al. 2021 for the connectivity test.',
   did='Traced every undefined MOF (water, broken bonds, connectivity, D3), then had the team re-score every slab of the screen on Kaggle with uMOF-MH and MACE-MP-0, compare all models with uMOF\'s DFT on 189 of our MOFs, and re-score the 7 laboratory MOFs and 12 MOFs with the five metals the 200 had missed.',
   code='<code>code/morphology/screen_check_2026_12/</code> (causes, ledger), <code>code/morphology/rescoring/</code> (the second-model notebooks and summaries), <code>data/second_model_check/</code> (the Kaggle results).',
-  out='Missing dispersion explains the undefined shapes (uMOF-MH gives 20 of 21 a shape); the lowest-energy face is stable across models, the shape class is not; uMOF-MH is about eight times closer to DFT and matches the laboratory as often as CHGNet (<a href="explain.html#xp-second">The project explained</a>).',
+  out='Missing dispersion explains the undefined shapes (uMOF-MH gives 20 of 21 a shape); the lowest-energy face is stable across models, the shape class is not; uMOF-MH is about 7.7 times closer to DFT on bulk crystals and matches the laboratory as often as CHGNet (<a href="explain.html#xp-second">The project explained</a>).',
   mistakes=[],
   fix='',
   why=[('Why test the model instead of switching to the newer one?', 'A newer model is not automatically right for our MOFs; it had to be compared with DFT and with laboratory crystals first.'),

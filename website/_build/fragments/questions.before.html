@@ -27,8 +27,15 @@
       <h2 class="section-title" id="qa-method" data-toc="About the method"><span class="stitle-num">0</span>About the Method</h2>
       <div class="qa" id="q-dft">
         <h3>Why not use DFT, the standard quantum-mechanical method?</h3>
-        <p>A DFT surface energy for one MOF face takes far more computing than the team has: slab DFT needs a computing cluster. So the faces are priced with machine-learned models trained on DFT. The team then checked them against DFT on bulk crystals of 189 of its own MOFs: uMOF-MH is about eight times closer to DFT than CHGNet (force error 0.038 against 0.319&nbsp;eV/Å). Slab energies have not been computed with DFT; DFT on small pieces of 42 disputed MOFs is the next step.</p>
+        <p>A DFT surface energy for one MOF face takes far more computing than the team has: slab DFT needs a computing cluster. So the faces are priced with machine-learned models trained on DFT. The team ran no DFT of its own for this check: it compared the models with DFT that the uMOF authors published for bulk crystals of 189 of our MOFs. On the copies uMOF-MH was not trained on, it is about 7.7 times closer to DFT than CHGNet (force error 0.040 against 0.302&nbsp;eV/Å). Slab energies have not been computed with DFT; DFT on small pieces of 42 disputed MOFs is the next step.</p>
         <p class="qa-ev">Evidence: <a href="evidence.html#E43">E43</a>; <a href="evidence.html#E45">E45</a>; <a href="future_plan.html">Future plan</a>.</p>
+      </div>
+      <div class="qa" id="q-why-chgnet">
+        <h3>If DFT data on your own MOFs existed, why did you start with CHGNet?</h3>
+        <p>Because the DFT that exists is not the DFT we needed. Our shapes need the energy of each crystal face, which means DFT on a slab, a crystal cut open; that needs a computing cluster the team does not have. That is why CHGNet, which runs on a free GPU, became the energy model in October 2026, and why the guide told the team in November to continue with CHGNet and MACE.</p>
+        <p>The uMOF data set holds DFT only for whole crystals, slightly shaken, and no surfaces. It cannot give a face energy. What it gave us was a model trained on MOF DFT (uMOF-MH), used to re-price our slabs, and a fair test of every model against DFT on our own MOFs. Surface energies still come from a machine-learned model.</p>
+        <p>We also found it late. The preprint appeared in August 2026, but it entered the project only on 7 December, after the 200-MOF screen had been built on CHGNet. Once found it was tested, not adopted blindly; whether it replaces CHGNet is the guide's decision.</p>
+        <p class="qa-ev">Evidence: <a href="evidence.html#E43">E43</a>; <a href="evidence.html#E45">E45</a>; <a href="explain.html#xp-second">The project explained, the second models</a>.</p>
       </div>
       <div class="qa" id="q-cut">
         <h3>How do you cut a crystal face? Is it a real cut?</h3>

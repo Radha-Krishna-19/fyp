@@ -489,3 +489,8 @@ Dates from the repository history (`git log -S`) and from the team's meetings wi
 - 16 Dec 2026: laboratory MOFs and the 12 missing-metal MOFs re-scored; uMOF-MH matches the laboratory exactly as often as
   CHGNet (3 of 3 well-documented MOFs, 2 of 4 weaker cases) and is far closer to DFT. Proposed to the guide: make uMOF-MH
   the main energy model and re-relax with it (decision pending).
+- Why CHGNet first, although uMOF has DFT on our MOFs: the shapes need surface (slab) energies, and no slab DFT is
+  possible without a cluster; uMOF holds DFT for bulk crystals only, so it gives a model (uMOF-MH) and a test of the
+  models, not face energies. It was also found late (7 Dec, after the screen). We ran no DFT for the model test: the
+  DFT is the uMOF authors'. The fair figure is on the 118 copies uMOF-MH did not train on: force error 0.040 against
+  0.302 eV/A for CHGNet (about 7.7 times closer), bulk only.
