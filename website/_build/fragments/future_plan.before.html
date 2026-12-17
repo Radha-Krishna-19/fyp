@@ -20,13 +20,33 @@ a.ev{font-family:var(--sans);font-size:12px;font-weight:700;text-decoration:none
 <tr><td class="dt-note">Does the shape change how fast gas gets in?</td><td class="dt-note">Only geometric indicators so far <a class="ev" href="evidence.html#E31">E31</a>. <b>Item 6.</b></td></tr>
 </tbody></table></div>
 
-<h2 class="section-title" id="fp-plan" data-toc="The six items"><span class="stitle-num">2</span>The Six Items</h2>
+<h2 class="section-title" id="fp-gap" data-toc="What is checked, what is not"><span class="stitle-num">2</span>What Has Been Checked, and What Has Not</h2>
+<p class="pc-point">Every shape rests on the energies of the crystal's faces. Those face energies have never been checked directly. Everything checked so far is one step away from them.</p>
+<p class="sd"><b>An everyday example.</b> A kitchen scale is tested with whole bricks and weighs them well. We then use it to weigh broken pieces of brick. It is probably fine, but nobody has put a broken piece on it and checked.</p>
+<h3>Why a face is different from a whole crystal</h3>
+<p class="sd">A face is what you get when the crystal is cut open. The cut breaks the bonds that crossed it, so the energy of a face is mostly the cost of those broken bonds. The crystal's shape then follows from which faces are cheapest <i>compared with each other</i>: the cheapest faces grow largest.</p>
+<p class="sd">The test against DFT that the energy models passed used whole crystals, slightly shaken. Shaking stretches bonds but never breaks one. So a model can be excellent on whole crystals and still get a broken bond wrong, and a broken bond is exactly what a face is made of.</p>
+<h3>The four checks, from far to near</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><td>What was checked</td><td>Compared with</td><td>Result</td><td>What it shows</td><td>What it does not show</td></tr></thead><tbody>
+<tr><td class="dt-note">Whole crystals of our MOFs, slightly shaken</td><td class="dt-note">DFT published by the uMOF authors; we ran none</td><td class="dt-note">On the 118 copies uMOF-MH did not train on, its force error is 0.040&nbsp;eV/Å; CHGNet's is 0.302 <a class="ev" href="evidence.html#E43">E43</a></td><td class="dt-note">uMOF-MH describes these MOFs far better than CHGNet</td><td class="dt-note">Anything about broken bonds or faces</td></tr>
+<tr><td class="dt-note">One broken bond: a Zn&ndash;linker bond of ZIF-8, in a 47-atom piece</td><td class="dt-note">DFT computed for the project on 2 CPU cores, 14 December 2026</td><td class="dt-note">DFT 127.7&nbsp;kJ/mol; CHGNet 66.6, MACE 73.8, about half. uMOF-MH not tested yet <a class="ev" href="evidence.html#E41">E41</a></td><td class="dt-note">The CHGNet-family models underprice a broken bond</td><td class="dt-note">That the shapes are wrong: if every face is underpriced by the same factor, the ratios and the shape stay the same</td></tr>
+<tr><td class="dt-note">Faces themselves (slab surface energies)</td><td class="dt-note">DFT on slabs</td><td class="dt-note">Not done: slab DFT needs a computing cluster the team does not have</td><td class="dt-note">&ndash;</td><td class="dt-note">&ndash;</td></tr>
+<tr><td class="dt-note">Final shapes</td><td class="dt-note">Crystals grown in laboratories, as photographed in published papers</td><td class="dt-note">7 MOFs: all 3 well-documented ones and 2 of 4 weaker cases match, with every model <a class="ev" href="evidence.html#E42">E42</a> <a class="ev" href="evidence.html#E47">E47</a></td><td class="dt-note">The method is not obviously wrong</td><td class="dt-note">That it works: seven MOFs are too few</td></tr>
+</tbody></table></div>
+<h3>How the gap gets closed</h3>
+<ul class="sd">
+<li><b>The broken bond with uMOF-MH</b> (<a href="#fp3">item 3</a>): put the same ZIF-8 bond through uMOF-MH. If it comes close to the DFT value, its face energies are believable; then DFT on small pieces settles the 42 MOFs where the models disagree.</li>
+<li><b>More laboratory shapes</b> (<a href="#fp4">item 4</a>): find the reported crystal shape of about 30 more of our 200 MOFs and score the predictions against them.</li>
+</ul>
+<h3>What would change our minds</h3>
+<p class="sd">If uMOF-MH also gives about half the DFT bond energy, all three models underprice broken bonds. Then no shape is trusted until DFT on pieces shows whether the error is the same for every face (shape kept) or differs between faces (shape changed).</p>
 
-<div class="fp-item" id="fp1"><h3><span>1</span>Decide the main energy model with the guide</h3><dl class="fp-dl">
-<dt>Goal</dt><dd>Agree whether uMOF-MH replaces CHGNet as the main energy model.</dd>
-<dt>Why</dt><dd>uMOF-MH matches the laboratory as often as CHGNet <a class="ev" href="evidence.html#E47">E47</a>, is far closer to DFT <a class="ev" href="evidence.html#E43">E43</a> and explains 20 of the 21 undefined shapes <a class="ev" href="evidence.html#E44">E44</a>. Switching changes the headline numbers, so it is the guide's decision.</dd>
-<dt>Pass test</dt><dd>A recorded decision, with its reason, in <code>docs/project_notes.md</code>.</dd>
-<dt>Needs</dt><dd>One meeting.</dd></dl></div>
+<h2 class="section-title" id="fp-plan" data-toc="The six items"><span class="stitle-num">3</span>The Six Items</h2>
+
+<div class="fp-item" id="fp1"><h3><span>1</span>Choose the main energy model: done, uMOF-MH</h3><dl class="fp-dl">
+<dt>Decision</dt><dd>On 18 December 2026 the team chose uMOF-MH as the main energy model in place of CHGNet.</dd>
+<dt>Why</dt><dd>uMOF-MH matches the laboratory as often as CHGNet <a class="ev" href="evidence.html#E47">E47</a>, is far closer to DFT <a class="ev" href="evidence.html#E43">E43</a> and explains 20 of the 21 undefined shapes <a class="ev" href="evidence.html#E44">E44</a>. Switching changes the headline numbers, so they will be reported again after item 2.</dd>
+<dt>Status</dt><dd>Done. The decision and its reason are recorded in <code>docs/project_notes.md</code>.</dd></dl></div>
 
 <div class="fp-item" id="fp2"><h3><span>2</span>Relax the slabs with the chosen model</h3><dl class="fp-dl">
 <dt>Goal</dt><dd>Surface energies from structures relaxed by the chosen model, not only re-scored.</dd>

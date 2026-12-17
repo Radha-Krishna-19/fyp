@@ -513,8 +513,8 @@ def main():
              'It is tested on 200 MOFs, every gap has a traced cause, and the energy model behind it has been checked three ways.</p>\n')
     P.append('<ul class="xp-glance">' + ''.join(
         f'<li><a href="{h}"><span class="g-n">{n}</span><span class="g-l">{l}</span><span class="g-d">{d}</span></a></li>' for h, n, l, d in glance) +
-        '<li class="g-next"><a href="#xp-plan"><span class="g-l">Waiting on one decision</span>'
-        '<span class="g-d">Whether uMOF-MH replaces CHGNet as the main energy model. It is the guide\'s call, because it changes the headline numbers.</span></a></li></ul>\n')
+        '<li class="g-next"><a href="#xp-plan"><span class="g-l">Next: relax the slabs with uMOF-MH</span>'
+        '<span class="g-d">The team chose uMOF-MH as the main energy model on 18 December 2026. The headline numbers will be reported again once the slabs are relaxed with it.</span></a></li></ul>\n')
     P.append('<p class="xp-cap">Each card opens its section. How to read a section: the first line is the result; '
              '<b>In plain words</b> and <b>Everyday example</b> explain it; <b>Say</b> is what to tell the panel; '
              'a <b>Code</b> box opens the exact lines on GitHub; <b>Go deeper</b> opens the page where the step is worked out in full. '
@@ -914,7 +914,7 @@ def main():
     P.append('<p class="xp-cap">Shape and largest face per model. Laboratory records and their papers: <code>data/experimental_morphology/</code>. Source: <code>data/second_model_check/g070_rescoring_results_extra_2026-12-16.zip</code>, notebook <code>code/morphology/rescoring/rescoring_kaggle_extra.ipynb</code>, summarised into <code>results/rescoring_extra_summary.json</code>.</p>\n')
     flag = RS['priority_for_DFT']['cheapest_face_differs_uMOF_MH']
     P.append('<h3>What follows from the three tests</h3>\n')
-    P.append(say('uMOF-MH is the stronger candidate for the main energy: equal to CHGNet against the laboratory, about 7.7 times closer to DFT on bulk crystals, and it explains 20 of the 21 undefined shapes. Making it the main model is a decision for the guide, so it is proposed, not done.',
+    P.append(say('uMOF-MH is the stronger model for the main energy: equal to CHGNet against the laboratory, about 7.7 times closer to DFT on bulk crystals, and it explains 20 of the 21 undefined shapes. On 18 December 2026 the team chose it as the main energy model; the slabs are to be relaxed with it again before its numbers replace CHGNet\'s.',
                  f'And DFT becomes targeted: it is needed only where the models disagree on the lowest-energy face, {len(flag)} MOFs, plus qmof-36b3041. That is {len(flag) + 1} of {RS["mofs"]}, not all of them.',
                  'Limits: the second models scored geometries relaxed by CHGNet and did not relax them again, so these tests compare energy rankings, not structures. Relaxing with uMOF-MH is a separate, larger run.'))
     P.append(f'<details class="xp-q"><summary>The {len(flag)} MOFs where uMOF-MH picks a different lowest-energy face</summary><div><p>' + ', '.join(f'<code>{x}</code>' for x in flag) + '</p></div></details>\n')
@@ -1015,7 +1015,7 @@ def main():
              'Blue: open; grey: blocked by atoms. Several surface cells of each face are shown, each with its true shape. Computed by <code>code/morphology/face_maps.py</code> with the sampling of <code>run_shape_adsorption.py</code>; the build checks the open fractions against <code>shape_adsorption.json</code>.</p>\n')
     P.append(table(['Step', 'Why', 'Status'],
                    [['0. Done: the corrected screen of 200, the 12 missing-metal MOFs, every failure traced, and the energy model checked three ways', 'The screen must rest on corrected code and a tested energy', OK + ' ' + ev('E36') + ' ' + ev('E46') + ' ' + ev('E48') + ' ' + ev('E43')],
-                    ['1. Decide with the guide: uMOF-MH as the main energy model', 'Equal to CHGNet against the laboratory, about 7.7 times closer to DFT on bulk crystals, explains 20 of 21 undefined ' + ev('E47') + ' ' + ev('E43'), 'Proposed; waiting for the guide'],
+                    ['1. Choose the main energy model: uMOF-MH', 'Equal to CHGNet against the laboratory, about 7.7 times closer to DFT on bulk crystals, explains 20 of 21 undefined ' + ev('E47') + ' ' + ev('E43'), 'Done: chosen by the team, 18 Dec 2026'],
                     ['2. If yes: a timing test of relaxing slabs with uMOF-MH on the benchmarks, then the full relaxation', 'The second models so far only re-scored CHGNet geometries', 'Not started; needs the decision'],
                     ['3. DFT on small pieces for the 42 MOFs where the models disagree on the lowest-energy face, starting with qmof-36b3041', 'Decides which model is right where they differ; small pieces need no computing cluster', 'Piece rule, timing and first bond test done ' + ev('E39') + ' ' + ev('E41')],
                     ['4. Laboratory shapes for more MOFs, toward 30 grown without additives', 'Seven cannot separate a good model from luck', 'Sheet of all 200 MOFs ready'],

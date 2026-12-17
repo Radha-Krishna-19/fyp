@@ -190,7 +190,6 @@ STAGES = [
 ]
 
 OPEN = [
- ('Decide with the guide whether uMOF-MH becomes the main energy model', 'Team, with the guide', 'It is equal to CHGNet against the laboratory and far closer to DFT; the decision changes the headline numbers.'),
  ('Timing test of relaxing slabs with uMOF-MH on the benchmarks, then the full relaxation', 'Team', 'The second models have only re-scored CHGNet geometries.'),
  ('DFT on small pieces for the 42 MOFs where the models disagree on the lowest-energy face, starting with qmof-36b3041', 'Team', 'Only DFT can settle which model is right where they differ.'),
  ('More MOFs with known crystal shapes, toward 30 grown without additives', 'Team', 'Seven MOFs cannot separate a good model from luck.'),

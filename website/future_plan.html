@@ -98,7 +98,7 @@
   <div class="page-col">
 <div class="masthead">
   <div class="container">
-<div class="place ref">Reference. Reference material, outside the reading sequence. <span class="read-time">About 12 min to read.</span></div>
+<div class="place ref">Reference. Reference material, outside the reading sequence. <span class="read-time">About 14 min to read.</span></div>
     <h1>Status and Plan: Where the Project Stands and How the Team Will Close Each Open Question</h1>
     <p class="lead">What is done, what is open and where every deliverable lives, then six items, each with its goal, the reason, the method, what counts as a pass, what it needs and a time estimate. Every item settles a claim in the Evidence register.</p>
 <dl class="bridge reading-guide"><dt>In plain words</dt><dd>Each item is a promise with a test attached. When it is done, the claim it settles changes its label in the Evidence register: to "Proven here" if it passed, or to a stated limit if it did not.</dd><dt>Known before us (background)</dt><dd>Methods named here (DFT with CP2K, crystal records, GCMC) are standard and cited in the Evidence register.</dd><dt>Our work here (foreground)</dt><dd>The six items, their pass tests and the time estimates, which are planning estimates.</dd><dt>Written as</dt><dd>the team</dd></dl>
@@ -131,13 +131,33 @@ a.ev{font-family:var(--sans);font-size:12px;font-weight:700;text-decoration:none
 <tr><td class="dt-note">Does the shape change how fast gas gets in?</td><td class="dt-note">Only geometric indicators so far <a class="ev" href="evidence.html#E31">E31</a>. <b>Item 6.</b></td></tr>
 </tbody></table></div>
 
-<h2 class="section-title" id="fp-plan" data-toc="The six items"><span class="stitle-num">2</span>The Six Items</h2>
+<h2 class="section-title" id="fp-gap" data-toc="What is checked, what is not"><span class="stitle-num">2</span>What Has Been Checked, and What Has Not</h2>
+<p class="pc-point">Every shape rests on the energies of the crystal's faces. Those face energies have never been checked directly. Everything checked so far is one step away from them.</p>
+<p class="sd"><b>An everyday example.</b> A kitchen scale is tested with whole bricks and weighs them well. We then use it to weigh broken pieces of brick. It is probably fine, but nobody has put a broken piece on it and checked.</p>
+<h3>Why a face is different from a whole crystal</h3>
+<p class="sd">A face is what you get when the crystal is cut open. The cut breaks the bonds that crossed it, so the energy of a face is mostly the cost of those broken bonds. The crystal's shape then follows from which faces are cheapest <i>compared with each other</i>: the cheapest faces grow largest.</p>
+<p class="sd">The test against DFT that the energy models passed used whole crystals, slightly shaken. Shaking stretches bonds but never breaks one. So a model can be excellent on whole crystals and still get a broken bond wrong, and a broken bond is exactly what a face is made of.</p>
+<h3>The four checks, from far to near</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><td>What was checked</td><td>Compared with</td><td>Result</td><td>What it shows</td><td>What it does not show</td></tr></thead><tbody>
+<tr><td class="dt-note">Whole crystals of our MOFs, slightly shaken</td><td class="dt-note">DFT published by the uMOF authors; we ran none</td><td class="dt-note">On the 118 copies uMOF-MH did not train on, its force error is 0.040&nbsp;eV/Å; CHGNet's is 0.302 <a class="ev" href="evidence.html#E43">E43</a></td><td class="dt-note">uMOF-MH describes these MOFs far better than CHGNet</td><td class="dt-note">Anything about broken bonds or faces</td></tr>
+<tr><td class="dt-note">One broken bond: a Zn&ndash;linker bond of ZIF-8, in a 47-atom piece</td><td class="dt-note">DFT computed for the project on 2 CPU cores, 14 December 2026</td><td class="dt-note">DFT 127.7&nbsp;kJ/mol; CHGNet 66.6, MACE 73.8, about half. uMOF-MH not tested yet <a class="ev" href="evidence.html#E41">E41</a></td><td class="dt-note">The CHGNet-family models underprice a broken bond</td><td class="dt-note">That the shapes are wrong: if every face is underpriced by the same factor, the ratios and the shape stay the same</td></tr>
+<tr><td class="dt-note">Faces themselves (slab surface energies)</td><td class="dt-note">DFT on slabs</td><td class="dt-note">Not done: slab DFT needs a computing cluster the team does not have</td><td class="dt-note">&ndash;</td><td class="dt-note">&ndash;</td></tr>
+<tr><td class="dt-note">Final shapes</td><td class="dt-note">Crystals grown in laboratories, as photographed in published papers</td><td class="dt-note">7 MOFs: all 3 well-documented ones and 2 of 4 weaker cases match, with every model <a class="ev" href="evidence.html#E42">E42</a> <a class="ev" href="evidence.html#E47">E47</a></td><td class="dt-note">The method is not obviously wrong</td><td class="dt-note">That it works: seven MOFs are too few</td></tr>
+</tbody></table></div>
+<h3>How the gap gets closed</h3>
+<ul class="sd">
+<li><b>The broken bond with uMOF-MH</b> (<a href="#fp3">item 3</a>): put the same ZIF-8 bond through uMOF-MH. If it comes close to the DFT value, its face energies are believable; then DFT on small pieces settles the 42 MOFs where the models disagree.</li>
+<li><b>More laboratory shapes</b> (<a href="#fp4">item 4</a>): find the reported crystal shape of about 30 more of our 200 MOFs and score the predictions against them.</li>
+</ul>
+<h3>What would change our minds</h3>
+<p class="sd">If uMOF-MH also gives about half the DFT bond energy, all three models underprice broken bonds. Then no shape is trusted until DFT on pieces shows whether the error is the same for every face (shape kept) or differs between faces (shape changed).</p>
 
-<div class="fp-item" id="fp1"><h3><span>1</span>Decide the main energy model with the guide</h3><dl class="fp-dl">
-<dt>Goal</dt><dd>Agree whether uMOF-MH replaces CHGNet as the main energy model.</dd>
-<dt>Why</dt><dd>uMOF-MH matches the laboratory as often as CHGNet <a class="ev" href="evidence.html#E47">E47</a>, is far closer to DFT <a class="ev" href="evidence.html#E43">E43</a> and explains 20 of the 21 undefined shapes <a class="ev" href="evidence.html#E44">E44</a>. Switching changes the headline numbers, so it is the guide's decision.</dd>
-<dt>Pass test</dt><dd>A recorded decision, with its reason, in <code>docs/project_notes.md</code>.</dd>
-<dt>Needs</dt><dd>One meeting.</dd></dl></div>
+<h2 class="section-title" id="fp-plan" data-toc="The six items"><span class="stitle-num">3</span>The Six Items</h2>
+
+<div class="fp-item" id="fp1"><h3><span>1</span>Choose the main energy model: done, uMOF-MH</h3><dl class="fp-dl">
+<dt>Decision</dt><dd>On 18 December 2026 the team chose uMOF-MH as the main energy model in place of CHGNet.</dd>
+<dt>Why</dt><dd>uMOF-MH matches the laboratory as often as CHGNet <a class="ev" href="evidence.html#E47">E47</a>, is far closer to DFT <a class="ev" href="evidence.html#E43">E43</a> and explains 20 of the 21 undefined shapes <a class="ev" href="evidence.html#E44">E44</a>. Switching changes the headline numbers, so they will be reported again after item 2.</dd>
+<dt>Status</dt><dd>Done. The decision and its reason are recorded in <code>docs/project_notes.md</code>.</dd></dl></div>
 
 <div class="fp-item" id="fp2"><h3><span>2</span>Relax the slabs with the chosen model</h3><dl class="fp-dl">
 <dt>Goal</dt><dd>Surface energies from structures relaxed by the chosen model, not only re-scored.</dd>
@@ -170,12 +190,12 @@ a.ev{font-family:var(--sans);font-size:12px;font-weight:700;text-decoration:none
 <dt>Why</dt><dd>Shape decides how much of the surface is open to gas <a class="ev" href="evidence.html#E31">E31</a>; the guide asked for trends within and between MOF families.</dd>
 <dt>Needs</dt><dd>Items 1 to 3 first, so that the network learns from the right energies.</dd></dl></div>
 
-<h2 class="section-title" id="fp-order" data-toc="Order"><span class="stitle-num">3</span>Order of Work</h2>
+<h2 class="section-title" id="fp-order" data-toc="Order"><span class="stitle-num">4</span>Order of Work</h2>
 <p class="sd">Item 1 comes first, because item 2 depends on it. Items 3, 4 and 5 need no decision and can start at once. Item 6 comes last, because it builds on the energies the earlier items confirm.</p>
 <div class="callout" data-kind="How this page stays honest">When an item is finished, its result goes into the Evidence register, and the label of the claim it settles changes: to "Proven here" if it passed, or to a stated limit if it did not. Both outcomes are reported.</div>
 
 <div class="part-divider no-gloss" id="team"><span>Part 2</span>Progress and deliverables</div>
-      <h2 class="section-title" id="morph-progress" data-toc="Part 2: Progress and deliverables"><span class="stitle-num">4</span>Part II, Crystal Shape: Progress</h2>
+      <h2 class="section-title" id="morph-progress" data-toc="Part 2: Progress and deliverables"><span class="stitle-num">5</span>Part II, Crystal Shape: Progress</h2>
       <p class="section-sub">The panel's second question (October 2026): generate several crystal morphologies from an established MOF's unit cell, mathematically and computationally. Results are on the <a href="morphology.html">Morphology page</a>.</p>
       <p class="sd">The project now centres on this work. Part I, the spectrum, ended as a negative result; its outcome and the reasons are on the <a href="results.html">Results</a> page.</p>
       <table class="data-table">
@@ -214,7 +234,7 @@ a.ev{font-family:var(--sans);font-size:12px;font-weight:700;text-decoration:none
       </table>
 
 
-      <h2 class="section-title" id="reproduce" data-toc="Reproducing every number"><span class="stitle-num">5</span>Reproducing Every Number</h2>
+      <h2 class="section-title" id="reproduce" data-toc="Reproducing every number"><span class="stitle-num">6</span>Reproducing Every Number</h2>
       <p class="section-sub">Nothing on this site is transcribed. Two independent routes regenerate all of it from a clean clone.</p>
 
       <div class="grid2">
@@ -242,7 +262,7 @@ jupyter notebook ../notebooks/spectrum/mof_band_analysis.ipynb</code></div>
 npm install jsdom
 npm test</code></div>
 
-      <h2 class="section-title" id="deliverables" data-toc="Deliverables"><span class="stitle-num">6</span>Where Every Deliverable Lives</h2>
+      <h2 class="section-title" id="deliverables" data-toc="Deliverables"><span class="stitle-num">7</span>Where Every Deliverable Lives</h2>
 
       <table class="data-table">
         <thead><tr><td>Deliverable</td><td>Location</td><td>Contents</td></tr></thead>
