@@ -123,15 +123,45 @@ work comes back to Radha Krishna and is rejected if it breaks one.
     - Then run `python website/_build/build_site.py`.
     - GitHub builds with **Python 3.11**: no nested same-quote f-strings, and no backslashes inside f-string
       expressions.
-19. **The site is for learning.** A new person must follow every sentence, picture, chart and the point of each
-    section without searching the web: just enough depth, not PhD level, still professional.
+19. **The site is for learning: easy to follow, and fully technical.** A newcomer must follow every sentence, picture,
+    chart and the point of each section without searching the web, and a specialist on the review panel must find
+    nothing missing or hand-waved. Write each section in layers, in this order:
+    1. **The point** in one plain sentence ("Cheap faces grow large").
+    2. **An everyday picture**: an analogy, a diagram or an interactive figure that shows it.
+    3. **The full technical detail**: the equation with every symbol defined, the settings (model, fmax, steps,
+       water reference), the numbers with units, and the assumptions.
+    4. **The evidence**: a link to the evidence entry and a "Source:" line naming the script or notebook and its
+       result file.
+    5. **The limits**: what this does not show, the alternatives that were considered and why they were not chosen,
+       and what result would change the conclusion.
+
+    Further rules for the writing:
+    - Every term is defined where it first appears or in the glossary (`website/_build/fragments/glossary.before.html`).
+    - Every chart has labelled axes with units.
+    - Every image is registered in `website/_build/figure_sources.py`; the tests fail otherwise.
+    - Say each thing once and link to it elsewhere; no repetition between pages.
+    - No hype words, no placeholders, no "coming soon": a page shows finished, real results or says plainly what is
+      not done yet.
 20. **Team credit.**
     - Team member names appear only on the Overview page.
     - Work and future plans are always credited to "the team", never to one person.
 21. **The visual standard is high on every page.** Never plain or bland. Use rich colour and accents, purposeful
     motion and transitions, and a design drawn from the content. No decorative filler, no generic stock look. When
     changing a page, build on its existing design; never replace it with something plainer.
-22. **Every claim on the site links to its evidence** (`website/evidence.html`, entries E1–E48 and any you add).
+22. **Every claim is backed, and the backing is kept.**
+    - Every claim on the site links to its evidence entry (`website/evidence.html`, E1–E48 and any you add).
+    - A new result gets a new entry in `website/_build/evidence_data.py` saying:
+      - what was run;
+      - the producing script or notebook;
+      - the input;
+      - the result file;
+      - the date;
+      - how it was checked.
+    - The result files themselves are committed to the repository (they are the backup), never only described.
+    - Numbers on pages are **computed by the page builders from the result files**, never typed in by hand, so they
+      cannot drift. Add a test that each new headline number equals its result file (see
+      `website/tests/test_new_pages.js` and `test_evidence.js` for the pattern).
+    - The same standard holds for the paper and the poster: every number traces to a result file in the repository.
 23. **Before handing back,** run:
     - `cd website/tests && node run_all_tests.js`: all suites must pass (19 at the time of writing);
     - an accessibility check (axe-core, WCAG 2.1 AA) on every changed page, in light and dark themes, at desktop and
