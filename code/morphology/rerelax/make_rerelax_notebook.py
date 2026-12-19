@@ -137,6 +137,8 @@ subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'mace-torch', 'pym
 import numpy as np, torch
 N_GPU = torch.cuda.device_count()
 print('GPUs:', N_GPU, [torch.cuda.get_device_name(i) for i in range(N_GPU)])
+if N_GPU == 0 and os.path.isdir('/kaggle/working'):
+    raise SystemExit('No GPU: Settings -> Accelerator -> GPU T4 x2, then run again. On a CPU one MOF takes hours.')
 
 def find(pattern):
     return sorted(glob.glob(pattern, recursive=True))
@@ -156,7 +158,9 @@ print(len(ROOT_OF), 'MOFs available')
         code(r"""
 # 2. Settings
 PART        = 1        # your part, 1 to 5 (see the table above)
-TIMING_TEST = False    # True only for the first run: the 4 benchmark MOFs, then a time estimate for every part
+LAB_CHECK   = True     # True: only the 7 laboratory MOFs (ZIF-8, HKUST-1, UiO-66, Mg-MOF-74, IRMOF-1, MIL-88B-open, MIL-47)
+TIMING_TEST = False    # True: the 4 benchmark MOFs only, then a time estimate for every part of a full run
+LAB_REST    = False    # True: the other 3 laboratory MOFs only
 MODEL_NAME  = 'uMOF-MH'   # 'CHGNet 0.3.0' or 'MACE-MP-0' only for the control tests before hand-over
 FMAX, STEPS = 0.05, 800   # the screen's slab and bulk relaxation settings
 BUDGET_H    = 11.0        # stop starting new MOFs after this many hours (Kaggle stops a session at 12)
@@ -165,12 +169,13 @@ BUDGET_H    = 11.0        # stop starting new MOFs after this many hours (Kaggle
 # 3. The plan: every MOF, its priority and its part (balanced by the CHGNet relaxation time of the screen)
 JOBS = json.loads(r'''__JOBS__''')
 PRIORITY = __PRIO__
-mine = [j for j in JOBS if j['priority'] == 0] if TIMING_TEST else [j for j in JOBS if j['part'] == PART]
+mine = ([j for j in JOBS if j['priority'] <= 1] if LAB_CHECK else [j for j in JOBS if j['priority'] == 0] if TIMING_TEST
+        else [j for j in JOBS if j['priority'] == 1] if LAB_REST else [j for j in JOBS if j['part'] == PART])
 missing = [j['mof'] for j in mine if j['mof'] not in ROOT_OF]
 if missing:
     print('Not in the inputs, skipped:', missing)
 mine = [j for j in mine if j['mof'] in ROOT_OF]
-TAG = 'timing' if TIMING_TEST else f'part{PART}'
+TAG = 'lab7' if LAB_CHECK else 'timing' if TIMING_TEST else 'lab_rest' if LAB_REST else f'part{PART}'
 OUT = f'/kaggle/working/g070_rerelax_{TAG}' if os.path.isdir('/kaggle/working') else f'g070_rerelax_{TAG}'
 os.makedirs(OUT, exist_ok=True)
 for f in find(f'/kaggle/input/**/g070_rerelax_{TAG}/*/result.json') + find('/kaggle/input/**/g070_rerelax_timing/*/result.json'):

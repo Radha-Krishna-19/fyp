@@ -16,7 +16,7 @@ nb = json.load(open(os.path.join(HERE, 'rerelax_umof_kaggle.ipynb')))
 src = [''.join(c['source']) for c in nb['cells'] if c['cell_type'] == 'code']
 src[0] = src[0].replace("subprocess.run([sys.executable, '-m', 'pip'", "(lambda *a, **k: None)([sys.executable, '-m', 'pip'")
 src[0] = src[0].replace("if not (UMOF_MH and len(IDXS) >= 1):", "UMOF_MH = UMOF_MH or 'none'\nif not (UMOF_MH and len(IDXS) >= 1):")
-src[1] = src[1].replace("MODEL_NAME  = 'uMOF-MH'", f"MODEL_NAME  = {model!r}")
+src[1] = src[1].replace("MODEL_NAME  = 'uMOF-MH'", f"MODEL_NAME  = {model!r}").replace('LAB_CHECK   = True', 'LAB_CHECK   = False')
 src[2] = src[2].replace("mine = [j for j in mine if j['mof'] in ROOT_OF]", "mine = [j for j in JOBS if j['mof'] in TEST_MOFS and j['mof'] in ROOT_OF]")
 os.chdir(work)
 shutil.rmtree('g070_rerelax_part1', ignore_errors=True)
