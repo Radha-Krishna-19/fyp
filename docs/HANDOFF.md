@@ -131,9 +131,9 @@ to a file, so the 7-MOF run must repeat it.
 
 ### Task 0: get the three team jobs done (first, because everything else waits on them)
 
-None of these has been done yet. You don't run them yourself: you prepare each person, give them the exact steps,
-answer their questions, and collect the outputs. Tell Rohith who should run what; a sensible split is one person for
-job A, one for job B, and all five for job C. Keep a small table of who has what and what has come back, and show it
+None of these has been done yet. Job A is already with the team (below); for jobs B and C, you prepare each person,
+give them the exact steps, answer their questions and collect the outputs. You don't run them yourself. Tell Rohith
+who should run job B; job C is for all five. Keep a small table of who has what and what has come back, and show it
 to Rohith whenever he asks where things stand.
 
 **Before job A or B can run: Kaggle setup.** Rohith has not set up Kaggle for this project yet. Walk him (and anyone
@@ -159,16 +159,16 @@ first cell (the play button beside it). It must print:
 
 If any line is missing, check that Internet is on and the GPU is set. Only then Save Version → Save & Run All (Commit).
 
-**Job A: re-relax the 7 laboratory MOFs** (about 1–3 hours on GPU)
-1. Kaggle → Create → New Notebook → File → Import Notebook →
-   `code/morphology/rerelax/rerelax_umof_kaggle.ipynb` from the repository.
-2. Inputs: none to add (downloaded from GitHub).
-3. Settings → **Accelerator: GPU T4 x2** (the step that was missed last time), **Internet: On**.
-4. Change nothing in the cells; `LAB_CHECK = True` is already set.
-5. Save Version → **Save & Run All (Commit)**. The tab can be closed; it keeps running.
-6. When it finishes: open the version → Output → download **`g070_rerelax_lab7.zip`** → give it to Rohith.
-7. If it stops with "No GPU", the accelerator was not set, or that account's weekly GPU hours are used up
-   (Settings → Accelerator shows what is left): switch accounts or wait for the weekly reset.
+**Job A: re-relax the 7 laboratory MOFs: already handed out.** Radha Krishna has given the notebook
+(`code/morphology/rerelax/rerelax_umof_kaggle.ipynb`) to the team group, and someone there runs it. Don't hand it out
+again and don't run it. Only:
+1. ask Rohith for its output, **`g070_rerelax_lab7.zip`**, when it is ready;
+2. if the runner gets stuck, help them with these points:
+   - Settings → **Accelerator: GPU T4 x2**, **Internet: On**;
+   - "No GPU" means the accelerator was not set, or that account's weekly GPU hours are used up;
+   - "An input is missing" means Internet is off, or they have an old copy of the notebook: the current one in the
+     repository downloads its inputs from GitHub;
+3. when the zip arrives, go to task 1.
 
 **Job B: the broken-bond test** (30–60 minutes)
 1. Import `code/dft_pieces/umof_bond_test_kaggle.ipynb` the same way.
