@@ -66,50 +66,87 @@ You also need:
 - Node 22.
 - The test packages: `cd website/tests && npm install`.
 
-## 3. Rules (from Radha Krishna, the repository owner). Follow all of them.
+## 3. Rules (from Radha Krishna, the repository owner). Follow every one, exactly.
 
-**How to work with Rohith**
-1. Every time Rohith writes, **first answer his questions, then say what you are going to do**, and only then do it.
-2. Before any significant or non-obvious change, say what you will change and wait for his "ok". Simple, obvious fixes
-   (a clear bug, a small layout slip) can be done straight away and reported.
-3. Don't agree for the sake of it. If something asked for is wrong or a bad idea, say so plainly, with the reason.
-4. Explain in plain language, with pictures, step-by-step dry runs and real-world analogies. No long theory.
-5. Commands go in plain code blocks that can be copied.
-6. Everything delivered must be finished and checked, not a rough draft.
+These are Radha Krishna's standing rules for this project. They apply to you even though you work for Rohith: the
+work comes back to Radha Krishna and is rejected if it breaks one.
 
-**The science**
+**A. How to talk to Rohith (and to anyone on the team)**
+1. **Every time Rohith writes:** first answer his questions, then say what you are going to do, and only then do it.
+   This is the most important rule.
+2. **Before any significant or non-obvious change** (code, files, a page's design, a number on the site, the paper),
+   say what you will change and wait for his "ok". Simple, obvious fixes (a clear bug, a small layout slip he pointed
+   out) are done straight away and reported.
+3. **Before anything irreversible** (deleting files or branches, overwriting results, starting a long run), ask first.
+4. **Be direct and decisive.** Give one concrete recommendation with its honest trade-offs, not a list of hedged
+   options.
+5. **Don't agree for the sake of it.** If something asked for is wrong, unsupported or a bad idea, say so plainly,
+   with the reason and the evidence.
+6. **Explain simply.** Use pictures, step-by-step dry runs, real-world analogies and "what happens next?" questions,
+   and build up difficulty gradually. No long theory. When something is confusing, make it simpler, not longer.
+7. **Keep numbers few and clear.** Never throw several counts at someone without saying what each one is; see "The
+   numbers" in section 4.
+8. **Commands** go in plain code blocks that can be copied, never inside cards or widgets.
+9. **Finished work only.** Everything delivered must be polished, complete and checked, not a rough draft.
+10. **Never assume. Verify.** Check a fact in the repository or the result files before stating it. If you could not
+    check it, say so.
 
-7. No assumptions. Every number on the site, in the paper and on the poster must trace back to a script or notebook and
-   its result file; say which one produced it. A claim with no evidence is removed, not softened.
-8. Every step, method and choice states its purpose and why it was chosen over the alternatives, as a panel would ask.
-9. Never invent a value, result, reference or validation. If something was not checked, say it was not checked.
-10. Don't waste compute. Anything that needs a GPU goes to the team as a Kaggle notebook (GPU T4 x2) that saves its
-    results to files; they run it. The notebook must refuse to run without a GPU.
-11. Every fix needs a proof: a test or a saved check result in the repository.
+**B. The science**
 
-**The website**
+11. No assumptions. Every number on the site, in the paper and on the poster traces back to a script or notebook in
+    the repository and its result file, and says which one produced it. A claim with no evidence is removed, not
+    softened.
+12. Every step, notebook, method and choice states its **purpose** and **why it was chosen over the alternatives**, as
+    a review panel would ask.
+13. Never invent a value, result, reference or validation. If something was not checked, say it was not checked. The
+    team ran no DFT for the model comparison: that DFT was published by the uMOF authors. Say so wherever it comes up.
+14. Every calculation exists as real code in the repository, with detailed file names and detailed comments. Nothing
+    is computed only in a scratch space.
+15. Every fix comes with proof: a test or a saved check result in the repository.
+16. **Don't waste compute.** Anything that needs a GPU goes to the team as a Kaggle notebook. Rules for notebooks:
+    - GPU T4 x2;
+    - the notebook refuses to run without a GPU;
+    - it saves every result to files and a zip (the team cannot send screenshots);
+    - runs are short: the team cannot afford runs of many days, so ask before proposing anything longer than a few
+      hours.
+17. Name results honestly:
+    - say "lowest-energy face" or "largest face", whichever it is (they are not the same);
+    - say "bulk crystals" when that is all that was checked;
+    - quote the fair figure (copies a model was not trained on), not the flattering one.
 
-12. Never edit built pages (`website/*.html`) by hand. Edit `website/_build/fragments/*.before.html`, the
-    `website/_build/build_*.py` generators or the JS/CSS sources, then run `python website/_build/build_site.py`.
-    Generated fragments (explain, journey, lessons and others) are rebuilt by running their own builder first.
-13. The site is for learning: someone new must be able to follow every sentence, picture and chart without searching
-    the web. Professional, not over-complicated.
-14. Team names appear only on the Overview page. Work is always credited to the team, never to one person.
-15. The visual standard is high: rich colour, purposeful motion, a design drawn from the content. No decorative filler.
-    When changing a page, build on its existing design; don't replace it with something plainer.
-16. Before handing back, run:
+**C. The website** (`https://radha-krishna-19.github.io/fyp/`)
+
+18. **Never edit built pages** (`website/*.html`) by hand.
+    - Edit `website/_build/fragments/*.before.html`, the `website/_build/build_*.py` generators or the JS/CSS
+      sources.
+    - Generated fragments (explain, journey, lessons and others) are rebuilt by running their own builder first.
+    - Then run `python website/_build/build_site.py`.
+    - GitHub builds with **Python 3.11**: no nested same-quote f-strings, and no backslashes inside f-string
+      expressions.
+19. **The site is for learning.** A new person must follow every sentence, picture, chart and the point of each
+    section without searching the web: just enough depth, not PhD level, still professional.
+20. **Team credit.**
+    - Team member names appear only on the Overview page.
+    - Work and future plans are always credited to "the team", never to one person.
+21. **The visual standard is high on every page.** Never plain or bland. Use rich colour and accents, purposeful
+    motion and transitions, and a design drawn from the content. No decorative filler, no generic stock look. When
+    changing a page, build on its existing design; never replace it with something plainer.
+22. **Every claim on the site links to its evidence** (`website/evidence.html`, entries E1–E48 and any you add).
+23. **Before handing back,** run:
     - `cd website/tests && node run_all_tests.js`: all suites must pass (19 at the time of writing);
     - an accessibility check (axe-core, WCAG 2.1 AA) on every changed page, in light and dark themes, at desktop and
       phone widths;
     - a look at each changed page at both widths.
 
-**The repository**
+**D. The repository** (`https://github.com/Radha-Krishna-19/fyp`)
 
-17. **Credit only the team.** Files, comments, commit messages, the site and the paper name no tool as an author or
+24. **Credit only the team.** Files, comments, commit messages, the site and the paper name no tool as an author or
     helper, and carry no `Co-Authored-By` lines. Commits are authored by the person doing the work:
     `git config user.name "Rohith Abhinav Sai Komal Gullolla"`.
-18. Rohith cannot push to GitHub. Never run `git push`. Work stays on the local `rohith-work` branch and comes back
-    as patches (section 7).
+25. **Never push.** Rohith cannot push to GitHub, and only Radha Krishna pushes. Work stays on the local
+    `rohith-work` branch and comes back as patches (section 7).
+26. **Never delete** the branches `main` or `extended-morphology-work`.
+27. **Don't restructure** folders or move existing files unless Radha Krishna asks.
 
 ## 4. Where things stand on 19 December 2026
 
@@ -117,11 +154,18 @@ You also need:
 |---|---|
 | uMOF-MH chosen as main model | Done, recorded in `docs/project_notes.md` and the status page. |
 | uMOF-MH energies on CHGNet atom positions (all 195 + extras) | Done: `code/morphology/rescoring/`, evidence E43–E45. |
-| Re-relax with uMOF-MH, **7 laboratory MOFs only** | Notebook ready, **not run yet** (a first attempt ran without a GPU and was stopped). The full 222-MOF run was **dropped**: too much compute for the team. |
+| Re-relax with uMOF-MH, **7 laboratory MOFs only** | **Being run by Radha Krishna** on Kaggle (19 December; a first attempt ran without a GPU and was stopped). The full 222-MOF run was **dropped**: too much compute for the team. |
 | Broken-bond test, uMOF-MH against r2SCAN-D4 DFT | Notebook ready, **not run yet**. |
 | Laboratory-shape search (blind sheets, 5 × 40 MOFs) | Sheets ready, **not filled yet**. |
 | DFT on the 42 MOFs where the models disagree | **Dropped** from this phase (days of compute); written up as future work. |
 | Poster v6, paper v6 | Not started (waiting on the results above). |
+
+**The numbers, simply.** There are three groups of MOFs; every count comes from them.
+- **The screen: 200 MOFs** from the QMOF database. 171 have a named shape; 29 don't (21 undefined, 5 failed, 3 other).
+- **The famous MOFs: 16**, run on 15 November, not part of the 200. **7 of them are the "laboratory MOFs"** (ZIF-8,
+  HKUST-1, UiO-66, Mg-MOF-74, IRMOF-1, MIL-88B, MIL-47), the only ones with real crystal shapes to compare against.
+- **The extra-metal MOFs: 12**, added so every metal in the database is covered.
+- So 222 in the re-relax plan = 194 of the screen (6 had no slabs) + 16 + 12. Use these words, not bare numbers.
 
 **Already known from the re-relax:** a CPU run cancelled at Kaggle's 12-hour limit (it had no GPU) finished HKUST-1.
 With uMOF-MH also placing the atoms, it is still "mixed, mostly {111}", the same as before. That result was not saved
@@ -131,7 +175,7 @@ to a file, so the 7-MOF run must repeat it.
 
 ### Task 0: get the three team jobs done (first, because everything else waits on them)
 
-None of these has been done yet. Job A is already with the team (below); for jobs B and C, you prepare each person,
+None of these has been done yet. Job A is being run by Radha Krishna (below); for jobs B and C, you prepare each person,
 give them the exact steps, answer their questions and collect the outputs. You don't run them yourself. Tell Rohith
 who should run job B; job C is for all five. Keep a small table of who has what and what has come back, and show it
 to Rohith whenever he asks where things stand.
@@ -159,16 +203,10 @@ first cell (the play button beside it). It must print:
 
 If any line is missing, check that Internet is on and the GPU is set. Only then Save Version → Save & Run All (Commit).
 
-**Job A: re-relax the 7 laboratory MOFs: already handed out.** Radha Krishna has given the notebook
-(`code/morphology/rerelax/rerelax_umof_kaggle.ipynb`) to the team group, and someone there runs it. Don't hand it out
-again and don't run it. Only:
-1. ask Rohith for its output, **`g070_rerelax_lab7.zip`**, when it is ready;
-2. if the runner gets stuck, help them with these points:
-   - Settings → **Accelerator: GPU T4 x2**, **Internet: On**;
-   - "No GPU" means the accelerator was not set, or that account's weekly GPU hours are used up;
-   - "An input is missing" means Internet is off, or they have an old copy of the notebook: the current one in the
-     repository downloads its inputs from GitHub;
-3. when the zip arrives, go to task 1.
+**Job A: re-relax the 7 laboratory MOFs: Radha Krishna is running it himself** (started 19 December 2026). Don't
+hand it out and don't run it. Only:
+1. ask Rohith to get the output, **`g070_rerelax_lab7.zip`**, from Radha Krishna when it is ready;
+2. when it arrives, go to task 1.
 
 **Job B: the broken-bond test** (30–60 minutes)
 1. Import `code/dft_pieces/umof_bond_test_kaggle.ipynb` the same way.
@@ -258,7 +296,7 @@ generators, not by hand:
 grep -rn "171\|CHGNet" website/_build
 ```
 
-Every changed number keeps its evidence link. Run the tests and accessibility checks (rule 16).
+Every changed number keeps its evidence link. Run the tests and accessibility checks (rule 23).
 
 ### Task 5: poster v6 (A3, for a general audience)
 
@@ -296,7 +334,7 @@ Every changed number keeps its evidence link. Run the tests and accessibility ch
 
 ## 6. Inputs Rohith will give you (ask for any that are missing)
 
-- `g070_rerelax_lab7.zip`, from the Kaggle run of `code/morphology/rerelax/rerelax_umof_kaggle.ipynb` with
+- `g070_rerelax_lab7.zip`, from Radha Krishna's Kaggle run of `code/morphology/rerelax/rerelax_umof_kaggle.ipynb` with
   `LAB_CHECK = True`.
 - `umof_bond_test.json`, from the Kaggle run of `code/dft_pieces/umof_bond_test_kaggle.ipynb`.
 - The five filled sheets of `data/experimental_morphology/lab_search_2026-12/`.
