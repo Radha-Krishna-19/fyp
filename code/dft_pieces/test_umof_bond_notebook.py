@@ -4,6 +4,7 @@ into the notebook; the r2SCAN step runs on the 12-atom free linker only; D4 must
 Usage: python test_umof_bond_notebook.py umof_bond_test_kaggle.ipynb   Writes: results/umof_bond_notebook_test.json"""
 import json, sys
 nb = json.load(open(sys.argv[1])); src = [''.join(c['source']) for c in nb['cells'] if c['cell_type'] == 'code']
+src[0] = src[0].replace('def fetch_from_github(name):', 'def fetch_from_github(name):\n    return  # the test reads local inputs only\ndef _fetch_unused(name):')
 src[0] = src[0].replace("subprocess.run([sys.executable, '-m', 'pip'", "(lambda *a, **k: None)([sys.executable, '-m', 'pip'").replace("if not UMOF_MH:", "UMOF_MH = 'x'\nif not UMOF_MH:")
 src[1] = src[1].replace("calc = MACECalculator(model_paths=UMOF_MH, device=DEV, default_dtype='float64', head='r2scan+d4')",
                         "from mace.calculators import mace_mp; calc = mace_mp(model='medium', device=DEV, default_dtype='float64')")

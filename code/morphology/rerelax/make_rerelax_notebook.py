@@ -16,8 +16,8 @@ The MOFs are split into 5 parts of about equal work (by the CHGNet relaxation ti
 priority order: the 4 benchmark MOFs, the other 3 laboratory MOFs, the 42 MOFs where the models disagree on the
 cheapest face, then the rest. A timing test (the 4 benchmarks only) comes first and prints the time each part will need.
 
-Inputs on Kaggle: umof-for-fyp (the uMOF-MH model), g070-rescoring-input (194 MOFs of the screen) and
-g070-rescoring-extra (the 15 November MOFs, including the 7 laboratory MOFs, and the 12 missing-metal MOFs).
+Inputs (Kaggle datasets, or downloaded from data/kaggle_inputs/ on GitHub when absent): the uMOF-MH model, the 194 MOFs of the screen and
+the extra MOFs (the 15 November MOFs, including the 7 laboratory MOFs, and the 12 missing-metal MOFs).
 
 Run after editing:  python code/morphology/rerelax/make_rerelax_notebook.py <folder with rescoring_input/index.json>
 The folder is only read for the CHGNet relaxation times used to balance the parts.
@@ -110,8 +110,8 @@ since the shape comes from comparing faces, the shape can change. So uMOF-MH now
 water reference, same surface-energy formula, same Wulff and naming code (`mofwulff.wulff_report`).
 
 **Before you run it**
-1. Add Input → **umof-for-fyp**, **g070-rescoring-input** and **g070-rescoring-extra** (the owner shares the two
-   rescoring datasets with every team member first: dataset → Settings → Sharing).
+1. Inputs: nothing to add. With Internet on, the notebook downloads its inputs from the project's GitHub repository
+   (`data/kaggle_inputs/`). Kaggle datasets with the same files also work, if you have them.
 2. Settings → Accelerator **GPU T4 x2**, Internet **On**.
 3. In cell 2 set `PART` to your number (table below). Only the first run: one person sets `TIMING_TEST = True`.
 4. **Save Version → Save & Run All (Commit).** The notebook stops itself before Kaggle's 12-hour limit and saves.
@@ -143,11 +143,29 @@ if N_GPU == 0 and os.path.isdir('/kaggle/working'):
 def find(pattern):
     return sorted(glob.glob(pattern, recursive=True))
 
+# The inputs are also kept in the project's GitHub repository (data/kaggle_inputs/), so no Kaggle dataset is needed:
+# with Internet on, anything not found under /kaggle/input is downloaded from there once.
+GH_INPUTS = 'https://github.com/Radha-Krishna-19/fyp/raw/main/data/kaggle_inputs/'
+def fetch_from_github(name):
+    import urllib.request, zipfile
+    os.makedirs('inputs_from_github', exist_ok=True)
+    dest = os.path.join('inputs_from_github', name)
+    if not os.path.exists(dest):
+        print('downloading', name, 'from GitHub ...', flush=True)
+        urllib.request.urlretrieve(GH_INPUTS + name, dest)
+    if name.endswith('.zip'):
+        zipfile.ZipFile(dest).extractall(os.path.join('inputs_from_github', name[:-4]))
 UMOF_MH = (find('/kaggle/input/**/uMOF-MH.model') or find('**/uMOF-MH.model') or [None])[0]
+if not UMOF_MH:
+    fetch_from_github('uMOF-MH.model')
+    UMOF_MH = (find('**/uMOF-MH.model') or [None])[0]
 IDXS = [f for f in (find('/kaggle/input/**/rescoring_input/index.json') or find('**/rescoring_input/index.json'))]
+if len(IDXS) < 2:          # the 194 screen MOFs and the 28 extra MOFs (with the 7 laboratory MOFs) are two inputs
+    fetch_from_github('g070_rescoring_input_195.zip'); fetch_from_github('g070_rescoring_input_extra.zip')
+    IDXS = find('**/rescoring_input/index.json')
 print('uMOF-MH model:', UMOF_MH); print('inputs:', IDXS)
 if not (UMOF_MH and len(IDXS) >= 1):
-    raise SystemExit('An input is missing: add umof-for-fyp, g070-rescoring-input and g070-rescoring-extra, then run again.')
+    raise SystemExit('An input is missing: turn Internet on (Settings), or add the inputs as Kaggle datasets, then run again.')
 ROOT_OF = {}                                   # MOF -> its folder in whichever input holds it
 for f in IDXS:
     for m in json.load(open(f))['mofs']:

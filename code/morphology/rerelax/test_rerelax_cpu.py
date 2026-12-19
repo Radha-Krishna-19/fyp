@@ -14,6 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 work, model, mofs = os.path.abspath(sys.argv[1]), sys.argv[2], sys.argv[3].split(',')
 nb = json.load(open(os.path.join(HERE, 'rerelax_umof_kaggle.ipynb')))
 src = [''.join(c['source']) for c in nb['cells'] if c['cell_type'] == 'code']
+src[0] = src[0].replace('def fetch_from_github(name):', 'def fetch_from_github(name):\n    return  # the test reads local inputs only\ndef _fetch_unused(name):')
 src[0] = src[0].replace("subprocess.run([sys.executable, '-m', 'pip'", "(lambda *a, **k: None)([sys.executable, '-m', 'pip'")
 src[0] = src[0].replace("if not (UMOF_MH and len(IDXS) >= 1):", "UMOF_MH = UMOF_MH or 'none'\nif not (UMOF_MH and len(IDXS) >= 1):")
 src[1] = src[1].replace("MODEL_NAME  = 'uMOF-MH'", f"MODEL_NAME  = {model!r}").replace('LAB_CHECK   = True', 'LAB_CHECK   = False')

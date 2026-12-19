@@ -11,7 +11,7 @@ plus the D4 dispersion correction, the same level. The PBE values of E41 are kep
 
 The pieces are the same three as E41 (zif8_pieces.py, fixed rule): Zn(mIm)2(HmIm)2 (47 atoms, neutral), the same
 with one HmIm linker removed, and the free HmIm. They are written into the notebook as coordinates, so the notebook
-needs only the umof-for-fyp input.
+needs only the uMOF-MH model (a Kaggle dataset, or downloaded from data/kaggle_inputs/ on GitHub).
 
 Run after editing:  python code/dft_pieces/make_umof_bond_notebook.py
 """
@@ -50,7 +50,8 @@ is within about 15% of r2SCAN-D4, its broken bonds, and so its face energies, ar
 like CHGNet, all three models underprice broken bonds.
 
 **Steps**
-1. Add Input → **umof-for-fyp**. Settings: **GPU T4** (the DFT runs on the CPU; about 30–60 minutes), Internet **On**.
+1. Settings: **GPU T4** (the DFT runs on the CPU; about 30–60 minutes), Internet **On**. No input to add: the
+   notebook downloads the uMOF-MH model from the project's GitHub repository (`data/kaggle_inputs/`).
 2. Save Version → Save & Run All (Commit).
 3. Output → download **`umof_bond_test.json`** and send it to Radha Krishna.
 
@@ -62,9 +63,24 @@ import subprocess, sys, os, glob, json, time
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'mace-torch', 'pyscf', 'dftd4'], check=False)
 import numpy as np, torch
 from ase import Atoms
+# The inputs are also kept in the project's GitHub repository (data/kaggle_inputs/), so no Kaggle dataset is needed:
+# with Internet on, anything not found under /kaggle/input is downloaded from there once.
+GH_INPUTS = 'https://github.com/Radha-Krishna-19/fyp/raw/main/data/kaggle_inputs/'
+def fetch_from_github(name):
+    import urllib.request, zipfile
+    os.makedirs('inputs_from_github', exist_ok=True)
+    dest = os.path.join('inputs_from_github', name)
+    if not os.path.exists(dest):
+        print('downloading', name, 'from GitHub ...', flush=True)
+        urllib.request.urlretrieve(GH_INPUTS + name, dest)
+    if name.endswith('.zip'):
+        zipfile.ZipFile(dest).extractall(os.path.join('inputs_from_github', name[:-4]))
 UMOF_MH = (sorted(glob.glob('/kaggle/input/**/uMOF-MH.model', recursive=True)) or sorted(glob.glob('**/uMOF-MH.model', recursive=True)) or [None])[0]
 if not UMOF_MH:
-    raise SystemExit('Add the input umof-for-fyp, then run again.')
+    fetch_from_github('uMOF-MH.model')
+    UMOF_MH = (sorted(glob.glob('**/uMOF-MH.model', recursive=True)) or [None])[0]
+if not UMOF_MH:
+    raise SystemExit('No uMOF-MH model: turn Internet on (Settings) and run again.')
 GEO = json.loads(r'''__GEO__''')
 P = {k: Atoms(v['symbols'], positions=v['positions']) for k, v in GEO.items()}
 HARTREE_EV, EV_KJMOL = 27.211386245988, 96.48533212
